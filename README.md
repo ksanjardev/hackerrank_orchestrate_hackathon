@@ -1,248 +1,80 @@
-# Data Analytics Portfolio
+# Campaign budget agent
 
-A collection of hands-on data analytics projects built with **SQL
-Server, Python, Pandas, and Jupyter Notebook**. This repository
-documents my practice in exploring real-world datasets, cleaning
-inconsistent data, writing analytical queries, and finding patterns that
-can support data-driven decisions.
+## Setup (from the repository root, Python 3.10+)
 
-The projects cover three different datasets and demonstrate two
-important parts of the analytics workflow: **preparing data so it can be
-trusted** and **analyzing it to answer meaningful questions**.
+    pip install -r code/requirements.txt
 
-------------------------------------------------------------------------
+Copy `code/.env.example` to `.env` in the repository root and add an API key.
 
-## Projects
+## Reproduce output.csv (one command, from the repository root)
 
-### 1. COVID-19 Data Exploration --- SQL
+    python code/main.py
 
-**Goal:** Explore the spread and impact of COVID-19 across countries and
-continents, then examine vaccination progress over time.
+If you extracted `code.zip` on its own, put `dataset/` beside the files (or set `DATASET_DIR`) and run
+`python main.py`.
 
-Using the `CovidDeaths` and `CovidVaccinations` tables, I wrote SQL
-queries to investigate:
+## Run
 
--   Total cases compared with total deaths, including the death
-    percentage for a selected country such as Uzbekistan.
--   Cases as a percentage of each country's population.
--   Countries with the highest infection counts and infection rates
-    relative to population.
--   Countries and continents with the highest recorded death counts.
--   Global case totals, death totals, and the overall death percentage.
--   Vaccination progress over time, using a rolling cumulative total for
-    each location.
+    python code/main.py                      # writes output.csv, code/traces/, evaluation/usage_report.md
+    python code/evaluation/main.py           # writes code/evaluation/evaluation.md (no model calls)
+    python code/evaluation/main.py --judge   # adds the model review (needs an API key)
 
-**SQL techniques demonstrated:**
+Smoke test and sample validation:
 
--   `SELECT`, filtering with `WHERE` and `LIKE`, sorting, and
-    aggregation.
--   `GROUP BY`, `MAX()`, `SUM()`, and type conversion with `CAST()` /
-    `CONVERT()`.
--   `JOIN` to combine death and vaccination datasets.
--   Window functions with `SUM() OVER (PARTITION BY ... ORDER BY ...)`.
--   Common Table Expressions (CTEs).
--   Temporary tables.
--   Views for storing a reusable vaccination-progress query.
+    python code/main.py --requests dataset/sample_marketing_requests.csv --out sample_run.csv
+    python code/evaluation/main.py --requests dataset/sample_marketing_requests.csv --output sample_run.csv --report sample_eval.md
 
-**Main takeaway:** SQL can turn raw, date-based public-health records
-into comparable indicators at country, continent, and global levels.
+Only a full run on the scored file writes `code/traces/` and `usage_report.md`; sample, `--limit` and
+`--case` runs do not touch them, and `--limit`/`--case` write `partial_output.csv`.
+`--offline` runs without any model call. It is for checking the plumbing, not for submission.
 
-### 2. Nashville Housing Data Cleaning --- SQL
+Package: `python code/package.py` (also builds `chat_transcript.zip` once `agent-trace/<tool>/` holds
+your exported sessions).
 
-**Goal:** Clean and standardize a housing dataset to make it more
-consistent and easier to analyze.
+## How it works
 
-The SQL script works through several common data-quality problems:
+1. **Tools** (`agent/data.py`): brief, scopes, limits, deliveries, outcome and secondary reports, A/B
+   tests and video segments, all filtered to `as_of`. Signed or final reviews outrank dashboard or
+   provisional snapshots.
+2. **Metrics** (`agent/metrics.py`): pooled spend, outcomes and secondary rate per ad and scope. A missing
+   or unsettled report is never treated as zero.
+3. **Planner** (`agent/policy.py`, `prompts/interpret.md`): a model reads the request, brief, signed
+   limit reasons and report definitions. It may call `inspect_creative` (up to 2 rounds) and returns a
+   structured policy: exclusions, shared caps, minimum outcomes, indivisible blocks, fixed options,
+   contribution terms, test design, creative recommendation.
+   A self-check then asks once more for a requested test or creative recommendation that is missing.
+4. **Creative inspection** (`agent/creative.py`): a vision model sees the image, or frames sampled only
+   inside the video windows that actually played.
+5. **Solver** (`agent/solver.py`): deterministic allocation by efficiency under scope, ad and shared caps,
+   capacity, budget and the secondary limit. Guardrails restore explicit numeric constraints if the model
+   omits them.
+6. **Rationale** (`agent/rationale.py`): model-written, rejected if it contains a number not in the
+   retrieved facts; falls back to a template.
 
--   Standardizing sale dates and creating a date-only column.
--   Filling missing property addresses by matching records with the same
-    parcel ID.
--   Splitting property addresses into separate address and city fields.
--   Splitting owner addresses into address, city, and state fields.
--   Converting `Y` / `N` values in `SoldAsVacant` into `Yes` / `No`.
--   Identifying potential duplicate records with `ROW_NUMBER()` and a
-    CTE.
--   Removing unused columns after the required fields have been
-    extracted.
--   Checking differences between `TotalValue` and the sum of `LandValue`
-    and `BuildingValue`.
--   Grouping properties into construction-era categories and comparing
-    average sale prices.
+## Comparisons
 
-The script also includes commented examples of importing data with
-`BULK INSERT` and `OPENROWSET`. These approaches require the relevant
-SQL Server configuration and provider support.
+Completed tests reported by `as_of` are recomputed arm by arm from the delivery and report tables. The
+planner adds what the test can and cannot isolate. Proposed tests get cost, budget fit and result date
+computed in code from the stated prices and durations.
 
-**SQL techniques demonstrated:**
+## Evaluator
 
--   `UPDATE`, `ALTER TABLE`, and `DROP COLUMN`.
--   `ISNULL()` and `CASE` expressions.
--   `SUBSTRING()`, `CHARINDEX()`, `LEN()`, `REPLACE()`, and
-    `PARSENAME()`.
--   Self-joins for filling missing values.
--   `ROW_NUMBER()` with `PARTITION BY`.
--   CTEs, conditional categorization, and aggregate analysis.
+`evaluation/main.py` reads each trace and output row and checks evidence (retrieved, exists, before
+cutoff), reasoning (recomputed with separate SQL) and decision (eligibility, caps, budget, secondary
+limit, money left idle while a supported placement had room). `--judge` adds a claim-support review in a
+separate model call. Verdicts are PASS, REVIEW or FAIL per case.
 
-**Main takeaway:** Data cleaning is not just about removing missing
-values. It also means standardizing formats, restructuring fields,
-checking consistency, and identifying records that may need further
-review.
+## Model cost
 
-### 3. Movie Dataset --- Data Cleaning & Exploration with Python
+Default model for every step (planner, vision, rationale and judge): `claude-haiku-5-5`, at $0.10 / $0.50 per
+million input / output tokens for prompts up to 100,000 tokens. Set `LLM_MODEL` or `LLM_SMALL_MODEL` to change
+it; `LLM_EFFORT` applies to Sonnet and Opus only. The measured totals for the submitted run are in
+`evaluation/usage_report.md`.
 
-**Goal:** Prepare a movie dataset for analysis and explore relationships
-between movie characteristics, budgets, and gross earnings.
+## Limits and nondeterminism
 
-The Jupyter Notebook uses a movie dataset containing **7,668 records and
-15 original columns**. The fields include movie title, rating, genre,
-release information, score, votes, director, writer, cast, country,
-budget, gross earnings, production company, and runtime.
-
-The notebook covers:
-
--   Loading the dataset with Pandas.
--   Inspecting the dataset structure and column data types.
--   Measuring missing values in each column.
--   Filling missing budget and gross values with `0` and converting
-    those columns to integer types.
--   Extracting the release year from the `released` field into a
-    separate `year_correct` column.
--   Converting categorical text columns into numeric category codes for
-    correlation analysis.
--   Exploring correlations between numeric features.
--   Visualizing the relationship between movie budget and gross earnings
-    with a scatter plot.
--   Creating a correlation heatmap with Seaborn.
-
-**Python libraries demonstrated:**
-
--   **Pandas** --- loading, inspecting, and transforming tabular data.
--   **NumPy** --- handling missing-value calculations and numerical
-    operations.
--   **Matplotlib** --- plotting and visualizing data.
--   **Seaborn** --- creating a correlation heatmap.
-
-**Main takeaway:** Python provides a flexible workflow for inspecting,
-cleaning, transforming, and visualizing datasets before drawing
-conclusions from them.
-
-------------------------------------------------------------------------
-
-## Tools & Technologies
-
-  -----------------------------------------------------------------------
-  Tool / Technology                   How it is used
-  ----------------------------------- -----------------------------------
-  Microsoft SQL Server                Querying and cleaning relational
-                                      datasets
-
-  SQL                                 Data exploration, aggregation,
-                                      joins, window functions, and
-                                      transformations
-
-  Python                              Data preparation and analysis
-
-  Jupyter Notebook                    Writing and documenting the
-                                      analysis workflow
-
-  Pandas                              DataFrame operations and data
-                                      cleaning
-
-  NumPy                               Numerical operations and
-                                      missing-value checks
-
-  Matplotlib                          Data visualization
-
-  Seaborn                             Statistical visualization and
-                                      correlation heatmaps
-
-  Git & GitHub                        Version control and project
-                                      documentation
-  -----------------------------------------------------------------------
-
-------------------------------------------------------------------------
-
-## Repository Structure
-
-The exact folder and file names may differ depending on how the
-repository is organized. A suggested structure is:
-
-``` text
-data-analytics-portfolio/
-│
-├── SQL/
-│   ├── COVID-19-Data-Exploration.sql
-│   └── Nashville-Housing-Data-Cleaning.sql
-│
-├── Python/
-│   └── Movie-Dataset-Cleaning-and-Exploration.ipynb
-│
-└── README.md
-```
-
-------------------------------------------------------------------------
-
-## Getting Started
-
-### SQL projects
-
-1.  Install or open **Microsoft SQL Server** and SQL Server Management
-    Studio (SSMS).
-2.  Create or select a database for the projects.
-3.  Import the required datasets and make sure the table names match
-    those used in the scripts.
-4.  Open the relevant `.sql` file in SSMS.
-5.  Review the queries and execute them against your database.
-
-The SQL scripts currently reference tables such as `CovidDeaths`,
-`CovidVaccinations`, and `NashvilleHousing`. Update database and table
-names if your local setup uses different names.
-
-### Python project
-
-1.  Install Python and Jupyter Notebook, or use an environment such as
-    Anaconda.
-
-2.  Install the required libraries:
-
-    ``` bash
-    pip install pandas numpy matplotlib seaborn jupyter
-    ```
-
-3.  Open the movie analysis notebook.
-
-4.  Update the CSV file path in the notebook to point to your local copy
-    of the movie dataset.
-
-5.  Run the notebook cells in order.
-
-> **Note:** The datasets are separate from the analysis code unless they
-> are included in the repository. You will need the corresponding source
-> files or database tables to reproduce the results.
-
-------------------------------------------------------------------------
-
-## What I Practiced
-
-Across these projects, I worked on:
-
--   Exploring unfamiliar datasets and understanding their structure.
--   Identifying missing, inconsistent, and potentially duplicated data.
--   Cleaning and transforming data with SQL and Python.
--   Combining datasets and calculating useful metrics.
--   Using SQL window functions, CTEs, temporary tables, and views.
--   Applying Pandas transformations and categorical encoding.
--   Visualizing relationships and interpreting correlation results.
--   Organizing analytical work into reproducible scripts and notebooks.
-
-## Project Status
-
-These are learning and portfolio projects. They demonstrate practical
-exercises in data exploration, data cleaning, and introductory analysis.
-The results should be interpreted in the context of each dataset and its
-data-quality limitations.
-
-------------------------------------------------------------------------
-
-*Thanks for visiting this repository. Feel free to explore the SQL
-scripts and Jupyter Notebook.*
+- Model output can vary between runs. Replies are cached in `code/.cache/`, so a rerun on the same
+  machine reproduces the same CSV. The cache is not shipped in `code.zip`, so a run on another machine
+  needs its own API key and may word rationales or recommendations differently.
+- Allocations follow historical efficiency; there is no uncertainty model for small samples.
+- The judge is a model and can miss unsupported claims. PASS does not prove a plan is optimal.
