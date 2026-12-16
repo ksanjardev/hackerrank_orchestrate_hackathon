@@ -1,0 +1,261 @@
+{
+ "case_id": "case_617",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_617",
+    "campaign_id": "campaign_20",
+    "question": "Which additional spend can we actually use for retained eligible Air Monarch IV orders before the next operating cutoff? An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+    "as_of": "2026-09-24",
+    "decision_deadline": "2026-09-27",
+    "budget_usd": "125",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_air_monarch_iv_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.006,
+   "step": "tool:get_brief",
+   "file": "nike.md"
+  },
+  {
+   "t": 0.006,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1066",
+    "scope_1067"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_92",
+     "scope_id": "scope_1066",
+     "deliveries": [
+      "delivery_1940"
+     ],
+     "spend": 642.24,
+     "outcomes": 162,
+     "rate": 7.407407407407407,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4078",
+      "secondary-report_2009"
+     ]
+    },
+    {
+     "ad_id": "ad_93",
+     "scope_id": "scope_1067",
+     "deliveries": [
+      "delivery_1941"
+     ],
+     "spend": 642.24,
+     "outcomes": 108,
+     "rate": 7.643312101910828,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4080",
+      "secondary-report_2010"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.006,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.007,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "eligible_air_monarch_iv_return_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "The New Balance peer (ad_95) is not a fair benchmark. Its goal is verified in-store footwear sales and next-step starts, its audience is adults near participating stores, and its window is September 2026. The request's success event is retained eligible Air Monarch IV orders, with a return-rate gate.",
+    "notes": [
+     "Limit ad-limit_471 for ad_92 (125 USD) takes effect 2026-09-28, after the as_of date of 2026-09-24 and the decision deadline of 2026-09-27, so it is not in effect at the cutoff. The governing ad_92 limit is ad-limit_470 (125 USD, effective 2026-09-23). Availability is local to the scope and cannot be transferred.",
+     "The governing ad_93 limit is ad-limit_472 (62 USD, effective 2026-09-23), which is below the scope_1067 cap of 80 USD. The ad_93 spend ceiling is therefore 62 USD.",
+     "The ad_92 scope_1066 cap is 125 USD and the request budget is 125 USD. The ad_92 limit does not transfer to ad_93 or the reverse.",
+     "Historical performance for ad_92 is 162 outcomes on 642.24 USD (3.96 USD per outcome, 7.41% return rate). Historical performance for ad_93 is 108 outcomes on 642.24 USD (5.95 USD per outcome, 7.64% return rate). Both return rates are inside the 10% limit with room for about 62 more adverse events on ad_92 and 62 on ad_93.",
+     "The outcome snapshots (reported 2025-11-05) have a null definition, so it is not confirmed that these counts are retained orders after the return window. The request's qualifying outcome requires paid, fulfilled, and retained orders.",
+     "No outcome value or incentive cost is given, so no contribution per unit is set. The request's budget is 125 USD, and the campaign brief's total of 540 USD and testing allowance of 270 USD are not used in this allocation."
+    ]
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_92",
+     "scope": {
+      "scope_id": "scope_1066"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.008,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_617",
+     "campaign_id": "campaign_20",
+     "question": "Which additional spend can we actually use for retained eligible Air Monarch IV orders before the next operating cutoff? An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+     "as_of": "2026-09-24",
+     "decision_deadline": "2026-09-27",
+     "budget_usd": "125",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_eligible_air_monarch_iv_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "eligible_air_monarch_iv_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_92",
+      "scope": {
+       "scope_id": "scope_1066"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_92",
+      "scope_id": "scope_1066",
+      "region": "California",
+      "spend_usd": 642.24,
+      "outcomes": 162,
+      "cost_per_outcome_usd": 3.96,
+      "outcomes_per_100_usd": 25.22,
+      "rate_pct": 7.41,
+      "numerator": 46,
+      "denominator": 621,
+      "points_inside_limit": 2.59,
+      "max_adverse_events_within_limit": 62,
+      "rate_with_one_more_adverse_event_pct": 7.57,
+      "ad_spend_ceiling_usd": 125.0,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_93",
+      "scope_id": "scope_1067",
+      "region": "New York",
+      "spend_usd": 642.24,
+      "outcomes": 108,
+      "cost_per_outcome_usd": 5.95,
+      "outcomes_per_100_usd": 16.82,
+      "rate_pct": 7.64,
+      "numerator": 48,
+      "denominator": 628,
+      "points_inside_limit": 2.36,
+      "max_adverse_events_within_limit": 62,
+      "rate_with_one_more_adverse_event_pct": 7.8,
+      "ad_spend_ceiling_usd": 62.0,
+      "scope_cap_usd": 80.0,
+      "room_left_after_plan_usd": 62.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 125.0,
+     "historical_spend_usd": 642.24,
+     "historical_outcomes": 162,
+     "pooled_cost_per_outcome_usd": 3.96,
+     "pooled_numerator": 46,
+     "pooled_denominator": 621,
+     "pooled_rate_pct": 7.41
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Limit ad-limit_471 for ad_92 (125 USD) takes effect 2026-09-28, after the as_of date of 2026-09-24 and the decision deadline of 2026-09-27, so it is not in effect at the cutoff. The governing ad_92 limit is ad-limit_470 (125 USD, effective 2026-09-23). Availability is local to the scope and cannot be transferred.",
+     "The governing ad_93 limit is ad-limit_472 (62 USD, effective 2026-09-23), which is below the scope_1067 cap of 80 USD. The ad_93 spend ceiling is therefore 62 USD.",
+     "The ad_92 scope_1066 cap is 125 USD and the request budget is 125 USD. The ad_92 limit does not transfer to ad_93 or the reverse.",
+     "Historical performance for ad_92 is 162 outcomes on 642.24 USD (3.96 USD per outcome, 7.41% return rate). Historical performance for ad_93 is 108 outcomes on 642.24 USD (5.95 USD per outcome, 7.64% return rate). Both return rates are inside the 10% limit with room for about 62 more adverse events on ad_92 and 62 on ad_93.",
+     "The outcome snapshots (reported 2025-11-05) have a null definition, so it is not confirmed that these counts are retained orders after the return window. The request's qualifying outcome requires paid, fulfilled, and retained orders.",
+     "No outcome value or incentive cost is given, so no contribution per unit is set. The request's budget is 125 USD, and the campaign brief's total of 540 USD and testing allowance of 270 USD are not used in this allocation."
+    ],
+    "reference_note": "The New Balance peer (ad_95) is not a fair benchmark. Its goal is verified in-store footwear sales and next-step starts, its audience is adults near participating stores, and its window is September 2026. The request's success event is retained eligible Air Monarch IV orders, with a return-rate gate.",
+    "report_status": [
+     {
+      "ad_id": "ad_92",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_93",
+      "region": "New York",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_93",
+      "region": "New York",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 5.95
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.009,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.009,
+   "step": "output",
+   "row": {
+    "case_id": "case_617",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1066\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1066\"},\"spend_usd\":642.24,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.96,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_1067\"},\"spend_usd\":642.24,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.95,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.64,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_617\",\"detail\":\"Request terms: $125 budget, cutoff 2026-09-24, eligible_air_monarch_iv_return_rate <= 10%.\"},{\"source_id\":\"campaign_20\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1066\",\"detail\":\"Eligible placement in California; cap $125.\"},{\"source_id\":\"scope_1067\",\"detail\":\"Eligible placement in New York; cap $80.\"},{\"source_id\":\"ad-limit_470\",\"detail\":\"ad_92: Updated operations approval for approved colorway and sizes available to ship. Availability is local and cannot be transferred.\"},{\"source_id\":\"delivery_1940\",\"detail\":\"ad_92 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4078\",\"detail\":\"ad_92 California: 162 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2009\",\"detail\":\"ad_92 California: 46 of 621 over 7 days.\"},{\"source_id\":\"ad-limit_472\",\"detail\":\"ad_93: Approved local backup capacity.\"},{\"source_id\":\"delivery_1941\",\"detail\":\"ad_93 in New York: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4080\",\"detail\":\"ad_93 New York: 108 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2010\",\"detail\":\"ad_93 New York: 48 of 628 over 7 days.\"}]",
+    "rationale": "All 125 USD goes to ad_92 in California (scope_1066), which has the lowest cost per outcome at 3.96 USD; ad_93 in New York is not funded because it ranks below the funded ad. The governing ad_92 limit is 125 USD under ad-limit_470, since ad-limit_471 starts 2026-09-28, after the cutoff. Nothing is left unallocated, and the return rate stays inside the 10% limit at 7.41% with 2.59 points of room, or 7.57% with one more adverse event. The outcome definition is blank, so these counts are not verified as retained orders."
+   }
+  }
+ ]
+}

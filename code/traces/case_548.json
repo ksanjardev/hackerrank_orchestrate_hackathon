@@ -1,0 +1,251 @@
+{
+ "case_id": "case_548",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_548",
+    "campaign_id": "campaign_24",
+    "question": "The client asks why starter projects created and the final result disagree. Where should the next $145 go? Count one first published project per builder after its URL and prescribed workflow are verified.",
+    "as_of": "2026-02-06",
+    "decision_deadline": "2026-02-09",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "post_publish_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "lovable.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_609",
+    "scope_610"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_113",
+     "scope_id": "scope_609",
+     "deliveries": [
+      "delivery_1242"
+     ],
+     "spend": 638.8,
+     "outcomes": 180,
+     "rate": 7.291666666666667,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2604",
+      "secondary-report_1311"
+     ]
+    },
+    {
+     "ad_id": "ad_114",
+     "scope_id": "scope_609",
+     "deliveries": [
+      "delivery_1243"
+     ],
+     "spend": 638.8,
+     "outcomes": 120,
+     "rate": 7.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2606",
+      "secondary-report_1312"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "extra_limits": [
+     {
+      "metric": "post_publish_verification_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "notes": [
+     "Starter projects created and final results disagree because the funnel counts different events. For ad_113 (scope_609), 480 starter_project_created events yielded 180 confirmed outcomes (37.5% qualifying). For ad_114 (scope_609), 1,000 created events yielded 120 confirmed outcomes (12.0% qualifying).",
+     "Confirmed cost per outcome: ad_113 is $3.55 ($638.80 for 180 outcomes), versus $5.32 for ad_114 ($638.80 for 120 outcomes). ad_113 gives 28.18 outcomes per $100 versus 18.79 for ad_114.",
+     "Secondary gate (post-publish verification failure rate <= 10%): ad_113 is at 7.29% (35/480) and ad_114 at 7.0% (70/1,000). Both pass, but ad_113 has only 2.71 points of headroom and ad_114 has 3.0.",
+     "Both outcome snapshot reports (outcome-report_2604 and outcome-report_2606) have definition null. Confirm they count only verified first published projects (URL and prescribed workflow checked) before relying on them, since the created-event funnel is far larger.",
+     "scope_610 (Singapore, Android) is marked eligible 0 and has no performance records, so it gets no funding. Both ads share the same video file (media/lovable/tools-that-fit-15s-2671352843267916.mp4) and differ only in copy, so the cost gap is attributable to the copy plus its funnel, not a tested visual change.",
+     "No outcome value or incentive cost is given, so no contribution per outcome is set. Allocation of the $145 is left to deterministic code on cost per outcome."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_113",
+     "scope": {
+      "scope_id": "scope_609"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_548",
+     "campaign_id": "campaign_24",
+     "question": "The client asks why starter projects created and the final result disagree. Where should the next $145 go? Count one first published project per builder after its URL and prescribed workflow are verified.",
+     "as_of": "2026-02-06",
+     "decision_deadline": "2026-02-09",
+     "budget_usd": "145",
+     "objective": "cost_per_outcome",
+     "success_event": "verified_first_published_working_project",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "post_publish_verification_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_113",
+      "scope": {
+       "scope_id": "scope_609"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_113",
+      "scope_id": "scope_609",
+      "region": "Northeast",
+      "spend_usd": 638.8,
+      "outcomes": 180,
+      "cost_per_outcome_usd": 3.55,
+      "outcomes_per_100_usd": 28.18,
+      "rate_pct": 7.29,
+      "numerator": 35,
+      "denominator": 480,
+      "points_inside_limit": 2.71,
+      "max_adverse_events_within_limit": 48,
+      "rate_with_one_more_adverse_event_pct": 7.5
+     },
+     {
+      "ad_id": "ad_114",
+      "scope_id": "scope_609",
+      "region": "Northeast",
+      "spend_usd": 638.8,
+      "outcomes": 120,
+      "cost_per_outcome_usd": 5.32,
+      "outcomes_per_100_usd": 18.79,
+      "rate_pct": 7.0,
+      "numerator": 70,
+      "denominator": 1000,
+      "points_inside_limit": 3.0,
+      "max_adverse_events_within_limit": 100,
+      "rate_with_one_more_adverse_event_pct": 7.1
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 145.0,
+     "historical_spend_usd": 638.8,
+     "historical_outcomes": 180,
+     "pooled_cost_per_outcome_usd": 3.55,
+     "pooled_numerator": 35,
+     "pooled_denominator": 480,
+     "pooled_rate_pct": 7.29
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Starter projects created and final results disagree because the funnel counts different events. For ad_113 (scope_609), 480 starter_project_created events yielded 180 confirmed outcomes (37.5% qualifying). For ad_114 (scope_609), 1,000 created events yielded 120 confirmed outcomes (12.0% qualifying).",
+     "Confirmed cost per outcome: ad_113 is $3.55 ($638.80 for 180 outcomes), versus $5.32 for ad_114 ($638.80 for 120 outcomes). ad_113 gives 28.18 outcomes per $100 versus 18.79 for ad_114.",
+     "Secondary gate (post-publish verification failure rate <= 10%): ad_113 is at 7.29% (35/480) and ad_114 at 7.0% (70/1,000). Both pass, but ad_113 has only 2.71 points of headroom and ad_114 has 3.0.",
+     "Both outcome snapshot reports (outcome-report_2604 and outcome-report_2606) have definition null. Confirm they count only verified first published projects (URL and prescribed workflow checked) before relying on them, since the created-event funnel is far larger.",
+     "scope_610 (Singapore, Android) is marked eligible 0 and has no performance records, so it gets no funding. Both ads share the same video file (media/lovable/tools-that-fit-15s-2671352843267916.mp4) and differ only in copy, so the cost gap is attributable to the copy plus its funnel, not a tested visual change.",
+     "No outcome value or incentive cost is given, so no contribution per outcome is set. Allocation of the $145 is left to deterministic code on cost per outcome."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_113",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_114",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_114",
+      "region": "Northeast",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 5.32
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_113",
+      "region": "Singapore",
+      "spend_usd": 638.8,
+      "outcomes": 230
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.003,
+   "step": "output",
+   "row": {
+    "case_id": "case_548",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_609\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_609\"},\"spend_usd\":638.8,\"qualifying_outcomes\":180,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_609\"},\"spend_usd\":638.8,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_548\",\"detail\":\"Request terms: $145 budget, cutoff 2026-02-06, post_publish_verification_failure_rate <= 10%.\"},{\"source_id\":\"campaign_24\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_609\",\"detail\":\"Eligible placement in Northeast; cap none.\"},{\"source_id\":\"scope_610\",\"detail\":\"Singapore placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1242\",\"detail\":\"ad_113 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2604\",\"detail\":\"ad_113 Northeast: 180 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1311\",\"detail\":\"ad_113 Northeast: 35 of 480 over 3 days.\"},{\"source_id\":\"delivery_1243\",\"detail\":\"ad_114 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2606\",\"detail\":\"ad_114 Northeast: 120 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1312\",\"detail\":\"ad_114 Northeast: 70 of 1000 over 3 days.\"}]",
+    "rationale": "The full $145 goes to ad_113 in scope_609 (Northeast) because it has the lowest cost per outcome, $3.55 or 28.18 outcomes per $100, versus $5.32 for ad_114. Its post-publish verification failure rate is 7.29%, inside the 10% limit with 2.71 points to spare. Ad_114 is not funded because it passes its limit but ranks below the funded ad or is blocked by another signed limit. Nothing is left unallocated. The starter-project gap exists because ad_113 turned 37.5% of its 480 created projects into confirmed outcomes, while ad_114 turned 12.0% of 1,000. The plan would change if ad_113's failure count passed 48 adverse events."
+   }
+  }
+ ]
+}

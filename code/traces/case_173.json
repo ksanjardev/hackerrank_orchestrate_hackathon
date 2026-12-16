@@ -1,0 +1,273 @@
+{
+ "case_id": "case_173",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_173",
+    "campaign_id": "campaign_15",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled featured multipack orders? Explain which breakdown matters. Count each paid order for the featured multipack once it is fulfilled.",
+    "as_of": "2026-12-19",
+    "decision_deadline": "2026-12-22",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "stock_related_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "red-bull.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_735",
+    "scope_736",
+    "scope_737"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_67",
+     "scope_id": "scope_736",
+     "deliveries": [
+      "delivery_1436"
+     ],
+     "spend": 929.6,
+     "outcomes": 80,
+     "rate": 5.555555555555555,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3023",
+      "secondary-report_1505"
+     ]
+    },
+    {
+     "ad_id": "ad_68",
+     "scope_id": "scope_736",
+     "deliveries": [
+      "delivery_1437"
+     ],
+     "spend": 929.6,
+     "outcomes": 210,
+     "rate": 5.376344086021505,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3025",
+      "secondary-report_1506"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "stock_related_cancellation_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "notes": [
+     "Only scope_736 (Greater London, Facebook feed, web, eligible=1) is eligible; scope_735 and scope_737 are marked ineligible, and the scope cap for scope_736 is USD 145, which equals the budget.",
+     "The breakdown that matters is ad within scope_736. Cost per outcome is USD 4.43 for ad_68 (210 outcomes on USD 929.6 spend) versus USD 11.62 for ad_67 (80 outcomes on USD 929.6 spend), so the next spend should favour ad_68.",
+     "Outcome counts match the qualifying share of retailer_order_started events: ad_67 is 13.07% of 612 (80) and ad_68 is 28.23% of 744 (210). The outcome snapshot definition is null, so confirm that the counted outcomes are paid, fulfilled featured-multipack orders counted once before relying on the cost gap.",
+     "Both ads meet the stock-related cancellation limit of 8%: ad_67 is 5.56% (34/612) and ad_68 is 5.38% (40/744). ad_68 has about 2.62 points of headroom and ad_67 about 2.44.",
+     "No outcome value or incentive cost was given, so no net contribution is applied; the ranking is on cost per outcome only."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_68",
+     "scope": {
+      "scope_id": "scope_736"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_173",
+     "campaign_id": "campaign_15",
+     "question": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled featured multipack orders? Explain which breakdown matters. Count each paid order for the featured multipack once it is fulfilled.",
+     "as_of": "2026-12-19",
+     "decision_deadline": "2026-12-22",
+     "budget_usd": "145",
+     "objective": "cost_per_outcome",
+     "success_event": "fulfilled_featured_multipack_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "stock_related_cancellation_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_68",
+      "scope": {
+       "scope_id": "scope_736"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_67",
+      "scope_id": "scope_736",
+      "region": "Greater London",
+      "spend_usd": 929.6,
+      "outcomes": 80,
+      "cost_per_outcome_usd": 11.62,
+      "outcomes_per_100_usd": 8.61,
+      "rate_pct": 5.56,
+      "numerator": 34,
+      "denominator": 612,
+      "points_inside_limit": 2.44,
+      "max_adverse_events_within_limit": 48,
+      "rate_with_one_more_adverse_event_pct": 5.72,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_68",
+      "scope_id": "scope_736",
+      "region": "Greater London",
+      "spend_usd": 929.6,
+      "outcomes": 210,
+      "cost_per_outcome_usd": 4.43,
+      "outcomes_per_100_usd": 22.59,
+      "rate_pct": 5.38,
+      "numerator": 40,
+      "denominator": 744,
+      "points_inside_limit": 2.62,
+      "max_adverse_events_within_limit": 59,
+      "rate_with_one_more_adverse_event_pct": 5.51,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 145.0,
+     "historical_spend_usd": 929.6,
+     "historical_outcomes": 210,
+     "pooled_cost_per_outcome_usd": 4.43,
+     "pooled_numerator": 40,
+     "pooled_denominator": 744,
+     "pooled_rate_pct": 5.38
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Only scope_736 (Greater London, Facebook feed, web, eligible=1) is eligible; scope_735 and scope_737 are marked ineligible, and the scope cap for scope_736 is USD 145, which equals the budget.",
+     "The breakdown that matters is ad within scope_736. Cost per outcome is USD 4.43 for ad_68 (210 outcomes on USD 929.6 spend) versus USD 11.62 for ad_67 (80 outcomes on USD 929.6 spend), so the next spend should favour ad_68.",
+     "Outcome counts match the qualifying share of retailer_order_started events: ad_67 is 13.07% of 612 (80) and ad_68 is 28.23% of 744 (210). The outcome snapshot definition is null, so confirm that the counted outcomes are paid, fulfilled featured-multipack orders counted once before relying on the cost gap.",
+     "Both ads meet the stock-related cancellation limit of 8%: ad_67 is 5.56% (34/612) and ad_68 is 5.38% (40/744). ad_68 has about 2.62 points of headroom and ad_67 about 2.44.",
+     "No outcome value or incentive cost was given, so no net contribution is applied; the ranking is on cost per outcome only."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_67",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_68",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_67",
+      "region": "Greater London",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 11.62
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_67",
+      "region": "Greater London",
+      "spend_usd": 929.6,
+      "outcomes": 170
+     },
+     {
+      "ad_id": "ad_68",
+      "region": "Greater London",
+      "spend_usd": 929.6,
+      "outcomes": 90
+     },
+     {
+      "ad_id": "ad_67",
+      "region": "West Midlands",
+      "spend_usd": 2479.0,
+      "outcomes": 200
+     },
+     {
+      "ad_id": "ad_68",
+      "region": "West Midlands",
+      "spend_usd": 1756.0,
+      "outcomes": 290
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_173",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_736\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_736\"},\"spend_usd\":929.6,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_736\"},\"spend_usd\":929.6,\"qualifying_outcomes\":210,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_173\",\"detail\":\"Request terms: $145 budget, cutoff 2026-12-19, stock_related_cancellation_rate <= 8%.\"},{\"source_id\":\"campaign_15\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_735\",\"detail\":\"Greater London placement is not eligible for this buy.\"},{\"source_id\":\"scope_736\",\"detail\":\"Eligible placement in Greater London; cap $145.\"},{\"source_id\":\"scope_737\",\"detail\":\"West Midlands placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1436\",\"detail\":\"ad_67 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3023\",\"detail\":\"ad_67 Greater London: 80 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1505\",\"detail\":\"ad_67 Greater London: 34 of 612 over 3 days.\"},{\"source_id\":\"delivery_1437\",\"detail\":\"ad_68 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3025\",\"detail\":\"ad_68 Greater London: 210 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1506\",\"detail\":\"ad_68 Greater London: 40 of 744 over 3 days.\"}]",
+    "rationale": "All USD 145 goes to ad_68 in Greater London (scope_736), the only eligible scope, at USD 4.43 per fulfilled featured multipack order versus USD 11.62 for ad_67 on the same spend. Ad_68 runs at 5.38% stock-related cancellations, 2.62 points inside the 8% limit, and would reach only 5.51% with one more adverse event. Ad_67 is not funded because its placement cap is zero or already used by the funded ads, and nothing is left unallocated. Outcome counts and secondary metrics are confirmed, so nothing pending affects the 2026-12-22 deadline; a breach of the limit would change the plan."
+   }
+  }
+ ]
+}

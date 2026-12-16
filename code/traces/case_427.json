@@ -1,0 +1,317 @@
+{
+ "case_id": "case_427",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_427",
+    "campaign_id": "campaign_29",
+    "question": "The account team credits a single creative edit for the improvement in first submitted reviews of passing agent changes. What can we claim and where could we repeat it? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+    "as_of": "2026-10-09",
+    "decision_deadline": "2026-10-12",
+    "budget_usd": "125",
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_exercise_test_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "cursor.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_244",
+    "scope_245"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_135",
+     "scope_id": "scope_244",
+     "deliveries": [
+      "delivery_701"
+     ],
+     "spend": 212.49,
+     "outcomes": 36,
+     "rate": 10.679611650485437,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1458",
+      "secondary-report_799"
+     ]
+    },
+    {
+     "ad_id": "ad_185",
+     "scope_id": "scope_244",
+     "deliveries": [
+      "delivery_702"
+     ],
+     "spend": 212.49,
+     "outcomes": 78,
+     "rate": 10.869565217391305,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1460",
+      "secondary-report_800"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_427"
+   ]
+  },
+  {
+   "t": 0.005,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "first_exercise_test_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_185",
+      "element": "opening line of caption",
+      "proposed_change": "Keep the added opening line on the Northeast LinkedIn feed ad; do not extend it to scope_245 until that scope is eligible and tested.",
+      "reference": "Run the starter tests before submitting your first agent-change review.",
+      "source_id": "ab-test_427"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_427": {
+      "varied": [
+       "Added opening caption line 'Run the starter tests before submitting your first agent-change review.' (ad_185 only; ad_135 is the control without it)"
+      ],
+      "held_fixed": [
+       "audience eligibility (Developers setting up the assigned Cursor starter repo)",
+       "platform (LinkedIn)",
+       "placement (linkedin_feed, web)",
+       "region (Northeast)",
+       "delivery date (2026-07-30)",
+       "media asset (review-agent-work-faster-1594766782215046.mp4)",
+       "offer",
+       "original body copy",
+       "CTA label 'Open the starter exercise'",
+       "total arm spend (212.49 each)"
+      ],
+      "takeaway": "Supports that the added opening line went with a lower cost per first review in this one Northeast run: $5.90 (36 outcomes) for ad_135 versus $2.72 (78 outcomes) for ad_185 on the same spend. It cannot show the effect holds on other days, regions or platforms, because it is a single-day test in one scope, and the outcome definition is null in the report, so the exact outcome definition should be confirmed before claiming it."
+     }
+    },
+    "budget_usd": 125,
+    "notes": [
+     "Credit only the single added-opening-line edit: ad_185 vs ad_135 differ in that opening line only, per the completed test record.",
+     "Cost per confirmed outcome: ad_135 $5.90 (36 outcomes) vs ad_185 $2.72 (78 outcomes), each on $212.49 spend.",
+     "Secondary metric first_exercise_test_failure_rate: ad_135 10.68% (33/309) and ad_185 10.87% (30/276), both inside the 12% limit; ad_185 has 1.13 points inside the limit.",
+     "Repeat options are limited: scope_245 (West Coast) has eligible=0 and no max spend, so the edit cannot be repeated there in this plan.",
+     "Scope_244 max spend is $125, which matches the $125 budget in this request, so the claim covers one scope only.",
+     "Outcome value is blank, so no contribution per outcome was applied; the comparison is on cost per outcome alone.",
+     "The campaign-level $660 total budget and $330 testing allowance are not the limits for this request's $125 decision, which is the amount stated in the request."
+    ]
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_185",
+     "scope": {
+      "scope_id": "scope_244"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.006,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_427",
+     "campaign_id": "campaign_29",
+     "question": "The account team credits a single creative edit for the improvement in first submitted reviews of passing agent changes. What can we claim and where could we repeat it? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+     "as_of": "2026-10-09",
+     "decision_deadline": "2026-10-12",
+     "budget_usd": "125",
+     "objective": "cost_per_outcome",
+     "success_event": "first_submitted_review_of_passing_agent_change",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "first_exercise_test_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_185",
+      "scope": {
+       "scope_id": "scope_244"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_135",
+      "scope_id": "scope_244",
+      "region": "Northeast",
+      "spend_usd": 212.49,
+      "outcomes": 36,
+      "cost_per_outcome_usd": 5.9,
+      "outcomes_per_100_usd": 16.94,
+      "rate_pct": 10.68,
+      "numerator": 33,
+      "denominator": 309,
+      "points_inside_limit": 1.32,
+      "max_adverse_events_within_limit": 37,
+      "rate_with_one_more_adverse_event_pct": 11.0,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_185",
+      "scope_id": "scope_244",
+      "region": "Northeast",
+      "spend_usd": 212.49,
+      "outcomes": 78,
+      "cost_per_outcome_usd": 2.72,
+      "outcomes_per_100_usd": 36.71,
+      "rate_pct": 10.87,
+      "numerator": 30,
+      "denominator": 276,
+      "points_inside_limit": 1.13,
+      "max_adverse_events_within_limit": 33,
+      "rate_with_one_more_adverse_event_pct": 11.23,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 125.0,
+     "historical_spend_usd": 212.49,
+     "historical_outcomes": 78,
+     "pooled_cost_per_outcome_usd": 2.72,
+     "pooled_numerator": 30,
+     "pooled_denominator": 276,
+     "pooled_rate_pct": 10.87
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_427",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "Added opening caption line 'Run the starter tests before submitting your first agent-change review.' (ad_185 only; ad_135 is the control without it)"
+      ],
+      "held_fixed": [
+       "audience eligibility (Developers setting up the assigned Cursor starter repo)",
+       "platform (LinkedIn)",
+       "placement (linkedin_feed, web)",
+       "region (Northeast)",
+       "delivery date (2026-07-30)",
+       "media asset (review-agent-work-faster-1594766782215046.mp4)",
+       "offer",
+       "original body copy",
+       "CTA label 'Open the starter exercise'",
+       "total arm spend (212.49 each)"
+      ],
+      "finding": "arm_01 (ad_135; delivery_701): 36 outcomes on $212.49 ($5.90 each); first_exercise_test_failure_rate 33/309 = 10.68% (meets the 12% limit). arm_02 (ad_185; delivery_702): 78 outcomes on $212.49 ($2.72 each); first_exercise_test_failure_rate 30/276 = 10.87% (meets the 12% limit). Supports that the added opening line went with a lower cost per first review in this one Northeast run: $5.90 (36 outcomes) for ad_135 versus $2.72 (78 outcomes) for ad_185 on the same spend. It cannot show the effect holds on other days, regions or platforms, because it is a single-day test in one scope, and the outcome definition is null in the report, so the exact outcome definition should be confirmed before claiming it."
+     }
+    ],
+    "notes": [
+     "Credit only the single added-opening-line edit: ad_185 vs ad_135 differ in that opening line only, per the completed test record.",
+     "Cost per confirmed outcome: ad_135 $5.90 (36 outcomes) vs ad_185 $2.72 (78 outcomes), each on $212.49 spend.",
+     "Secondary metric first_exercise_test_failure_rate: ad_135 10.68% (33/309) and ad_185 10.87% (30/276), both inside the 12% limit; ad_185 has 1.13 points inside the limit.",
+     "Repeat options are limited: scope_245 (West Coast) has eligible=0 and no max spend, so the edit cannot be repeated there in this plan.",
+     "Scope_244 max spend is $125, which matches the $125 budget in this request, so the claim covers one scope only.",
+     "Outcome value is blank, so no contribution per outcome was applied; the comparison is on cost per outcome alone.",
+     "The campaign-level $660 total budget and $330 testing allowance are not the limits for this request's $125 decision, which is the amount stated in the request."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_135",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_185",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_135",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 5.9
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_136",
+      "region": "West Coast",
+      "spend_usd": 180.63,
+      "outcomes": 93
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.007,
+   "step": "output",
+   "row": {
+    "case_id": "case_427",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_185\",\"scope\":{\"scope_id\":\"scope_244\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_244\"},\"spend_usd\":212.49,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.68,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_185\",\"scope\":{\"scope_id\":\"scope_244\"},\"spend_usd\":212.49,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.87,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_185\",\"element\":\"opening line of caption\",\"proposed_change\":\"Keep the added opening line on the Northeast LinkedIn feed ad; do not extend it to scope_245 until that scope is eligible and tested.\",\"reference\":\"Run the starter tests before submitting your first agent-change review.\",\"source_id\":\"ab-test_427\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_427\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added opening caption line 'Run the starter tests before submitting your first agent-change review.' (ad_185 only; ad_135 is the control without it)\"],\"held_fixed\":[\"audience eligibility (Developers setting up the assigned Cursor starter repo)\",\"platform (LinkedIn)\",\"placement (linkedin_feed, web)\",\"region (Northeast)\",\"delivery date (2026-07-30)\",\"media asset (review-agent-work-faster-1594766782215046.mp4)\",\"offer\",\"original body copy\",\"CTA label 'Open the starter exercise'\",\"total arm spend (212.49 each)\"],\"finding\":\"arm_01 (ad_135; delivery_701): 36 outcomes on $212.49 ($5.90 each); first_exercise_test_failure_rate 33/309 = 10.68% (meets the 12% limit). arm_02 (ad_185; delivery_702): 78 outcomes on $212.49 ($2.72 each); first_exercise_test_failure_rate 30/276 = 10.87% (meets the 12% limit). Supports that the added opening line went with a lower cost per first review in this one Northeast run: $5.90 (36 outcomes) for ad_135 versus $2.72 (78 outcomes) for ad_185 on the same spend. It cannot show the effect holds on other days, regions or platforms, because it is a single-day test in one scope, and the outcome definition is null in the report, so the exact outcome definition should be confirmed before claiming it.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_427\",\"detail\":\"Request terms: $125 budget, cutoff 2026-10-09, first_exercise_test_failure_rate <= 12%.\"},{\"source_id\":\"campaign_29\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_244\",\"detail\":\"Eligible placement in Northeast; cap $125.\"},{\"source_id\":\"scope_245\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_701\",\"detail\":\"ad_135 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1458\",\"detail\":\"ad_135 Northeast: 36 qualifying outcomes.\"},{\"source_id\":\"secondary-report_799\",\"detail\":\"ad_135 Northeast: 33 of 309 over 3 days.\"},{\"source_id\":\"delivery_702\",\"detail\":\"ad_185 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1460\",\"detail\":\"ad_185 Northeast: 78 qualifying outcomes.\"},{\"source_id\":\"secondary-report_800\",\"detail\":\"ad_185 Northeast: 30 of 276 over 3 days.\"},{\"source_id\":\"ab-test_427\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "We fund all $125 to ad_185 in scope_244 (Northeast) at $2.72 per first review, with a failure rate of 10.87% inside the 12% limit. The only claim is the added opening line 'Run the starter tests before submitting your first agent-change review.' compared with ad_135, which cost $5.90 per outcome on the same $212.49 spend. It comes from one Northeast run on one day with a blank outcome definition, so confirm that before claiming it elsewhere. West Coast cannot repeat it in this plan because scope_245 has no eligible developers and no spend cap."
+   }
+  }
+ ]
+}

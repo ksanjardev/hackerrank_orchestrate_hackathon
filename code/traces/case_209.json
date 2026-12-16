@@ -1,0 +1,270 @@
+{
+ "case_id": "case_209",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_209",
+    "campaign_id": "campaign_12",
+    "question": "Ramp’s Northeast team is nearly out of demo slots. Reserve the ad that buys attended Token Spend Management demos most efficiently after checking whether the audited bookings reached the intended buyers. Count one attended demo per eligible company. The audited rate must be at least 80%. Divide audited bookings from companies with at least two supported AI providers and an attending budget owner identified at booking by all audited demo bookings. This booking audit includes people who later did not attend.",
+    "as_of": "2026-01-15",
+    "decision_deadline": "2026-01-19",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "target_company_share_of_booked_demos",
+    "secondary_operator": ">=",
+    "secondary_limit_pct": "80"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "ramp.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_425",
+    "scope_426"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_54",
+     "scope_id": "scope_425",
+     "deliveries": [
+      "delivery_961"
+     ],
+     "spend": 425.46,
+     "outcomes": 150,
+     "rate": 77.5,
+     "meets_limit": false,
+     "sources": [
+      "outcome-report_1966",
+      "secondary-report_2506"
+     ]
+    },
+    {
+     "ad_id": "ad_55",
+     "scope_id": "scope_425",
+     "deliveries": [
+      "delivery_962"
+     ],
+     "spend": 425.46,
+     "outcomes": 114,
+     "rate": 82.5,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1968",
+      "secondary-report_2508"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "extra_limits": [
+     {
+      "metric": "target_company_share_of_booked_demos",
+      "operator": ">=",
+      "limit_pct": 80
+     }
+    ],
+    "selection_mode": "fill",
+    "notes": [
+     "Objective is cost per attended qualified demo. ad_54 costs $2.84 per outcome versus $3.73 for ad_55, but ad_54's audited rate is 77.5% (93/120), below the 80% floor. ad_55's audited rate is 82.5% (99/120), which meets the floor.",
+     "The audit covers 120 booked demos per ad. Both ads have the same spend ($425.46) and the same scope_425 cap ($130), so the cap is not the constraint.",
+     "Each ad's delivery shows 285 (ad_54) or 322 (ad_55) demo_booked events, with qualifying shares of 52.63% and 35.4%. The 80% audit threshold applies to the audited booking rate, not to the qualifying share in the funnel.",
+     "No creative inspection was needed. No test was requested, and no completed tests are in the evidence, so no comparison_details are given."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_55",
+     "scope": {
+      "scope_id": "scope_425"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_54",
+     "scope_id": "scope_425",
+     "reasons": [
+      "secondary limit failed",
+      "extra limit on target_company_share_of_booked_demos not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_209",
+     "campaign_id": "campaign_12",
+     "question": "Ramp’s Northeast team is nearly out of demo slots. Reserve the ad that buys attended Token Spend Management demos most efficiently after checking whether the audited bookings reached the intended buyers. Count one attended demo per eligible company. The audited rate must be at least 80%. Divide audited bookings from companies with at least two supported AI providers and an attending budget owner identified at booking by all audited demo bookings. This booking audit includes people who later did not attend.",
+     "as_of": "2026-01-15",
+     "decision_deadline": "2026-01-19",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "attended_qualified_token_spend_demo",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "target_company_share_of_booked_demos",
+     "secondary_operator": ">=",
+     "secondary_limit_pct": "80"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_55",
+      "scope": {
+       "scope_id": "scope_425"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_54",
+      "scope_id": "scope_425",
+      "region": "Northeast",
+      "spend_usd": 425.46,
+      "outcomes": 150,
+      "cost_per_outcome_usd": 2.84,
+      "outcomes_per_100_usd": 35.26,
+      "rate_pct": 77.5,
+      "numerator": 93,
+      "denominator": 120,
+      "points_inside_limit": -2.5,
+      "min_successes_to_meet_floor": 96,
+      "rate_with_one_fewer_success_pct": 76.67,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_55",
+      "scope_id": "scope_425",
+      "region": "Northeast",
+      "spend_usd": 425.46,
+      "outcomes": 114,
+      "cost_per_outcome_usd": 3.73,
+      "outcomes_per_100_usd": 26.79,
+      "rate_pct": 82.5,
+      "numerator": 99,
+      "denominator": 120,
+      "points_inside_limit": 2.5,
+      "min_successes_to_meet_floor": 96,
+      "rate_with_one_fewer_success_pct": 81.67,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 130.0,
+     "historical_spend_usd": 425.46,
+     "historical_outcomes": 114,
+     "pooled_cost_per_outcome_usd": 3.73,
+     "pooled_numerator": 99,
+     "pooled_denominator": 120,
+     "pooled_rate_pct": 82.5
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_54",
+      "scope_id": "scope_425",
+      "reasons": [
+       "secondary limit failed",
+       "extra limit on target_company_share_of_booked_demos not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Objective is cost per attended qualified demo. ad_54 costs $2.84 per outcome versus $3.73 for ad_55, but ad_54's audited rate is 77.5% (93/120), below the 80% floor. ad_55's audited rate is 82.5% (99/120), which meets the floor.",
+     "The audit covers 120 booked demos per ad. Both ads have the same spend ($425.46) and the same scope_425 cap ($130), so the cap is not the constraint.",
+     "Each ad's delivery shows 285 (ad_54) or 322 (ad_55) demo_booked events, with qualifying shares of 52.63% and 35.4%. The 80% audit threshold applies to the audited booking rate, not to the qualifying share in the funnel.",
+     "No creative inspection was needed. No test was requested, and no completed tests are in the evidence, so no comparison_details are given."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_54",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_55",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_54",
+      "region": "Northeast",
+      "reason": "fails the limit",
+      "cost_per_outcome_usd": 2.84
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_54",
+      "region": "Singapore",
+      "spend_usd": 425.46,
+      "outcomes": 180
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_209",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_425\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_425\"},\"spend_usd\":425.46,\"qualifying_outcomes\":150,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.84,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"target_company_share_of_booked_demos\",\"value\":77.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_425\"},\"spend_usd\":425.46,\"qualifying_outcomes\":114,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.73,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"target_company_share_of_booked_demos\",\"value\":82.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_209\",\"detail\":\"Request terms: $130 budget, cutoff 2026-01-15, target_company_share_of_booked_demos >= 80%.\"},{\"source_id\":\"campaign_12\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_425\",\"detail\":\"Eligible placement in Northeast; cap $130.\"},{\"source_id\":\"scope_426\",\"detail\":\"Singapore placement is not eligible for this buy.\"},{\"source_id\":\"delivery_961\",\"detail\":\"ad_54 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1966\",\"detail\":\"ad_54 Northeast: 150 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2506\",\"detail\":\"ad_54 Northeast: 93 of 120 over 7 days.\"},{\"source_id\":\"delivery_962\",\"detail\":\"ad_55 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1968\",\"detail\":\"ad_55 Northeast: 114 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2508\",\"detail\":\"ad_55 Northeast: 99 of 120 over 7 days.\"}]",
+    "rationale": "Ad_55 receives the full $130 for the Northeast scope because its audited booking rate is 82.5% (99 of 120), above the 80% floor, at $3.73 per attended demo. Ad_54 is cheaper at $2.84 per outcome but is not funded because it fails the limit, with an audited rate of 77.5% (93 of 120) and 96 successes needed to meet the floor. Ad_55 sits 2.5 points inside the limit, and one fewer success would still leave it at 81.67%. Both ads' results are confirmed, so no metric is pending before the 2026-01-19 deadline, and no money is left unallocated."
+   }
+  }
+ ]
+}

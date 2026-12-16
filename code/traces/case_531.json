@@ -1,0 +1,311 @@
+{
+ "case_id": "case_531",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_531",
+    "campaign_id": "campaign_23",
+    "question": "The account team credits a single creative edit for the improvement in first completed assigned test-mode checkouts. What can we claim and where could we repeat it? Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+    "as_of": "2026-10-24",
+    "decision_deadline": "2026-10-27",
+    "budget_usd": "140",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "live_mode_misrouting_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "2"
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "tool:get_brief",
+   "file": "stripe.md"
+  },
+  {
+   "t": 0.005,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_219",
+    "scope_220"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_107",
+     "scope_id": "scope_219",
+     "deliveries": [
+      "delivery_663"
+     ],
+     "spend": 689.7,
+     "outcomes": 84,
+     "rate": 0.9900990099009901,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1382",
+      "secondary-report_758"
+     ]
+    },
+    {
+     "ad_id": "ad_177",
+     "scope_id": "scope_219",
+     "deliveries": [
+      "delivery_664"
+     ],
+     "spend": 689.7,
+     "outcomes": 168,
+     "rate": 1.1764705882352942,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1384",
+      "secondary-report_759"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.005,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_531"
+   ]
+  },
+  {
+   "t": 0.006,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "live_mode_misrouting_rate",
+      "operator": "<=",
+      "limit_pct": 2
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_177",
+      "element": "opening caption line",
+      "proposed_change": "Keep \"Open the assigned Payment Link in test mode before starting checkout.\" as the opening line, with the existing body copy unchanged, in any US Eastern repeat of this test.",
+      "reference": "Open the assigned Payment Link in test mode before starting checkout.",
+      "source_id": "outcome-report_1384"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_531": {
+      "varied": [
+       "Added opening caption line: \"Open the assigned Payment Link in test mode before starting checkout.\" (treatment ad_177 only; control ad_107 opens with \"Try the Payment Link workflow in test mode...\")"
+      ],
+      "held_fixed": [
+       "audience (small merchants working through their assigned Payment Link exercise)",
+       "platform and placement (LinkedIn feed, web)",
+       "region (US Eastern)",
+       "delivery date (2026-01-02)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label (Sign Up)",
+       "total arm spend (689.7 USD each)"
+      ],
+      "takeaway": "Supports that the added opening line went with about twice the confirmed checkouts per dollar in this one US Eastern LinkedIn delivery: 168 vs 84 outcomes, 4.11 vs 8.21 USD cost per outcome, on the same 689.7 USD spend. Cannot isolate the line from delivery noise or other effects beyond one day and one region. Only one delivery per arm, so the result is not a replicated effect. Outcome definitions are null in both snapshots, so the match to the first completed assigned test-mode checkout is not verified in the evidence. The test ran in January 2026 and does not support a claim for the current window."
+     }
+    },
+    "reference_note": "The Square peer records are not fair benchmarks: their goal is verified first merchant payment or next-step starts, not first completed assigned test-mode checkout. Their dates (Oct 2026) and definitions differ from the campaign's success event. The evidence contains no US Pacific test: scope_220 is not eligible and has no spend, so the result cannot be repeated there without a new test.",
+    "notes": [
+     "Control ad_107 delivered 84 outcomes on 689.7 USD (8.21 USD per outcome); treatment ad_177 delivered 168 outcomes on the same spend (4.11 USD per outcome).",
+     "Funnel check: ad_107 had 84 of 702 assigned test checkouts started (12.0%); ad_177 had 168 of 1,046 (16.1%).",
+     "Live-mode misrouting: ad_107 0.99%, ad_177 1.18%; both are within the 2% limit, and ad_177 would still pass with one more adverse event (1.37%).",
+     "The one-delivery result is for US Eastern LinkedIn feed only. The campaign's scope_219 cap is 140 USD, which is the only room to plan against; the 689.7 USD historical spend exceeds that cap and should not be used as a plan figure.",
+     "No new creative is needed to answer the question; the claim is limited to the opening-line edit tested in January 2026 for US Eastern."
+    ]
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_177",
+     "scope": {
+      "scope_id": "scope_219"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.007,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_531",
+     "campaign_id": "campaign_23",
+     "question": "The account team credits a single creative edit for the improvement in first completed assigned test-mode checkouts. What can we claim and where could we repeat it? Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+     "as_of": "2026-10-24",
+     "decision_deadline": "2026-10-27",
+     "budget_usd": "140",
+     "objective": "cost_per_outcome",
+     "success_event": "first_completed_assigned_test_mode_checkout",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "live_mode_misrouting_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "2"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_177",
+      "scope": {
+       "scope_id": "scope_219"
+      },
+      "allocation_usd": 140
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_107",
+      "scope_id": "scope_219",
+      "region": "US Eastern",
+      "spend_usd": 689.7,
+      "outcomes": 84,
+      "cost_per_outcome_usd": 8.21,
+      "outcomes_per_100_usd": 12.18,
+      "rate_pct": 0.99,
+      "numerator": 6,
+      "denominator": 606,
+      "points_inside_limit": 1.01,
+      "max_adverse_events_within_limit": 12,
+      "rate_with_one_more_adverse_event_pct": 1.16,
+      "scope_cap_usd": 140.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_177",
+      "scope_id": "scope_219",
+      "region": "US Eastern",
+      "spend_usd": 689.7,
+      "outcomes": 168,
+      "cost_per_outcome_usd": 4.11,
+      "outcomes_per_100_usd": 24.36,
+      "rate_pct": 1.18,
+      "numerator": 6,
+      "denominator": 510,
+      "points_inside_limit": 0.82,
+      "max_adverse_events_within_limit": 10,
+      "rate_with_one_more_adverse_event_pct": 1.37,
+      "scope_cap_usd": 140.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 140.0,
+     "historical_spend_usd": 689.7,
+     "historical_outcomes": 168,
+     "pooled_cost_per_outcome_usd": 4.11,
+     "pooled_numerator": 6,
+     "pooled_denominator": 510,
+     "pooled_rate_pct": 1.18
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_531",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "Added opening caption line: \"Open the assigned Payment Link in test mode before starting checkout.\" (treatment ad_177 only; control ad_107 opens with \"Try the Payment Link workflow in test mode...\")"
+      ],
+      "held_fixed": [
+       "audience (small merchants working through their assigned Payment Link exercise)",
+       "platform and placement (LinkedIn feed, web)",
+       "region (US Eastern)",
+       "delivery date (2026-01-02)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label (Sign Up)",
+       "total arm spend (689.7 USD each)"
+      ],
+      "finding": "arm_01 (ad_107; delivery_663): 84 outcomes on $689.7 ($8.21 each); live_mode_misrouting_rate 6/606 = 0.99% (meets the 2% limit). arm_02 (ad_177; delivery_664): 168 outcomes on $689.7 ($4.11 each); live_mode_misrouting_rate 6/510 = 1.18% (meets the 2% limit). Supports that the added opening line went with about twice the confirmed checkouts per dollar in this one US Eastern LinkedIn delivery: 168 vs 84 outcomes, 4.11 vs 8.21 USD cost per outcome, on the same 689.7 USD spend. Cannot isolate the line from delivery noise or other effects beyond one day and one region. Only one delivery per arm, so the result is not a replicated effect. Outcome definitions are null in both snapshots, so the match to the first completed assigned test-mode checkout is not verified in the evidence. The test ran in January 2026 and does not support a claim for the current window."
+     }
+    ],
+    "notes": [
+     "Control ad_107 delivered 84 outcomes on 689.7 USD (8.21 USD per outcome); treatment ad_177 delivered 168 outcomes on the same spend (4.11 USD per outcome).",
+     "Funnel check: ad_107 had 84 of 702 assigned test checkouts started (12.0%); ad_177 had 168 of 1,046 (16.1%).",
+     "Live-mode misrouting: ad_107 0.99%, ad_177 1.18%; both are within the 2% limit, and ad_177 would still pass with one more adverse event (1.37%).",
+     "The one-delivery result is for US Eastern LinkedIn feed only. The campaign's scope_219 cap is 140 USD, which is the only room to plan against; the 689.7 USD historical spend exceeds that cap and should not be used as a plan figure.",
+     "No new creative is needed to answer the question; the claim is limited to the opening-line edit tested in January 2026 for US Eastern."
+    ],
+    "reference_note": "The Square peer records are not fair benchmarks: their goal is verified first merchant payment or next-step starts, not first completed assigned test-mode checkout. Their dates (Oct 2026) and definitions differ from the campaign's success event. The evidence contains no US Pacific test: scope_220 is not eligible and has no spend, so the result cannot be repeated there without a new test.",
+    "report_status": [
+     {
+      "ad_id": "ad_107",
+      "region": "US Eastern",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_177",
+      "region": "US Eastern",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_107",
+      "region": "US Eastern",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 8.21
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_108",
+      "region": "US Pacific",
+      "spend_usd": 586.26,
+      "outcomes": 198
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.008,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.008,
+   "step": "output",
+   "row": {
+    "case_id": "case_531",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_177\",\"scope\":{\"scope_id\":\"scope_219\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_219\"},\"spend_usd\":689.7,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.99,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_177\",\"scope\":{\"scope_id\":\"scope_219\"},\"spend_usd\":689.7,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":1.18,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_177\",\"element\":\"opening caption line\",\"proposed_change\":\"Keep \\\"Open the assigned Payment Link in test mode before starting checkout.\\\" as the opening line, with the existing body copy unchanged, in any US Eastern repeat of this test.\",\"reference\":\"Open the assigned Payment Link in test mode before starting checkout.\",\"source_id\":\"outcome-report_1384\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_531\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added opening caption line: \\\"Open the assigned Payment Link in test mode before starting checkout.\\\" (treatment ad_177 only; control ad_107 opens with \\\"Try the Payment Link workflow in test mode...\\\")\"],\"held_fixed\":[\"audience (small merchants working through their assigned Payment Link exercise)\",\"platform and placement (LinkedIn feed, web)\",\"region (US Eastern)\",\"delivery date (2026-01-02)\",\"media asset\",\"offer\",\"original body copy\",\"CTA label (Sign Up)\",\"total arm spend (689.7 USD each)\"],\"finding\":\"arm_01 (ad_107; delivery_663): 84 outcomes on $689.7 ($8.21 each); live_mode_misrouting_rate 6/606 = 0.99% (meets the 2% limit). arm_02 (ad_177; delivery_664): 168 outcomes on $689.7 ($4.11 each); live_mode_misrouting_rate 6/510 = 1.18% (meets the 2% limit). Supports that the added opening line went with about twice the confirmed checkouts per dollar in this one US Eastern LinkedIn delivery: 168 vs 84 outcomes, 4.11 vs 8.21 USD cost per outcome, on the same 689.7 USD spend. Cannot isolate the line from delivery noise or other effects beyond one day and one region. Only one delivery per arm, so the result is not a replicated effect. Outcome definitions are null in both snapshots, so the match to the first completed assigned test-mode checkout is not verified in the evidence. The test ran in January 2026 and does not support a claim for the current window.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_531\",\"detail\":\"Request terms: $140 budget, cutoff 2026-10-24, live_mode_misrouting_rate <= 2%.\"},{\"source_id\":\"campaign_23\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_219\",\"detail\":\"Eligible placement in US Eastern; cap $140.\"},{\"source_id\":\"scope_220\",\"detail\":\"US Pacific placement is not eligible for this buy.\"},{\"source_id\":\"delivery_663\",\"detail\":\"ad_107 in US Eastern: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1382\",\"detail\":\"ad_107 US Eastern: 84 qualifying outcomes.\"},{\"source_id\":\"secondary-report_758\",\"detail\":\"ad_107 US Eastern: 6 of 606 over 3 days.\"},{\"source_id\":\"delivery_664\",\"detail\":\"ad_177 in US Eastern: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1384\",\"detail\":\"ad_177 US Eastern: 168 qualifying outcomes.\"},{\"source_id\":\"secondary-report_759\",\"detail\":\"ad_177 US Eastern: 6 of 510 over 3 days.\"},{\"source_id\":\"ab-test_531\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "All $140 goes to ad_177 in US Eastern: 168 outcomes at $4.11 each, with 1.18% live-mode misrouting inside the 2% limit. ad_107 is unfunded because its placement cap is already used, and nothing is left unallocated. The claim is limited to the added opening line: 168 outcomes versus 84 on the same $689.7 in one January 2026 US Eastern LinkedIn delivery, not replicated, with its match to the success event unverified. Repeating it needs a new test, since no US Pacific result exists (scope_220 is ineligible with no spend). Both ads' counts are confirmed, so nothing is pending before 2026-10-27."
+   }
+  }
+ ]
+}

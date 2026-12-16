@@ -1,0 +1,329 @@
+{
+ "case_id": "case_337",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_337",
+    "campaign_id": "campaign_05",
+    "question": "The account team credits a single creative edit for the improvement in unique intended PDF downloads. What can we claim and where could we repeat it? Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+    "as_of": "2026-02-21",
+    "decision_deadline": "2026-02-24",
+    "budget_usd": "140",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.008,
+   "step": "tool:get_brief",
+   "file": "postman.md"
+  },
+  {
+   "t": 0.008,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_144",
+    "scope_145"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_149",
+     "scope_id": "scope_144",
+     "deliveries": [
+      "delivery_550"
+     ],
+     "spend": 525.42,
+     "outcomes": 156,
+     "rate": 7.258064516129032,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1156",
+      "secondary-report_640"
+     ]
+    },
+    {
+     "ad_id": "ad_24",
+     "scope_id": "scope_144",
+     "deliveries": [
+      "delivery_549"
+     ],
+     "spend": 525.42,
+     "outcomes": 72,
+     "rate": 7.446808510638298,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1154",
+      "secondary-report_639"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.008,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_337"
+   ]
+  },
+  {
+   "t": 0.009,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "contribution_by_ad": null,
+    "options": null,
+    "extra_limits": [
+     {
+      "metric": "failed_guide_delivery_rate_pct",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_149",
+      "element": "Opening line of ad copy",
+      "proposed_change": "Keep the opening line as the variant to repeat. Do not add it to the Canada scope until eligibility is changed and a new test is run there.",
+      "reference": "\"Find out who owns each API before your next platform review.\"",
+      "source_id": "ab-test_337"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_337": {
+      "varied": [
+       "Opening line added to the ad copy: \"Find out who owns each API before your next platform review.\" (ad_149 vs ad_24, which has no added opening line)"
+      ],
+      "held_fixed": [
+       "audience (Platform engineering leads reviewing API ownership)",
+       "platform (LinkedIn)",
+       "placement (linkedin_feed)",
+       "region (United States)",
+       "OS (iOS)",
+       "language (en-US)",
+       "delivery date (2026-01-12)",
+       "media asset",
+       "offer (guide to managing API sprawl)",
+       "original body copy",
+       "CTA label (Download)",
+       "total arm spend (525.42 USD each)"
+      ],
+      "takeaway": "Supports that the added opening line was associated with more confirmed unique downloads per dollar in this US iOS LinkedIn feed test: 156 outcomes and 3.37 USD per outcome for ad_149, versus 72 outcomes and 7.30 USD per outcome for ad_24. The failed-delivery rate was within the 8% limit in both arms (7.26% and 7.45%). It cannot isolate the claim itself, because the test ran on one day in one scope with one delivery per arm and no interval. It also cannot show that the result carries over to other regions, OS, or audiences. The ad_149 arm also had a higher qualifying funnel share (22.87% vs 15.29%), which is consistent with the opening line helping, but it does not prove it."
+     }
+    },
+    "notes": [
+     "Primary result: ad_149 cost 3.37 USD per confirmed download (156 outcomes on 525.42 USD) vs ad_24 at 7.30 USD (72 outcomes on 525.42 USD).",
+     "Secondary gate: ad_149 failed-delivery rate is 7.26% (45/620) and ad_24 is 7.45% (35/470), both within the 8% limit. ad_149 has 0.74 points of headroom and ad_24 has 0.55 points.",
+     "Repeat scope: only scope_144 (United States, LinkedIn feed, iOS, en-US) is eligible. scope_145 (Canada, Android, en-CA) has eligible=0, so the edit cannot be repeated there on current evidence.",
+     "Budget: the request's budget is 140 USD, and scope_144's max spend is 140 USD. The 280 USD testing allowance in the brief is not applied here because the request asks for repeat placement, not a new test."
+    ]
+   }
+  },
+  {
+   "t": 0.009,
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 140,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_149",
+     "scope_id": "scope_144",
+     "reasons": [
+      "extra limit on failed_guide_delivery_rate_pct not met"
+     ]
+    },
+    {
+     "ad_id": "ad_24",
+     "scope_id": "scope_144",
+     "reasons": [
+      "extra limit on failed_guide_delivery_rate_pct not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.009,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_337",
+     "campaign_id": "campaign_05",
+     "question": "The account team credits a single creative edit for the improvement in unique intended PDF downloads. What can we claim and where could we repeat it? Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+     "as_of": "2026-02-21",
+     "decision_deadline": "2026-02-24",
+     "budget_usd": "140",
+     "objective": "cost_per_outcome",
+     "success_event": "unique_confirmed_intended_guide_download",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "failed_guide_delivery_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [],
+    "unallocated_usd": 140,
+    "placements": [
+     {
+      "ad_id": "ad_149",
+      "scope_id": "scope_144",
+      "region": "United States",
+      "spend_usd": 525.42,
+      "outcomes": 156,
+      "cost_per_outcome_usd": 3.37,
+      "outcomes_per_100_usd": 29.69,
+      "rate_pct": 7.26,
+      "numerator": 45,
+      "denominator": 620,
+      "points_inside_limit": 0.74,
+      "max_adverse_events_within_limit": 49,
+      "rate_with_one_more_adverse_event_pct": 7.42,
+      "scope_cap_usd": 140.0,
+      "room_left_after_plan_usd": 140.0
+     },
+     {
+      "ad_id": "ad_24",
+      "scope_id": "scope_144",
+      "region": "United States",
+      "spend_usd": 525.42,
+      "outcomes": 72,
+      "cost_per_outcome_usd": 7.3,
+      "outcomes_per_100_usd": 13.7,
+      "rate_pct": 7.45,
+      "numerator": 35,
+      "denominator": 470,
+      "points_inside_limit": 0.55,
+      "max_adverse_events_within_limit": 37,
+      "rate_with_one_more_adverse_event_pct": 7.66,
+      "scope_cap_usd": 140.0,
+      "room_left_after_plan_usd": 140.0
+     }
+    ],
+    "funded_totals": null,
+    "not_fundable": [
+     {
+      "ad_id": "ad_149",
+      "scope_id": "scope_144",
+      "reasons": [
+       "extra limit on failed_guide_delivery_rate_pct not met"
+      ]
+     },
+     {
+      "ad_id": "ad_24",
+      "scope_id": "scope_144",
+      "reasons": [
+       "extra limit on failed_guide_delivery_rate_pct not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_337",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "Opening line added to the ad copy: \"Find out who owns each API before your next platform review.\" (ad_149 vs ad_24, which has no added opening line)"
+      ],
+      "held_fixed": [
+       "audience (Platform engineering leads reviewing API ownership)",
+       "platform (LinkedIn)",
+       "placement (linkedin_feed)",
+       "region (United States)",
+       "OS (iOS)",
+       "language (en-US)",
+       "delivery date (2026-01-12)",
+       "media asset",
+       "offer (guide to managing API sprawl)",
+       "original body copy",
+       "CTA label (Download)",
+       "total arm spend (525.42 USD each)"
+      ],
+      "finding": "arm_01 (ad_24; delivery_549): 72 outcomes on $525.42 ($7.30 each); failed_guide_delivery_rate 35/470 = 7.45% (meets the 8% limit). arm_02 (ad_149; delivery_550): 156 outcomes on $525.42 ($3.37 each); failed_guide_delivery_rate 45/620 = 7.26% (meets the 8% limit). Supports that the added opening line was associated with more confirmed unique downloads per dollar in this US iOS LinkedIn feed test: 156 outcomes and 3.37 USD per outcome for ad_149, versus 72 outcomes and 7.30 USD per outcome for ad_24. The failed-delivery rate was within the 8% limit in both arms (7.26% and 7.45%). It cannot isolate the claim itself, because the test ran on one day in one scope with one delivery per arm and no interval. It also cannot show that the result carries over to other regions, OS, or audiences. The ad_149 arm also had a higher qualifying funnel share (22.87% vs 15.29%), which is consistent with the opening line helping, but it does not prove it."
+     }
+    ],
+    "notes": [
+     "Primary result: ad_149 cost 3.37 USD per confirmed download (156 outcomes on 525.42 USD) vs ad_24 at 7.30 USD (72 outcomes on 525.42 USD).",
+     "Secondary gate: ad_149 failed-delivery rate is 7.26% (45/620) and ad_24 is 7.45% (35/470), both within the 8% limit. ad_149 has 0.74 points of headroom and ad_24 has 0.55 points.",
+     "Repeat scope: only scope_144 (United States, LinkedIn feed, iOS, en-US) is eligible. scope_145 (Canada, Android, en-CA) has eligible=0, so the edit cannot be repeated there on current evidence.",
+     "Budget: the request's budget is 140 USD, and scope_144's max spend is 140 USD. The 280 USD testing allowance in the brief is not applied here because the request asks for repeat placement, not a new test."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_149",
+      "region": "United States",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_24",
+      "region": "United States",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_149",
+      "region": "United States",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 3.37
+     },
+     {
+      "ad_id": "ad_24",
+      "region": "United States",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 7.3
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_25",
+      "region": "Canada",
+      "spend_usd": 446.58,
+      "outcomes": 186
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.01,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.01,
+   "step": "output",
+   "row": {
+    "case_id": "case_337",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 140,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_149\",\"scope\":{\"scope_id\":\"scope_144\"},\"spend_usd\":525.42,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.37,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.26,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_144\"},\"spend_usd\":525.42,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_149\",\"element\":\"Opening line of ad copy\",\"proposed_change\":\"Keep the opening line as the variant to repeat. Do not add it to the Canada scope until eligibility is changed and a new test is run there.\",\"reference\":\"\\\"Find out who owns each API before your next platform review.\\\"\",\"source_id\":\"ab-test_337\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_337\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening line added to the ad copy: \\\"Find out who owns each API before your next platform review.\\\" (ad_149 vs ad_24, which has no added opening line)\"],\"held_fixed\":[\"audience (Platform engineering leads reviewing API ownership)\",\"platform (LinkedIn)\",\"placement (linkedin_feed)\",\"region (United States)\",\"OS (iOS)\",\"language (en-US)\",\"delivery date (2026-01-12)\",\"media asset\",\"offer (guide to managing API sprawl)\",\"original body copy\",\"CTA label (Download)\",\"total arm spend (525.42 USD each)\"],\"finding\":\"arm_01 (ad_24; delivery_549): 72 outcomes on $525.42 ($7.30 each); failed_guide_delivery_rate 35/470 = 7.45% (meets the 8% limit). arm_02 (ad_149; delivery_550): 156 outcomes on $525.42 ($3.37 each); failed_guide_delivery_rate 45/620 = 7.26% (meets the 8% limit). Supports that the added opening line was associated with more confirmed unique downloads per dollar in this US iOS LinkedIn feed test: 156 outcomes and 3.37 USD per outcome for ad_149, versus 72 outcomes and 7.30 USD per outcome for ad_24. The failed-delivery rate was within the 8% limit in both arms (7.26% and 7.45%). It cannot isolate the claim itself, because the test ran on one day in one scope with one delivery per arm and no interval. It also cannot show that the result carries over to other regions, OS, or audiences. The ad_149 arm also had a higher qualifying funnel share (22.87% vs 15.29%), which is consistent with the opening line helping, but it does not prove it.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_337\",\"detail\":\"Request terms: $140 budget, cutoff 2026-02-21, failed_guide_delivery_rate <= 8%.\"},{\"source_id\":\"campaign_05\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_144\",\"detail\":\"Eligible placement in United States; cap $140.\"},{\"source_id\":\"scope_145\",\"detail\":\"Canada placement is not eligible for this buy.\"},{\"source_id\":\"delivery_550\",\"detail\":\"ad_149 in United States: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1156\",\"detail\":\"ad_149 United States: 156 qualifying outcomes.\"},{\"source_id\":\"secondary-report_640\",\"detail\":\"ad_149 United States: 45 of 620 over 3 days.\"},{\"source_id\":\"delivery_549\",\"detail\":\"ad_24 in United States: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1154\",\"detail\":\"ad_24 United States: 72 qualifying outcomes.\"},{\"source_id\":\"secondary-report_639\",\"detail\":\"ad_24 United States: 35 of 470 over 3 days.\"},{\"source_id\":\"ab-test_337\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "The ad_149 version with the added opening line cost $3.37 per confirmed US download versus $7.30 for ad_24, with 156 versus 72 outcomes on $525.42 each, and both failed-delivery rates met the 8% limit (7.26% and 7.45%). This comes from one day and one delivery per arm, so it shows association, not proof the edit caused the gain or that it carries to other markets. Only scope_144 (United States) is eligible to repeat, and Canada is not eligible on current evidence. Nothing is funded today because both ads pass the limit but rank below funded ads or are blocked by another signed limit, so the full $140 stays unallocated."
+   }
+  }
+ ]
+}

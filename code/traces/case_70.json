@@ -1,0 +1,257 @@
+{
+ "case_id": "case_70",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_70",
+    "campaign_id": "campaign_20",
+    "question": "Can we commit the last $125 today? The client needs retained eligible Air Monarch IV orders and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+    "as_of": "2026-09-23",
+    "decision_deadline": "2026-09-26",
+    "budget_usd": "125",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_air_monarch_iv_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.012,
+   "step": "tool:get_brief",
+   "file": "nike.md"
+  },
+  {
+   "t": 0.012,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_351"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_92",
+     "scope_id": "scope_351",
+     "deliveries": [
+      "delivery_846"
+     ],
+     "spend": 79.45,
+     "outcomes": 19,
+     "rate": 7.894736842105263,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1703",
+      "secondary-report_915"
+     ]
+    },
+    {
+     "ad_id": "ad_93",
+     "scope_id": "scope_351",
+     "deliveries": [
+      "delivery_847"
+     ],
+     "spend": 79.45,
+     "outcomes": 10,
+     "rate": 7.6923076923076925,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1701",
+      "secondary-report_916"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.012,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.014,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": 8,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "eligible_air_monarch_iv_return_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "The New Balance peer records are not a fair benchmark. They are a different brand and product, measure verified in-store footwear sales rather than retained Air Monarch IV orders, and use different audiences and windows, so they should not inform this decision.",
+    "notes": [
+     "ad_92 has 19 confirmed outcomes at $4.18 cost per outcome on $79.45 spend, with a 7.89% return rate (3 of 38) against the 10% limit.",
+     "ad_92 has room for only 3 adverse events under the 10% return-rate limit; one more would make it 10.53%.",
+     "ad_93 has 10 confirmed outcomes at $7.95 cost per outcome on $79.45 spend, with a 7.69% return rate (3 of 39) against the 10% limit.",
+     "ad_93 is capped at $62.00 on scope_351 by ad-limit_73, effective 2026-09-22, so only $62.00 of the $125 can go to it.",
+     "The $125 is only partly needed for ad_92 if the ad_93 cap applies, so the remaining balance should go to ad_92 within its per-ad limits.",
+     "Both ads meet the 8-confirmed-outcome threshold, so neither needs to be treated as an unproven option.",
+     "No test is requested or completed, so no test block is included."
+    ]
+   }
+  },
+  {
+   "t": 0.014,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_92",
+     "scope": {
+      "scope_id": "scope_351"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.014,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_70",
+     "campaign_id": "campaign_20",
+     "question": "Can we commit the last $125 today? The client needs retained eligible Air Monarch IV orders and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+     "as_of": "2026-09-23",
+     "decision_deadline": "2026-09-26",
+     "budget_usd": "125",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_eligible_air_monarch_iv_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "eligible_air_monarch_iv_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_92",
+      "scope": {
+       "scope_id": "scope_351"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_92",
+      "scope_id": "scope_351",
+      "region": "California",
+      "spend_usd": 79.45,
+      "outcomes": 19,
+      "cost_per_outcome_usd": 4.18,
+      "outcomes_per_100_usd": 23.91,
+      "rate_pct": 7.89,
+      "numerator": 3,
+      "denominator": 38,
+      "points_inside_limit": 2.11,
+      "max_adverse_events_within_limit": 3,
+      "rate_with_one_more_adverse_event_pct": 10.53
+     },
+     {
+      "ad_id": "ad_93",
+      "scope_id": "scope_351",
+      "region": "California",
+      "spend_usd": 79.45,
+      "outcomes": 10,
+      "cost_per_outcome_usd": 7.95,
+      "outcomes_per_100_usd": 12.59,
+      "rate_pct": 7.69,
+      "numerator": 3,
+      "denominator": 39,
+      "points_inside_limit": 2.31,
+      "max_adverse_events_within_limit": 3,
+      "rate_with_one_more_adverse_event_pct": 10.26,
+      "ad_spend_ceiling_usd": 62.0,
+      "room_left_after_plan_usd": 62.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 125.0,
+     "historical_spend_usd": 79.45,
+     "historical_outcomes": 19,
+     "pooled_cost_per_outcome_usd": 4.18,
+     "pooled_numerator": 3,
+     "pooled_denominator": 38,
+     "pooled_rate_pct": 7.89
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "ad_92 has 19 confirmed outcomes at $4.18 cost per outcome on $79.45 spend, with a 7.89% return rate (3 of 38) against the 10% limit.",
+     "ad_92 has room for only 3 adverse events under the 10% return-rate limit; one more would make it 10.53%.",
+     "ad_93 has 10 confirmed outcomes at $7.95 cost per outcome on $79.45 spend, with a 7.69% return rate (3 of 39) against the 10% limit.",
+     "ad_93 is capped at $62.00 on scope_351 by ad-limit_73, effective 2026-09-22, so only $62.00 of the $125 can go to it.",
+     "The $125 is only partly needed for ad_92 if the ad_93 cap applies, so the remaining balance should go to ad_92 within its per-ad limits.",
+     "Both ads meet the 8-confirmed-outcome threshold, so neither needs to be treated as an unproven option.",
+     "No test is requested or completed, so no test block is included."
+    ],
+    "reference_note": "The New Balance peer records are not a fair benchmark. They are a different brand and product, measure verified in-store footwear sales rather than retained Air Monarch IV orders, and use different audiences and windows, so they should not inform this decision.",
+    "report_status": [
+     {
+      "ad_id": "ad_92",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_93",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_93",
+      "region": "California",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 7.95
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.015,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.015,
+   "step": "output",
+   "row": {
+    "case_id": "case_70",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_351\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_351\"},\"spend_usd\":79.45,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_351\"},\"spend_usd\":79.45,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.95,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_70\",\"detail\":\"Request terms: $125 budget, cutoff 2026-09-23, eligible_air_monarch_iv_return_rate <= 10%.\"},{\"source_id\":\"campaign_20\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_351\",\"detail\":\"Eligible placement in California; cap none.\"},{\"source_id\":\"delivery_846\",\"detail\":\"ad_92 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1703\",\"detail\":\"ad_92 California: 19 qualifying outcomes.\"},{\"source_id\":\"secondary-report_915\",\"detail\":\"ad_92 California: 3 of 38 over 7 days.\"},{\"source_id\":\"ad-limit_73\",\"detail\":\"ad_93: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_847\",\"detail\":\"ad_93 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1701\",\"detail\":\"ad_93 California: 10 qualifying outcomes.\"},{\"source_id\":\"secondary-report_916\",\"detail\":\"ad_93 California: 3 of 39 over 7 days.\"}]",
+    "rationale": "Yes, the full $125 can go today to ad_92 in scope_351, which has the lowest cost per retained eligible Air Monarch IV order at $4.18 from 19 confirmed outcomes, with a 7.89% return rate inside the 10% limit. Nothing is left unallocated. ad_93 is not funded because its $7.95 cost per outcome is higher than ad_92's in the same California market, and it is capped at $62 by ad-limit_73. The plan would change if one more return occurs on ad_92, which would raise its return rate to 10.53%, above the limit. Both ads' outcome counts and return rates are confirmed, so nothing is pending before the 2026-09-26 deadline."
+   }
+  }
+ ]
+}

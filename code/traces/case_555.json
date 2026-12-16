@@ -1,0 +1,279 @@
+{
+ "case_id": "case_555",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_555",
+    "campaign_id": "campaign_14",
+    "question": "Can we commit the last $140 today? The client needs eligible attributed first app opens and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count one eligible first app open following a new install attributed to the ad.",
+    "as_of": "2026-09-15",
+    "decision_deadline": "2026-09-17",
+    "budget_usd": "140",
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "install_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "5"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "draftkings.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_619"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_63",
+     "scope_id": "scope_619",
+     "deliveries": [
+      "delivery_1257"
+     ],
+     "spend": 110.92,
+     "outcomes": null,
+     "rate": 2.3076923076923075,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2639",
+      "secondary-report_1326"
+     ]
+    },
+    {
+     "ad_id": "ad_64",
+     "scope_id": "scope_619",
+     "deliveries": [
+      "delivery_1258"
+     ],
+     "spend": 110.92,
+     "outcomes": 12,
+     "rate": 2.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2638",
+      "secondary-report_1327"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": 10,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "install_eligibility_rejection_rate",
+      "operator": "<=",
+      "limit_pct": 5
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "No peer records or past reports were cited in the request, so no external benchmark is used.",
+    "notes": [
+     "ad_64 has 12 confirmed attributed first app opens from 100 eligible installs, at $9.24 per outcome on $110.92 spend.",
+     "ad_63 has 130 eligible installs but its outcome count is null, and its qualification review is still open as of 2026-09-12, so it is unproven and cannot be funded until it reaches at least 10 confirmed outcomes.",
+     "ad_64 has a current approved ceiling of $70 on scope_619 (ad-limit_120, effective 2026-09-14), so only $70 of the $140 remaining scope budget can go to it.",
+     "Install eligibility rejection rate is 2.0% for ad_64 and 2.31% for ad_63, both within the 5% limit.",
+     "The remaining $140 scope budget must be committed before the 2026-09-17 decision deadline, ahead of the designated game window."
+    ]
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_64",
+     "scope": {
+      "scope_id": "scope_619"
+     },
+     "allocation_usd": 70
+    }
+   ],
+   "unallocated": 70,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_63",
+     "scope_id": "scope_619",
+     "reasons": [
+      "primary metric pending",
+      "fewer than 10 confirmed outcomes"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_555",
+     "campaign_id": "campaign_14",
+     "question": "Can we commit the last $140 today? The client needs eligible attributed first app opens and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count one eligible first app open following a new install attributed to the ad.",
+     "as_of": "2026-09-15",
+     "decision_deadline": "2026-09-17",
+     "budget_usd": "140",
+     "objective": "cost_per_outcome",
+     "success_event": "eligible_attributed_first_app_open",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "install_eligibility_rejection_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "5"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_64",
+      "scope": {
+       "scope_id": "scope_619"
+      },
+      "allocation_usd": 70
+     }
+    ],
+    "unallocated_usd": 70,
+    "placements": [
+     {
+      "ad_id": "ad_63",
+      "scope_id": "scope_619",
+      "region": "designated area A",
+      "spend_usd": 110.92,
+      "outcomes": null,
+      "rate_pct": 2.31,
+      "numerator": 3,
+      "denominator": 130,
+      "points_inside_limit": 2.69,
+      "max_adverse_events_within_limit": 6,
+      "rate_with_one_more_adverse_event_pct": 3.08,
+      "scope_cap_usd": 140.0,
+      "room_left_after_plan_usd": 70.0
+     },
+     {
+      "ad_id": "ad_64",
+      "scope_id": "scope_619",
+      "region": "designated area A",
+      "spend_usd": 110.92,
+      "outcomes": 12,
+      "cost_per_outcome_usd": 9.24,
+      "outcomes_per_100_usd": 10.82,
+      "rate_pct": 2.0,
+      "numerator": 2,
+      "denominator": 100,
+      "points_inside_limit": 3.0,
+      "max_adverse_events_within_limit": 5,
+      "rate_with_one_more_adverse_event_pct": 3.0,
+      "ad_spend_ceiling_usd": 70.0,
+      "scope_cap_usd": 140.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 70.0,
+     "historical_spend_usd": 110.92,
+     "historical_outcomes": 12,
+     "pooled_cost_per_outcome_usd": 9.24,
+     "pooled_numerator": 2,
+     "pooled_denominator": 100,
+     "pooled_rate_pct": 2.0
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_63",
+      "scope_id": "scope_619",
+      "reasons": [
+       "primary metric pending",
+       "fewer than 10 confirmed outcomes"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "ad_64 has 12 confirmed attributed first app opens from 100 eligible installs, at $9.24 per outcome on $110.92 spend.",
+     "ad_63 has 130 eligible installs but its outcome count is null, and its qualification review is still open as of 2026-09-12, so it is unproven and cannot be funded until it reaches at least 10 confirmed outcomes.",
+     "ad_64 has a current approved ceiling of $70 on scope_619 (ad-limit_120, effective 2026-09-14), so only $70 of the $140 remaining scope budget can go to it.",
+     "Install eligibility rejection rate is 2.0% for ad_64 and 2.31% for ad_63, both within the 5% limit.",
+     "The remaining $140 scope budget must be committed before the 2026-09-17 decision deadline, ahead of the designated game window."
+    ],
+    "reference_note": "No peer records or past reports were cited in the request, so no external benchmark is used.",
+    "report_status": [
+     {
+      "ad_id": "ad_63",
+      "region": "designated area A",
+      "outcome_count": "pending",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": [
+       {
+        "report_id": "outcome-report_2639",
+        "kind": "outcome",
+        "settles_on": "2026-09-18"
+       }
+      ]
+     },
+     {
+      "ad_id": "ad_64",
+      "region": "designated area A",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_63",
+      "region": "designated area A",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": null
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.003,
+   "step": "output",
+   "row": {
+    "case_id": "case_555",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_619\"},\"allocation_usd\":70}]",
+    "unallocated_budget_usd": 70,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_619\"},\"spend_usd\":110.92,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.31,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_619\"},\"spend_usd\":110.92,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_555\",\"detail\":\"Request terms: $140 budget, cutoff 2026-09-15, install_eligibility_rejection_rate <= 5%.\"},{\"source_id\":\"campaign_14\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_619\",\"detail\":\"Eligible placement in designated area A; cap $140.\"},{\"source_id\":\"delivery_1257\",\"detail\":\"ad_63 in designated area A: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2639\",\"detail\":\"ad_63 designated area A: outcome not settled.\"},{\"source_id\":\"secondary-report_1326\",\"detail\":\"ad_63 designated area A: 3 of 130 over 3 days.\"},{\"source_id\":\"ad-limit_120\",\"detail\":\"ad_64: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1258\",\"detail\":\"ad_64 in designated area A: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2638\",\"detail\":\"ad_64 designated area A: 12 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1327\",\"detail\":\"ad_64 designated area A: 2 of 100 over 3 days.\"}]",
+    "rationale": "We can fund only $70 today, all to ad_64, which has 12 confirmed attributed first app opens at $9.24 each and a 2.0% install eligibility rejection rate, within the 5% limit. The other $70 stays unallocated because ad_64's approved ceiling is $70 and signed limits and results at cutoff leave no other supported booking. Ad_63 cannot be funded because its outcome count is pending, with fewer than 10 confirmed outcomes, and its outcome report settles on 2026-09-18, after the 2026-09-17 decision deadline. So the full $140 cannot be committed today."
+   }
+  }
+ ]
+}

@@ -1,0 +1,290 @@
+{
+ "case_id": "case_263",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_263",
+    "campaign_id": "campaign_13",
+    "question": "The client asks whether to revise the next creative after a disappointing launch for first verified two-channel cross-posts. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_58 only if the current cohort has a settled count of zero. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+    "as_of": "2026-04-07",
+    "decision_deadline": "2026-04-10",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "two_channel_publication_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_brief",
+   "file": "fanout.md"
+  },
+  {
+   "t": 0.004,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_459",
+    "scope_460"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_58",
+     "scope_id": "scope_459",
+     "deliveries": [
+      "delivery_1013"
+     ],
+     "spend": 265.16,
+     "outcomes": null,
+     "rate": 10.317460317460318,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2090",
+      "secondary-report_1082"
+     ]
+    },
+    {
+     "ad_id": "ad_61",
+     "scope_id": "scope_459",
+     "deliveries": [
+      "delivery_1014"
+     ],
+     "spend": 314.84,
+     "outcomes": 44,
+     "rate": 10.112359550561798,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2089",
+      "secondary-report_1083"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.005,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.005,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "two_channel_publication_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "No peer or past-report benchmark was supplied in the request or evidence.",
+    "notes": [
+     "ad_58 (scope_459) has 265.16 USD spent with primary_status pending and outcomes null; its outcome snapshot outcome-report_2090 has count null and is still in qualification review as of 2026-04-04, so the settled count is not zero.",
+     "The account note allows a ad_58 follow-up creative test only if the settled count is zero. That condition is not met, so no follow-up test is recommended for ad_58 now.",
+     "The dashboard_display_count of 0 (outcome-report_2094) is a different event from the qualifying confirmed cross-post count and does not settle the cohort.",
+     "ad_61 (scope_459) has 44 confirmed outcomes from 314.84 USD spend, a cost per outcome of 7.16 USD, and a two-channel failure rate of 10.11% (36 of 356), which is within the 12% limit with 1.89 points of headroom.",
+     "ad_61 has a current approved ceiling of 67.0 USD on scope_459 (ad-limit_99, effective 2026-04-06); the room left after the plan is 67.0 USD under the derived record.",
+     "scope_460 (US Pacific) has eligible=0, so no spend can be committed there.",
+     "The request gives budget_usd 135, but the campaign brief states a total budget of USD 560 with up to USD 280 for testing. This conflict should be resolved before committing funds; the policy does not choose between them.",
+     "The decision deadline of 2026-04-10 falls within three days of the 2026-04-07 cutoff and matches the brief's timing rule, but the ad_58 cohort must settle before any test decision can be made.",
+     "No outcome_value_usd or incentive cost was provided, so no contribution per outcome is set."
+    ]
+   }
+  },
+  {
+   "t": 0.006,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_61",
+     "scope": {
+      "scope_id": "scope_459"
+     },
+     "allocation_usd": 67
+    }
+   ],
+   "unallocated": 68,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_58",
+     "scope_id": "scope_459",
+     "reasons": [
+      "primary metric pending"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.006,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_263",
+     "campaign_id": "campaign_13",
+     "question": "The client asks whether to revise the next creative after a disappointing launch for first verified two-channel cross-posts. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_58 only if the current cohort has a settled count of zero. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+     "as_of": "2026-04-07",
+     "decision_deadline": "2026-04-10",
+     "budget_usd": "135",
+     "objective": "cost_per_outcome",
+     "success_event": "first_confirmed_two_channel_cross_post",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "two_channel_publication_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_61",
+      "scope": {
+       "scope_id": "scope_459"
+      },
+      "allocation_usd": 67
+     }
+    ],
+    "unallocated_usd": 68,
+    "placements": [
+     {
+      "ad_id": "ad_58",
+      "scope_id": "scope_459",
+      "region": "US Eastern",
+      "spend_usd": 265.16,
+      "outcomes": null,
+      "rate_pct": 10.32,
+      "numerator": 26,
+      "denominator": 252,
+      "points_inside_limit": 1.68,
+      "max_adverse_events_within_limit": 30,
+      "rate_with_one_more_adverse_event_pct": 10.71
+     },
+     {
+      "ad_id": "ad_61",
+      "scope_id": "scope_459",
+      "region": "US Eastern",
+      "spend_usd": 314.84,
+      "outcomes": 44,
+      "cost_per_outcome_usd": 7.16,
+      "outcomes_per_100_usd": 13.98,
+      "rate_pct": 10.11,
+      "numerator": 36,
+      "denominator": 356,
+      "points_inside_limit": 1.89,
+      "max_adverse_events_within_limit": 42,
+      "rate_with_one_more_adverse_event_pct": 10.39,
+      "ad_spend_ceiling_usd": 67.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 67.0,
+     "historical_spend_usd": 314.84,
+     "historical_outcomes": 44,
+     "pooled_cost_per_outcome_usd": 7.16,
+     "pooled_numerator": 36,
+     "pooled_denominator": 356,
+     "pooled_rate_pct": 10.11
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_58",
+      "scope_id": "scope_459",
+      "reasons": [
+       "primary metric pending"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "ad_58 (scope_459) has 265.16 USD spent with primary_status pending and outcomes null; its outcome snapshot outcome-report_2090 has count null and is still in qualification review as of 2026-04-04, so the settled count is not zero.",
+     "The account note allows a ad_58 follow-up creative test only if the settled count is zero. That condition is not met, so no follow-up test is recommended for ad_58 now.",
+     "The dashboard_display_count of 0 (outcome-report_2094) is a different event from the qualifying confirmed cross-post count and does not settle the cohort.",
+     "ad_61 (scope_459) has 44 confirmed outcomes from 314.84 USD spend, a cost per outcome of 7.16 USD, and a two-channel failure rate of 10.11% (36 of 356), which is within the 12% limit with 1.89 points of headroom.",
+     "ad_61 has a current approved ceiling of 67.0 USD on scope_459 (ad-limit_99, effective 2026-04-06); the room left after the plan is 67.0 USD under the derived record.",
+     "scope_460 (US Pacific) has eligible=0, so no spend can be committed there.",
+     "The request gives budget_usd 135, but the campaign brief states a total budget of USD 560 with up to USD 280 for testing. This conflict should be resolved before committing funds; the policy does not choose between them.",
+     "The decision deadline of 2026-04-10 falls within three days of the 2026-04-07 cutoff and matches the brief's timing rule, but the ad_58 cohort must settle before any test decision can be made.",
+     "No outcome_value_usd or incentive cost was provided, so no contribution per outcome is set."
+    ],
+    "reference_note": "No peer or past-report benchmark was supplied in the request or evidence.",
+    "report_status": [
+     {
+      "ad_id": "ad_58",
+      "region": "US Eastern",
+      "outcome_count": "pending",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": [
+       {
+        "report_id": "outcome-report_2090",
+        "kind": "outcome",
+        "settles_on": "2026-04-11"
+       }
+      ]
+     },
+     {
+      "ad_id": "ad_61",
+      "region": "US Eastern",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_58",
+      "region": "US Eastern",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": null
+     }
+    ],
+    "why_unallocated": "every eligible placement is at its cap, so even passing ads have no room",
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_58",
+      "region": "US Pacific",
+      "spend_usd": 132.56,
+      "outcomes": 8
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.007,
+   "step": "output",
+   "row": {
+    "case_id": "case_263",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_459\"},\"allocation_usd\":67}]",
+    "unallocated_budget_usd": 68,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_459\"},\"spend_usd\":265.16,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.32,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_459\"},\"spend_usd\":314.84,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.16,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_263\",\"detail\":\"Request terms: $135 budget, cutoff 2026-04-07, two_channel_publication_failure_rate <= 12%.\"},{\"source_id\":\"campaign_13\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_459\",\"detail\":\"Eligible placement in US Eastern; cap none.\"},{\"source_id\":\"scope_460\",\"detail\":\"US Pacific placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1013\",\"detail\":\"ad_58 in US Eastern: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2090\",\"detail\":\"ad_58 US Eastern: outcome not settled.\"},{\"source_id\":\"secondary-report_1082\",\"detail\":\"ad_58 US Eastern: 26 of 252 over 3 days.\"},{\"source_id\":\"ad-limit_99\",\"detail\":\"ad_61: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1014\",\"detail\":\"ad_61 in US Eastern: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2089\",\"detail\":\"ad_61 US Eastern: 44 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1083\",\"detail\":\"ad_61 US Eastern: 36 of 356 over 3 days.\"}]",
+    "rationale": "We can commit 67 USD now to ad_61 in US Eastern, its current ceiling, because its 44 confirmed outcomes cost 7.16 USD each and its two-channel failure rate of 10.11% is inside the 12% limit with 1.89 points of headroom. The remaining 68 USD stays unallocated because every eligible placement is already at its cap. Ad_58 cannot be funded or used for a follow-up creative test yet: its outcome count is pending in outcome-report_2090, which settles on 2026-04-11, after the 2026-04-10 decision deadline. The 135 USD request also conflicts with the brief's 560 USD total, which should be resolved first. No test room is available, so no test can be funded."
+   }
+  }
+ ]
+}

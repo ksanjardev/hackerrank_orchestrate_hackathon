@@ -1,0 +1,297 @@
+{
+ "case_id": "case_285",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_285",
+    "campaign_id": "campaign_26",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for net contribution from retained Coastal Collection orders? Use delivery_2147 as the reference extract for this review. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+    "as_of": "2026-06-21",
+    "decision_deadline": "2026-06-24",
+    "budget_usd": "155",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "outcome_value_usd": "42.0",
+    "incentive_cost_usd": "",
+    "secondary_metric": "coastal_collection_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "bose.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1212",
+    "scope_1213",
+    "scope_1214"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_123",
+     "scope_id": "scope_1213",
+     "deliveries": [
+      "delivery_2144"
+     ],
+     "spend": 817.8,
+     "outcomes": 190,
+     "rate": 4.545454545454546,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4503",
+      "secondary-report_2188"
+     ]
+    },
+    {
+     "ad_id": "ad_124",
+     "scope_id": "scope_1213",
+     "deliveries": [
+      "delivery_2145"
+     ],
+     "spend": 817.8,
+     "outcomes": 150,
+     "rate": 6.349206349206349,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4505",
+      "secondary-report_2189"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {
+     "ad_123": 42,
+     "ad_124": 42
+    },
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "coastal_collection_return_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "delivery_2147 is not a usable numeric benchmark. The extract is a campaign record dated 2026-05-20 with only ad_123 copy and no spend, outcome, return or funnel figures, so the 'stronger' result cannot be verified. Its date falls outside the current 2026-06-10 delivery window, and the evidence does not show a matching goal or outcome definition. Use the current scope_1213 deliveries as the benchmark instead.",
+    "notes": [
+     "Only scope_1213 (New York, Facebook feed, iOS, en-US) is eligible, with a max_spend of USD 155; scope_1212 and scope_1214 are not eligible.",
+     "ad_123 (Bose Sport Open Earbuds): spend USD 817.8, 190 confirmed outcomes, net value USD 7,162.2 (8.76 per USD), return-adverse rate 4.55% (limit 8%).",
+     "ad_124 (QuietComfort Headphones 2nd Gen): spend USD 817.8, 150 confirmed outcomes, net value USD 5,482.2 (6.70 per USD), return-adverse rate 6.35% (limit 8%).",
+     "Unit value is USD 42.0 per retained eligible order, with no incentive cost provided. Net value reflects the outcome value less the USD 817.8 delivered spend, so the ranking favours ad_123.",
+     "Both ads are within the 8% return limit, but ad_124 has less headroom (1.65 points, versus 3.45 for ad_123).",
+     "ad_124 copy repeats 'Limited-edition Coastal Collection' twice. This does not change funding, but it should be fixed before any further spend."
+    ]
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_1213"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.002,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_285",
+     "campaign_id": "campaign_26",
+     "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for net contribution from retained Coastal Collection orders? Use delivery_2147 as the reference extract for this review. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+     "as_of": "2026-06-21",
+     "decision_deadline": "2026-06-24",
+     "budget_usd": "155",
+     "objective": "net_value",
+     "success_event": "retained_eligible_coastal_collection_order",
+     "outcome_value_usd": "42.0",
+     "incentive_cost_usd": "",
+     "secondary_metric": "coastal_collection_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_123",
+      "scope": {
+       "scope_id": "scope_1213"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_123",
+      "scope_id": "scope_1213",
+      "region": "New York",
+      "spend_usd": 817.8,
+      "outcomes": 190,
+      "cost_per_outcome_usd": 4.3,
+      "outcomes_per_100_usd": 23.23,
+      "rate_pct": 4.55,
+      "numerator": 17,
+      "denominator": 374,
+      "points_inside_limit": 3.45,
+      "max_adverse_events_within_limit": 29,
+      "rate_with_one_more_adverse_event_pct": 4.81,
+      "net_value_usd": 7162.2,
+      "unit_value_usd": 42.0,
+      "gross_contribution_usd": 7980.0,
+      "net_value_per_usd": 8.76,
+      "net_value_with_one_outcome_reversed_usd": 7120.2,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_124",
+      "scope_id": "scope_1213",
+      "region": "New York",
+      "spend_usd": 817.8,
+      "outcomes": 150,
+      "cost_per_outcome_usd": 5.45,
+      "outcomes_per_100_usd": 18.34,
+      "rate_pct": 6.35,
+      "numerator": 28,
+      "denominator": 441,
+      "points_inside_limit": 1.65,
+      "max_adverse_events_within_limit": 35,
+      "rate_with_one_more_adverse_event_pct": 6.58,
+      "net_value_usd": 5482.2,
+      "unit_value_usd": 42.0,
+      "gross_contribution_usd": 6300.0,
+      "net_value_per_usd": 6.7,
+      "net_value_with_one_outcome_reversed_usd": 5440.2,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 155.0,
+     "historical_spend_usd": 817.8,
+     "historical_outcomes": 190,
+     "pooled_cost_per_outcome_usd": 4.3,
+     "pooled_numerator": 17,
+     "pooled_denominator": 374,
+     "pooled_rate_pct": 4.55
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Only scope_1213 (New York, Facebook feed, iOS, en-US) is eligible, with a max_spend of USD 155; scope_1212 and scope_1214 are not eligible.",
+     "ad_123 (Bose Sport Open Earbuds): spend USD 817.8, 190 confirmed outcomes, net value USD 7,162.2 (8.76 per USD), return-adverse rate 4.55% (limit 8%).",
+     "ad_124 (QuietComfort Headphones 2nd Gen): spend USD 817.8, 150 confirmed outcomes, net value USD 5,482.2 (6.70 per USD), return-adverse rate 6.35% (limit 8%).",
+     "Unit value is USD 42.0 per retained eligible order, with no incentive cost provided. Net value reflects the outcome value less the USD 817.8 delivered spend, so the ranking favours ad_123.",
+     "Both ads are within the 8% return limit, but ad_124 has less headroom (1.65 points, versus 3.45 for ad_123).",
+     "ad_124 copy repeats 'Limited-edition Coastal Collection' twice. This does not change funding, but it should be fixed before any further spend."
+    ],
+    "reference_note": "delivery_2147 is not a usable numeric benchmark. The extract is a campaign record dated 2026-05-20 with only ad_123 copy and no spend, outcome, return or funnel figures, so the 'stronger' result cannot be verified. Its date falls outside the current 2026-06-10 delivery window, and the evidence does not show a matching goal or outcome definition. Use the current scope_1213 deliveries as the benchmark instead.",
+    "report_status": [
+     {
+      "ad_id": "ad_123",
+      "region": "New York",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_124",
+      "region": "New York",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_124",
+      "region": "New York",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 5.45
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_123",
+      "region": "New York",
+      "spend_usd": 772.2,
+      "outcomes": null
+     },
+     {
+      "ad_id": "ad_124",
+      "region": "Massachusetts",
+      "spend_usd": 963.0,
+      "outcomes": 290
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": [
+    10.0,
+    20.0
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 1,
+   "ungrounded_numbers": [
+    20.0
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_285",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1213\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1213\"},\"spend_usd\":817.8,\"qualifying_outcomes\":190,\"primary\":{\"name\":\"net_value\",\"value\":7162.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1213\"},\"spend_usd\":817.8,\"qualifying_outcomes\":150,\"primary\":{\"name\":\"net_value\",\"value\":5482.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_285\",\"detail\":\"Request terms: $155 budget, cutoff 2026-06-21, coastal_collection_return_rate <= 8%.\"},{\"source_id\":\"campaign_26\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1212\",\"detail\":\"New York placement is not eligible for this buy.\"},{\"source_id\":\"scope_1213\",\"detail\":\"Eligible placement in New York; cap $155.\"},{\"source_id\":\"scope_1214\",\"detail\":\"Massachusetts placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2144\",\"detail\":\"ad_123 in New York: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4503\",\"detail\":\"ad_123 New York: 190 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2188\",\"detail\":\"ad_123 New York: 17 of 374 over 7 days.\"},{\"source_id\":\"delivery_2145\",\"detail\":\"ad_124 in New York: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4505\",\"detail\":\"ad_124 New York: 150 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2189\",\"detail\":\"ad_124 New York: 28 of 441 over 7 days.\"},{\"source_id\":\"delivery_2147\",\"detail\":\"delivery_2147 is not a usable numeric benchmark. The extract is a campaign record dated 2026-05-20 with only ad_123 copy and no spend, outcome, return or funnel figures, so the 'stronger' result cannot be verified. Its date falls outside the current 2026-06-10 delivery window, and the evidence does not show a matching goal or outcome definition. Use the current scope_1213 deliveries as the benchmark instead.\"}]",
+    "rationale": "Fund $155 to ad_123 in New York (net_value 7162.20, coastal_collection_return_rate 4.55%). Revisit when pending reports settle or a new limit is signed."
+   }
+  }
+ ]
+}

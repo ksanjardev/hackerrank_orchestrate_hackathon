@@ -1,0 +1,272 @@
+{
+ "case_id": "case_349",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_349",
+    "campaign_id": "campaign_05",
+    "question": "Postman’s acquisition lead needs to justify the next US guide buy. Minimize cost per confirmed intended-guide download among ads whose delivered guides pass the audience audit. Credit the first confirmed delivery of the version advertised to that person. The audited rate must be at least 80%. Divide audited successful PDF deliveries to people whose role fits the advertised guide by all audited successful PDF deliveries. The audit combines role verification with the guide’s audience list. It excludes failed deliveries from the denominator.",
+    "as_of": "2026-02-20",
+    "decision_deadline": "2026-02-23",
+    "budget_usd": "140",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "intended_audience_share_of_delivered_guides",
+    "secondary_operator": ">=",
+    "secondary_limit_pct": "80"
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_brief",
+   "file": "postman.md"
+  },
+  {
+   "t": 0.004,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_507",
+    "scope_508"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_24",
+     "scope_id": "scope_507",
+     "deliveries": [
+      "delivery_1086"
+     ],
+     "spend": 631.08,
+     "outcomes": 126,
+     "rate": 77.5,
+     "meets_limit": false,
+     "sources": [
+      "outcome-report_2256",
+      "secondary-report_2501"
+     ]
+    },
+    {
+     "ad_id": "ad_25",
+     "scope_id": "scope_507",
+     "deliveries": [
+      "delivery_1087"
+     ],
+     "spend": 631.08,
+     "outcomes": 90,
+     "rate": 80.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2258",
+      "secondary-report_2502"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.005,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "extra_limits": [
+     {
+      "metric": "intended_audience_share_of_delivered_guides",
+      "operator": ">=",
+      "limit_pct": 80
+     }
+    ],
+    "selection_mode": "fill",
+    "notes": [
+     "Only ad_25 (scope_507) meets the 80% audited floor: 104 of 130 audited successful PDF deliveries, 80.0%. ad_24 is at 77.5% (93 of 120) and needs 96 successes to qualify, so it is not eligible.",
+     "ad_25 cost per confirmed outcome is USD 7.01 (USD 631.08 spend, 90 outcomes), the only eligible option at the audit floor.",
+     "ad_24 has a lower cost per outcome (USD 5.01) but fails the audited intended-audience share, so it cannot be funded under the request's rule.",
+     "The audited rate for ad_25 sits exactly at the 80% limit with no margin: one fewer successful delivery would drop it to 79.23%.",
+     "The request sets a USD 140 budget, equal to the scope_507 cap, so the spend is limited to that scope."
+    ]
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_25",
+     "scope": {
+      "scope_id": "scope_507"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_24",
+     "scope_id": "scope_507",
+     "reasons": [
+      "secondary limit failed",
+      "extra limit on intended_audience_share_of_delivered_guides not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.006,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_349",
+     "campaign_id": "campaign_05",
+     "question": "Postman’s acquisition lead needs to justify the next US guide buy. Minimize cost per confirmed intended-guide download among ads whose delivered guides pass the audience audit. Credit the first confirmed delivery of the version advertised to that person. The audited rate must be at least 80%. Divide audited successful PDF deliveries to people whose role fits the advertised guide by all audited successful PDF deliveries. The audit combines role verification with the guide’s audience list. It excludes failed deliveries from the denominator.",
+     "as_of": "2026-02-20",
+     "decision_deadline": "2026-02-23",
+     "budget_usd": "140",
+     "objective": "cost_per_outcome",
+     "success_event": "unique_confirmed_intended_guide_download",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "intended_audience_share_of_delivered_guides",
+     "secondary_operator": ">=",
+     "secondary_limit_pct": "80"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_25",
+      "scope": {
+       "scope_id": "scope_507"
+      },
+      "allocation_usd": 140
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_24",
+      "scope_id": "scope_507",
+      "region": "United States",
+      "spend_usd": 631.08,
+      "outcomes": 126,
+      "cost_per_outcome_usd": 5.01,
+      "outcomes_per_100_usd": 19.97,
+      "rate_pct": 77.5,
+      "numerator": 93,
+      "denominator": 120,
+      "points_inside_limit": -2.5,
+      "min_successes_to_meet_floor": 96,
+      "rate_with_one_fewer_success_pct": 76.67,
+      "scope_cap_usd": 140.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_25",
+      "scope_id": "scope_507",
+      "region": "United States",
+      "spend_usd": 631.08,
+      "outcomes": 90,
+      "cost_per_outcome_usd": 7.01,
+      "outcomes_per_100_usd": 14.26,
+      "rate_pct": 80.0,
+      "numerator": 104,
+      "denominator": 130,
+      "points_inside_limit": 0.0,
+      "min_successes_to_meet_floor": 104,
+      "rate_with_one_fewer_success_pct": 79.23,
+      "scope_cap_usd": 140.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 140.0,
+     "historical_spend_usd": 631.08,
+     "historical_outcomes": 90,
+     "pooled_cost_per_outcome_usd": 7.01,
+     "pooled_numerator": 104,
+     "pooled_denominator": 130,
+     "pooled_rate_pct": 80.0
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_24",
+      "scope_id": "scope_507",
+      "reasons": [
+       "secondary limit failed",
+       "extra limit on intended_audience_share_of_delivered_guides not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Only ad_25 (scope_507) meets the 80% audited floor: 104 of 130 audited successful PDF deliveries, 80.0%. ad_24 is at 77.5% (93 of 120) and needs 96 successes to qualify, so it is not eligible.",
+     "ad_25 cost per confirmed outcome is USD 7.01 (USD 631.08 spend, 90 outcomes), the only eligible option at the audit floor.",
+     "ad_24 has a lower cost per outcome (USD 5.01) but fails the audited intended-audience share, so it cannot be funded under the request's rule.",
+     "The audited rate for ad_25 sits exactly at the 80% limit with no margin: one fewer successful delivery would drop it to 79.23%.",
+     "The request sets a USD 140 budget, equal to the scope_507 cap, so the spend is limited to that scope."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_24",
+      "region": "United States",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_25",
+      "region": "United States",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_24",
+      "region": "United States",
+      "reason": "fails the limit",
+      "cost_per_outcome_usd": 5.01
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_24",
+      "region": "Berlin",
+      "spend_usd": 631.08,
+      "outcomes": 156
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.007,
+   "step": "output",
+   "row": {
+    "case_id": "case_349",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_507\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_507\"},\"spend_usd\":631.08,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.01,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"intended_audience_share_of_delivered_guides\",\"value\":77.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_507\"},\"spend_usd\":631.08,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.01,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"intended_audience_share_of_delivered_guides\",\"value\":80,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_349\",\"detail\":\"Request terms: $140 budget, cutoff 2026-02-20, intended_audience_share_of_delivered_guides >= 80%.\"},{\"source_id\":\"campaign_05\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_507\",\"detail\":\"Eligible placement in United States; cap $140.\"},{\"source_id\":\"scope_508\",\"detail\":\"Berlin placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1086\",\"detail\":\"ad_24 in United States: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2256\",\"detail\":\"ad_24 United States: 126 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2501\",\"detail\":\"ad_24 United States: 93 of 120 over 7 days.\"},{\"source_id\":\"delivery_1087\",\"detail\":\"ad_25 in United States: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2258\",\"detail\":\"ad_25 United States: 90 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2502\",\"detail\":\"ad_25 United States: 104 of 130 over 7 days.\"}]",
+    "rationale": "We fund ad_25 with the full USD 140 because it is the only US ad meeting the 80% audited floor, at 104 of 130 successful deliveries, costing USD 7.01 per confirmed download. ad_24 costs less at USD 5.01 but is excluded because its audited rate of 77.5% (93 of 120) fails the limit, needing 96 successes to qualify. Nothing is left unallocated since USD 140 equals the scope_507 cap. The plan would change if ad_25 loses one successful audited delivery, dropping it to 79.23%, and all metrics are confirmed with nothing unsettled before the 2026-02-23 deadline."
+   }
+  }
+ ]
+}

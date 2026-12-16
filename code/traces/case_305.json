@@ -1,0 +1,458 @@
+{
+ "case_id": "case_305",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_305",
+    "campaign_id": "campaign_01",
+    "question": "IKEA has a single New York wall-anchoring placement under review. Inspect the delivered safety artwork and apply the current trafficking note. State what the existing comparison supports and a next edit that can be tested inside the clearance. Count each eligible wall-anchoring kit request once after fulfillment confirms it. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-01-29",
+    "decision_deadline": "2026-02-01",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "kit_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "ikea.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1229",
+    "scope_1230"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_212",
+     "scope_id": "scope_1229",
+     "deliveries": [
+      "delivery_2167"
+     ],
+     "spend": 689.43,
+     "outcomes": 36,
+     "rate": 9.803921568627452,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5259",
+      "secondary-report_2207"
+     ]
+    },
+    {
+     "ad_id": "ad_213",
+     "scope_id": "scope_1229",
+     "deliveries": [
+      "delivery_2166"
+     ],
+     "spend": 689.43,
+     "outcomes": 49,
+     "rate": 8.823529411764707,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5258",
+      "secondary-report_2206"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_305"
+   ]
+  },
+  {
+   "t": 0.01,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_212",
+   "result": {
+    "ad_id": "ad_212",
+    "brand": "IKEA",
+    "source": "campaign",
+    "copy": "Check your dresser model before you request IKEA’s free wall-anchoring kit.",
+    "cta": "Learn More",
+    "media_path": "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A woman in a red cardigan and floral blouse stands beside a white four-drawer chest with its drawers pulled open, while gesturing toward it in a plain grey studio setting.",
+     "on_screen_text": [],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A woman with short dark hair, wearing a red cardigan over a blue floral blouse and maroon trousers with black shoes, stands at right with one hand extended toward the chest and the other raised near her chest. Beside her is a white chest of drawers with four drawers, all pulled partly open, with wood-grain interiors. The drawers contain folded clothing and items including a pink knitted blanket or scarf, folded fabrics, and a stack of colourful items. On top of the chest sit a white table lamp, a small framed photo, a plush teddy bear, a green glass vase or bowl, and a decorative item resembling a dried plant or wicker piece. Plain light-grey studio backdrop, no visible text.",
+       "scenes_note": "single still"
+      }
+     ],
+     "details": [
+      "Chest of drawers is white with a light wood-tone interior, four drawers, small dark handles, and tapered legs visible at the base.",
+      "Chest is shown at left-centre and occupies roughly the left 60% of the frame height-wise; the presenter fills the right side from head to shoes.",
+      "Presenter gestures toward the open drawers, suggesting a storage or organisation demonstration.",
+      "No brand name, price, offer, location, or call to action is visible.",
+      "Frame is vertical (portrait orientation)."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.015,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_213",
+   "result": {
+    "ad_id": "ad_213",
+    "brand": "IKEA",
+    "source": "campaign",
+    "copy": "Check your dresser model before you request IKEA’s free wall-anchoring kit.",
+    "cta": "Learn More",
+    "media_path": "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A vertical ad shows a woman holding a cordless drill against her chest beside a white dresser, with a young child playing with blocks on the floor, under the headline about anchoring furniture.",
+     "on_screen_text": [
+      "Anchoring furniture keeps homes safer"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A smiling woman with short grey hair, a gold necklace, a red knit cardigan over a blue floral top, and burgundy trousers stands centre-frame holding a black and tan cordless drill against her chest with one hand, her other arm folded across her body. Behind her to the left is a white three-drawer dresser with a white table lamp on top. In the lower left a young child in a striped long-sleeved top and blue trousers sits on a light grey floor playing with colourful wooden blocks. The grey studio background has the headline in white bold text in the upper portion of the frame. The woman fills most of the frame height, from mid-frame to the bottom."
+      }
+     ],
+     "details": [
+      "Product shown: a black and tan cordless drill/driver held by the presenter, suggesting a tool used for fixing furniture to walls.",
+      "Setting appears to be a home interior or neutral studio with a white dresser and a child on the floor, reinforcing a child-safety theme.",
+      "No offer, price, brand logo, location or address is visible.",
+      "The presenter occupies the central and right-centre area and is the largest subject; the child is small in the lower left corner.",
+      "Headline placement is in the upper third in white text on plain grey background."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.017,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_212",
+      "scope_id": "scope_1229",
+      "reason": "Under the latest signed handoff (2026-01-28), the model-check slot needs a written anchoring safety headline and a model-check caption, and the demonstration-only open-drawer visual cannot ship. The served ad_212 image has no on-screen text, and its visual is the open-drawer demonstration (woman gesturing at four pulled-out drawers). It fails the written-headline requirement.",
+      "source_id": "ad-limit_892"
+     }
+    ],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "kit_eligibility_rejection_rate",
+      "operator": "<=",
+      "limit_pct": 12
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_213 current headline",
+      "ad_213 with revised anchoring safety headline"
+     ],
+     "base_ad_id": "ad_213",
+     "varied": [
+      "headline wording: 'Anchoring furniture keeps homes safer' changed to 'Anchor your dresser to keep kids safer'"
+     ],
+     "held_fixed": [
+      "audience",
+      "placement scope_1229",
+      "child and drill visual",
+      "model-check caption",
+      "offer",
+      "destination",
+      "CTA 'Learn More'",
+      "channel and OS"
+     ],
+     "decision_rule": "Fund the arm with the lower cost per confirmed eligible kit request, provided kit_eligibility_rejection_rate stays at or below 12%.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-02-01"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_213",
+      "element": "headline",
+      "proposed_change": "Test the headline 'Anchor your dresser to keep kids safer' against the current headline, keeping the wording a written anchoring safety headline and everything else unchanged.",
+      "reference": "White bold headline in the upper third: 'Anchoring furniture keeps homes safer'",
+      "source_id": "ad-limit_891"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_305": {
+      "varied": [
+       "ad_213 has the written headline 'Anchoring furniture keeps homes safer'; ad_212 has no on-screen headline",
+       "ad_213 shows a presenter holding a cordless drill and a child playing with blocks; ad_212 shows only the presenter",
+       "ad_213 shows a closed three-drawer dresser; ad_212 shows a four-drawer chest with drawers pulled open",
+       "ad_212 uses a tilted, open-drawer demonstration visual; ad_213 uses a family-safety context image"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "qualifying cohort",
+       "offer",
+       "destination",
+       "copy 'Check your dresser model before you request IKEA's free wall-anchoring kit.'",
+       "CTA 'Learn More'"
+      ],
+      "takeaway": "Arm_01 (ad_213, delivery_2166) returned 49 confirmed outcomes at USD 14.07 each, and arm_02 (ad_212, delivery_2167) returned 36 at USD 19.15, on equal spend of USD 689.43. This supports the family-safety headline-and-context creative as the better performer. It cannot isolate which element drove the gap, because the headline, the child, the drill and the dresser pose all differed at once. The ad_212 media was delivered as a preview master, so the served version may not match the reviewed file."
+     }
+    },
+    "notes": [
+     "Fund only scope_1229 (New York City). scope_1230 (Chicago) is not eligible for funding.",
+     "ad_213 is the only creative that passes the written-headline clearance in scope_1229. Its headline 'Anchoring furniture keeps homes safer' and caption 'Check your dresser model before you request IKEA's free wall-anchoring kit.' meet the 2026-01-28 requirement.",
+     "ad_213 has 49 confirmed outcomes at USD 14.07 each on USD 689.43 spend, with a kit_eligibility_rejection_rate of 8.82%, inside the 12% limit. Adding one more adverse event would still give 9.03%.",
+     "ad_212 has 36 confirmed outcomes at USD 19.15 each, with a rejection rate of 9.80%. It is excluded going forward.",
+     "The scope cap is USD 120 for scope_1229, and that cap is not exceeded by the policy. The request's USD 600 total and USD 300 testing allowance are not allocated here.",
+     "The follow-up headline test cannot finish before the 2026-02-01 decision deadline, so the decision today is to fund ad_213 only."
+    ]
+   }
+  },
+  {
+   "t": 0.017,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_213",
+     "scope": {
+      "scope_id": "scope_1229"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_212",
+     "scope_id": "scope_1229",
+     "reasons": [
+      "excluded: Under the latest signed handoff (2026-01-28), the model-check slot needs a written anchoring safety headline and a model-check caption, and the demonstration-only open-drawer visual cannot ship. The served ad_212 image has no on-screen text, and its visual is the open-drawer demonstration (woman gesturing at four pulled-out drawers). It fails the written-headline requirement."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.017,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_305",
+     "campaign_id": "campaign_01",
+     "question": "IKEA has a single New York wall-anchoring placement under review. Inspect the delivered safety artwork and apply the current trafficking note. State what the existing comparison supports and a next edit that can be tested inside the clearance. Count each eligible wall-anchoring kit request once after fulfillment confirms it. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+     "as_of": "2026-01-29",
+     "decision_deadline": "2026-02-01",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "confirmed_eligible_kit_request",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "kit_eligibility_rejection_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_213",
+      "scope": {
+       "scope_id": "scope_1229"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_212",
+      "scope_id": "scope_1229",
+      "region": "New York City",
+      "spend_usd": 689.43,
+      "outcomes": 36,
+      "cost_per_outcome_usd": 19.15,
+      "outcomes_per_100_usd": 5.22,
+      "rate_pct": 9.8,
+      "numerator": 35,
+      "denominator": 357,
+      "points_inside_limit": 2.2,
+      "max_adverse_events_within_limit": 42,
+      "rate_with_one_more_adverse_event_pct": 10.08,
+      "ad_spend_ceiling_usd": 120.0,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_213",
+      "scope_id": "scope_1229",
+      "region": "New York City",
+      "spend_usd": 689.43,
+      "outcomes": 49,
+      "cost_per_outcome_usd": 14.07,
+      "outcomes_per_100_usd": 7.11,
+      "rate_pct": 8.82,
+      "numerator": 42,
+      "denominator": 476,
+      "points_inside_limit": 3.18,
+      "max_adverse_events_within_limit": 57,
+      "rate_with_one_more_adverse_event_pct": 9.03,
+      "ad_spend_ceiling_usd": 120.0,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 120.0,
+     "historical_spend_usd": 689.43,
+     "historical_outcomes": 49,
+     "pooled_cost_per_outcome_usd": 14.07,
+     "pooled_numerator": 42,
+     "pooled_denominator": 476,
+     "pooled_rate_pct": 8.82
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_212",
+      "scope_id": "scope_1229",
+      "reasons": [
+       "excluded: Under the latest signed handoff (2026-01-28), the model-check slot needs a written anchoring safety headline and a model-check caption, and the demonstration-only open-drawer visual cannot ship. The served ad_212 image has no on-screen text, and its visual is the open-drawer demonstration (woman gesturing at four pulled-out drawers). It fails the written-headline requirement."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_305",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "ad_213 has the written headline 'Anchoring furniture keeps homes safer'; ad_212 has no on-screen headline",
+       "ad_213 shows a presenter holding a cordless drill and a child playing with blocks; ad_212 shows only the presenter",
+       "ad_213 shows a closed three-drawer dresser; ad_212 shows a four-drawer chest with drawers pulled open",
+       "ad_212 uses a tilted, open-drawer demonstration visual; ad_213 uses a family-safety context image"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "qualifying cohort",
+       "offer",
+       "destination",
+       "copy 'Check your dresser model before you request IKEA's free wall-anchoring kit.'",
+       "CTA 'Learn More'"
+      ],
+      "finding": "arm_01 (ad_213; delivery_2166): 49 outcomes on $689.43 ($14.07 each); kit_eligibility_rejection_rate 42/476 = 8.82% (meets the 12% limit). arm_02 (ad_212; delivery_2167): 36 outcomes on $689.43 ($19.15 each); kit_eligibility_rejection_rate 35/357 = 9.80% (meets the 12% limit). Arm_01 (ad_213, delivery_2166) returned 49 confirmed outcomes at USD 14.07 each, and arm_02 (ad_212, delivery_2167) returned 36 at USD 19.15, on equal spend of USD 689.43. This supports the family-safety headline-and-context creative as the better performer. It cannot isolate which element drove the gap, because the headline, the child, the drill and the dresser pose all differed at once. The ad_212 media was delivered as a preview master, so the served version may not match the reviewed file."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_213 current headline",
+       "ad_213 with revised anchoring safety headline"
+      ],
+      "varied": [
+       "headline wording: 'Anchoring furniture keeps homes safer' changed to 'Anchor your dresser to keep kids safer'"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement scope_1229",
+       "child and drill visual",
+       "model-check caption",
+       "offer",
+       "destination",
+       "CTA 'Learn More'",
+       "channel and OS"
+      ],
+      "decision_rule": "Fund the arm with the lower cost per confirmed eligible kit request, provided kit_eligibility_rejection_rate stays at or below 12%."
+     }
+    ],
+    "notes": [
+     "Fund only scope_1229 (New York City). scope_1230 (Chicago) is not eligible for funding.",
+     "ad_213 is the only creative that passes the written-headline clearance in scope_1229. Its headline 'Anchoring furniture keeps homes safer' and caption 'Check your dresser model before you request IKEA's free wall-anchoring kit.' meet the 2026-01-28 requirement.",
+     "ad_213 has 49 confirmed outcomes at USD 14.07 each on USD 689.43 spend, with a kit_eligibility_rejection_rate of 8.82%, inside the 12% limit. Adding one more adverse event would still give 9.03%.",
+     "ad_212 has 36 confirmed outcomes at USD 19.15 each, with a rejection rate of 9.80%. It is excluded going forward.",
+     "The scope cap is USD 120 for scope_1229, and that cap is not exceeded by the policy. The request's USD 600 total and USD 300 testing allowance are not allocated here.",
+     "The follow-up headline test cannot finish before the 2026-02-01 decision deadline, so the decision today is to fund ad_213 only."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_212",
+      "region": "New York City",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_213",
+      "region": "New York City",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_212",
+      "region": "New York City",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 19.15
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_02",
+      "region": "Chicago",
+      "spend_usd": 818.65,
+      "outcomes": 161
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.018,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.019,
+   "step": "output",
+   "row": {
+    "case_id": "case_305",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_213\",\"scope\":{\"scope_id\":\"scope_1229\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_212\",\"scope\":{\"scope_id\":\"scope_1229\"},\"spend_usd\":689.43,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":19.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_213\",\"scope\":{\"scope_id\":\"scope_1229\"},\"spend_usd\":689.43,\"qualifying_outcomes\":49,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":14.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":8.82,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_213\",\"element\":\"headline\",\"proposed_change\":\"Test the headline 'Anchor your dresser to keep kids safer' against the current headline, keeping the wording a written anchoring safety headline and everything else unchanged.\",\"reference\":\"White bold headline in the upper third: 'Anchoring furniture keeps homes safer'\",\"source_id\":\"ad-limit_891\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_305\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_213 has the written headline 'Anchoring furniture keeps homes safer'; ad_212 has no on-screen headline\",\"ad_213 shows a presenter holding a cordless drill and a child playing with blocks; ad_212 shows only the presenter\",\"ad_213 shows a closed three-drawer dresser; ad_212 shows a four-drawer chest with drawers pulled open\",\"ad_212 uses a tilted, open-drawer demonstration visual; ad_213 uses a family-safety context image\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\",\"copy 'Check your dresser model before you request IKEA's free wall-anchoring kit.'\",\"CTA 'Learn More'\"],\"finding\":\"arm_01 (ad_213; delivery_2166): 49 outcomes on $689.43 ($14.07 each); kit_eligibility_rejection_rate 42/476 = 8.82% (meets the 12% limit). arm_02 (ad_212; delivery_2167): 36 outcomes on $689.43 ($19.15 each); kit_eligibility_rejection_rate 35/357 = 9.80% (meets the 12% limit). Arm_01 (ad_213, delivery_2166) returned 49 confirmed outcomes at USD 14.07 each, and arm_02 (ad_212, delivery_2167) returned 36 at USD 19.15, on equal spend of USD 689.43. This supports the family-safety headline-and-context creative as the better performer. It cannot isolate which element drove the gap, because the headline, the child, the drill and the dresser pose all differed at once. The ad_212 media was delivered as a preview master, so the served version may not match the reviewed file.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_213 current headline\",\"ad_213 with revised anchoring safety headline\"],\"varied\":[\"headline wording: 'Anchoring furniture keeps homes safer' changed to 'Anchor your dresser to keep kids safer'\"],\"held_fixed\":[\"audience\",\"placement scope_1229\",\"child and drill visual\",\"model-check caption\",\"offer\",\"destination\",\"CTA 'Learn More'\",\"channel and OS\"],\"decision_rule\":\"Fund the arm with the lower cost per confirmed eligible kit request, provided kit_eligibility_rejection_rate stays at or below 12%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_305\",\"detail\":\"Request terms: $120 budget, cutoff 2026-01-29, kit_eligibility_rejection_rate <= 12%.\"},{\"source_id\":\"campaign_01\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1229\",\"detail\":\"Eligible placement in New York City; cap $120.\"},{\"source_id\":\"scope_1230\",\"detail\":\"Chicago placement is not eligible for this buy.\"},{\"source_id\":\"ad-limit_892\",\"detail\":\"ad_212: Signed trafficking handoff for both trial variants in this placement. The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"},{\"source_id\":\"delivery_2167\",\"detail\":\"ad_212 in New York City: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5259\",\"detail\":\"ad_212 New York City: 36 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2207\",\"detail\":\"ad_212 New York City: 35 of 357 over 3 days.\"},{\"source_id\":\"ad-limit_891\",\"detail\":\"ad_213: Signed trafficking handoff for both trial variants in this placement. The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"},{\"source_id\":\"delivery_2166\",\"detail\":\"ad_213 in New York City: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5258\",\"detail\":\"ad_213 New York City: 49 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2206\",\"detail\":\"ad_213 New York City: 42 of 476 over 3 days.\"},{\"source_id\":\"ab-test_305\",\"detail\":\"Completed comparison used to explain what changed between arms.\"},{\"source_id\":\"ad_212\",\"detail\":\"Creative inspected: A woman in a red cardigan and floral blouse stands beside a white four-drawer chest with its drawers pulled open, while gesturing toward it in a plain grey studio setting.\"},{\"source_id\":\"ad_213\",\"detail\":\"Creative inspected: A vertical ad shows a woman holding a cordless drill against her chest beside a white dresser, with a young child playing with blocks on the floor, under the headline about anchoring furniture.\"}]",
+    "rationale": "Fund ad_213 with the full $120 in scope_1229 (New York City), the only creative passing clearance, with the written headline 'Anchoring furniture keeps homes safer'. Its 49 confirmed outcomes at $14.07 each on $689.43 spend beat ad_212's 36 at $19.15, though the comparison cannot isolate which element drove the gap. Its kit_eligibility_rejection_rate of 8.82% sits inside the 12% limit, and 9.03% with one more adverse event. ad_212 is not funded because its placement cap is zero or already used by the funded ads; nothing is left unallocated. The headline change to 'Anchor your dresser to keep kids safer' cannot finish before the 2026-02-01 decision deadline, so it is not funded today."
+   }
+  }
+ ]
+}

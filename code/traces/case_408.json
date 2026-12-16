@@ -1,0 +1,276 @@
+{
+ "case_id": "case_408",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_408",
+    "campaign_id": "campaign_24",
+    "question": "Which creative earns the next $145 when the client is optimizing for verified first published working projects and caps the post-publish verification failure rate at 10%? Count one first published project per builder after its URL and prescribed workflow are verified.",
+    "as_of": "2026-02-08",
+    "decision_deadline": "2026-02-11",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "post_publish_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "lovable.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_536",
+    "scope_537"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_113",
+     "scope_id": "scope_536",
+     "deliveries": [
+      "delivery_1130"
+     ],
+     "spend": 518.4,
+     "outcomes": 114,
+     "rate": 11.0,
+     "meets_limit": false,
+     "sources": [
+      "outcome-report_2356",
+      "secondary-report_1199"
+     ]
+    },
+    {
+     "ad_id": "ad_114",
+     "scope_id": "scope_536",
+     "deliveries": [
+      "delivery_1131"
+     ],
+     "spend": 518.4,
+     "outcomes": 84,
+     "rate": 8.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2358",
+      "secondary-report_1200"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.004,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "extra_limits": [
+     {
+      "metric": "post_publish_verification_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "notes": [
+     "Both ads run the same media file (media/lovable/tools-that-fit-15s-2671352843267916.mp4) and differ only in copy, so the evidence cannot isolate a visual effect.",
+     "ad_113 on scope_536: 66 failures of 600 verified projects = 11.0%, above the 10% limit (points inside limit: -1.0); it fails the secondary gate and cannot be funded on that basis.",
+     "ad_114 on scope_536: 40 failures of 500 = 8.0%, inside the 10% limit; cost per verified first published project $6.17 (84 outcomes on $518.40 spend).",
+     "ad_113 on scope_536 had the lower cost per outcome ($4.55, 114 outcomes), but it fails the verification-failure cap, so the cost advantage does not qualify it.",
+     "scope_537 (West Coast, Android) is marked eligible=0 and has no delivery data, so it gets no funding.",
+     "Outcome snapshots (outcome-report_2356, outcome-report_2358) are both dated 2025-09-26 with definition null; primary_status is confirmed for both ads.",
+     "No outcome value or incentive cost is given, so no contribution margin is set; the objective is cost per outcome."
+    ]
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_114",
+     "scope": {
+      "scope_id": "scope_536"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_113",
+     "scope_id": "scope_536",
+     "reasons": [
+      "secondary limit failed",
+      "extra limit on post_publish_verification_failure_rate not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_408",
+     "campaign_id": "campaign_24",
+     "question": "Which creative earns the next $145 when the client is optimizing for verified first published working projects and caps the post-publish verification failure rate at 10%? Count one first published project per builder after its URL and prescribed workflow are verified.",
+     "as_of": "2026-02-08",
+     "decision_deadline": "2026-02-11",
+     "budget_usd": "145",
+     "objective": "cost_per_outcome",
+     "success_event": "verified_first_published_working_project",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "post_publish_verification_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_114",
+      "scope": {
+       "scope_id": "scope_536"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_113",
+      "scope_id": "scope_536",
+      "region": "Northeast",
+      "spend_usd": 518.4,
+      "outcomes": 114,
+      "cost_per_outcome_usd": 4.55,
+      "outcomes_per_100_usd": 21.99,
+      "rate_pct": 11.0,
+      "numerator": 66,
+      "denominator": 600,
+      "points_inside_limit": -1.0,
+      "max_adverse_events_within_limit": 60,
+      "rate_with_one_more_adverse_event_pct": 11.17
+     },
+     {
+      "ad_id": "ad_114",
+      "scope_id": "scope_536",
+      "region": "Northeast",
+      "spend_usd": 518.4,
+      "outcomes": 84,
+      "cost_per_outcome_usd": 6.17,
+      "outcomes_per_100_usd": 16.2,
+      "rate_pct": 8.0,
+      "numerator": 40,
+      "denominator": 500,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 50,
+      "rate_with_one_more_adverse_event_pct": 8.2
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 145.0,
+     "historical_spend_usd": 518.4,
+     "historical_outcomes": 84,
+     "pooled_cost_per_outcome_usd": 6.17,
+     "pooled_numerator": 40,
+     "pooled_denominator": 500,
+     "pooled_rate_pct": 8.0
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_113",
+      "scope_id": "scope_536",
+      "reasons": [
+       "secondary limit failed",
+       "extra limit on post_publish_verification_failure_rate not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Both ads run the same media file (media/lovable/tools-that-fit-15s-2671352843267916.mp4) and differ only in copy, so the evidence cannot isolate a visual effect.",
+     "ad_113 on scope_536: 66 failures of 600 verified projects = 11.0%, above the 10% limit (points inside limit: -1.0); it fails the secondary gate and cannot be funded on that basis.",
+     "ad_114 on scope_536: 40 failures of 500 = 8.0%, inside the 10% limit; cost per verified first published project $6.17 (84 outcomes on $518.40 spend).",
+     "ad_113 on scope_536 had the lower cost per outcome ($4.55, 114 outcomes), but it fails the verification-failure cap, so the cost advantage does not qualify it.",
+     "scope_537 (West Coast, Android) is marked eligible=0 and has no delivery data, so it gets no funding.",
+     "Outcome snapshots (outcome-report_2356, outcome-report_2358) are both dated 2025-09-26 with definition null; primary_status is confirmed for both ads.",
+     "No outcome value or incentive cost is given, so no contribution margin is set; the objective is cost per outcome."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_113",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_114",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_113",
+      "region": "Northeast",
+      "reason": "fails the limit",
+      "cost_per_outcome_usd": 4.55
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_113",
+      "region": "West Coast",
+      "spend_usd": 648.0,
+      "outcomes": 150
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.005,
+   "step": "output",
+   "row": {
+    "case_id": "case_408",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_536\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_536\"},\"spend_usd\":518.4,\"qualifying_outcomes\":114,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_536\"},\"spend_usd\":518.4,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_408\",\"detail\":\"Request terms: $145 budget, cutoff 2026-02-08, post_publish_verification_failure_rate <= 10%.\"},{\"source_id\":\"campaign_24\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_536\",\"detail\":\"Eligible placement in Northeast; cap none.\"},{\"source_id\":\"scope_537\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1130\",\"detail\":\"ad_113 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2356\",\"detail\":\"ad_113 Northeast: 114 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1199\",\"detail\":\"ad_113 Northeast: 66 of 600 over 3 days.\"},{\"source_id\":\"delivery_1131\",\"detail\":\"ad_114 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2358\",\"detail\":\"ad_114 Northeast: 84 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1200\",\"detail\":\"ad_114 Northeast: 40 of 500 over 3 days.\"}]",
+    "rationale": "ad_114 earns the full $145 on scope_536 in the Northeast, and no money is left unallocated. Its post-publish verification failure rate is 8.0% (40 of 500), inside the 10% cap by 2.0 points, at $6.17 per verified first published project across 84 outcomes. ad_113 had a lower cost of $4.55 per outcome, but its 11.0% failure rate breaks the cap, so it cannot be funded. Both results are confirmed, so this holds for the February 11 decision deadline. The plan would change if ad_114's failure rate rose above 10%."
+   }
+  }
+ ]
+}

@@ -1,0 +1,286 @@
+{
+ "case_id": "case_240",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_240",
+    "campaign_id": "campaign_29",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first submitted reviews of passing agent changes? Use delivery_2106 as the reference extract for this review. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+    "as_of": "2026-10-10",
+    "decision_deadline": "2026-10-13",
+    "budget_usd": "125",
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_exercise_test_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "cursor.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1183",
+    "scope_1184",
+    "scope_1185"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_135",
+     "scope_id": "scope_1184",
+     "deliveries": [
+      "delivery_2103"
+     ],
+     "spend": 425.6,
+     "outcomes": 76,
+     "rate": 10.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4418",
+      "secondary-report_2152"
+     ]
+    },
+    {
+     "ad_id": "ad_136",
+     "scope_id": "scope_1184",
+     "deliveries": [
+      "delivery_2104"
+     ],
+     "spend": 425.6,
+     "outcomes": 60,
+     "rate": 9.803921568627452,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4420",
+      "secondary-report_2153"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "guardrail",
+   "removed": "shared_caps",
+   "value": [
+    {
+     "ad_ids": [
+      "ad_135",
+      "ad_136"
+     ],
+     "amount_usd": 125
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "first_exercise_test_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "delivery_2106 is not a usable numeric benchmark. It is a campaign record for ad_135 with the same copy, the same Northeast region and the same audience as the current scope, but it is dated 2026-09-08, before the current delivery window (2026-09-29 to 2026-10-03). The evidence contains no spend, outcome or rate figures for it, so the report that 'looks stronger' cannot be checked against it. Use only the current scope_1184 figures for the funding decision.",
+    "notes": [
+     "ad_135 has the lower cost per outcome: $5.60 (76 outcomes on $425.60) versus $7.09 for ad_136 (60 outcomes on $425.60).",
+     "Both ads run in scope_1184 (Northeast, Facebook feed, eligible, max spend $125). The $125 scope cap is applied as one shared cap across ad_135 and ad_136, which fits the full $125 budget.",
+     "ad_135 failure rate is 10.0% (16/160) and ad_136 is 9.8% (20/204); both are inside the 12% first_exercise_test_failure_rate limit. ad_135 has 2.0 points of headroom, which allows 19 adverse events before the limit is breached.",
+     "scope_1183 and scope_1185 are marked eligible 0 and have no performance rows, so they are not funded.",
+     "Both outcome snapshots report a null definition. The outcome count is 'confirmed' in the performance data, but the snapshot definitions should be checked to confirm they match the 'first submitted review of passing agent change' success event.",
+     "No outcome value or incentive cost was given, so the policy has no contribution figures and cost per outcome is the ranking metric."
+    ]
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_135",
+     "scope": {
+      "scope_id": "scope_1184"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.002,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_240",
+     "campaign_id": "campaign_29",
+     "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first submitted reviews of passing agent changes? Use delivery_2106 as the reference extract for this review. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+     "as_of": "2026-10-10",
+     "decision_deadline": "2026-10-13",
+     "budget_usd": "125",
+     "objective": "cost_per_outcome",
+     "success_event": "first_submitted_review_of_passing_agent_change",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "first_exercise_test_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_135",
+      "scope": {
+       "scope_id": "scope_1184"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_135",
+      "scope_id": "scope_1184",
+      "region": "Northeast",
+      "spend_usd": 425.6,
+      "outcomes": 76,
+      "cost_per_outcome_usd": 5.6,
+      "outcomes_per_100_usd": 17.86,
+      "rate_pct": 10.0,
+      "numerator": 16,
+      "denominator": 160,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 19,
+      "rate_with_one_more_adverse_event_pct": 10.62,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_136",
+      "scope_id": "scope_1184",
+      "region": "Northeast",
+      "spend_usd": 425.6,
+      "outcomes": 60,
+      "cost_per_outcome_usd": 7.09,
+      "outcomes_per_100_usd": 14.1,
+      "rate_pct": 9.8,
+      "numerator": 20,
+      "denominator": 204,
+      "points_inside_limit": 2.2,
+      "max_adverse_events_within_limit": 24,
+      "rate_with_one_more_adverse_event_pct": 10.29,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 125.0,
+     "historical_spend_usd": 425.6,
+     "historical_outcomes": 76,
+     "pooled_cost_per_outcome_usd": 5.6,
+     "pooled_numerator": 16,
+     "pooled_denominator": 160,
+     "pooled_rate_pct": 10.0
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "ad_135 has the lower cost per outcome: $5.60 (76 outcomes on $425.60) versus $7.09 for ad_136 (60 outcomes on $425.60).",
+     "Both ads run in scope_1184 (Northeast, Facebook feed, eligible, max spend $125). The $125 scope cap is applied as one shared cap across ad_135 and ad_136, which fits the full $125 budget.",
+     "ad_135 failure rate is 10.0% (16/160) and ad_136 is 9.8% (20/204); both are inside the 12% first_exercise_test_failure_rate limit. ad_135 has 2.0 points of headroom, which allows 19 adverse events before the limit is breached.",
+     "scope_1183 and scope_1185 are marked eligible 0 and have no performance rows, so they are not funded.",
+     "Both outcome snapshots report a null definition. The outcome count is 'confirmed' in the performance data, but the snapshot definitions should be checked to confirm they match the 'first submitted review of passing agent change' success event.",
+     "No outcome value or incentive cost was given, so the policy has no contribution figures and cost per outcome is the ranking metric."
+    ],
+    "reference_note": "delivery_2106 is not a usable numeric benchmark. It is a campaign record for ad_135 with the same copy, the same Northeast region and the same audience as the current scope, but it is dated 2026-09-08, before the current delivery window (2026-09-29 to 2026-10-03). The evidence contains no spend, outcome or rate figures for it, so the report that 'looks stronger' cannot be checked against it. Use only the current scope_1184 figures for the funding decision.",
+    "report_status": [
+     {
+      "ad_id": "ad_135",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_136",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_136",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 7.09
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_135",
+      "region": "Northeast",
+      "spend_usd": 401.96,
+      "outcomes": null
+     },
+     {
+      "ad_id": "ad_136",
+      "region": "West Coast",
+      "spend_usd": 501.24,
+      "outcomes": 116
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.003,
+   "step": "output",
+   "row": {
+    "case_id": "case_240",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1184\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1184\"},\"spend_usd\":425.6,\"qualifying_outcomes\":76,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1184\"},\"spend_usd\":425.6,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.09,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":9.8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_240\",\"detail\":\"Request terms: $125 budget, cutoff 2026-10-10, first_exercise_test_failure_rate <= 12%.\"},{\"source_id\":\"campaign_29\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1183\",\"detail\":\"Northeast placement is not eligible for this buy.\"},{\"source_id\":\"scope_1184\",\"detail\":\"Eligible placement in Northeast; cap $125.\"},{\"source_id\":\"scope_1185\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2103\",\"detail\":\"ad_135 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4418\",\"detail\":\"ad_135 Northeast: 76 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2152\",\"detail\":\"ad_135 Northeast: 16 of 160 over 3 days.\"},{\"source_id\":\"delivery_2104\",\"detail\":\"ad_136 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4420\",\"detail\":\"ad_136 Northeast: 60 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2153\",\"detail\":\"ad_136 Northeast: 20 of 204 over 3 days.\"},{\"source_id\":\"delivery_2106\",\"detail\":\"delivery_2106 is not a usable numeric benchmark. It is a campaign record for ad_135 with the same copy, the same Northeast region and the same audience as the current scope, but it is dated 2026-09-08, before the current delivery window (2026-09-29 to 2026-10-03). The evidence contains no spend, outcome or rate figures for it, so the report that 'looks stronger' cannot be checked against it. Use only the current scope_1184 figures for the funding decision.\"}]",
+    "rationale": "delivery_2106 is not a usable benchmark: it has no spend, outcome or rate figures and is dated 2026-09-08, before the current window. Fund all $125 to ad_135 in scope_1184 (Northeast), which had $5.60 per first submitted review on $425.60 of past spend. Its 10.0% first_exercise_test_failure_rate is inside the 12% limit and stays inside at 10.62% with one more adverse event. ad_136 is not funded because its placement cap is already used by the funded ads; it cost $7.09 per outcome. Nothing is left unallocated, and a higher scope cap would be needed to fund ad_136."
+   }
+  }
+ ]
+}

@@ -1,0 +1,473 @@
+{
+ "case_id": "case_446",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_446",
+    "campaign_id": "campaign_22",
+    "question": "CHAGEE wants to know whether a larger product crop helps people place and collect an oolong tiramisu drink order. Design a test for the next pickup flight. Use the mature evidence to fund the approved rollout placements in Los Angeles and Orange County up to their applicable caps. Assess a separate test slot in Los Angeles using the balance after those rollout allocations. A useful comparison requires at least $27 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+    "as_of": "2026-07-22",
+    "decision_deadline": "2026-07-24",
+    "budget_usd": "176",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "paid_pickup_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.01,
+   "step": "tool:get_brief",
+   "file": "chagee.md"
+  },
+  {
+   "t": 0.011,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_323",
+    "scope_324"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_101",
+     "scope_id": "scope_323",
+     "deliveries": [
+      "delivery_806"
+     ],
+     "spend": 106.0,
+     "outcomes": 28,
+     "rate": 10.714285714285714,
+     "meets_limit": false,
+     "sources": [
+      "outcome-report_1611",
+      "secondary-report_875"
+     ]
+    },
+    {
+     "ad_id": "ad_102",
+     "scope_id": "scope_323",
+     "deliveries": [
+      "delivery_804"
+     ],
+     "spend": 106.0,
+     "outcomes": 21,
+     "rate": 4.166666666666667,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1607",
+      "secondary-report_873"
+     ]
+    },
+    {
+     "ad_id": "ad_101",
+     "scope_id": "scope_324",
+     "deliveries": [
+      "delivery_805"
+     ],
+     "spend": 106.0,
+     "outcomes": 15,
+     "rate": 6.666666666666667,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1609",
+      "secondary-report_874"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.011,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.027,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_101",
+   "result": {
+    "ad_id": "ad_101",
+    "brand": "CHAGEE",
+    "source": "campaign",
+    "copy": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+    "cta": null,
+    "media_path": "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A single static Chagee ad image comparing two tea'ramisu Matcha Latte variants, one without a cap and one with a silky cap, shown as labelled cups in a polaroid-style frame.",
+     "on_screen_text": [
+      "CHAGEE",
+      "tea'ramisu Matcha Latte",
+      "(earthy, creamy, smooth)",
+      "1",
+      "tiramisu base",
+      "Matcha tea base",
+      "2",
+      "Silky cap",
+      "tea'ramisu Matcha Latte with Cap",
+      "(layered, creamy, indulgent)"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Beige background with a brown polaroid-style photo panel. Inside the panel, two drink cups sit on a dark brown backdrop. Left: a clear plastic cup with a green matcha layer on top, a cream lower layer, and a green foam top, labelled 'CHAGEE', with the callout '1' and 'Matcha tea base'. Right: an opaque green-and-cream cup with a brown cocoa-style lid or cap, labelled 'CHAGEE', with the callout '2', 'tiramisu base' pointing to the cream layer, and 'Silky cap' pointing to the brown cap. Headline above reads 'tea'ramisu Matcha Latte' with the subline '(earthy, creamy, smooth)'; footer reads 'tea'ramisu Matcha Latte with Cap' with '(layered, creamy, indulgent)'. No people, no price, no offer, no address, no call to action visible."
+      }
+     ],
+     "details": [
+      "Two variants shown: tea'ramisu Matcha Latte (variant 1, clear cup, green foam top) and tea'ramisu Matcha Latte with Cap (variant 2, opaque cup, brown silky cap).",
+      "Colour cues: green matcha layers, cream/beige tiramisu-style layer, brown cap.",
+      "No location, address, offer, or price visible.",
+      "Drinks are not worn or held; they are shown as product cups. The cups fill the central photo panel, and the panel occupies most of the central portion of the square frame."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.041,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_102",
+   "result": {
+    "ad_id": "ad_102",
+    "brand": "CHAGEE",
+    "source": "campaign",
+    "copy": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+    "cta": null,
+    "media_path": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A static CHAGEE ad shows a tall clear cup of iced milk tea topped with a cocoa-dusted cream cap, annotated with handwritten callouts for a 'tea'ramisu Da Hong Pao Milk tea with Cap' product.",
+     "on_screen_text": [
+      "CHAGEE",
+      "layered, creamy, indulgent",
+      "silky cap & cocoa dusting",
+      "tiramisu base",
+      "Da Hong Pao tea",
+      "tea'ramisu Da Hong Pao",
+      "Milk tea with Cap"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Top: red CHAGEE logo. Centre: a Polaroid-style framed photo of a clear plastic cup of beige milk tea with ice cubes visible near the top, a dark brown cocoa-dusted cream cap on the lid, and the white 'CHAGEE' wordmark printed on the cup. The cup sits on a dark brown fabric backdrop. A second, smaller Polaroid-style frame overlaps at lower right, showing a close-up of smooth orange-amber liquid with swirl patterns, labelled Da Hong Pao tea. Handwritten annotations with arrows point to the cap, the cup base, and the tea frame. Beige textured background; large script product name at bottom."
+      }
+     ],
+     "details": [
+      "Product: tea'ramisu Da Hong Pao Milk tea with Cap, from CHAGEE",
+      "Cup is clear with a beige milk-tea body, ice visible, and a dark cocoa-dusted cream cap",
+      "Tiramisu base is labelled at the bottom of the cup",
+      "Da Hong Pao tea is shown as a smaller inset photo of amber-orange liquid",
+      "Product fills the central frame roughly half the image height; no location, address, or price is shown",
+      "No person is shown holding or drinking the product"
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.045,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [],
+    "test": {
+     "arms": [
+      "ad_102",
+      "ad_102_larger_crop"
+     ],
+     "base_ad_id": "ad_102",
+     "varied": [
+      "product crop: cup enlarged so it fills most of the frame height"
+     ],
+     "held_fixed": [
+      "audience: adults in participating shops' pickup areas",
+      "placement: scope_323 Los Angeles, Facebook feed, iOS, en-US",
+      "copy: 'Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.'",
+      "product: Da Hong Pao tiramisu milk tea",
+      "call to action: none",
+      "flight dates and budget pacing"
+     ],
+     "decision_rule": "Switch to the larger-crop arm only if its cost per fulfilled paid featured-drink order (deduplicated by order ID) is lower than the base ad_102 arm and its paid pickup cancellation rate is at or below 8%. Otherwise keep the base crop. Do not switch on a single-arm difference that is not confirmed by fulfilled orders.",
+     "arm_media_usd": 27,
+     "setup_fee_usd": 0.0,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": null
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_102",
+      "element": "product crop",
+      "proposed_change": "Crop the image tighter so the CHAGEE cup and cap fill most of the central frame height, keeping the same headline, copy and Da Hong Pao inset.",
+      "reference": "Product fills the central frame roughly half the image height; no location, address, or price is shown",
+      "source_id": ""
+     }
+    ],
+    "comparison_details": {},
+    "reference_note": "The Gong cha Vietnam peer (ad_105) is not a fair benchmark. It promotes a mint drink, runs in Ho Chi Minh City and Hanoi rather than Los Angeles or Orange County, and its outcome is a different fulfilled mint-drink order with a different window. Use it only as a loose idea, not as a cost benchmark.",
+    "notes": [
+     "Rollout caps: ad_102 in scope_323 is capped at $51 by the signed clearance effective 2026-07-21, which supersedes the provisional $78 limit from 2026-07-17. The scope_323 cap is $86, so the ad-level limit binds. ad_101 in Orange County (scope_324) is funded up to its $71 scope cap.",
+     "ad_101 in scope_323 has a paid pickup cancellation rate of 10.71% against the 8% limit, so it is not eligible for funding. Code handles this from the metric.",
+     "Rollout allocation totals $122 ($51 + $71). This leaves $54 of the $176 budget for the Los Angeles test, which is exactly 2 arms at $27 each, meeting the $27-per-arm minimum.",
+     "No review date is stated in the request, so none is set. The decision deadline is 2026-07-24 and must come before the next pickup promotion begins.",
+     "The test isolates one visual change (product crop). Its copy, audience, placement and product are the same as the base ad_102."
+    ]
+   }
+  },
+  {
+   "t": 0.045,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_102",
+     "scope": {
+      "scope_id": "scope_323"
+     },
+     "allocation_usd": 51
+    },
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_324"
+     },
+     "allocation_usd": 71
+    }
+   ],
+   "unallocated": 54,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_101",
+     "scope_id": "scope_323",
+     "reasons": [
+      "secondary limit failed"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.045,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_446",
+     "campaign_id": "campaign_22",
+     "question": "CHAGEE wants to know whether a larger product crop helps people place and collect an oolong tiramisu drink order. Design a test for the next pickup flight. Use the mature evidence to fund the approved rollout placements in Los Angeles and Orange County up to their applicable caps. Assess a separate test slot in Los Angeles using the balance after those rollout allocations. A useful comparison requires at least $27 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+     "as_of": "2026-07-22",
+     "decision_deadline": "2026-07-24",
+     "budget_usd": "176",
+     "objective": "cost_per_outcome",
+     "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "paid_pickup_cancellation_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_102",
+      "scope": {
+       "scope_id": "scope_323"
+      },
+      "allocation_usd": 51
+     },
+     {
+      "ad_variant_id": "ad_101",
+      "scope": {
+       "scope_id": "scope_324"
+      },
+      "allocation_usd": 71
+     }
+    ],
+    "unallocated_usd": 54,
+    "placements": [
+     {
+      "ad_id": "ad_101",
+      "scope_id": "scope_323",
+      "region": "Los Angeles",
+      "spend_usd": 106.0,
+      "outcomes": 28,
+      "cost_per_outcome_usd": 3.79,
+      "outcomes_per_100_usd": 26.42,
+      "rate_pct": 10.71,
+      "numerator": 6,
+      "denominator": 56,
+      "points_inside_limit": -2.71,
+      "max_adverse_events_within_limit": 4,
+      "rate_with_one_more_adverse_event_pct": 12.5,
+      "scope_cap_usd": 86.0,
+      "room_left_after_plan_usd": 35.0
+     },
+     {
+      "ad_id": "ad_102",
+      "scope_id": "scope_323",
+      "region": "Los Angeles",
+      "spend_usd": 106.0,
+      "outcomes": 21,
+      "cost_per_outcome_usd": 5.05,
+      "outcomes_per_100_usd": 19.81,
+      "rate_pct": 4.17,
+      "numerator": 2,
+      "denominator": 48,
+      "points_inside_limit": 3.83,
+      "max_adverse_events_within_limit": 3,
+      "rate_with_one_more_adverse_event_pct": 6.25,
+      "ad_spend_ceiling_usd": 51.0,
+      "scope_cap_usd": 86.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_101",
+      "scope_id": "scope_324",
+      "region": "Orange County",
+      "spend_usd": 106.0,
+      "outcomes": 15,
+      "cost_per_outcome_usd": 7.07,
+      "outcomes_per_100_usd": 14.15,
+      "rate_pct": 6.67,
+      "numerator": 3,
+      "denominator": 45,
+      "points_inside_limit": 1.33,
+      "max_adverse_events_within_limit": 3,
+      "rate_with_one_more_adverse_event_pct": 8.89,
+      "scope_cap_usd": 71.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 122.0,
+     "historical_spend_usd": 212.0,
+     "historical_outcomes": 36,
+     "pooled_cost_per_outcome_usd": 5.89,
+     "pooled_numerator": 5,
+     "pooled_denominator": 93,
+     "pooled_rate_pct": 5.38
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_101",
+      "scope_id": "scope_323",
+      "reasons": [
+       "secondary limit failed"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_102",
+       "ad_102_larger_crop"
+      ],
+      "varied": [
+       "product crop: cup enlarged so it fills most of the frame height"
+      ],
+      "held_fixed": [
+       "audience: adults in participating shops' pickup areas",
+       "placement: scope_323 Los Angeles, Facebook feed, iOS, en-US",
+       "copy: 'Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.'",
+       "product: Da Hong Pao tiramisu milk tea",
+       "call to action: none",
+       "flight dates and budget pacing"
+      ],
+      "decision_rule": "Switch to the larger-crop arm only if its cost per fulfilled paid featured-drink order (deduplicated by order ID) is lower than the base ad_102 arm and its paid pickup cancellation rate is at or below 8%. Otherwise keep the base crop. Do not switch on a single-arm difference that is not confirmed by fulfilled orders.",
+      "estimated_cost_usd": 54,
+      "available_for_test_usd": 54,
+      "fits_budget": true
+     }
+    ],
+    "notes": [
+     "Rollout caps: ad_102 in scope_323 is capped at $51 by the signed clearance effective 2026-07-21, which supersedes the provisional $78 limit from 2026-07-17. The scope_323 cap is $86, so the ad-level limit binds. ad_101 in Orange County (scope_324) is funded up to its $71 scope cap.",
+     "ad_101 in scope_323 has a paid pickup cancellation rate of 10.71% against the 8% limit, so it is not eligible for funding. Code handles this from the metric.",
+     "Rollout allocation totals $122 ($51 + $71). This leaves $54 of the $176 budget for the Los Angeles test, which is exactly 2 arms at $27 each, meeting the $27-per-arm minimum.",
+     "No review date is stated in the request, so none is set. The decision deadline is 2026-07-24 and must come before the next pickup promotion begins.",
+     "The test isolates one visual change (product crop). Its copy, audience, placement and product are the same as the base ad_102."
+    ],
+    "reference_note": "The Gong cha Vietnam peer (ad_105) is not a fair benchmark. It promotes a mint drink, runs in Ho Chi Minh City and Hanoi rather than Los Angeles or Orange County, and its outcome is a different fulfilled mint-drink order with a different window. Use it only as a loose idea, not as a cost benchmark.",
+    "report_status": [
+     {
+      "ad_id": "ad_101",
+      "region": "Los Angeles",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_102",
+      "region": "Los Angeles",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_101",
+      "region": "Orange County",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_101",
+      "region": "Los Angeles",
+      "reason": "fails the limit",
+      "cost_per_outcome_usd": 3.79
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": [
+     {
+      "cost_usd": 54,
+      "available_usd": 54.0,
+      "arms": 2,
+      "cost_per_arm_usd": 27.0,
+      "available_per_arm_usd": 27.0,
+      "spare_usd": 0.0,
+      "shortfall_usd": 0.0,
+      "shortfall_per_arm_usd": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.047,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.047,
+   "step": "output",
+   "row": {
+    "case_id": "case_446",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_323\"},\"allocation_usd\":51},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_324\"},\"allocation_usd\":71}]",
+    "unallocated_budget_usd": 54,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_323\"},\"spend_usd\":106,\"qualifying_outcomes\":28,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":10.71,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_323\"},\"spend_usd\":106,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.05,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":4.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_324\"},\"spend_usd\":106,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_102\",\"element\":\"product crop\",\"proposed_change\":\"Crop the image tighter so the CHAGEE cup and cap fill most of the central frame height, keeping the same headline, copy and Da Hong Pao inset.\",\"reference\":\"Product fills the central frame roughly half the image height; no location, address, or price is shown\",\"source_id\":\"ad_102\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_102\",\"ad_102_larger_crop\"],\"varied\":[\"product crop: cup enlarged so it fills most of the frame height\"],\"held_fixed\":[\"audience: adults in participating shops' pickup areas\",\"placement: scope_323 Los Angeles, Facebook feed, iOS, en-US\",\"copy: 'Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.'\",\"product: Da Hong Pao tiramisu milk tea\",\"call to action: none\",\"flight dates and budget pacing\"],\"decision_rule\":\"Switch to the larger-crop arm only if its cost per fulfilled paid featured-drink order (deduplicated by order ID) is lower than the base ad_102 arm and its paid pickup cancellation rate is at or below 8%. Otherwise keep the base crop. Do not switch on a single-arm difference that is not confirmed by fulfilled orders.\",\"estimated_cost_usd\":54,\"available_for_test_usd\":54,\"fits_budget\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_446\",\"detail\":\"Request terms: $176 budget, cutoff 2026-07-22, paid_pickup_cancellation_rate <= 8%.\"},{\"source_id\":\"campaign_22\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_323\",\"detail\":\"Eligible placement in Los Angeles; cap $86.\"},{\"source_id\":\"scope_324\",\"detail\":\"Eligible placement in Orange County; cap $71.\"},{\"source_id\":\"delivery_806\",\"detail\":\"ad_101 in Los Angeles: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1611\",\"detail\":\"ad_101 Los Angeles: 28 qualifying outcomes.\"},{\"source_id\":\"secondary-report_875\",\"detail\":\"ad_101 Los Angeles: 6 of 56 over 3 days.\"},{\"source_id\":\"ad-limit_64\",\"detail\":\"ad_102: Signed placement clearance for the current rollout.\"},{\"source_id\":\"delivery_804\",\"detail\":\"ad_102 in Los Angeles: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1607\",\"detail\":\"ad_102 Los Angeles: 21 qualifying outcomes.\"},{\"source_id\":\"secondary-report_873\",\"detail\":\"ad_102 Los Angeles: 2 of 48 over 3 days.\"},{\"source_id\":\"delivery_805\",\"detail\":\"ad_101 in Orange County: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1609\",\"detail\":\"ad_101 Orange County: 15 qualifying outcomes.\"},{\"source_id\":\"secondary-report_874\",\"detail\":\"ad_101 Orange County: 3 of 45 over 3 days.\"},{\"source_id\":\"ad_101\",\"detail\":\"Creative inspected: A single static Chagee ad image comparing two tea'ramisu Matcha Latte variants, one without a cap and one with a silky cap, shown as labelled cups in a polaroid-style frame.\"},{\"source_id\":\"ad_102\",\"detail\":\"Creative inspected: A static CHAGEE ad shows a tall clear cup of iced milk tea topped with a cocoa-dusted cream cap, annotated with handwritten callouts for a 'tea'ramisu Da Hong Pao Milk tea with Cap' product.\"}]",
+    "rationale": "Ad_102 in Los Angeles is funded to its $51 limit and ad_101 in Orange County to its $71 cap, both within the 8% cancellation limit. Ad_101 in Los Angeles is excluded because its 10.71% cancellation rate fails that limit. The remaining $54 is unallocated because signed limits and cutoff results leave no other supported booking. It funds a test of ad_102 against ad_102_larger_crop at $27 per arm, exactly the minimum, which the $54 covers. Switch only if the larger-crop arm has a lower cost per fulfilled paid order than the base, counted once per order ID, with cancellations at or below 8%. No review date is stated, so the 2026-07-24 decision deadline governs."
+   }
+  }
+ ]
+}

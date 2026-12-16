@@ -1,0 +1,349 @@
+{
+ "case_id": "case_276",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_276",
+    "campaign_id": "campaign_10",
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the sizing guide show its audience more explicitly? Placement approval requires the shipped creative to use AI factory build and infrastructure guide message. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+    "as_of": "2026-08-21",
+    "decision_deadline": "2026-08-24",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "nvidia.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1204",
+    "scope_1205"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_46",
+     "scope_id": "scope_1204",
+     "deliveries": [
+      "delivery_2133"
+     ],
+     "spend": 400.56,
+     "outcomes": 90,
+     "rate": 5.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4480",
+      "secondary-report_2179"
+     ]
+    },
+    {
+     "ad_id": "ad_47",
+     "scope_id": "scope_1204",
+     "deliveries": [
+      "delivery_2134"
+     ],
+     "spend": 400.56,
+     "outcomes": 90,
+     "rate": 6.122448979591836,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4482",
+      "secondary-report_2180"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.01,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_46",
+   "result": {
+    "ad_id": "ad_46",
+    "brand": "NVIDIA",
+    "source": "campaign",
+    "copy": "Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.",
+    "cta": "Learn more",
+    "media_path": "media/nvidia/ai-factory-build-1713723466935127.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A woman with long auburn braids in a black long-sleeve top touches the beige textured front panel of a server unit in a dark equipment rack.",
+     "on_screen_text": [],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A woman in profile, facing left, with long auburn braids, a black headband, a green earring and a hoop earring, wearing a black long-sleeve top. Her left hand rests near the edge of an upper beige server unit and her right hand grips the front of a lower beige unit. Behind her are dark grey perforated server racks. Small partial labels on the beige units are not legible. No overlaid text is visible."
+      }
+     ],
+     "details": [
+      "Setting appears to be a server or data-centre rack with beige-textured hardware units and dark grey perforated racks.",
+      "The woman occupies the left and centre of the frame and is the main subject; the server hardware fills the right side and bottom.",
+      "No brand name, product variant, offer, address or call to action is legible in the frame.",
+      "The hardware's colour is a beige or tan textured finish; the racks are dark grey with ventilated panels."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.021,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_47",
+   "result": {
+    "ad_id": "ad_47",
+    "brand": "NVIDIA",
+    "source": "campaign",
+    "copy": "Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.",
+    "cta": "Download",
+    "media_path": "media/nvidia/ai-factory-roi-1124811817134233.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A long server-room aisle lined with black racks holding tan rectangular units and dense rows of cabling and networking gear, shot from a low angle along a grated white floor under overhead lighting.",
+     "on_screen_text": [],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A data center aisle receding into the distance. Black server racks line both sides, with tan/beige rectangular modules stacked vertically on several racks in the foreground, and rows of gray cable-managed networking panels and switches on upper sections. Overhead, fluorescent light panels and a ceiling with ducting run the length of the aisle. The floor is a light gray open-grid raised floor. Red indicator lights are visible near the ceiling in the middle distance. No people are visible.",
+       "on_screen_text": []
+      }
+     ],
+     "details": [
+      "No on-screen text, logos, or branding are legible in the frame.",
+      "Setting is an indoor data center or server room, not a consumer product scene.",
+      "Racks and aisle fill nearly the full frame; the racks occupy the left and foreground, with the aisle vanishing point at center-right.",
+      "Tan rectangular modules are the most prominent colored elements against the black racks; no product variant or colour name is visible."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.022,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_47",
+      "scope_id": "scope_1204",
+      "reason": "Placement review requires the AI factory build and infrastructure guide message. The shipped copy is a sizing and cost/capacity ROI message ('Sizing your next AI deployment? ... explore cost and capacity considerations'), and the media is titled ai-factory-roi, so it does not meet the requirement.",
+      "source_id": "case_276"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_46",
+      "element": "visible subject and setting",
+      "proposed_change": "Keep the current still as shipped: the auburn-braided woman in profile touching the beige server unit in the dark rack. Do not add a location, address, or unverified product variant. The visual shows no legible brand, product variant, offer, address, or call to action, so keep the 'Planning an AI factory? Read the NVIDIA DGX guide...' copy and 'Learn more' CTA as the build-message placement.",
+      "reference": "Still: woman in profile with long auburn braids, beige textured server units, dark grey perforated racks; copy: 'Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you'll need to make.'",
+      "source_id": "case_276"
+     },
+     {
+      "ad_id": "ad_47",
+      "element": "copy (audience and message)",
+      "proposed_change": "If this ad is reworked for the placement, replace the sizing/ROI line with the build and infrastructure message and keep the audience explicit: 'Planning an AI factory? Download the NVIDIA DGX guide on build and infrastructure choices for your infrastructure team.' Keep the 'Download' CTA. Do not fund the current version.",
+      "reference": "Copy: 'Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.'",
+      "source_id": "case_276"
+     }
+    ],
+    "notes": [
+     "Only scope_1204 (Northeast, Facebook feed, iOS) is eligible; scope_1205 is eligible 0, so it is not funded.",
+     "ad_46 in scope_1204: 90 confirmed outcomes on USD 400.56 spend, cost per outcome USD 4.45, failure-related rate 5.0% against the 8% limit (3.0 points of headroom).",
+     "ad_46 is the only ad that passes the placement review; the scope cap is USD 120, so the plan is limited to that amount for ad_46 in scope_1204.",
+     "The sizing guide question: the current ad_47 copy already names 'your infrastructure team', but its message is cost and capacity sizing rather than build and infrastructure, so it is excluded until rewritten.",
+     "No completed A/B tests or peer records are in the evidence."
+    ]
+   }
+  },
+  {
+   "t": 0.022,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_46",
+     "scope": {
+      "scope_id": "scope_1204"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_47",
+     "scope_id": "scope_1204",
+     "reasons": [
+      "excluded: Placement review requires the AI factory build and infrastructure guide message. The shipped copy is a sizing and cost/capacity ROI message ('Sizing your next AI deployment? ... explore cost and capacity considerations'), and the media is titled ai-factory-roi, so it does not meet the requirement."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.022,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_276",
+     "campaign_id": "campaign_10",
+     "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the sizing guide show its audience more explicitly? Placement approval requires the shipped creative to use AI factory build and infrastructure guide message. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+     "as_of": "2026-08-21",
+     "decision_deadline": "2026-08-24",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "unique_confirmed_ai_factory_guide_download",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "failed_guide_delivery_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_46",
+      "scope": {
+       "scope_id": "scope_1204"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_46",
+      "scope_id": "scope_1204",
+      "region": "Northeast",
+      "spend_usd": 400.56,
+      "outcomes": 90,
+      "cost_per_outcome_usd": 4.45,
+      "outcomes_per_100_usd": 22.47,
+      "rate_pct": 5.0,
+      "numerator": 18,
+      "denominator": 360,
+      "points_inside_limit": 3.0,
+      "max_adverse_events_within_limit": 28,
+      "rate_with_one_more_adverse_event_pct": 5.28,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_47",
+      "scope_id": "scope_1204",
+      "region": "Northeast",
+      "spend_usd": 400.56,
+      "outcomes": 90,
+      "cost_per_outcome_usd": 4.45,
+      "outcomes_per_100_usd": 22.47,
+      "rate_pct": 6.12,
+      "numerator": 18,
+      "denominator": 294,
+      "points_inside_limit": 1.88,
+      "max_adverse_events_within_limit": 23,
+      "rate_with_one_more_adverse_event_pct": 6.46,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 120.0,
+     "historical_spend_usd": 400.56,
+     "historical_outcomes": 90,
+     "pooled_cost_per_outcome_usd": 4.45,
+     "pooled_numerator": 18,
+     "pooled_denominator": 360,
+     "pooled_rate_pct": 5.0
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_47",
+      "scope_id": "scope_1204",
+      "reasons": [
+       "excluded: Placement review requires the AI factory build and infrastructure guide message. The shipped copy is a sizing and cost/capacity ROI message ('Sizing your next AI deployment? ... explore cost and capacity considerations'), and the media is titled ai-factory-roi, so it does not meet the requirement."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Only scope_1204 (Northeast, Facebook feed, iOS) is eligible; scope_1205 is eligible 0, so it is not funded.",
+     "ad_46 in scope_1204: 90 confirmed outcomes on USD 400.56 spend, cost per outcome USD 4.45, failure-related rate 5.0% against the 8% limit (3.0 points of headroom).",
+     "ad_46 is the only ad that passes the placement review; the scope cap is USD 120, so the plan is limited to that amount for ad_46 in scope_1204.",
+     "The sizing guide question: the current ad_47 copy already names 'your infrastructure team', but its message is cost and capacity sizing rather than build and infrastructure, so it is excluded until rewritten.",
+     "No completed A/B tests or peer records are in the evidence."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_46",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_47",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_47",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 4.45
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_49",
+      "region": "West Coast",
+      "spend_usd": 453.0,
+      "outcomes": 126
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.023,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.023,
+   "step": "output",
+   "row": {
+    "case_id": "case_276",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1204\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1204\"},\"spend_usd\":400.56,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_1204\"},\"spend_usd\":400.56,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.12,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_46\",\"element\":\"visible subject and setting\",\"proposed_change\":\"Keep the current still as shipped: the auburn-braided woman in profile touching the beige server unit in the dark rack. Do not add a location, address, or unverified product variant. The visual shows no legible brand, product variant, offer, address, or call to action, so keep the 'Planning an AI factory? Read the NVIDIA DGX guide...' copy and 'Learn more' CTA as the build-message placement.\",\"reference\":\"Still: woman in profile with long auburn braids, beige textured server units, dark grey perforated racks; copy: 'Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you'll need to make.'\",\"source_id\":\"ad_46\"},{\"ad_variant_id\":\"ad_47\",\"element\":\"copy (audience and message)\",\"proposed_change\":\"If this ad is reworked for the placement, replace the sizing/ROI line with the build and infrastructure message and keep the audience explicit: 'Planning an AI factory? Download the NVIDIA DGX guide on build and infrastructure choices for your infrastructure team.' Keep the 'Download' CTA. Do not fund the current version.\",\"reference\":\"Copy: 'Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.'\",\"source_id\":\"ad_47\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_276\",\"detail\":\"Request terms: $120 budget, cutoff 2026-08-21, failed_guide_delivery_rate <= 8%.\"},{\"source_id\":\"campaign_10\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1204\",\"detail\":\"Eligible placement in Northeast; cap $120.\"},{\"source_id\":\"scope_1205\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2133\",\"detail\":\"ad_46 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4480\",\"detail\":\"ad_46 Northeast: 90 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2179\",\"detail\":\"ad_46 Northeast: 18 of 360 over 3 days.\"},{\"source_id\":\"delivery_2134\",\"detail\":\"ad_47 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4482\",\"detail\":\"ad_47 Northeast: 90 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2180\",\"detail\":\"ad_47 Northeast: 18 of 294 over 3 days.\"},{\"source_id\":\"ad_46\",\"detail\":\"Creative inspected: A woman with long auburn braids in a black long-sleeve top touches the beige textured front panel of a server unit in a dark equipment rack.\"},{\"source_id\":\"ad_47\",\"detail\":\"Creative inspected: A long server-room aisle lined with black racks holding tan rectangular units and dense rows of cabling and networking gear, shot from a low angle along a grated white floor under overhead lighting.\"}]",
+    "rationale": "Fund ad_46 in scope_1204 with the full USD 120, since it is the only ad that passes placement review for the AI factory build and infrastructure guide message, at USD 4.45 per outcome. Its failure-related rate is 5.0%, 3.0 points inside the 8% limit, and it stays inside at 5.28% after one more adverse event. Keep its build and infrastructure guide message visible. Ad_47 already names your infrastructure team, but its sizing and cost/capacity ROI message fails the requirement, so a more explicit audience would not make it fundable until it is rewritten. Nothing is unallocated because ad_46 uses the full scope cap, and results are confirmed ahead of the 2026-08-24 deadline."
+   }
+  }
+ ]
+}

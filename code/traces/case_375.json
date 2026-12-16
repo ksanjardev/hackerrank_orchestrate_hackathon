@@ -1,0 +1,481 @@
+{
+ "case_id": "case_375",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_375",
+    "campaign_id": "campaign_24",
+    "question": "The client has $145 left. How many dollars can go into next week’s budget to support verified first published working projects, and how would you test the second variant later? The shared cap covers ad_113 and ad_114 together. The shared cap published and effective on 2026-01-28 was $153. The shared cap published and effective on 2026-02-03 is $130. The draft creative question is ‘when should the workflow check appear in the ad?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one first published project per builder after its URL and prescribed workflow are verified.",
+    "as_of": "2026-02-04",
+    "decision_deadline": "2026-02-07",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "post_publish_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "lovable.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1415",
+    "scope_1416"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_113",
+     "scope_id": "scope_1415",
+     "deliveries": [
+      "delivery_2420"
+     ],
+     "spend": 664.2,
+     "outcomes": 102,
+     "rate": 7.6923076923076925,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5076",
+      "secondary-report_2431"
+     ]
+    },
+    {
+     "ad_id": "ad_114",
+     "scope_id": "scope_1416",
+     "deliveries": [
+      "delivery_2421"
+     ],
+     "spend": 664.2,
+     "outcomes": 66,
+     "rate": 7.446808510638298,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5078",
+      "secondary-report_2432"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.147,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_113",
+   "result": {
+    "ad_id": "ad_113",
+    "brand": "Lovable",
+    "source": "campaign",
+    "copy": "Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.",
+    "cta": null,
+    "media_path": "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A vertical ad for Lovable shows an AI prompt building a shared shift schedule app for a group chat, culminating in a team schedule view and a closing 'Build what you need with Lovable' end card.",
+     "on_screen_text": [
+      "Still sorting shifts in the group chat?",
+      "Anyone take my Thu close?",
+      "Running 10 late",
+      "Off Fri-Mon?",
+      "Damson & Rye crew · 10",
+      "Create a shared shift schedule with attendance and leave",
+      "This week",
+      "Thu, Nov 12 to Sun, Nov 15",
+      "Shared with 10",
+      "Today",
+      "1 of 2 in",
+      "Check in",
+      "Time off",
+      "1 request",
+      "Priya Nair",
+      "Fri, Nov 13 to Mon, Nov 16 · 4 days",
+      "Decline",
+      "Approve",
+      "One schedule the whole team can see",
+      "2 of 2 in",
+      "All caught up",
+      "Approved",
+      "Build what you need with",
+      "Lovable"
+     ],
+     "scenes": [
+      {
+       "segment": "0-15s frame 0.47s",
+       "shows": "Dark gradient background with a group chat card reading 'Damson & Rye crew · 10'. Three messages from Maya, Sam, and Priya with small avatars. Headline above the card: 'Still sorting shifts in the group chat?'"
+      },
+      {
+       "segment": "0-15s frames 1.41s to 4.22s",
+       "shows": "A dark prompt input box appears under the headline and is typed into character by character, starting with 'C', then 'Create a shared shi', then 'Create a shared shift schedule with at', and finally 'Create a shared shift schedule with attendance and leave'. Plus and send icons sit in the box corners."
+      },
+      {
+       "segment": "0-15s frames 5.16s to 8.91s",
+       "shows": "The prompt box is complete and the cursor hovers over the send arrow. The interface switches to a 'This week' shift schedule for Damson & Rye, Thu Nov 12 to Sun Nov 15, with a crew grid (Maya Chen, Leo Ramos, Sam Whitfield, Priya Nair), shift time blocks, a 'Today' check-in panel with Check in buttons, and a 'Time off' panel showing Priya Nair's request with Decline and Approve buttons. Status updates from 'Check in' to 'In 5:58a' and then to Approved."
+      },
+      {
+       "segment": "0-15s frames 9.84s to 11.72s",
+       "shows": "Headline changes to 'One schedule the whole team can see'. The same schedule view is shown with Friday and Saturday Leave cells for Priya Nair, Today showing 2 of 2 checked in, and Time off reading 'All caught up' with an Approved status."
+      },
+      {
+       "segment": "0-15s frames 12.66s to 14.53s",
+       "shows": "Black end card. 'Build what you need with' appears above the heart logo, which then shows the full Lovable wordmark in gradient orange-pink-purple."
+      }
+     ],
+     "details": [
+      "Product shown is the Lovable AI app builder, with the generated app being a shift scheduling tool for a team called Damson & Rye.",
+      "Schedule grid shows shift blocks such as 3-10p Close, 6a-1p Open, 9a-3p Mid, and Off Leave cells for Priya Nair on Friday and Saturday.",
+      "Background is a dark gradient shifting from black at top to blue and magenta at bottom in the early scenes, and the end card is solid black.",
+      "The app UI fills most of the frame width in the schedule scenes, with the headline text in the upper third.",
+      "No pricing, offer, or call to action button is visible beyond the brand end card."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.314,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_114",
+   "result": {
+    "ad_id": "ad_114",
+    "brand": "Lovable",
+    "source": "campaign",
+    "copy": "Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.",
+    "cta": null,
+    "media_path": "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A vertical ad for Lovable shows an AI prompt building a shared shift schedule app for a group chat, culminating in a team schedule view and a closing 'Build what you need with Lovable' end card.",
+     "on_screen_text": [
+      "Still sorting shifts in the group chat?",
+      "Anyone take my Thu close?",
+      "Running 10 late",
+      "Off Fri-Mon?",
+      "Damson & Rye crew · 10",
+      "Create a shared shift schedule with attendance and leave",
+      "This week",
+      "Thu, Nov 12 to Sun, Nov 15",
+      "Shared with 10",
+      "Today",
+      "1 of 2 in",
+      "Check in",
+      "Time off",
+      "1 request",
+      "Priya Nair",
+      "Fri, Nov 13 to Mon, Nov 16 · 4 days",
+      "Decline",
+      "Approve",
+      "One schedule the whole team can see",
+      "2 of 2 in",
+      "All caught up",
+      "Approved",
+      "Build what you need with",
+      "Lovable"
+     ],
+     "scenes": [
+      {
+       "segment": "0-15s frame 0.47s",
+       "shows": "Dark gradient background with a group chat card reading 'Damson & Rye crew · 10'. Three messages from Maya, Sam, and Priya with small avatars. Headline above the card: 'Still sorting shifts in the group chat?'"
+      },
+      {
+       "segment": "0-15s frames 1.41s to 4.22s",
+       "shows": "A dark prompt input box appears under the headline and is typed into character by character, starting with 'C', then 'Create a shared shi', then 'Create a shared shift schedule with at', and finally 'Create a shared shift schedule with attendance and leave'. Plus and send icons sit in the box corners."
+      },
+      {
+       "segment": "0-15s frames 5.16s to 8.91s",
+       "shows": "The prompt box is complete and the cursor hovers over the send arrow. The interface switches to a 'This week' shift schedule for Damson & Rye, Thu Nov 12 to Sun Nov 15, with a crew grid (Maya Chen, Leo Ramos, Sam Whitfield, Priya Nair), shift time blocks, a 'Today' check-in panel with Check in buttons, and a 'Time off' panel showing Priya Nair's request with Decline and Approve buttons. Status updates from 'Check in' to 'In 5:58a' and then to Approved."
+      },
+      {
+       "segment": "0-15s frames 9.84s to 11.72s",
+       "shows": "Headline changes to 'One schedule the whole team can see'. The same schedule view is shown with Friday and Saturday Leave cells for Priya Nair, Today showing 2 of 2 checked in, and Time off reading 'All caught up' with an Approved status."
+      },
+      {
+       "segment": "0-15s frames 12.66s to 14.53s",
+       "shows": "Black end card. 'Build what you need with' appears above the heart logo, which then shows the full Lovable wordmark in gradient orange-pink-purple."
+      }
+     ],
+     "details": [
+      "Product shown is the Lovable AI app builder, with the generated app being a shift scheduling tool for a team called Damson & Rye.",
+      "Schedule grid shows shift blocks such as 3-10p Close, 6a-1p Open, 9a-3p Mid, and Off Leave cells for Priya Nair on Friday and Saturday.",
+      "Background is a dark gradient shifting from black at top to blue and magenta at bottom in the early scenes, and the end card is solid black.",
+      "The app UI fills most of the frame width in the schedule scenes, with the headline text in the upper third.",
+      "No pricing, offer, or call to action button is visible beyond the brand end card."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.315,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [
+     {
+      "ad_ids": [
+       "ad_113",
+       "ad_114"
+      ],
+      "amount_usd": 130
+     }
+    ],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "post_publish_verification_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_114 current copy and end card (no workflow-check line on screen)",
+      "new variant of ad_114 with the workflow-check line on the end card"
+     ],
+     "base_ad_id": "ad_114",
+     "varied": [
+      "timing of the on-screen workflow-check line"
+     ],
+     "held_fixed": [
+      "audience",
+      "placement",
+      "scope_1416",
+      "language en-US",
+      "media file",
+      "headline sequence",
+      "call to action",
+      "budget"
+     ],
+     "decision_rule": "Compare verified first published projects per arm on cost per outcome, and keep only arms with post_publish_verification_failure_rate at or below 10%. Recommend the new timing only if it gives a lower cost per verified first published project with the failure gate still met. Launch only after the test is approved.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": null
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_114",
+      "element": "workflow check timing",
+      "proposed_change": "Add the on-screen line \"Check the starter workflow before you publish.\" as a lead-in above \"Build what you need with Lovable\" during the 12.66s to 14.53s end card, leaving the rest of the sequence unchanged.",
+      "reference": "End card at 12.66s to 14.53s: \"Build what you need with\" above the Lovable wordmark. The ad has no on-screen workflow-check line; the only check text is in the ad copy, \"Check the starter workflow before you publish.\"",
+      "source_id": null
+     }
+    ],
+    "comparison_details": {},
+    "reference_note": "No peer or past-report benchmark is cited in the request, so no benchmark comparison is used.",
+    "notes": [
+     "$145 is left in the budget. The shared cap for ad_113 and ad_114 is $130, the latest figure published and effective by 2026-02-04 (the 2026-02-03 value supersedes the $153 from 2026-01-28).",
+     "Scope caps are $82 for ad_113 in scope_1415 (limit effective 2026-02-03) and $63 for ad_114 in scope_1416 (limit effective 2026-02-03). The $145 limit effective 2026-02-08 is after the cutoff and is ignored.",
+     "No outcome value or incentive cost is given, so no contribution per outcome is set and the objective is cost per verified first published project.",
+     "The request does not state a minimum outcome count, so min_outcomes is left null.",
+     "Both ads show a shift-scheduling app with a 'Build what you need with Lovable' end card. Neither shows the workflow check on screen, so the timing test adds that line.",
+     "The test is awaiting approval and has no arm media price, setup fee, sample size or dates, so those fields are left null."
+    ]
+   }
+  },
+  {
+   "t": 0.315,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_113",
+     "scope": {
+      "scope_id": "scope_1415"
+     },
+     "allocation_usd": 82
+    },
+    {
+     "ad_variant_id": "ad_114",
+     "scope": {
+      "scope_id": "scope_1416"
+     },
+     "allocation_usd": 48
+    }
+   ],
+   "unallocated": 15,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.315,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_375",
+     "campaign_id": "campaign_24",
+     "question": "The client has $145 left. How many dollars can go into next week’s budget to support verified first published working projects, and how would you test the second variant later? The shared cap covers ad_113 and ad_114 together. The shared cap published and effective on 2026-01-28 was $153. The shared cap published and effective on 2026-02-03 is $130. The draft creative question is ‘when should the workflow check appear in the ad?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one first published project per builder after its URL and prescribed workflow are verified.",
+     "as_of": "2026-02-04",
+     "decision_deadline": "2026-02-07",
+     "budget_usd": "145",
+     "objective": "cost_per_outcome",
+     "success_event": "verified_first_published_working_project",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "post_publish_verification_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_113",
+      "scope": {
+       "scope_id": "scope_1415"
+      },
+      "allocation_usd": 82
+     },
+     {
+      "ad_variant_id": "ad_114",
+      "scope": {
+       "scope_id": "scope_1416"
+      },
+      "allocation_usd": 48
+     }
+    ],
+    "unallocated_usd": 15,
+    "placements": [
+     {
+      "ad_id": "ad_113",
+      "scope_id": "scope_1415",
+      "region": "Northeast",
+      "spend_usd": 664.2,
+      "outcomes": 102,
+      "cost_per_outcome_usd": 6.51,
+      "outcomes_per_100_usd": 15.36,
+      "rate_pct": 7.69,
+      "numerator": 42,
+      "denominator": 546,
+      "points_inside_limit": 2.31,
+      "max_adverse_events_within_limit": 54,
+      "rate_with_one_more_adverse_event_pct": 7.88,
+      "ad_spend_ceiling_usd": 82.0,
+      "scope_cap_usd": 110.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_114",
+      "scope_id": "scope_1416",
+      "region": "West Coast",
+      "spend_usd": 664.2,
+      "outcomes": 66,
+      "cost_per_outcome_usd": 10.06,
+      "outcomes_per_100_usd": 9.94,
+      "rate_pct": 7.45,
+      "numerator": 42,
+      "denominator": 564,
+      "points_inside_limit": 2.55,
+      "max_adverse_events_within_limit": 56,
+      "rate_with_one_more_adverse_event_pct": 7.62,
+      "ad_spend_ceiling_usd": 63.0,
+      "scope_cap_usd": 90.0,
+      "room_left_after_plan_usd": 15.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 130.0,
+     "historical_spend_usd": 1328.4,
+     "historical_outcomes": 168,
+     "pooled_cost_per_outcome_usd": 7.91,
+     "pooled_numerator": 84,
+     "pooled_denominator": 1110,
+     "pooled_rate_pct": 7.57
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_114 current copy and end card (no workflow-check line on screen)",
+       "new variant of ad_114 with the workflow-check line on the end card"
+      ],
+      "varied": [
+       "timing of the on-screen workflow-check line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "scope_1416",
+       "language en-US",
+       "media file",
+       "headline sequence",
+       "call to action",
+       "budget"
+      ],
+      "decision_rule": "Compare verified first published projects per arm on cost per outcome, and keep only arms with post_publish_verification_failure_rate at or below 10%. Recommend the new timing only if it gives a lower cost per verified first published project with the failure gate still met. Launch only after the test is approved."
+     }
+    ],
+    "notes": [
+     "$145 is left in the budget. The shared cap for ad_113 and ad_114 is $130, the latest figure published and effective by 2026-02-04 (the 2026-02-03 value supersedes the $153 from 2026-01-28).",
+     "Scope caps are $82 for ad_113 in scope_1415 (limit effective 2026-02-03) and $63 for ad_114 in scope_1416 (limit effective 2026-02-03). The $145 limit effective 2026-02-08 is after the cutoff and is ignored.",
+     "No outcome value or incentive cost is given, so no contribution per outcome is set and the objective is cost per verified first published project.",
+     "The request does not state a minimum outcome count, so min_outcomes is left null.",
+     "Both ads show a shift-scheduling app with a 'Build what you need with Lovable' end card. Neither shows the workflow check on screen, so the timing test adds that line.",
+     "The test is awaiting approval and has no arm media price, setup fee, sample size or dates, so those fields are left null."
+    ],
+    "reference_note": "No peer or past-report benchmark is cited in the request, so no benchmark comparison is used.",
+    "report_status": [
+     {
+      "ad_id": "ad_113",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_114",
+      "region": "West Coast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.316,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.316,
+   "step": "output",
+   "row": {
+    "case_id": "case_375",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1415\"},\"allocation_usd\":82},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1416\"},\"allocation_usd\":48}]",
+    "unallocated_budget_usd": 15,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1415\"},\"spend_usd\":664.2,\"qualifying_outcomes\":102,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.51,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1416\"},\"spend_usd\":664.2,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.06,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_114\",\"element\":\"workflow check timing\",\"proposed_change\":\"Add the on-screen line \\\"Check the starter workflow before you publish.\\\" as a lead-in above \\\"Build what you need with Lovable\\\" during the 12.66s to 14.53s end card, leaving the rest of the sequence unchanged.\",\"reference\":\"End card at 12.66s to 14.53s: \\\"Build what you need with\\\" above the Lovable wordmark. The ad has no on-screen workflow-check line; the only check text is in the ad copy, \\\"Check the starter workflow before you publish.\\\"\",\"source_id\":\"ad_114\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_114 current copy and end card (no workflow-check line on screen)\",\"new variant of ad_114 with the workflow-check line on the end card\"],\"varied\":[\"timing of the on-screen workflow-check line\"],\"held_fixed\":[\"audience\",\"placement\",\"scope_1416\",\"language en-US\",\"media file\",\"headline sequence\",\"call to action\",\"budget\"],\"decision_rule\":\"Compare verified first published projects per arm on cost per outcome, and keep only arms with post_publish_verification_failure_rate at or below 10%. Recommend the new timing only if it gives a lower cost per verified first published project with the failure gate still met. Launch only after the test is approved.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_375\",\"detail\":\"Request terms: $145 budget, cutoff 2026-02-04, post_publish_verification_failure_rate <= 10%.\"},{\"source_id\":\"campaign_24\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1415\",\"detail\":\"Eligible placement in Northeast; cap $110.\"},{\"source_id\":\"scope_1416\",\"detail\":\"Eligible placement in West Coast; cap $90.\"},{\"source_id\":\"ad-limit_554\",\"detail\":\"ad_113: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2420\",\"detail\":\"ad_113 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5076\",\"detail\":\"ad_113 Northeast: 102 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2431\",\"detail\":\"ad_113 Northeast: 42 of 546 over 3 days.\"},{\"source_id\":\"ad-limit_555\",\"detail\":\"ad_114: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2421\",\"detail\":\"ad_114 in West Coast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5078\",\"detail\":\"ad_114 West Coast: 66 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2432\",\"detail\":\"ad_114 West Coast: 42 of 564 over 3 days.\"},{\"source_id\":\"ad_113\",\"detail\":\"Creative inspected: A vertical ad for Lovable shows an AI prompt building a shared shift schedule app for a group chat, culminating in a team schedule view and a closing 'Build what you need with Lovable' end card.\"},{\"source_id\":\"ad_114\",\"detail\":\"Creative inspected: A vertical ad for Lovable shows an AI prompt building a shared shift schedule app for a group chat, culminating in a team schedule view and a closing 'Build what you need with Lovable' end card.\"}]",
+    "rationale": "$130 of the $145 left goes to next week: $82 to ad_113 (scope_1415, Northeast) and $48 to ad_114 (scope_1416, West Coast), under the shared cap effective 2026-02-03. ad_113 costs $6.51 per verified project versus $10.06 for ad_114, and both stay under the 10% failure limit at 7.69% and 7.45%. The remaining $15 is unallocated because signed limits and results leave no other supported booking. The workflow-check timing test on ad_114 awaits approval, has no arm budget, sample size or dates, and cannot be costed yet. Adopt the new timing only if it lowers cost per verified project while failure stays at or below 10%."
+   }
+  }
+ ]
+}

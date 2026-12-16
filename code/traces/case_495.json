@@ -1,0 +1,397 @@
+{
+ "case_id": "case_495",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_495",
+    "campaign_id": "campaign_28",
+    "question": "The client has $120 left. How many dollars can go into next week’s budget to support verified first sandbox campaigns published, and how would you test the second variant later? The shared cap covers ad_131 and ad_132 together. The shared cap published and effective on 2026-08-18 was $128. The shared cap published and effective on 2026-08-24 is $120. The draft creative question is ‘should the draft-to-publish step appear before the high-level benefit?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+    "as_of": "2026-08-25",
+    "decision_deadline": "2026-08-28",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_sandbox_publish_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "linkedin.md"
+  },
+  {
+   "t": 0.004,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1433",
+    "scope_1434"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_131",
+     "scope_id": "scope_1433",
+     "deliveries": [
+      "delivery_2441"
+     ],
+     "spend": 546.0,
+     "outcomes": 84,
+     "rate": 8.333333333333334,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5118",
+      "secondary-report_2452"
+     ]
+    },
+    {
+     "ad_id": "ad_132",
+     "scope_id": "scope_1434",
+     "deliveries": [
+      "delivery_2442"
+     ],
+     "spend": 546.0,
+     "outcomes": 60,
+     "rate": 6.944444444444445,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5120",
+      "secondary-report_2453"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.011,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_131",
+   "result": {
+    "ad_id": "ad_131",
+    "brand": "LinkedIn",
+    "source": "campaign",
+    "copy": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+    "cta": "Learn More",
+    "media_path": "media/linkedin/designed-to-work-1117316390974202.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A LinkedIn advertisement shows a man in a red sweater and navy trousers reclining in a sage-green sculptural chair with his legs up, holding a laptop, beside the headline \"Cut the bull$pend.\"",
+     "on_screen_text": [
+      "Cut the bull$pend.",
+      "Linkedin"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A man with dark hair, wearing a red-orange knit sweater over a collared shirt, navy trousers and dark leather shoes, reclines in a large sage-green curved armchair with his legs raised and up over the chair back. He holds a open dark laptop against his legs and looks sideways with a pensive expression. A round green cushion sits at the base of the chair. A wristwatch is visible on his left wrist. Background shows a light wood floor and blurred interior windows. Overlaid large white sans-serif headline reads \"Cut the bull$pend.\" with the LinkedIn logo lockup below it at left."
+      }
+     ],
+     "details": [
+      "Brand: LinkedIn, shown as logo lockup (wordmark with 'in' square icon) in white at lower left of frame.",
+      "Headline in white text at left-middle of frame: \"Cut the bull$pend.\" with the dollar sign replacing the S.",
+      "Subject wears a red-orange sweater, navy trousers, dark shoes and a wristwatch; sage-green sculptural chair and round cushion are the main props.",
+      "Man and chair fill most of the right and centre of the vertical 9:16 frame; text occupies the left half.",
+      "No offer, price, address, or call-to-action button is visible."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.018,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_132",
+   "result": {
+    "ad_id": "ad_132",
+    "brand": "LinkedIn",
+    "source": "campaign",
+    "copy": "3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads",
+    "cta": "Try the campaign exercise",
+    "media_path": "media/linkedin/views-without-conversions-1132163459198338.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A LinkedIn ad shows a woman with wavy blonde hair in a rust-red sweater and layered gold necklaces, seated at a counter with a white mug, while smoke rises from a glass vessel on a round wooden coaster in the foreground, with the headline \"Cut the bull$pend.\" and the LinkedIn logo overlaid.",
+     "on_screen_text": [
+      "Cut the bull$pend.",
+      "Linkedin in"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A woman with wavy blonde hair, wearing a rust-red crew-neck sweater and layered gold necklaces, looks up and to the side with her hand raised near her face, holding a white ceramic mug in her other hand on a light grey countertop. In the foreground a glass vessel with smoke rising from it sits on a round dark wooden board scattered with coffee beans. Background shows a blurred office or cafe interior with glass partitions, ceiling lights, and a person partially visible at left. A small bread roll or pastry sits on a slate board at right. Large white headline text and the white LinkedIn logo with 'in' mark sit over the left side of the frame."
+      }
+     ],
+     "details": [
+      "Headline text reads \"Cut the bull$pend.\" in large white sans-serif type, with the dollar sign in the word 'bullspend' as shown.",
+      "LinkedIn logo in white appears below the headline on the left side.",
+      "Woman wears a rust-red sweater with layered gold necklaces; holds a white ceramic mug.",
+      "Smoke effect and wooden coaster with coffee beans in the lower-left foreground; the figure fills the centre-right of a vertical 9:16-style frame.",
+      "No price, offer, location, or product purchase details are visible."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.019,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "shared_caps": [
+     {
+      "ad_ids": [
+       "ad_131",
+       "ad_132"
+      ],
+      "amount_usd": 120
+     }
+    ],
+    "extra_limits": [
+     {
+      "metric": "first_sandbox_publish_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_131",
+      "ad_131_draft_first_variant"
+     ],
+     "base_ad_id": "ad_131",
+     "varied": [
+      "order of copy: draft-to-publish step placed before the high-level benefit line"
+     ],
+     "held_fixed": [
+      "audience",
+      "placement",
+      "scope_1433",
+      "image media/linkedin/designed-to-work-1117316390974202.jpg",
+      "CTA 'Learn More'",
+      "objective"
+     ],
+     "decision_rule": "Compare cost per verified first sandbox campaign published and the first_sandbox_publish_failure_rate (<=10%) between the two arms; adopt the draft-first order only if it lowers cost per outcome while meeting the failure-rate limit. Test awaits approval; do not fund until approved.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-08-28"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_131",
+      "element": "copy order",
+      "proposed_change": "Use the sandbox exercise to take your first campaign from draft to published. New to LinkedIn Campaign Manager?",
+      "reference": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+      "source_id": "ad_131_creative_inspection"
+     }
+    ],
+    "comparison_details": {},
+    "reference_note": "No peer records or past reports were cited in the request, so there is no benchmark to compare against.",
+    "notes": [
+     "Budget left is $120, and the shared cap for ad_131 and ad_132 is $120 (published and effective 2026-08-24). The $128 cap from 2026-08-18 is superseded.",
+     "ad_131 in scope_1433 is limited to $70 by the 2026-08-24 clearance (ad-limit_590). The earlier $82 limit is superseded.",
+     "The $120 ad_131 limit effective 2026-08-29 is after the 2026-08-25 cutoff and is not used.",
+     "ad_132 in scope_1434 is limited to $50 by the 2026-08-24 clearance (ad-limit_591).",
+     "Scope caps are $105 (Texas) and $85 (New York). Ad-level limits are tighter for both ads.",
+     "Both creatives were inspected and show no placement rule violation, so no exclusions apply.",
+     "The draft-first question is answered by a test of copy order on ad_131, which is awaiting approval. The current copy puts the high-level benefit first and the draft-to-publish step last."
+    ]
+   }
+  },
+  {
+   "t": 0.019,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_1433"
+     },
+     "allocation_usd": 70
+    },
+    {
+     "ad_variant_id": "ad_132",
+     "scope": {
+      "scope_id": "scope_1434"
+     },
+     "allocation_usd": 50
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.019,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_495",
+     "campaign_id": "campaign_28",
+     "question": "The client has $120 left. How many dollars can go into next week’s budget to support verified first sandbox campaigns published, and how would you test the second variant later? The shared cap covers ad_131 and ad_132 together. The shared cap published and effective on 2026-08-18 was $128. The shared cap published and effective on 2026-08-24 is $120. The draft creative question is ‘should the draft-to-publish step appear before the high-level benefit?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+     "as_of": "2026-08-25",
+     "decision_deadline": "2026-08-28",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "verified_first_sandbox_campaign_published",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "first_sandbox_publish_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_131",
+      "scope": {
+       "scope_id": "scope_1433"
+      },
+      "allocation_usd": 70
+     },
+     {
+      "ad_variant_id": "ad_132",
+      "scope": {
+       "scope_id": "scope_1434"
+      },
+      "allocation_usd": 50
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_131",
+      "scope_id": "scope_1433",
+      "region": "Texas",
+      "spend_usd": 546.0,
+      "outcomes": 84,
+      "cost_per_outcome_usd": 6.5,
+      "outcomes_per_100_usd": 15.38,
+      "rate_pct": 8.33,
+      "numerator": 20,
+      "denominator": 240,
+      "points_inside_limit": 1.67,
+      "max_adverse_events_within_limit": 24,
+      "rate_with_one_more_adverse_event_pct": 8.75,
+      "ad_spend_ceiling_usd": 70.0,
+      "scope_cap_usd": 105.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_132",
+      "scope_id": "scope_1434",
+      "region": "New York",
+      "spend_usd": 546.0,
+      "outcomes": 60,
+      "cost_per_outcome_usd": 9.1,
+      "outcomes_per_100_usd": 10.99,
+      "rate_pct": 6.94,
+      "numerator": 20,
+      "denominator": 288,
+      "points_inside_limit": 3.06,
+      "max_adverse_events_within_limit": 28,
+      "rate_with_one_more_adverse_event_pct": 7.29,
+      "ad_spend_ceiling_usd": 50.0,
+      "scope_cap_usd": 85.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 120.0,
+     "historical_spend_usd": 1092.0,
+     "historical_outcomes": 144,
+     "pooled_cost_per_outcome_usd": 7.58,
+     "pooled_numerator": 40,
+     "pooled_denominator": 528,
+     "pooled_rate_pct": 7.58
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_131",
+       "ad_131_draft_first_variant"
+      ],
+      "varied": [
+       "order of copy: draft-to-publish step placed before the high-level benefit line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "scope_1433",
+       "image media/linkedin/designed-to-work-1117316390974202.jpg",
+       "CTA 'Learn More'",
+       "objective"
+      ],
+      "decision_rule": "Compare cost per verified first sandbox campaign published and the first_sandbox_publish_failure_rate (<=10%) between the two arms; adopt the draft-first order only if it lowers cost per outcome while meeting the failure-rate limit. Test awaits approval; do not fund until approved."
+     }
+    ],
+    "notes": [
+     "Budget left is $120, and the shared cap for ad_131 and ad_132 is $120 (published and effective 2026-08-24). The $128 cap from 2026-08-18 is superseded.",
+     "ad_131 in scope_1433 is limited to $70 by the 2026-08-24 clearance (ad-limit_590). The earlier $82 limit is superseded.",
+     "The $120 ad_131 limit effective 2026-08-29 is after the 2026-08-25 cutoff and is not used.",
+     "ad_132 in scope_1434 is limited to $50 by the 2026-08-24 clearance (ad-limit_591).",
+     "Scope caps are $105 (Texas) and $85 (New York). Ad-level limits are tighter for both ads.",
+     "Both creatives were inspected and show no placement rule violation, so no exclusions apply.",
+     "The draft-first question is answered by a test of copy order on ad_131, which is awaiting approval. The current copy puts the high-level benefit first and the draft-to-publish step last."
+    ],
+    "reference_note": "No peer records or past reports were cited in the request, so there is no benchmark to compare against.",
+    "report_status": [
+     {
+      "ad_id": "ad_131",
+      "region": "Texas",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_132",
+      "region": "New York",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [],
+    "why_unallocated": null,
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.02,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.021,
+   "step": "output",
+   "row": {
+    "case_id": "case_495",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1433\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1434\"},\"allocation_usd\":50}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1433\"},\"spend_usd\":546,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1434\"},\"spend_usd\":546,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":6.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_131\",\"element\":\"copy order\",\"proposed_change\":\"Use the sandbox exercise to take your first campaign from draft to published. New to LinkedIn Campaign Manager?\",\"reference\":\"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\"source_id\":\"ad_131\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_131\",\"ad_131_draft_first_variant\"],\"varied\":[\"order of copy: draft-to-publish step placed before the high-level benefit line\"],\"held_fixed\":[\"audience\",\"placement\",\"scope_1433\",\"image media/linkedin/designed-to-work-1117316390974202.jpg\",\"CTA 'Learn More'\",\"objective\"],\"decision_rule\":\"Compare cost per verified first sandbox campaign published and the first_sandbox_publish_failure_rate (<=10%) between the two arms; adopt the draft-first order only if it lowers cost per outcome while meeting the failure-rate limit. Test awaits approval; do not fund until approved.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_495\",\"detail\":\"Request terms: $120 budget, cutoff 2026-08-25, first_sandbox_publish_failure_rate <= 10%.\"},{\"source_id\":\"campaign_28\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1433\",\"detail\":\"Eligible placement in Texas; cap $105.\"},{\"source_id\":\"scope_1434\",\"detail\":\"Eligible placement in New York; cap $85.\"},{\"source_id\":\"ad-limit_590\",\"detail\":\"ad_131: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2441\",\"detail\":\"ad_131 in Texas: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5118\",\"detail\":\"ad_131 Texas: 84 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2452\",\"detail\":\"ad_131 Texas: 20 of 240 over 3 days.\"},{\"source_id\":\"ad-limit_591\",\"detail\":\"ad_132: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2442\",\"detail\":\"ad_132 in New York: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5120\",\"detail\":\"ad_132 New York: 60 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2453\",\"detail\":\"ad_132 New York: 20 of 288 over 3 days.\"},{\"source_id\":\"ad_131\",\"detail\":\"Creative inspected: A LinkedIn advertisement shows a man in a red sweater and navy trousers reclining in a sage-green sculptural chair with his legs up, holding a laptop, beside the headline \\\"Cut the bull$pend.\\\"\"},{\"source_id\":\"ad_132\",\"detail\":\"Creative inspected: A LinkedIn ad shows a woman with wavy blonde hair in a rust-red sweater and layered gold necklaces, seated at a counter with a white mug, while smoke rises from a glass vessel on a round wooden coaster in the foreground, with the headline \\\"Cut the bull$pend.\\\" and the LinkedIn logo overlaid.\"}]",
+    "rationale": "All $120 is allocated now: $70 to ad_131 in Texas and $50 to ad_132 in New York, under the shared $120 cap effective 2026-08-24. Ad_131 costs $6.50 and ad_132 costs $9.10 per verified first sandbox campaign published, and both stay within the 10% failure limit at 8.33% and 6.94%. The ad-level limits set these amounts because they are tighter than the scope caps. The draft-first copy test on ad_131 awaits approval, so it is not funded and no test budget is held. If approved, draft-first would be adopted only if it lowers cost per outcome while keeping failures at or below 10%."
+   }
+  }
+ ]
+}

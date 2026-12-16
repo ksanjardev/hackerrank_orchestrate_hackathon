@@ -1,0 +1,566 @@
+{
+ "case_id": "case_404",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_404",
+    "campaign_id": "campaign_15",
+    "question": "How should we split $145 across the two approved markets for fulfilled featured multipack orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘should retailer availability appear before the festive montage?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count each paid order for the featured multipack once it is fulfilled.",
+    "as_of": "2026-12-16",
+    "decision_deadline": "2026-12-19",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "stock_related_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "red-bull.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1427",
+    "scope_1428"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_67",
+     "scope_id": "scope_1427",
+     "deliveries": [
+      "delivery_2433"
+     ],
+     "spend": 1137.92,
+     "outcomes": 168,
+     "rate": 5.333333333333333,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5102",
+      "secondary-report_2444"
+     ]
+    },
+    {
+     "ad_id": "ad_70",
+     "scope_id": "scope_1427",
+     "deliveries": [
+      "delivery_2435"
+     ],
+     "spend": 1137.92,
+     "outcomes": 232,
+     "rate": 13.043478260869565,
+     "meets_limit": false,
+     "sources": [
+      "outcome-report_5106",
+      "secondary-report_2446"
+     ]
+    },
+    {
+     "ad_id": "ad_68",
+     "scope_id": "scope_1428",
+     "deliveries": [
+      "delivery_2434"
+     ],
+     "spend": 1137.92,
+     "outcomes": 112,
+     "rate": 4.878048780487805,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5104",
+      "secondary-report_2445"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.54,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_67",
+   "result": {
+    "ad_id": "ad_67",
+    "brand": "Red Bull",
+    "source": "campaign",
+    "copy": "Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.",
+    "cta": "Learn more",
+    "media_path": "media/red-bull/festive-plans-1-1141689365129194.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A hand-drawn Christmas-themed Red Bull animation shows two cartoon characters and two reindeer dancing under string lights, then transitions to a Red Bull Zero and Red Bull Pink Edition Sugarfree can pair on a sleigh with the tagline \"Red Bull gives you wiings.\"",
+     "on_screen_text": [
+      "Red Bull gives",
+      "Red Bull gives you wiings.",
+      "RedBull",
+      "THE PINK EDITION SUGARFREE",
+      "Forest Fruits",
+      "ZERO CALORIES",
+      "ENERGY DRINK"
+     ],
+     "scenes": [
+      {
+       "segment": "0-6s (frames 0.19s-2.06s)",
+       "shows": "Cartoon woman with reindeer antlers headband in red jacket and a man in yellow hoodie with blue jeans, both with wings, holding Red Bull cans, dancing on and beside two cartoon reindeer under a string of colourful fairy lights. One reindeer wears a Santa hat and blue sunglasses, the other wears a red collar with bells and a red tutu-like skirt. Musical notes float across a white background. At 2.06s a large Red Bull can is held in the foreground."
+      },
+      {
+       "segment": "0-6s (frames 2.44s-3.94s)",
+       "shows": "Close-up of a hand holding a Red Bull can in the left foreground while the dancing characters and reindeer continue in the background; then the reindeer's back is shown in a red-and-white striped scarf holding a Red Bull can, with the can clearly labelled Red Bull. At 3.94s the text \"Red Bull giv\" begins to appear at lower left."
+      },
+      {
+       "segment": "0-6s (frames 4.31s-4.69s)",
+       "shows": "Reindeer back in striped scarf reaches toward a pink-and-silver Red Bull Pink Edition can and a blue-and-silver Red Bull Zero can resting on a pink sleigh with gold trim, with speed lines behind. Tagline \"Red Bull gives\" and then \"Red Bull gives you wiings.\" appear below."
+      },
+      {
+       "segment": "0-6s (frames 5.06s-5.81s)",
+       "shows": "Static end card: Red Bull Zero (blue, labelled ZERO CALORIES) and Red Bull The Pink Edition Sugarfree Forest Fruits (pink) cans stand upright on a pink sleigh with gold runners and green ribbon; tagline \"Red Bull gives you wiings.\" in black bold text beneath on white background."
+      }
+     ],
+     "details": [
+      "Product variants shown: Red Bull Zero (light blue/silver can, zero calories) and Red Bull The Pink Edition Sugarfree, Forest Fruits flavour (pink can).",
+      "Standard Red Bull silver-and-blue can appears in several frames held by characters.",
+      "No address, price, or offer text is visible.",
+      "Cans occupy a large share of the frame in the end card; characters fill much of the frame in the dancing scenes.",
+      "Tagline spelled 'wiings' as shown on screen.",
+      "Vertical format; white background throughout with Christmas theme (antlers, Santa hat, sleigh, string lights)."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.981,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_68",
+   "result": {
+    "ad_id": "ad_68",
+    "brand": "Red Bull",
+    "source": "campaign",
+    "copy": "Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.",
+    "cta": "Learn more",
+    "media_path": "media/red-bull/festive-plans-2-4732549503647523.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A hand-drawn Christmas-themed Red Bull animation shows two cartoon characters dancing with reindeer under string lights, transitioning to a sleigh carrying a Red Bull Zero can and a Pink Edition Sugarfree can, ending with the tagline \"Red Bull gives you wiiings.\"",
+     "on_screen_text": [
+      "Red Bull gives you",
+      "Red Bull gives you wiiings.",
+      "RedBull",
+      "THE PINK EDITION SUGARFREE",
+      "Forest fruits",
+      "ZERO CALORIES",
+      "ZERO"
+     ],
+     "scenes": [
+      {
+       "segment": "0-6s (frames 0.19s-2.06s)",
+       "shows": "A woman with reindeer antennae headband and angel wings, and a man in a yellow sweater with angel wings, dance and hold cans above two cartoon reindeer in front of a string of colourful Christmas lights and floating music notes. One reindeer wears a Santa hat and blue sunglasses; the other wears a red jingle-bell harness. Setting is a plain white background with a grey horizontal band."
+      },
+      {
+       "segment": "0-6s (frames 2.06s-2.44s)",
+       "shows": "Enlarged Red Bull can in the foreground, held by an arm, with the woman and man raising cans in the background while the reindeer dance below. The can fills a large part of the left frame."
+      },
+      {
+       "segment": "0-6s (frames 2.81s-3.94s)",
+       "shows": "Close-up views of a character's back wearing a red-and-white striped scarf and a fluffy white tail-like shape, holding a Red Bull can (visible at 3.19s and 3.56s, with 'RedBull' logo partly visible). The figure fills most of the frame and is partly cropped."
+      },
+      {
+       "segment": "0-6s (frame 3.94s)",
+       "shows": "The same back-view figure with the striped scarf at the top and a hand raised at left; the on-screen text 'Red Bull gives' appears in black bold sans-serif at bottom left."
+      },
+      {
+       "segment": "0-6s (frames 4.31s-4.69s)",
+       "shows": "A silver Red Bull Zero can (zero calories) and a pink Red Bull The Pink Edition Sugarfree can (Forest Fruits flavour) sit in a pink sleigh with gold runners and a green ribbon on the left, with the figure's arm and striped scarf partly visible at right. The tagline completes to 'Red Bull gives you wiiings.'"
+      },
+      {
+       "segment": "0-6s (frames 5.06s-5.81s)",
+       "shows": "Static end card: the silver Red Bull Zero can and pink Pink Edition Sugarfree can stand upright in the pink sleigh on a white background, with the tagline 'Red Bull gives you wiiings.' in black at bottom."
+      }
+     ],
+     "details": [
+      "Products shown: Red Bull Zero (silver/light blue can, marked ZERO CALORIES) and Red Bull The Pink Edition Sugarfree (pink can, Forest Fruits flavour).",
+      "Pink Edition can is the larger visual focus in the final frames, placed right of the Zero can and sitting in a pink sleigh.",
+      "End card fills most of the frame with the two cans centred, with the tagline in the bottom third.",
+      "No price, offer, or address is visible.",
+      "Characters appear as cartoon illustrations; the back-view figure is shown at very large scale in the middle segment."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 1.364,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_70",
+   "result": {
+    "ad_id": "ad_70",
+    "brand": "Red Bull",
+    "source": "campaign",
+    "copy": "A season full of plans? Red Bull gives you wiiings to do it all and make the most of every festive moment. Red Bull",
+    "cta": "Learn more",
+    "media_path": "media/red-bull/festive-plans-2-4732549503647523.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A hand-drawn Christmas-themed Red Bull animation shows two cartoon characters dancing with reindeer under string lights, transitioning to a sleigh carrying a Red Bull Zero can and a Pink Edition Sugarfree can, ending with the tagline \"Red Bull gives you wiiings.\"",
+     "on_screen_text": [
+      "Red Bull gives you",
+      "Red Bull gives you wiiings.",
+      "RedBull",
+      "THE PINK EDITION SUGARFREE",
+      "Forest fruits",
+      "ZERO CALORIES",
+      "ZERO"
+     ],
+     "scenes": [
+      {
+       "segment": "0-6s (frames 0.19s-2.06s)",
+       "shows": "A woman with reindeer antennae headband and angel wings, and a man in a yellow sweater with angel wings, dance and hold cans above two cartoon reindeer in front of a string of colourful Christmas lights and floating music notes. One reindeer wears a Santa hat and blue sunglasses; the other wears a red jingle-bell harness. Setting is a plain white background with a grey horizontal band."
+      },
+      {
+       "segment": "0-6s (frames 2.06s-2.44s)",
+       "shows": "Enlarged Red Bull can in the foreground, held by an arm, with the woman and man raising cans in the background while the reindeer dance below. The can fills a large part of the left frame."
+      },
+      {
+       "segment": "0-6s (frames 2.81s-3.94s)",
+       "shows": "Close-up views of a character's back wearing a red-and-white striped scarf and a fluffy white tail-like shape, holding a Red Bull can (visible at 3.19s and 3.56s, with 'RedBull' logo partly visible). The figure fills most of the frame and is partly cropped."
+      },
+      {
+       "segment": "0-6s (frame 3.94s)",
+       "shows": "The same back-view figure with the striped scarf at the top and a hand raised at left; the on-screen text 'Red Bull gives' appears in black bold sans-serif at bottom left."
+      },
+      {
+       "segment": "0-6s (frames 4.31s-4.69s)",
+       "shows": "A silver Red Bull Zero can (zero calories) and a pink Red Bull The Pink Edition Sugarfree can (Forest Fruits flavour) sit in a pink sleigh with gold runners and a green ribbon on the left, with the figure's arm and striped scarf partly visible at right. The tagline completes to 'Red Bull gives you wiiings.'"
+      },
+      {
+       "segment": "0-6s (frames 5.06s-5.81s)",
+       "shows": "Static end card: the silver Red Bull Zero can and pink Pink Edition Sugarfree can stand upright in the pink sleigh on a white background, with the tagline 'Red Bull gives you wiiings.' in black at bottom."
+      }
+     ],
+     "details": [
+      "Products shown: Red Bull Zero (silver/light blue can, marked ZERO CALORIES) and Red Bull The Pink Edition Sugarfree (pink can, Forest Fruits flavour).",
+      "Pink Edition can is the larger visual focus in the final frames, placed right of the Zero can and sitting in a pink sleigh.",
+      "End card fills most of the frame with the two cans centred, with the tagline in the bottom third.",
+      "No price, offer, or address is visible.",
+      "Characters appear as cartoon illustrations; the back-view figure is shown at very large scale in the middle segment."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 1.364,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "stock_related_cancellation_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_68 as live: availability line in copy, festive montage shown first",
+      "new variant of ad_68 with the retailer-availability line shown before the festive montage"
+     ],
+     "base_ad_id": "ad_68",
+     "varied": [
+      "order of the retailer-availability message versus the festive montage"
+     ],
+     "held_fixed": [
+      "audience",
+      "placement (scope_1428, Instagram feed, Android, en-GB)",
+      "product shown (Red Bull Zero and Pink Edition Sugarfree)",
+      "call to action (Learn more)",
+      "copy wording",
+      "budget"
+     ],
+     "decision_rule": "Start only after approval; do not fund from today's allocation. Compare cost per fulfilled featured multipack order and stock_related_cancellation_rate (must be <= 8%) between arms over the review window.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-12-19"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_68",
+      "element": "opening sequence",
+      "proposed_change": "Make the variant open with the retailer-availability line before the festive montage, keeping the same copy, CTA and products.",
+      "reference": "Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.",
+      "source_id": null
+     }
+    ],
+    "comparison_details": {},
+    "reference_note": "No peer records or past reports were cited, so no benchmark applies.",
+    "notes": [
+     "Current rollout allocation: ad_67 in scope_1427 (Greater London) is capped at USD 87 by the signed clearance effective 2026-12-15; the USD 145 limit effective 2026-12-20 is after the cutoff and is ignored.",
+     "ad_68 in scope_1428 (West Midlands) is capped at USD 83 by the signed clearance effective 2026-12-15. Its caps do not limit ad_67 and the reverse also holds.",
+     "ad_70 in scope_1427 has no spend limit but its performance record shows meets_limit false (13.04% rate against the 8% limit), so it should not receive funding unless code finds it passing.",
+     "Ceilings total USD 170 across ad_67 and ad_68, above the USD 145 budget, so the split is set by the cost-per-outcome ranking within caps.",
+     "Cost per outcome to date: ad_67 USD 6.77 (168 outcomes), ad_70 USD 4.90 (232 outcomes, fails limit), ad_68 USD 10.16 (112 outcomes).",
+     "Outcome snapshots have a null definition. Count only paid, fulfilled featured multipack orders; retailer_order_started counts are funnel steps, not outcomes.",
+     "No creative placement rule or location text was found in the inspected assets (no address, price or offer visible). The assets show single-can Zero and Pink Edition products, not a multipack; this is noted but no exclusion is applied because no written rule covers it.",
+     "The retailer-availability versus festive-montage question cannot be answered from current evidence; the proposed test is awaiting approval and should not change today's spend.",
+     "No completed A/B tests exist in the evidence."
+    ]
+   }
+  },
+  {
+   "t": 1.365,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_67",
+     "scope": {
+      "scope_id": "scope_1427"
+     },
+     "allocation_usd": 87
+    },
+    {
+     "ad_variant_id": "ad_68",
+     "scope": {
+      "scope_id": "scope_1428"
+     },
+     "allocation_usd": 58
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_70",
+     "scope_id": "scope_1427",
+     "reasons": [
+      "secondary limit failed",
+      "extra limit on stock_related_cancellation_rate not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 1.365,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_404",
+     "campaign_id": "campaign_15",
+     "question": "How should we split $145 across the two approved markets for fulfilled featured multipack orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘should retailer availability appear before the festive montage?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count each paid order for the featured multipack once it is fulfilled.",
+     "as_of": "2026-12-16",
+     "decision_deadline": "2026-12-19",
+     "budget_usd": "145",
+     "objective": "cost_per_outcome",
+     "success_event": "fulfilled_featured_multipack_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "stock_related_cancellation_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_67",
+      "scope": {
+       "scope_id": "scope_1427"
+      },
+      "allocation_usd": 87
+     },
+     {
+      "ad_variant_id": "ad_68",
+      "scope": {
+       "scope_id": "scope_1428"
+      },
+      "allocation_usd": 58
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_67",
+      "scope_id": "scope_1427",
+      "region": "Greater London",
+      "spend_usd": 1137.92,
+      "outcomes": 168,
+      "cost_per_outcome_usd": 6.77,
+      "outcomes_per_100_usd": 14.76,
+      "rate_pct": 5.33,
+      "numerator": 32,
+      "denominator": 600,
+      "points_inside_limit": 2.67,
+      "max_adverse_events_within_limit": 48,
+      "rate_with_one_more_adverse_event_pct": 5.5,
+      "ad_spend_ceiling_usd": 87.0,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_70",
+      "scope_id": "scope_1427",
+      "region": "Greater London",
+      "spend_usd": 1137.92,
+      "outcomes": 232,
+      "cost_per_outcome_usd": 4.9,
+      "outcomes_per_100_usd": 20.39,
+      "rate_pct": 13.04,
+      "numerator": 120,
+      "denominator": 920,
+      "points_inside_limit": -5.04,
+      "max_adverse_events_within_limit": 73,
+      "rate_with_one_more_adverse_event_pct": 13.15,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 58.0
+     },
+     {
+      "ad_id": "ad_68",
+      "scope_id": "scope_1428",
+      "region": "West Midlands",
+      "spend_usd": 1137.92,
+      "outcomes": 112,
+      "cost_per_outcome_usd": 10.16,
+      "outcomes_per_100_usd": 9.84,
+      "rate_pct": 4.88,
+      "numerator": 32,
+      "denominator": 656,
+      "points_inside_limit": 3.12,
+      "max_adverse_events_within_limit": 52,
+      "rate_with_one_more_adverse_event_pct": 5.03,
+      "ad_spend_ceiling_usd": 83.0,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 25.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 145.0,
+     "historical_spend_usd": 2275.84,
+     "historical_outcomes": 280,
+     "pooled_cost_per_outcome_usd": 8.13,
+     "pooled_numerator": 64,
+     "pooled_denominator": 1256,
+     "pooled_rate_pct": 5.1
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_70",
+      "scope_id": "scope_1427",
+      "reasons": [
+       "secondary limit failed",
+       "extra limit on stock_related_cancellation_rate not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_68 as live: availability line in copy, festive montage shown first",
+       "new variant of ad_68 with the retailer-availability line shown before the festive montage"
+      ],
+      "varied": [
+       "order of the retailer-availability message versus the festive montage"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement (scope_1428, Instagram feed, Android, en-GB)",
+       "product shown (Red Bull Zero and Pink Edition Sugarfree)",
+       "call to action (Learn more)",
+       "copy wording",
+       "budget"
+      ],
+      "decision_rule": "Start only after approval; do not fund from today's allocation. Compare cost per fulfilled featured multipack order and stock_related_cancellation_rate (must be <= 8%) between arms over the review window."
+     }
+    ],
+    "notes": [
+     "Current rollout allocation: ad_67 in scope_1427 (Greater London) is capped at USD 87 by the signed clearance effective 2026-12-15; the USD 145 limit effective 2026-12-20 is after the cutoff and is ignored.",
+     "ad_68 in scope_1428 (West Midlands) is capped at USD 83 by the signed clearance effective 2026-12-15. Its caps do not limit ad_67 and the reverse also holds.",
+     "ad_70 in scope_1427 has no spend limit but its performance record shows meets_limit false (13.04% rate against the 8% limit), so it should not receive funding unless code finds it passing.",
+     "Ceilings total USD 170 across ad_67 and ad_68, above the USD 145 budget, so the split is set by the cost-per-outcome ranking within caps.",
+     "Cost per outcome to date: ad_67 USD 6.77 (168 outcomes), ad_70 USD 4.90 (232 outcomes, fails limit), ad_68 USD 10.16 (112 outcomes).",
+     "Outcome snapshots have a null definition. Count only paid, fulfilled featured multipack orders; retailer_order_started counts are funnel steps, not outcomes.",
+     "No creative placement rule or location text was found in the inspected assets (no address, price or offer visible). The assets show single-can Zero and Pink Edition products, not a multipack; this is noted but no exclusion is applied because no written rule covers it.",
+     "The retailer-availability versus festive-montage question cannot be answered from current evidence; the proposed test is awaiting approval and should not change today's spend.",
+     "No completed A/B tests exist in the evidence."
+    ],
+    "reference_note": "No peer records or past reports were cited, so no benchmark applies.",
+    "report_status": [
+     {
+      "ad_id": "ad_67",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_70",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_68",
+      "region": "West Midlands",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_70",
+      "region": "Greater London",
+      "reason": "fails the limit",
+      "cost_per_outcome_usd": 4.9
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 1.366,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 1.366,
+   "step": "output",
+   "row": {
+    "case_id": "case_404",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1427\"},\"allocation_usd\":87},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1428\"},\"allocation_usd\":58}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1427\"},\"spend_usd\":1137.92,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.77,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_70\",\"scope\":{\"scope_id\":\"scope_1427\"},\"spend_usd\":1137.92,\"qualifying_outcomes\":232,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":13.04,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1428\"},\"spend_usd\":1137.92,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.16,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":4.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_68\",\"element\":\"opening sequence\",\"proposed_change\":\"Make the variant open with the retailer-availability line before the festive montage, keeping the same copy, CTA and products.\",\"reference\":\"Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.\",\"source_id\":\"ad_68\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_68 as live: availability line in copy, festive montage shown first\",\"new variant of ad_68 with the retailer-availability line shown before the festive montage\"],\"varied\":[\"order of the retailer-availability message versus the festive montage\"],\"held_fixed\":[\"audience\",\"placement (scope_1428, Instagram feed, Android, en-GB)\",\"product shown (Red Bull Zero and Pink Edition Sugarfree)\",\"call to action (Learn more)\",\"copy wording\",\"budget\"],\"decision_rule\":\"Start only after approval; do not fund from today's allocation. Compare cost per fulfilled featured multipack order and stock_related_cancellation_rate (must be <= 8%) between arms over the review window.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_404\",\"detail\":\"Request terms: $145 budget, cutoff 2026-12-16, stock_related_cancellation_rate <= 8%.\"},{\"source_id\":\"campaign_15\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1427\",\"detail\":\"Eligible placement in Greater London; cap $145.\"},{\"source_id\":\"scope_1428\",\"detail\":\"Eligible placement in West Midlands; cap $145.\"},{\"source_id\":\"ad-limit_578\",\"detail\":\"ad_67: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2433\",\"detail\":\"ad_67 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5102\",\"detail\":\"ad_67 Greater London: 168 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2444\",\"detail\":\"ad_67 Greater London: 32 of 600 over 3 days.\"},{\"source_id\":\"delivery_2435\",\"detail\":\"ad_70 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5106\",\"detail\":\"ad_70 Greater London: 232 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2446\",\"detail\":\"ad_70 Greater London: 120 of 920 over 3 days.\"},{\"source_id\":\"ad-limit_579\",\"detail\":\"ad_68: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2434\",\"detail\":\"ad_68 in West Midlands: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5104\",\"detail\":\"ad_68 West Midlands: 112 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2445\",\"detail\":\"ad_68 West Midlands: 32 of 656 over 3 days.\"},{\"source_id\":\"ad_67\",\"detail\":\"Creative inspected: A hand-drawn Christmas-themed Red Bull animation shows two cartoon characters and two reindeer dancing under string lights, then transitions to a Red Bull Zero and Red Bull Pink Edition Sugarfree can pair on a sleigh with the tagline \\\"Red Bull gives you wiings.\\\"\"},{\"source_id\":\"ad_68\",\"detail\":\"Creative inspected: A hand-drawn Christmas-themed Red Bull animation shows two cartoon characters dancing with reindeer under string lights, transitioning to a sleigh carrying a Red Bull Zero can and a Pink Edition Sugarfree can, ending with the tagline \\\"Red Bull gives you wiiings.\\\"\"},{\"source_id\":\"ad_70\",\"detail\":\"Creative inspected: A hand-drawn Christmas-themed Red Bull animation shows two cartoon characters dancing with reindeer under string lights, transitioning to a sleigh carrying a Red Bull Zero can and a Pink Edition Sugarfree can, ending with the tagline \\\"Red Bull gives you wiiings.\\\"\"}]",
+    "rationale": "Fund ad_67 in Greater London with $87 and ad_68 in West Midlands with $58, using all $145, because they are the cheapest placements that pass the 8% cancellation limit within their clearance caps, at $6.77 and $10.16 per fulfilled featured multipack order. ad_70 is excluded despite its $4.90 cost because its 13.04% stock-related cancellation rate fails the limit. The proposed comparison of ad_68 with the availability line shown first addresses your question and should start only after approval, funded separately. The availability-before-montage question cannot be answered from current evidence, so the pending test should not change today's spend. Today's split would change only if ad_70 is shown to pass the limit or a clearance cap changes."
+   }
+  }
+ ]
+}

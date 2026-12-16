@@ -1,0 +1,256 @@
+{
+ "case_id": "case_314",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_314",
+    "campaign_id": "campaign_30",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first verified assigned workflows after install? Use delivery_2176 as the reference extract for this review. Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+    "as_of": "2026-11-15",
+    "decision_deadline": "2026-11-18",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "workflow_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "github.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1234",
+    "scope_1235",
+    "scope_1236"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_139",
+     "scope_id": "scope_1235",
+     "deliveries": [
+      "delivery_2173"
+     ],
+     "spend": 290.04,
+     "outcomes": 64,
+     "rate": 10.526315789473685,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4564",
+      "secondary-report_2212"
+     ]
+    },
+    {
+     "ad_id": "ad_140",
+     "scope_id": "scope_1235",
+     "deliveries": [
+      "delivery_2174"
+     ],
+     "spend": 290.04,
+     "outcomes": 48,
+     "rate": 9.375,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4566",
+      "secondary-report_2213"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.005,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "reference_note": "delivery_2176 is a campaign record for ad_139 dated 2026-10-14, with the same audience (maintainers in a practice organization), the same Northeast region, and the same copy as the current ad_139. It is not a fair performance benchmark for this review. The record contains no spend, outcome, or failure figures, so the claim that it looks stronger cannot be checked. Its window also ends about three weeks before the current deliveries (2026-11-04), so it does not match the current window.",
+    "notes": [
+     "Current results on scope_1235: ad_139 has 64 outcomes at USD 4.53 each on USD 290.04 spend, and ad_140 has 48 outcomes at USD 6.04 each on the same spend.",
+     "Both ads meet the verification-failure limit of 12%: ad_139 is at 10.53% (16/152) with 1.47 points of headroom, and ad_140 is at 9.38% (21/224).",
+     "The outcome snapshots (outcome-report_4564 and outcome-report_4566) have a null definition, so it is not documented that these counts are the first verified assigned workflow after install. Only the install counts (152 and 224) are documented in the funnel.",
+     "The request sets a budget of USD 130, but the campaign brief states a total of USD 530 with up to USD 260 for testing. The only scope cap in the evidence is USD 130 on scope_1235.",
+     "No outcome value or incentive cost was provided, so no contribution per outcome is set.",
+     "Scopes scope_1234 and scope_1236 are marked not eligible (eligible 0) and have no performance records."
+    ]
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_139",
+     "scope": {
+      "scope_id": "scope_1235"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.005,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_314",
+     "campaign_id": "campaign_30",
+     "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first verified assigned workflows after install? Use delivery_2176 as the reference extract for this review. Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+     "as_of": "2026-11-15",
+     "decision_deadline": "2026-11-18",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "first_verified_assigned_workflow_after_install",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "workflow_verification_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_139",
+      "scope": {
+       "scope_id": "scope_1235"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_139",
+      "scope_id": "scope_1235",
+      "region": "Northeast",
+      "spend_usd": 290.04,
+      "outcomes": 64,
+      "cost_per_outcome_usd": 4.53,
+      "outcomes_per_100_usd": 22.07,
+      "rate_pct": 10.53,
+      "numerator": 16,
+      "denominator": 152,
+      "points_inside_limit": 1.47,
+      "max_adverse_events_within_limit": 18,
+      "rate_with_one_more_adverse_event_pct": 11.18,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_140",
+      "scope_id": "scope_1235",
+      "region": "Northeast",
+      "spend_usd": 290.04,
+      "outcomes": 48,
+      "cost_per_outcome_usd": 6.04,
+      "outcomes_per_100_usd": 16.55,
+      "rate_pct": 9.38,
+      "numerator": 21,
+      "denominator": 224,
+      "points_inside_limit": 2.62,
+      "max_adverse_events_within_limit": 26,
+      "rate_with_one_more_adverse_event_pct": 9.82,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 130.0,
+     "historical_spend_usd": 290.04,
+     "historical_outcomes": 64,
+     "pooled_cost_per_outcome_usd": 4.53,
+     "pooled_numerator": 16,
+     "pooled_denominator": 152,
+     "pooled_rate_pct": 10.53
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Current results on scope_1235: ad_139 has 64 outcomes at USD 4.53 each on USD 290.04 spend, and ad_140 has 48 outcomes at USD 6.04 each on the same spend.",
+     "Both ads meet the verification-failure limit of 12%: ad_139 is at 10.53% (16/152) with 1.47 points of headroom, and ad_140 is at 9.38% (21/224).",
+     "The outcome snapshots (outcome-report_4564 and outcome-report_4566) have a null definition, so it is not documented that these counts are the first verified assigned workflow after install. Only the install counts (152 and 224) are documented in the funnel.",
+     "The request sets a budget of USD 130, but the campaign brief states a total of USD 530 with up to USD 260 for testing. The only scope cap in the evidence is USD 130 on scope_1235.",
+     "No outcome value or incentive cost was provided, so no contribution per outcome is set.",
+     "Scopes scope_1234 and scope_1236 are marked not eligible (eligible 0) and have no performance records."
+    ],
+    "reference_note": "delivery_2176 is a campaign record for ad_139 dated 2026-10-14, with the same audience (maintainers in a practice organization), the same Northeast region, and the same copy as the current ad_139. It is not a fair performance benchmark for this review. The record contains no spend, outcome, or failure figures, so the claim that it looks stronger cannot be checked. Its window also ends about three weeks before the current deliveries (2026-11-04), so it does not match the current window.",
+    "report_status": [
+     {
+      "ad_id": "ad_139",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_140",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_140",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 6.04
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_139",
+      "region": "Northeast",
+      "spend_usd": 273.92,
+      "outcomes": null
+     },
+     {
+      "ad_id": "ad_140",
+      "region": "West Coast",
+      "spend_usd": 341.64,
+      "outcomes": 104
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.006,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.006,
+   "step": "output",
+   "row": {
+    "case_id": "case_314",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_1235\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_1235\"},\"spend_usd\":290.04,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.53,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10.53,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_1235\"},\"spend_usd\":290.04,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":9.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_314\",\"detail\":\"Request terms: $130 budget, cutoff 2026-11-15, workflow_verification_failure_rate <= 12%.\"},{\"source_id\":\"campaign_30\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1234\",\"detail\":\"Northeast placement is not eligible for this buy.\"},{\"source_id\":\"scope_1235\",\"detail\":\"Eligible placement in Northeast; cap $130.\"},{\"source_id\":\"scope_1236\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2173\",\"detail\":\"ad_139 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4564\",\"detail\":\"ad_139 Northeast: 64 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2212\",\"detail\":\"ad_139 Northeast: 16 of 152 over 3 days.\"},{\"source_id\":\"delivery_2174\",\"detail\":\"ad_140 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4566\",\"detail\":\"ad_140 Northeast: 48 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2213\",\"detail\":\"ad_140 Northeast: 21 of 224 over 3 days.\"},{\"source_id\":\"delivery_2176\",\"detail\":\"delivery_2176 is a campaign record for ad_139 dated 2026-10-14, with the same audience (maintainers in a practice organization), the same Northeast region, and the same copy as the current ad_139. It is not a fair performance benchmark for this review. The record contains no spend, outcome, or failure figures, so the claim that it looks stronger cannot be checked. Its window also ends about three weeks before the current deliveries (2026-11-04), so it does not match the current window.\"}]",
+    "rationale": "delivery_2176 is not a usable benchmark: it has no spend, outcome or failure figures and ends about three weeks before the current deliveries. All USD 130 goes to ad_139 on scope_1235, which costs USD 4.53 per outcome and has a 10.53% verification failure rate, 1.47 points inside the 12% limit, and stays inside at 11.18% with one more adverse event. ad_140 is not funded because the scope's placement cap is already used by the funded ad, and it costs USD 6.04 per outcome. Outcome counts are confirmed, but their definition is undocumented, so first verified workflows after install are not yet shown; a documented definition or a larger cap would change the plan."
+   }
+  }
+ ]
+}

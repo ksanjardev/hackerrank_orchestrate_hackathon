@@ -1,0 +1,266 @@
+{
+ "case_id": "case_131",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_131",
+    "campaign_id": "campaign_02",
+    "question": "Can we use Best Buy to set an engagement target for the next creative test? Which client spend still makes sense for net fulfilled featured Apple units? Use delivery_2024 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+    "as_of": "2026-12-20",
+    "decision_deadline": "2026-12-23",
+    "budget_usd": "125",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "late_gift_fulfillment_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "6"
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "tool:get_brief",
+   "file": "target.md"
+  },
+  {
+   "t": 0.005,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1125",
+    "scope_1126"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_09",
+     "scope_id": "scope_1125",
+     "deliveries": [
+      "delivery_2021"
+     ],
+     "spend": 815.2,
+     "outcomes": 200,
+     "rate": 2.7027027027027026,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4246",
+      "secondary-report_2083"
+     ]
+    },
+    {
+     "ad_id": "ad_11",
+     "scope_id": "scope_1125",
+     "deliveries": [
+      "delivery_2022"
+     ],
+     "spend": 815.2,
+     "outcomes": 160,
+     "rate": 4.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4248",
+      "secondary-report_2084"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.006,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.007,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "extra_limits": [
+     {
+      "metric": "late_gift_fulfillment_rate",
+      "operator": "<=",
+      "limit_pct": 6
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": null,
+      "element": "headline/copy",
+      "proposed_change": "Adapt the peer's gift-benefit structure for featured Apple products: \"When you give an Apple Watch, they get new ways to track their health and wellness. Shop Apple Watch at Target.\"",
+      "reference": "When you give a Garmin, they get new ways to track their health and wellness. And new reasons for holiday joy. Garmin fēnix 8 Smartwatch.",
+      "source_id": "delivery_2024"
+     }
+    ],
+    "notes": [
+     "Best Buy cannot set an engagement target for the Apple test. The Best Buy delivery_2024 record is a Garmin product (fulfilled_garmin_unit = 63 on $618.31 spend, about $9.81 per fulfilled Garmin unit), so it is not a fair benchmark for net fulfilled featured Apple units.",
+     "Its audience and region match the campaign scope (Gift buyers checking local pickup dates for Apple products, Twin Cities, 2026-12-09), but the outcome is a different product and definition, so it cannot set an Apple target.",
+     "The Best Buy engagement figure (delivery_2290: 3,072 engagement_interaction) counts all interactions including reactions over 2026-11-26 to 2026-12-09, a different window and metric from outbound clicks or fulfilled units, so it cannot be used as a target.",
+     "Apple evidence in scope_1125 only: ad_09 has 200 confirmed outcomes on $815.20 spend ($4.08 per outcome) and ad_11 has 160 confirmed outcomes on $815.20 ($5.10 per outcome). The scope cap is $125.00 and the campaign budget is $125.00.",
+     "Apple funnel counts (370 and 500 featured_units_ordered) are orders, not net fulfilled units, so they are not used as the outcome.",
+     "outcome_value_usd and incentive_cost_usd are blank, so no net contribution per unit is set.",
+     "Secondary gate: late_gift_fulfillment_rate must be at or below 6%."
+    ]
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_09",
+     "scope": {
+      "scope_id": "scope_1125"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.007,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_131",
+     "campaign_id": "campaign_02",
+     "question": "Can we use Best Buy to set an engagement target for the next creative test? Which client spend still makes sense for net fulfilled featured Apple units? Use delivery_2024 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+     "as_of": "2026-12-20",
+     "decision_deadline": "2026-12-23",
+     "budget_usd": "125",
+     "objective": "max_confirmed_outcomes",
+     "success_event": "net_fulfilled_featured_apple_unit",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "late_gift_fulfillment_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "6"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_09",
+      "scope": {
+       "scope_id": "scope_1125"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_09",
+      "scope_id": "scope_1125",
+      "region": "Twin Cities",
+      "spend_usd": 815.2,
+      "outcomes": 200,
+      "cost_per_outcome_usd": 4.08,
+      "outcomes_per_100_usd": 24.53,
+      "rate_pct": 2.7,
+      "numerator": 10,
+      "denominator": 370,
+      "points_inside_limit": 3.3,
+      "max_adverse_events_within_limit": 22,
+      "rate_with_one_more_adverse_event_pct": 2.97,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_11",
+      "scope_id": "scope_1125",
+      "region": "Twin Cities",
+      "spend_usd": 815.2,
+      "outcomes": 160,
+      "cost_per_outcome_usd": 5.1,
+      "outcomes_per_100_usd": 19.63,
+      "rate_pct": 4.0,
+      "numerator": 20,
+      "denominator": 500,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 30,
+      "rate_with_one_more_adverse_event_pct": 4.2,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 125.0,
+     "historical_spend_usd": 815.2,
+     "historical_outcomes": 200,
+     "pooled_cost_per_outcome_usd": 4.08,
+     "pooled_numerator": 10,
+     "pooled_denominator": 370,
+     "pooled_rate_pct": 2.7
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Best Buy cannot set an engagement target for the Apple test. The Best Buy delivery_2024 record is a Garmin product (fulfilled_garmin_unit = 63 on $618.31 spend, about $9.81 per fulfilled Garmin unit), so it is not a fair benchmark for net fulfilled featured Apple units.",
+     "Its audience and region match the campaign scope (Gift buyers checking local pickup dates for Apple products, Twin Cities, 2026-12-09), but the outcome is a different product and definition, so it cannot set an Apple target.",
+     "The Best Buy engagement figure (delivery_2290: 3,072 engagement_interaction) counts all interactions including reactions over 2026-11-26 to 2026-12-09, a different window and metric from outbound clicks or fulfilled units, so it cannot be used as a target.",
+     "Apple evidence in scope_1125 only: ad_09 has 200 confirmed outcomes on $815.20 spend ($4.08 per outcome) and ad_11 has 160 confirmed outcomes on $815.20 ($5.10 per outcome). The scope cap is $125.00 and the campaign budget is $125.00.",
+     "Apple funnel counts (370 and 500 featured_units_ordered) are orders, not net fulfilled units, so they are not used as the outcome.",
+     "outcome_value_usd and incentive_cost_usd are blank, so no net contribution per unit is set.",
+     "Secondary gate: late_gift_fulfillment_rate must be at or below 6%."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_09",
+      "region": "Twin Cities",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_11",
+      "region": "Twin Cities",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_11",
+      "region": "Twin Cities",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 5.1
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_11",
+      "region": "Chicago",
+      "spend_usd": 960.2,
+      "outcomes": 300
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.009,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.009,
+   "step": "output",
+   "row": {
+    "case_id": "case_131",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1125\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1125\"},\"spend_usd\":815.2,\"qualifying_outcomes\":200,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":200,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":2.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1125\"},\"spend_usd\":815.2,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":160,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":4,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"headline/copy\",\"proposed_change\":\"Adapt the peer's gift-benefit structure for featured Apple products: \\\"When you give an Apple Watch, they get new ways to track their health and wellness. Shop Apple Watch at Target.\\\"\",\"reference\":\"When you give a Garmin, they get new ways to track their health and wellness. And new reasons for holiday joy. Garmin fēnix 8 Smartwatch.\",\"source_id\":\"delivery_2024\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_131\",\"detail\":\"Request terms: $125 budget, cutoff 2026-12-20, late_gift_fulfillment_rate <= 6%.\"},{\"source_id\":\"campaign_02\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1125\",\"detail\":\"Eligible placement in Twin Cities; cap $125.\"},{\"source_id\":\"scope_1126\",\"detail\":\"Chicago placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2021\",\"detail\":\"ad_09 in Twin Cities: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4246\",\"detail\":\"ad_09 Twin Cities: 200 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2083\",\"detail\":\"ad_09 Twin Cities: 10 of 370 over 3 days.\"},{\"source_id\":\"delivery_2022\",\"detail\":\"ad_11 in Twin Cities: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4248\",\"detail\":\"ad_11 Twin Cities: 160 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2084\",\"detail\":\"ad_11 Twin Cities: 20 of 500 over 3 days.\"},{\"source_id\":\"delivery_2024\",\"detail\":\"Supports the creative recommendation on headline/copy.\"}]",
+    "rationale": "Best Buy cannot set the Apple target, since its delivery_2024 record is a Garmin product and its engagement count uses a different window. Fund the full $125 on ad_09 in Twin Cities: 200 confirmed outcomes at $4.08 each, with a 2.7% late gift fulfillment rate that stays under the 6% limit even after one more adverse event (2.97%). Nothing is left unallocated; ad_11 is not funded because the scope cap is used and its $5.10 cost per outcome is higher. For the next test, lead with local pickup dates for gift buyers."
+   }
+  }
+ ]
+}

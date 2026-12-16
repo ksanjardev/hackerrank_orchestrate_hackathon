@@ -1,0 +1,314 @@
+{
+ "case_id": "case_447",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_447",
+    "campaign_id": "campaign_01",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for verified eligible kit requests? Explain which breakdown matters. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+    "as_of": "2026-01-30",
+    "decision_deadline": "2026-02-02",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "kit_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.013,
+   "step": "tool:get_brief",
+   "file": "ikea.md"
+  },
+  {
+   "t": 0.013,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_929",
+    "scope_930",
+    "scope_931"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_01",
+     "scope_id": "scope_930",
+     "deliveries": [
+      "delivery_1735"
+     ],
+     "spend": 259.88,
+     "outcomes": 32,
+     "rate": 9.883720930232558,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3648",
+      "secondary-report_1804"
+     ]
+    },
+    {
+     "ad_id": "ad_05",
+     "scope_id": "scope_930",
+     "deliveries": [
+      "delivery_1736"
+     ],
+     "spend": 259.88,
+     "outcomes": 84,
+     "rate": 10.465116279069768,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3650",
+      "secondary-report_1805"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.014,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.017,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_01",
+      "scope_id": "scope_930",
+      "reason": "Lower-efficiency ad in the only eligible scope. Not excluded by a rule, but ranked below ad_05 on cost per confirmed outcome.",
+      "source_id": "outcome-report_3648"
+     }
+    ],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "extra_limits": [
+     {
+      "metric": "kit_eligibility_rejection_rate",
+      "operator": "<=",
+      "limit_pct": 12
+     }
+    ],
+    "notes": [
+     "Only scope_930 (New York City, Facebook, web, dresser owners who opened the model checker) is marked eligible, with a max spend of USD 120. scope_929 and scope_931 are not eligible and must receive no spend.",
+     "ad_05 in scope_930 has the lower cost per confirmed outcome: USD 3.09 (84 outcomes on USD 259.88) versus USD 8.12 for ad_01 (32 outcomes on the same spend). ad_05 is the better basis for the next spend.",
+     "Both ads meet the secondary limit of kit_eligibility_rejection_rate <= 12%: ad_05 is at 10.47% (27/258, 1.53 points inside the limit) and ad_01 at 9.88% (51/516, 2.12 points inside).",
+     "The funnel share differs by ad: 32.56% of ad_05's kit_request_started events (258) became confirmed outcomes, versus 6.2% for ad_01 (516 started). The confirmed-outcome breakdown, not the raw start count, is the one that matters for cost per outcome.",
+     "Both outcome snapshots were confirmed with definition null. Counting follows the fulfillment-confirmed outcome, once per request.",
+     "No outcome value or incentive cost was given, so no contribution figure is set. The objective is cost per confirmed eligible kit request.",
+     "The request names no completed test, peer record or extract, so there is no reference benchmark and no test design."
+    ],
+    "comparison_details": {}
+   }
+  },
+  {
+   "t": 0.017,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_05",
+     "scope": {
+      "scope_id": "scope_930"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_01",
+     "scope_id": "scope_930",
+     "reasons": [
+      "excluded: Lower-efficiency ad in the only eligible scope. Not excluded by a rule, but ranked below ad_05 on cost per confirmed outcome."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.018,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_447",
+     "campaign_id": "campaign_01",
+     "question": "Where would the next spend be backed by the most efficient qualified delivery for verified eligible kit requests? Explain which breakdown matters. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+     "as_of": "2026-01-30",
+     "decision_deadline": "2026-02-02",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "confirmed_eligible_kit_request",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "kit_eligibility_rejection_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_05",
+      "scope": {
+       "scope_id": "scope_930"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_01",
+      "scope_id": "scope_930",
+      "region": "New York City",
+      "spend_usd": 259.88,
+      "outcomes": 32,
+      "cost_per_outcome_usd": 8.12,
+      "outcomes_per_100_usd": 12.31,
+      "rate_pct": 9.88,
+      "numerator": 51,
+      "denominator": 516,
+      "points_inside_limit": 2.12,
+      "max_adverse_events_within_limit": 61,
+      "rate_with_one_more_adverse_event_pct": 10.08,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_05",
+      "scope_id": "scope_930",
+      "region": "New York City",
+      "spend_usd": 259.88,
+      "outcomes": 84,
+      "cost_per_outcome_usd": 3.09,
+      "outcomes_per_100_usd": 32.32,
+      "rate_pct": 10.47,
+      "numerator": 27,
+      "denominator": 258,
+      "points_inside_limit": 1.53,
+      "max_adverse_events_within_limit": 30,
+      "rate_with_one_more_adverse_event_pct": 10.85,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 120.0,
+     "historical_spend_usd": 259.88,
+     "historical_outcomes": 84,
+     "pooled_cost_per_outcome_usd": 3.09,
+     "pooled_numerator": 27,
+     "pooled_denominator": 258,
+     "pooled_rate_pct": 10.47
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_01",
+      "scope_id": "scope_930",
+      "reasons": [
+       "excluded: Lower-efficiency ad in the only eligible scope. Not excluded by a rule, but ranked below ad_05 on cost per confirmed outcome."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Only scope_930 (New York City, Facebook, web, dresser owners who opened the model checker) is marked eligible, with a max spend of USD 120. scope_929 and scope_931 are not eligible and must receive no spend.",
+     "ad_05 in scope_930 has the lower cost per confirmed outcome: USD 3.09 (84 outcomes on USD 259.88) versus USD 8.12 for ad_01 (32 outcomes on the same spend). ad_05 is the better basis for the next spend.",
+     "Both ads meet the secondary limit of kit_eligibility_rejection_rate <= 12%: ad_05 is at 10.47% (27/258, 1.53 points inside the limit) and ad_01 at 9.88% (51/516, 2.12 points inside).",
+     "The funnel share differs by ad: 32.56% of ad_05's kit_request_started events (258) became confirmed outcomes, versus 6.2% for ad_01 (516 started). The confirmed-outcome breakdown, not the raw start count, is the one that matters for cost per outcome.",
+     "Both outcome snapshots were confirmed with definition null. Counting follows the fulfillment-confirmed outcome, once per request.",
+     "No outcome value or incentive cost was given, so no contribution figure is set. The objective is cost per confirmed eligible kit request.",
+     "The request names no completed test, peer record or extract, so there is no reference benchmark and no test design."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_01",
+      "region": "New York City",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_05",
+      "region": "New York City",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_01",
+      "region": "New York City",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 8.12
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_01",
+      "region": "New York City",
+      "spend_usd": 259.88,
+      "outcomes": 68
+     },
+     {
+      "ad_id": "ad_05",
+      "region": "New York City",
+      "spend_usd": 259.88,
+      "outcomes": 36
+     },
+     {
+      "ad_id": "ad_01",
+      "region": "Chicago",
+      "spend_usd": 693.0,
+      "outcomes": 80
+     },
+     {
+      "ad_id": "ad_05",
+      "region": "Chicago",
+      "spend_usd": 490.88,
+      "outcomes": 116
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 5.735,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": [
+    929.0,
+    931.0
+   ]
+  },
+  {
+   "t": 19.393,
+   "step": "rationale_check",
+   "attempt": 1,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 19.393,
+   "step": "output",
+   "row": {
+    "case_id": "case_447",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_930\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_930\"},\"spend_usd\":259.88,\"qualifying_outcomes\":32,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_930\"},\"spend_usd\":259.88,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.09,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":10.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_447\",\"detail\":\"Request terms: $120 budget, cutoff 2026-01-30, kit_eligibility_rejection_rate <= 12%.\"},{\"source_id\":\"campaign_01\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_929\",\"detail\":\"New York City placement is not eligible for this buy.\"},{\"source_id\":\"scope_930\",\"detail\":\"Eligible placement in New York City; cap $120.\"},{\"source_id\":\"scope_931\",\"detail\":\"Chicago placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1735\",\"detail\":\"ad_01 in New York City: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3648\",\"detail\":\"ad_01 New York City: 32 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1804\",\"detail\":\"ad_01 New York City: 51 of 516 over 3 days.\"},{\"source_id\":\"delivery_1736\",\"detail\":\"ad_05 in New York City: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3650\",\"detail\":\"ad_05 New York City: 84 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1805\",\"detail\":\"ad_05 New York City: 27 of 258 over 3 days.\"}]",
+    "rationale": "All $120 goes to ad_05 in scope_930 (New York City), which delivered confirmed eligible kit requests at $3.09 each versus $8.12 for ad_01, and both outcome counts are confirmed. Ad_01 is not funded because its placement cap is already used by the funded ads. Ad_05 has a 10.47% kit_eligibility_rejection_rate, 1.53 points inside the 12% limit, so the plan meets the secondary check. Nothing is left unallocated. The confirmed-outcome breakdown, not the raw start count, is the one that decides cost per outcome. One more adverse event would lift ad_05 to 10.85%, still within the limit."
+   }
+  }
+ ]
+}

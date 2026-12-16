@@ -1,0 +1,262 @@
+{
+ "case_id": "case_488",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_488",
+    "campaign_id": "campaign_17",
+    "question": "Which additional spend can we actually use for attended eligible Kangoo E-Tech test drives before the next operating cutoff? Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+    "as_of": "2026-04-23",
+    "decision_deadline": "2026-04-27",
+    "budget_usd": "155",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "dealer_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "18"
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "tool:get_brief",
+   "file": "renault.md"
+  },
+  {
+   "t": 0.006,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_961",
+    "scope_962"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_75",
+     "scope_id": "scope_961",
+     "deliveries": [
+      "delivery_1779"
+     ],
+     "spend": 283.92,
+     "outcomes": 88,
+     "rate": 15.625,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3738",
+      "secondary-report_1848"
+     ]
+    },
+    {
+     "ad_id": "ad_76",
+     "scope_id": "scope_962",
+     "deliveries": [
+      "delivery_1780"
+     ],
+     "spend": 283.92,
+     "outcomes": 64,
+     "rate": 15.068493150684931,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3740",
+      "secondary-report_1849"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.006,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.008,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "extra_limits": [
+     {
+      "metric": "dealer_no_show_rate",
+      "operator": "<=",
+      "limit_pct": 18
+     }
+    ],
+    "notes": [
+     "Decision cutoff is 2026-04-23. Use ad-limit_383 (ad_75, scope_961, 155 USD, effective 2026-04-22) as the latest in-effect cap for ad_75. Ignore ad-limit_384 (155 USD), which takes effect 2026-04-28, after the cutoff.",
+     "For ad_76 in scope_962, use ad-limit_385 (77 USD, effective 2026-04-22, approved local backup capacity). The scope cap is 130 USD. The effective ad limit is the binding constraint.",
+     "Limits are local and cannot be transferred between scopes. ad_75 headroom cannot fund scope_962, and ad_76 headroom cannot fund scope_961.",
+     "Primary outcome for both ads is confirmed with 88 outcomes (ad_75, 283.92 USD) and 64 outcomes (ad_76, 283.92 USD). The outcome snapshot definition is null, so the report does not confirm that these are attended eligible Kangoo E-Tech test drives in the featured trim. Confirm this before using the cost per outcome for the decision.",
+     "Dealer no-show proxy: ad_75 is 55/352 = 15.6% and ad_76 is 44/292 = 15.1%. Both are within the 18% limit now. ad_75 has about 2.4 points of headroom, which allows about 63 adverse events. ad_76 has about 2.9 points, which allows about 52.",
+     "Peer records are not fair benchmarks. The Ford Pro Ranger 72-hour test drive is a different vehicle and offer. The Ford E-Transit records measure qualified enquiries and next-step starts, not attended test drives, so they are not comparable outcomes.",
+     "Requested spend is 155 USD of additional budget. The campaign testing allowance is up to 420 USD of the 810 USD total. No test was requested, and no completed A/B tests are in the evidence."
+    ],
+    "reference_note": "Peer records are benchmarks only where goal, audience and window match. The Ford Ranger peer is a different product and offer, and the E-Transit peers measure enquiries rather than attended test drives. Neither is a fair benchmark for the Kangoo attended-test-drive outcome.",
+    "comparison_details": {}
+   }
+  },
+  {
+   "t": 0.008,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_75",
+     "scope": {
+      "scope_id": "scope_961"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.008,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_488",
+     "campaign_id": "campaign_17",
+     "question": "Which additional spend can we actually use for attended eligible Kangoo E-Tech test drives before the next operating cutoff? Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+     "as_of": "2026-04-23",
+     "decision_deadline": "2026-04-27",
+     "budget_usd": "155",
+     "objective": "cost_per_outcome",
+     "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "dealer_no_show_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "18"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_75",
+      "scope": {
+       "scope_id": "scope_961"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_75",
+      "scope_id": "scope_961",
+      "region": "Greater London",
+      "spend_usd": 283.92,
+      "outcomes": 88,
+      "cost_per_outcome_usd": 3.23,
+      "outcomes_per_100_usd": 30.99,
+      "rate_pct": 15.62,
+      "numerator": 55,
+      "denominator": 352,
+      "points_inside_limit": 2.38,
+      "max_adverse_events_within_limit": 63,
+      "rate_with_one_more_adverse_event_pct": 15.91,
+      "ad_spend_ceiling_usd": 155.0,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_76",
+      "scope_id": "scope_962",
+      "region": "West Midlands",
+      "spend_usd": 283.92,
+      "outcomes": 64,
+      "cost_per_outcome_usd": 4.44,
+      "outcomes_per_100_usd": 22.54,
+      "rate_pct": 15.07,
+      "numerator": 44,
+      "denominator": 292,
+      "points_inside_limit": 2.93,
+      "max_adverse_events_within_limit": 52,
+      "rate_with_one_more_adverse_event_pct": 15.41,
+      "ad_spend_ceiling_usd": 77.0,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 77.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 155.0,
+     "historical_spend_usd": 283.92,
+     "historical_outcomes": 88,
+     "pooled_cost_per_outcome_usd": 3.23,
+     "pooled_numerator": 55,
+     "pooled_denominator": 352,
+     "pooled_rate_pct": 15.62
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Decision cutoff is 2026-04-23. Use ad-limit_383 (ad_75, scope_961, 155 USD, effective 2026-04-22) as the latest in-effect cap for ad_75. Ignore ad-limit_384 (155 USD), which takes effect 2026-04-28, after the cutoff.",
+     "For ad_76 in scope_962, use ad-limit_385 (77 USD, effective 2026-04-22, approved local backup capacity). The scope cap is 130 USD. The effective ad limit is the binding constraint.",
+     "Limits are local and cannot be transferred between scopes. ad_75 headroom cannot fund scope_962, and ad_76 headroom cannot fund scope_961.",
+     "Primary outcome for both ads is confirmed with 88 outcomes (ad_75, 283.92 USD) and 64 outcomes (ad_76, 283.92 USD). The outcome snapshot definition is null, so the report does not confirm that these are attended eligible Kangoo E-Tech test drives in the featured trim. Confirm this before using the cost per outcome for the decision.",
+     "Dealer no-show proxy: ad_75 is 55/352 = 15.6% and ad_76 is 44/292 = 15.1%. Both are within the 18% limit now. ad_75 has about 2.4 points of headroom, which allows about 63 adverse events. ad_76 has about 2.9 points, which allows about 52.",
+     "Peer records are not fair benchmarks. The Ford Pro Ranger 72-hour test drive is a different vehicle and offer. The Ford E-Transit records measure qualified enquiries and next-step starts, not attended test drives, so they are not comparable outcomes.",
+     "Requested spend is 155 USD of additional budget. The campaign testing allowance is up to 420 USD of the 810 USD total. No test was requested, and no completed A/B tests are in the evidence."
+    ],
+    "reference_note": "Peer records are benchmarks only where goal, audience and window match. The Ford Ranger peer is a different product and offer, and the E-Transit peers measure enquiries rather than attended test drives. Neither is a fair benchmark for the Kangoo attended-test-drive outcome.",
+    "report_status": [
+     {
+      "ad_id": "ad_75",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_76",
+      "region": "West Midlands",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_76",
+      "region": "West Midlands",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 4.44
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.009,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": [
+    100.0
+   ]
+  },
+  {
+   "t": 0.01,
+   "step": "rationale_check",
+   "attempt": 1,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.01,
+   "step": "output",
+   "row": {
+    "case_id": "case_488",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_961\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_961\"},\"spend_usd\":283.92,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.62,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_962\"},\"spend_usd\":283.92,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.07,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_488\",\"detail\":\"Request terms: $155 budget, cutoff 2026-04-23, dealer_no_show_rate <= 18%.\"},{\"source_id\":\"campaign_17\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_961\",\"detail\":\"Eligible placement in Greater London; cap $155.\"},{\"source_id\":\"scope_962\",\"detail\":\"Eligible placement in West Midlands; cap $130.\"},{\"source_id\":\"ad-limit_383\",\"detail\":\"ad_75: Updated operations approval for eligible dealer appointments by trim and market. Availability is local and cannot be transferred.\"},{\"source_id\":\"delivery_1779\",\"detail\":\"ad_75 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3738\",\"detail\":\"ad_75 Greater London: 88 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1848\",\"detail\":\"ad_75 Greater London: 55 of 352 over 3 days.\"},{\"source_id\":\"ad-limit_385\",\"detail\":\"ad_76: Approved local backup capacity.\"},{\"source_id\":\"delivery_1780\",\"detail\":\"ad_76 in West Midlands: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3740\",\"detail\":\"ad_76 West Midlands: 64 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1849\",\"detail\":\"ad_76 West Midlands: 44 of 292 over 3 days.\"}]",
+    "rationale": "All 155 USD goes to ad_75 in Greater London, which has the lower cost per outcome at 3.23 USD and a 15.62% no-show rate inside the 18% limit, with about 2.38 points of headroom. Its 155 USD in-effect cap is fully used by this allocation. ad_76 in the West Midlands passes its limit but ranks below ad_75 at 4.44 USD per outcome, and its 77 USD of remaining room cannot move into Greater London because limits are local to each scope. No budget is left unallocated. The plan would change if the outcome records are not confirmed as attended eligible featured-trim Kangoo E-Tech test drives, because the outcome definition is unconfirmed. Verify that before the 2026-04-27 decision."
+   }
+  }
+ ]
+}

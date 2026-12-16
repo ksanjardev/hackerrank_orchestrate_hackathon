@@ -1,0 +1,279 @@
+{
+ "case_id": "case_406",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_406",
+    "campaign_id": "campaign_24",
+    "question": "The client asks whether to revise the next creative after a disappointing launch for verified first published working projects. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_113 only if the current cohort has a settled count of zero. Count one first published project per builder after its URL and prescribed workflow are verified.",
+    "as_of": "2026-02-04",
+    "decision_deadline": "2026-02-07",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "post_publish_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "lovable.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_534",
+    "scope_535"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_113",
+     "scope_id": "scope_534",
+     "deliveries": [
+      "delivery_1127"
+     ],
+     "spend": 352.45,
+     "outcomes": null,
+     "rate": 7.407407407407407,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2350",
+      "secondary-report_1196"
+     ]
+    },
+    {
+     "ad_id": "ad_114",
+     "scope_id": "scope_534",
+     "deliveries": [
+      "delivery_1128"
+     ],
+     "spend": 418.5,
+     "outcomes": 50,
+     "rate": 7.4766355140186915,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2349",
+      "secondary-report_1197"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "post_publish_verification_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "notes": [
+     "ad_114 in scope_534 has 50 confirmed verified first published projects at USD 8.37 per outcome, from USD 418.50 spend on 2026-01-20 to 2026-01-28.",
+     "ad_114 in scope_534 is capped at USD 72 by ad-limit_108 (effective 2026-02-03). The scope cap is USD 145, so only USD 72 of the scope budget can go to ad_114 there.",
+     "ad_114 post-publish failure rate is 7.48% (24 of 321 starter projects), inside the 10% limit with 2.52 points of headroom.",
+     "ad_113 in scope_534 has no settled outcome count: outcome-report_2350 (reported 2026-02-01) is still open pending qualification review, and primary_status is pending. Its 459 starter_project_created events and zero dashboard_display_count are not outcomes.",
+     "Because the account note requires a settled count of zero before recommending a follow-up test for ad_113, no test is recommended now. Re-check ad_113 once qualification review settles and the decision deadline of 2026-02-07 allows.",
+     "scope_535 (West Coast, Android) is marked eligible 0 with no spend limit and no performance data, so it cannot be funded now.",
+     "outcome_value_usd is blank, so no contribution per outcome is set and no net-value decision is made; the choice rests on cost per verified first published project."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_114",
+     "scope": {
+      "scope_id": "scope_534"
+     },
+     "allocation_usd": 72
+    }
+   ],
+   "unallocated": 73,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_113",
+     "scope_id": "scope_534",
+     "reasons": [
+      "primary metric pending"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_406",
+     "campaign_id": "campaign_24",
+     "question": "The client asks whether to revise the next creative after a disappointing launch for verified first published working projects. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_113 only if the current cohort has a settled count of zero. Count one first published project per builder after its URL and prescribed workflow are verified.",
+     "as_of": "2026-02-04",
+     "decision_deadline": "2026-02-07",
+     "budget_usd": "145",
+     "objective": "cost_per_outcome",
+     "success_event": "verified_first_published_working_project",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "post_publish_verification_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_114",
+      "scope": {
+       "scope_id": "scope_534"
+      },
+      "allocation_usd": 72
+     }
+    ],
+    "unallocated_usd": 73,
+    "placements": [
+     {
+      "ad_id": "ad_113",
+      "scope_id": "scope_534",
+      "region": "Northeast",
+      "spend_usd": 352.45,
+      "outcomes": null,
+      "rate_pct": 7.41,
+      "numerator": 34,
+      "denominator": 459,
+      "points_inside_limit": 2.59,
+      "max_adverse_events_within_limit": 45,
+      "rate_with_one_more_adverse_event_pct": 7.63,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 73.0
+     },
+     {
+      "ad_id": "ad_114",
+      "scope_id": "scope_534",
+      "region": "Northeast",
+      "spend_usd": 418.5,
+      "outcomes": 50,
+      "cost_per_outcome_usd": 8.37,
+      "outcomes_per_100_usd": 11.95,
+      "rate_pct": 7.48,
+      "numerator": 24,
+      "denominator": 321,
+      "points_inside_limit": 2.52,
+      "max_adverse_events_within_limit": 32,
+      "rate_with_one_more_adverse_event_pct": 7.79,
+      "ad_spend_ceiling_usd": 72.0,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 72.0,
+     "historical_spend_usd": 418.5,
+     "historical_outcomes": 50,
+     "pooled_cost_per_outcome_usd": 8.37,
+     "pooled_numerator": 24,
+     "pooled_denominator": 321,
+     "pooled_rate_pct": 7.48
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_113",
+      "scope_id": "scope_534",
+      "reasons": [
+       "primary metric pending"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "ad_114 in scope_534 has 50 confirmed verified first published projects at USD 8.37 per outcome, from USD 418.50 spend on 2026-01-20 to 2026-01-28.",
+     "ad_114 in scope_534 is capped at USD 72 by ad-limit_108 (effective 2026-02-03). The scope cap is USD 145, so only USD 72 of the scope budget can go to ad_114 there.",
+     "ad_114 post-publish failure rate is 7.48% (24 of 321 starter projects), inside the 10% limit with 2.52 points of headroom.",
+     "ad_113 in scope_534 has no settled outcome count: outcome-report_2350 (reported 2026-02-01) is still open pending qualification review, and primary_status is pending. Its 459 starter_project_created events and zero dashboard_display_count are not outcomes.",
+     "Because the account note requires a settled count of zero before recommending a follow-up test for ad_113, no test is recommended now. Re-check ad_113 once qualification review settles and the decision deadline of 2026-02-07 allows.",
+     "scope_535 (West Coast, Android) is marked eligible 0 with no spend limit and no performance data, so it cannot be funded now.",
+     "outcome_value_usd is blank, so no contribution per outcome is set and no net-value decision is made; the choice rests on cost per verified first published project."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_113",
+      "region": "Northeast",
+      "outcome_count": "pending",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": [
+       {
+        "report_id": "outcome-report_2350",
+        "kind": "outcome",
+        "settles_on": "2026-02-08"
+       }
+      ]
+     },
+     {
+      "ad_id": "ad_114",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_113",
+      "region": "Northeast",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": null
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_113",
+      "region": "West Coast",
+      "spend_usd": 176.25,
+      "outcomes": 10
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_406",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_534\"},\"allocation_usd\":72}]",
+    "unallocated_budget_usd": 73,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_534\"},\"spend_usd\":352.45,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_534\"},\"spend_usd\":418.5,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.37,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.48,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_406\",\"detail\":\"Request terms: $145 budget, cutoff 2026-02-04, post_publish_verification_failure_rate <= 10%.\"},{\"source_id\":\"campaign_24\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_534\",\"detail\":\"Eligible placement in Northeast; cap $145.\"},{\"source_id\":\"scope_535\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1127\",\"detail\":\"ad_113 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2350\",\"detail\":\"ad_113 Northeast: outcome not settled.\"},{\"source_id\":\"secondary-report_1196\",\"detail\":\"ad_113 Northeast: 34 of 459 over 3 days.\"},{\"source_id\":\"ad-limit_108\",\"detail\":\"ad_114: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1128\",\"detail\":\"ad_114 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2349\",\"detail\":\"ad_114 Northeast: 50 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1197\",\"detail\":\"ad_114 Northeast: 24 of 321 over 3 days.\"}]",
+    "rationale": "We can commit $72 now to ad_114 in scope_534, its capped maximum. Its 50 confirmed verified first published projects cost $8.37 each, and its 7.48% failure rate is inside the 10% limit with 2.52 points to spare. The other $73 stays unallocated because scope_535 is ineligible with no data and nothing else is supported at cutoff. Revising ad_113's creative or running a follow-up test is not supported yet, since its pending outcome count settles on 2026-02-08, after the 2026-02-07 decision deadline."
+   }
+  }
+ ]
+}

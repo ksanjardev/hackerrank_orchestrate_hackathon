@@ -1,0 +1,662 @@
+{
+ "case_id": "case_222",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_222",
+    "campaign_id": "campaign_11",
+    "question": "Review the A/B report for net contribution from retained eligible playsets. Can the team apply the proposed creative edit in Northeast before the next flight? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+    "as_of": "2026-12-19",
+    "decision_deadline": "2026-12-22",
+    "budget_usd": "125",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "outcome_value_usd": "26.0",
+    "incentive_cost_usd": "",
+    "secondary_metric": "late_gift_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "barnes-and-noble.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_171",
+    "scope_172"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_159",
+     "scope_id": "scope_171",
+     "deliveries": [
+      "delivery_591"
+     ],
+     "spend": 742.62,
+     "outcomes": 138,
+     "rate": null,
+     "meets_limit": null,
+     "sources": [
+      "outcome-report_1238",
+      "secondary-report_682"
+     ]
+    },
+    {
+     "ad_id": "ad_50",
+     "scope_id": "scope_171",
+     "deliveries": [
+      "delivery_590"
+     ],
+     "spend": 742.62,
+     "outcomes": 84,
+     "rate": 7.142857142857143,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1236",
+      "secondary-report_681"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_222"
+   ]
+  },
+  {
+   "t": 0.215,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_159",
+   "result": {
+    "ad_id": "ad_159",
+    "brand": "Barnes & Noble",
+    "source": "campaign",
+    "copy": "Check when the Cozy Cottage playset can arrive before ordering.\nShopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.",
+    "cta": "Shop now",
+    "media_path": "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A Calico Critters ad for the Red Roof Cozy Cottage Starter Home moves from a title-branded opening scene of the cottage with figures, through children playing with the house, close-ups of the chocolate rabbit figure, and a closing product-box and interior shot.",
+     "on_screen_text": [
+      "Calico Critters",
+      "※Actual product may differ in design and specifications",
+      "Red Roof Cozy Cottage Starter Home",
+      "Premier chalet douillet au toit rouge",
+      "40th",
+      "3+"
+     ],
+     "scenes": [
+      {
+       "segment": "0.47s-1.41s",
+       "shows": "Outdoor garden scene with the red-roofed cream cottage centred, a row of Calico Critters figures (white rabbits, a small white cat, a squirrel, a grey cat, a small mouse-like figure) standing in front of the house, trees and a wooden fence behind, flower planters in the foreground. 'Calico Critters' logo badge at upper left.",
+       "on_screen_text": [
+        "Calico Critters"
+       ]
+      },
+      {
+       "segment": "2.35s",
+       "shows": "Two children (a girl with curly hair in a beige top on the left, a boy in a light green top on the right) lean toward the red-roofed cottage on a white table in a bright room; both appear to be smiling or exclaiming.",
+       "on_screen_text": []
+      },
+      {
+       "segment": "3.28s",
+       "shows": "A boy in a light green top reaches toward the cottage's front door, where a chocolate rabbit figure in a red polka-dot dress stands in the doorway.",
+       "on_screen_text": [
+        "※Actual product may differ in design and specifications"
+       ]
+      },
+      {
+       "segment": "4.22s",
+       "shows": "A smiling girl with curly hair beside the cottage; a rabbit figure in red stands on the upstairs balcony, and the golden front door is visible at the bottom.",
+       "on_screen_text": [
+        "※Actual product may differ in design and specifications"
+       ]
+      },
+      {
+       "segment": "5.16s-6.10s",
+       "shows": "Outdoor scene with the cottage centred on a green lawn, hills and trees behind, and a wooden fence to each side. The chocolate rabbit in a red dress stands by the front door; a pink mailbox is beside the door; flower planters sit in front.",
+       "on_screen_text": []
+      },
+      {
+       "segment": "7.04s-7.98s",
+       "shows": "Split screen: left shows the chocolate rabbit in a red polka-dot dress standing by the open golden front door with a pink mailbox; right shows the same figure seated on a yellow sofa with a floral cushion beside an oval coffee table.",
+       "on_screen_text": []
+      },
+      {
+       "segment": "8.92s-9.85s",
+       "shows": "Split screen: left shows the rabbit in red sitting in a pink bed under the red roof with a yellow window; right shows a light-blue-dressed rabbit beside a white clawfoot bathtub with gold fixtures under a window.",
+       "on_screen_text": []
+      },
+      {
+       "segment": "10.79s-11.73s",
+       "shows": "A smiling girl with curly hair holds up the chocolate rabbit figure in a red dress near her face; part of the red-roofed cottage is visible at right.",
+       "on_screen_text": [
+        "※Actual product may differ in design and specifications"
+       ]
+      },
+      {
+       "segment": "12.67s-14.55s (still)",
+       "shows": "Product packaging box on left showing the cottage and a rabbit on the balcony, with 'Calico Critters' header and a '40' anniversary badge; right shows the assembled cottage and furnished interior with a bed, table, bathtub, and ladder against a green outdoor background.",
+       "on_screen_text": [
+        "Calico Critters",
+        "Red Roof Cozy Cottage Starter Home",
+        "Premier chalet douillet au toit rouge",
+        "40",
+        "3+",
+        "WARNING",
+        "Calico Critters"
+       ]
+      },
+      {
+       "segment": "14.55s-15.015s (still)",
+       "shows": "Same end card as 12.67s-14.55s: boxed product on left and the open cottage with interior furniture on right.",
+       "on_screen_text": [
+        "Calico Critters",
+        "Red Roof Cozy Cottage Starter Home"
+       ]
+      }
+     ],
+     "details": [
+      "Product: Calico Critters Red Roof Cozy Cottage Starter Home, with red roof and cream walls, a golden front door, a balcony, and a pink mailbox.",
+      "Included figures seen: chocolate-colored rabbit wearing a red polka-dot dress, a light-blue-dressed rabbit, and multiple white rabbits and other animal figures.",
+      "Furniture seen: pink bed, yellow sofa with floral cushion, oval coffee table, white clawfoot bathtub.",
+      "Packaging shows a '3+' age marking and a '40' anniversary badge.",
+      "The cottage fills most of the frame in outdoor shots and is the central subject throughout; the packaging end card occupies roughly half of frame on each side.",
+      "A disclaimer '※Actual product may differ in design and specifications' appears in the lower-left during the child-play scenes."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.44,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_50",
+   "result": {
+    "ad_id": "ad_50",
+    "brand": "Barnes & Noble",
+    "source": "campaign",
+    "copy": "Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.",
+    "cta": "Shop now",
+    "media_path": "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A Calico Critters ad for the Red Roof Cozy Cottage Starter Home moves from a title-branded opening scene of the cottage with figures, through children playing with the house, close-ups of the chocolate rabbit figure, and a closing product-box and interior shot.",
+     "on_screen_text": [
+      "Calico Critters",
+      "※Actual product may differ in design and specifications",
+      "Red Roof Cozy Cottage Starter Home",
+      "Premier chalet douillet au toit rouge",
+      "40th",
+      "3+"
+     ],
+     "scenes": [
+      {
+       "segment": "0.47s-1.41s",
+       "shows": "Outdoor garden scene with the red-roofed cream cottage centred, a row of Calico Critters figures (white rabbits, a small white cat, a squirrel, a grey cat, a small mouse-like figure) standing in front of the house, trees and a wooden fence behind, flower planters in the foreground. 'Calico Critters' logo badge at upper left.",
+       "on_screen_text": [
+        "Calico Critters"
+       ]
+      },
+      {
+       "segment": "2.35s",
+       "shows": "Two children (a girl with curly hair in a beige top on the left, a boy in a light green top on the right) lean toward the red-roofed cottage on a white table in a bright room; both appear to be smiling or exclaiming.",
+       "on_screen_text": []
+      },
+      {
+       "segment": "3.28s",
+       "shows": "A boy in a light green top reaches toward the cottage's front door, where a chocolate rabbit figure in a red polka-dot dress stands in the doorway.",
+       "on_screen_text": [
+        "※Actual product may differ in design and specifications"
+       ]
+      },
+      {
+       "segment": "4.22s",
+       "shows": "A smiling girl with curly hair beside the cottage; a rabbit figure in red stands on the upstairs balcony, and the golden front door is visible at the bottom.",
+       "on_screen_text": [
+        "※Actual product may differ in design and specifications"
+       ]
+      },
+      {
+       "segment": "5.16s-6.10s",
+       "shows": "Outdoor scene with the cottage centred on a green lawn, hills and trees behind, and a wooden fence to each side. The chocolate rabbit in a red dress stands by the front door; a pink mailbox is beside the door; flower planters sit in front.",
+       "on_screen_text": []
+      },
+      {
+       "segment": "7.04s-7.98s",
+       "shows": "Split screen: left shows the chocolate rabbit in a red polka-dot dress standing by the open golden front door with a pink mailbox; right shows the same figure seated on a yellow sofa with a floral cushion beside an oval coffee table.",
+       "on_screen_text": []
+      },
+      {
+       "segment": "8.92s-9.85s",
+       "shows": "Split screen: left shows the rabbit in red sitting in a pink bed under the red roof with a yellow window; right shows a light-blue-dressed rabbit beside a white clawfoot bathtub with gold fixtures under a window.",
+       "on_screen_text": []
+      },
+      {
+       "segment": "10.79s-11.73s",
+       "shows": "A smiling girl with curly hair holds up the chocolate rabbit figure in a red dress near her face; part of the red-roofed cottage is visible at right.",
+       "on_screen_text": [
+        "※Actual product may differ in design and specifications"
+       ]
+      },
+      {
+       "segment": "12.67s-14.55s (still)",
+       "shows": "Product packaging box on left showing the cottage and a rabbit on the balcony, with 'Calico Critters' header and a '40' anniversary badge; right shows the assembled cottage and furnished interior with a bed, table, bathtub, and ladder against a green outdoor background.",
+       "on_screen_text": [
+        "Calico Critters",
+        "Red Roof Cozy Cottage Starter Home",
+        "Premier chalet douillet au toit rouge",
+        "40",
+        "3+",
+        "WARNING",
+        "Calico Critters"
+       ]
+      },
+      {
+       "segment": "14.55s-15.015s (still)",
+       "shows": "Same end card as 12.67s-14.55s: boxed product on left and the open cottage with interior furniture on right.",
+       "on_screen_text": [
+        "Calico Critters",
+        "Red Roof Cozy Cottage Starter Home"
+       ]
+      }
+     ],
+     "details": [
+      "Product: Calico Critters Red Roof Cozy Cottage Starter Home, with red roof and cream walls, a golden front door, a balcony, and a pink mailbox.",
+      "Included figures seen: chocolate-colored rabbit wearing a red polka-dot dress, a light-blue-dressed rabbit, and multiple white rabbits and other animal figures.",
+      "Furniture seen: pink bed, yellow sofa with floral cushion, oval coffee table, white clawfoot bathtub.",
+      "Packaging shows a '3+' age marking and a '40' anniversary badge.",
+      "The cottage fills most of the frame in outdoor shots and is the central subject throughout; the packaging end card occupies roughly half of frame on each side.",
+      "A disclaimer '※Actual product may differ in design and specifications' appears in the lower-left during the child-play scenes."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 11.322,
+   "step": "self_check",
+   "missing": [
+    "test"
+   ],
+   "added": {
+    "test": {
+     "arms": [
+      "ad_50",
+      "ad_159"
+     ],
+     "base_ad_id": "ad_50",
+     "varied": [
+      "opening caption line"
+     ],
+     "held_fixed": [
+      "audience (Gift shoppers browsing the Calico Critters playsets)",
+      "platform and placement (Instagram feed)",
+      "region (Northeast)",
+      "delivery date (2026-12-05)",
+      "media asset",
+      "offer",
+      "original body copy",
+      "CTA label (Shop now)",
+      "total arm spend (USD 742.62 each)"
+     ],
+     "decision_rule": "Apply the treatment opening line in Northeast only if the retained-eligible net value is higher at equal spend and the outcome definition confirms return-window retention; otherwise keep the control copy.",
+     "arm_media_usd": 742.62,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": "2026-12-05",
+     "result_needed_by": "2026-12-22"
+    }
+   }
+  },
+  {
+   "t": 11.322,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": 1,
+    "selection_mode": "fill",
+    "contribution_by_ad": {
+     "ad_159": 26,
+     "ad_50": 26
+    },
+    "extra_limits": [
+     {
+      "metric": "late_gift_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_159",
+      "element": "Opening caption line (Northeast, Instagram feed, scope_171)",
+      "proposed_change": "Apply the treatment opening line to Northeast before the next flight: keep \"Check when the Cozy Cottage playset can arrive before ordering.\" as the first line, followed by the existing body copy and the \"Shop now\" CTA, with no other edits.",
+      "reference": "\"Check when the Cozy Cottage playset can arrive before ordering.\" opens the ad_159 caption, followed by \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\"",
+      "source_id": "ab-test_222"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_222": {
+      "varied": [
+       "Opening caption line: treatment (arm_02) opens with \"Check when the Cozy Cottage playset can arrive before ordering.\" while control (arm_01) opens with \"Shopping for a Calico Critters fan? Take a closer look...\""
+      ],
+      "held_fixed": [
+       "audience (Gift shoppers browsing the Calico Critters playsets)",
+       "platform and placement (Instagram feed)",
+       "region (Northeast)",
+       "delivery date (2026-12-05)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label (Shop now)",
+       "total arm spend (USD 742.62 each)"
+      ],
+      "takeaway": "Under equal spend and the same single delivery, the delivery-timing opening line (arm_02, ad_159) produced 138 confirmed outcomes and net value USD 2,845.38, versus 84 outcomes and USD 1,441.38 for the control (ad_50). This supports applying the opening line in Northeast. It cannot isolate the effect from day-to-day variation, because each arm ran in one delivery only, and the outcome snapshot definition is null, so retention through the return window is not verified in the report."
+     }
+    },
+    "reference_note": "The cited A/B report is the same campaign, audience, region and date window (2026-12-05 delivery, outcomes reported 2026-12-15), so it is a fair benchmark for this decision.",
+    "notes": [
+     "ad_159 (treatment): 138 confirmed outcomes on USD 742.62 spend, net value USD 2,845.38, cost per outcome USD 5.38; net value with one outcome reversed USD 2,819.38.",
+     "ad_50 (control): 84 confirmed outcomes on USD 742.62 spend, net value USD 1,441.38, cost per outcome USD 8.84; late_gift_delivery_rate 18/252 = 7.14%, inside the 8% limit with 0.86 points of headroom.",
+     "ad_159 has no late_gift_delivery_rate figure in the evidence, so its secondary gate is pending.",
+     "Qualifying outcome is one paid, fulfilled order kept through the return window at USD 26 unit value; the outcome snapshot definition is null, so retention is not confirmed in the report.",
+     "Creative inspection found no placement or clearance rule violation: the on-screen disclaimer \"※Actual product may differ in design and specifications\" and the 3+ and 40th badges are not excluded by any written rule in the evidence.",
+     "Northeast scope_171 has a max spend of USD 125, so the Northeast allocation is capped at USD 125."
+    ],
+    "test": {
+     "arms": [
+      "ad_50",
+      "ad_159"
+     ],
+     "base_ad_id": "ad_50",
+     "varied": [
+      "opening caption line"
+     ],
+     "held_fixed": [
+      "audience (Gift shoppers browsing the Calico Critters playsets)",
+      "platform and placement (Instagram feed)",
+      "region (Northeast)",
+      "delivery date (2026-12-05)",
+      "media asset",
+      "offer",
+      "original body copy",
+      "CTA label (Shop now)",
+      "total arm spend (USD 742.62 each)"
+     ],
+     "decision_rule": "Apply the treatment opening line in Northeast only if the retained-eligible net value is higher at equal spend and the outcome definition confirms return-window retention; otherwise keep the control copy.",
+     "arm_media_usd": 742.62,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": "2026-12-05",
+     "result_needed_by": "2026-12-22"
+    }
+   }
+  },
+  {
+   "t": 11.322,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_171"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_159",
+     "scope_id": "scope_171",
+     "reasons": [
+      "secondary pending",
+      "extra limit on late_gift_delivery_rate not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 11.323,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_222",
+     "campaign_id": "campaign_11",
+     "question": "Review the A/B report for net contribution from retained eligible playsets. Can the team apply the proposed creative edit in Northeast before the next flight? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+     "as_of": "2026-12-19",
+     "decision_deadline": "2026-12-22",
+     "budget_usd": "125",
+     "objective": "net_value",
+     "success_event": "retained_eligible_playset_order",
+     "outcome_value_usd": "26.0",
+     "incentive_cost_usd": "",
+     "secondary_metric": "late_gift_delivery_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_50",
+      "scope": {
+       "scope_id": "scope_171"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_159",
+      "scope_id": "scope_171",
+      "region": "Northeast",
+      "spend_usd": 742.62,
+      "outcomes": 138,
+      "cost_per_outcome_usd": 5.38,
+      "outcomes_per_100_usd": 18.58,
+      "net_value_usd": 2845.38,
+      "unit_value_usd": 26.0,
+      "gross_contribution_usd": 3588.0,
+      "net_value_per_usd": 3.83,
+      "net_value_with_one_outcome_reversed_usd": 2819.38,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_50",
+      "scope_id": "scope_171",
+      "region": "Northeast",
+      "spend_usd": 742.62,
+      "outcomes": 84,
+      "cost_per_outcome_usd": 8.84,
+      "outcomes_per_100_usd": 11.31,
+      "rate_pct": 7.14,
+      "numerator": 18,
+      "denominator": 252,
+      "points_inside_limit": 0.86,
+      "max_adverse_events_within_limit": 20,
+      "rate_with_one_more_adverse_event_pct": 7.54,
+      "net_value_usd": 1441.38,
+      "unit_value_usd": 26.0,
+      "gross_contribution_usd": 2184.0,
+      "net_value_per_usd": 1.94,
+      "net_value_with_one_outcome_reversed_usd": 1415.38,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 125.0,
+     "historical_spend_usd": 742.62,
+     "historical_outcomes": 84,
+     "pooled_cost_per_outcome_usd": 8.84,
+     "pooled_numerator": 18,
+     "pooled_denominator": 252,
+     "pooled_rate_pct": 7.14
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_159",
+      "scope_id": "scope_171",
+      "reasons": [
+       "secondary pending",
+       "extra limit on late_gift_delivery_rate not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_222",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "Opening caption line: treatment (arm_02) opens with \"Check when the Cozy Cottage playset can arrive before ordering.\" while control (arm_01) opens with \"Shopping for a Calico Critters fan? Take a closer look...\""
+      ],
+      "held_fixed": [
+       "audience (Gift shoppers browsing the Calico Critters playsets)",
+       "platform and placement (Instagram feed)",
+       "region (Northeast)",
+       "delivery date (2026-12-05)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label (Shop now)",
+       "total arm spend (USD 742.62 each)"
+      ],
+      "finding": "arm_01 (ad_50; delivery_590): 84 outcomes on $742.62; late_gift_delivery_rate 18/252 = 7.14% (meets the 8% limit). arm_02 (ad_159; delivery_591): 138 outcomes on $742.62; late_gift_delivery_rate pending. Under equal spend and the same single delivery, the delivery-timing opening line (arm_02, ad_159) produced 138 confirmed outcomes and net value USD 2,845.38, versus 84 outcomes and USD 1,441.38 for the control (ad_50). This supports applying the opening line in Northeast. It cannot isolate the effect from day-to-day variation, because each arm ran in one delivery only, and the outcome snapshot definition is null, so retention through the return window is not verified in the report."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_50",
+       "ad_159"
+      ],
+      "varied": [
+       "opening caption line"
+      ],
+      "held_fixed": [
+       "audience (Gift shoppers browsing the Calico Critters playsets)",
+       "platform and placement (Instagram feed)",
+       "region (Northeast)",
+       "delivery date (2026-12-05)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label (Shop now)",
+       "total arm spend (USD 742.62 each)"
+      ],
+      "decision_rule": "Apply the treatment opening line in Northeast only if the retained-eligible net value is higher at equal spend and the outcome definition confirms return-window retention; otherwise keep the control copy.",
+      "estimated_cost_usd": 1485.24,
+      "available_for_test_usd": 0,
+      "fits_budget": false
+     }
+    ],
+    "notes": [
+     "ad_159 (treatment): 138 confirmed outcomes on USD 742.62 spend, net value USD 2,845.38, cost per outcome USD 5.38; net value with one outcome reversed USD 2,819.38.",
+     "ad_50 (control): 84 confirmed outcomes on USD 742.62 spend, net value USD 1,441.38, cost per outcome USD 8.84; late_gift_delivery_rate 18/252 = 7.14%, inside the 8% limit with 0.86 points of headroom.",
+     "ad_159 has no late_gift_delivery_rate figure in the evidence, so its secondary gate is pending.",
+     "Qualifying outcome is one paid, fulfilled order kept through the return window at USD 26 unit value; the outcome snapshot definition is null, so retention is not confirmed in the report.",
+     "Creative inspection found no placement or clearance rule violation: the on-screen disclaimer \"※Actual product may differ in design and specifications\" and the 3+ and 40th badges are not excluded by any written rule in the evidence.",
+     "Northeast scope_171 has a max spend of USD 125, so the Northeast allocation is capped at USD 125."
+    ],
+    "reference_note": "The cited A/B report is the same campaign, audience, region and date window (2026-12-05 delivery, outcomes reported 2026-12-15), so it is a fair benchmark for this decision.",
+    "report_status": [
+     {
+      "ad_id": "ad_159",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "pending",
+      "unsettled_reports": [
+       {
+        "report_id": "secondary-report_682",
+        "kind": "secondary",
+        "settles_on": "2026-12-23"
+       }
+      ]
+     },
+     {
+      "ad_id": "ad_50",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_159",
+      "region": "Northeast",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": 5.38
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_51",
+      "region": "Midwest",
+      "spend_usd": 631.26,
+      "outcomes": 168
+     }
+    ],
+    "test_room": [
+     {
+      "cost_usd": 1485.24,
+      "available_usd": 0.0,
+      "arms": 2,
+      "cost_per_arm_usd": 742.62,
+      "available_per_arm_usd": 0.0,
+      "spare_usd": 0.0,
+      "shortfall_usd": 1485.24,
+      "shortfall_per_arm_usd": 742.62
+     }
+    ]
+   }
+  },
+  {
+   "t": 19.475,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 19.475,
+   "step": "output",
+   "row": {
+    "case_id": "case_222",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_171\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_159\",\"scope\":{\"scope_id\":\"scope_171\"},\"spend_usd\":742.62,\"qualifying_outcomes\":138,\"primary\":{\"name\":\"net_value\",\"value\":2845.38,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_171\"},\"spend_usd\":742.62,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"net_value\",\"value\":1441.38,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_159\",\"element\":\"Opening caption line (Northeast, Instagram feed, scope_171)\",\"proposed_change\":\"Apply the treatment opening line to Northeast before the next flight: keep \\\"Check when the Cozy Cottage playset can arrive before ordering.\\\" as the first line, followed by the existing body copy and the \\\"Shop now\\\" CTA, with no other edits.\",\"reference\":\"\\\"Check when the Cozy Cottage playset can arrive before ordering.\\\" opens the ad_159 caption, followed by \\\"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\\\"\",\"source_id\":\"ab-test_222\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_222\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening caption line: treatment (arm_02) opens with \\\"Check when the Cozy Cottage playset can arrive before ordering.\\\" while control (arm_01) opens with \\\"Shopping for a Calico Critters fan? Take a closer look...\\\"\"],\"held_fixed\":[\"audience (Gift shoppers browsing the Calico Critters playsets)\",\"platform and placement (Instagram feed)\",\"region (Northeast)\",\"delivery date (2026-12-05)\",\"media asset\",\"offer\",\"original body copy\",\"CTA label (Shop now)\",\"total arm spend (USD 742.62 each)\"],\"finding\":\"arm_01 (ad_50; delivery_590): 84 outcomes on $742.62; late_gift_delivery_rate 18/252 = 7.14% (meets the 8% limit). arm_02 (ad_159; delivery_591): 138 outcomes on $742.62; late_gift_delivery_rate pending. Under equal spend and the same single delivery, the delivery-timing opening line (arm_02, ad_159) produced 138 confirmed outcomes and net value USD 2,845.38, versus 84 outcomes and USD 1,441.38 for the control (ad_50). This supports applying the opening line in Northeast. It cannot isolate the effect from day-to-day variation, because each arm ran in one delivery only, and the outcome snapshot definition is null, so retention through the return window is not verified in the report.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_50\",\"ad_159\"],\"varied\":[\"opening caption line\"],\"held_fixed\":[\"audience (Gift shoppers browsing the Calico Critters playsets)\",\"platform and placement (Instagram feed)\",\"region (Northeast)\",\"delivery date (2026-12-05)\",\"media asset\",\"offer\",\"original body copy\",\"CTA label (Shop now)\",\"total arm spend (USD 742.62 each)\"],\"decision_rule\":\"Apply the treatment opening line in Northeast only if the retained-eligible net value is higher at equal spend and the outcome definition confirms return-window retention; otherwise keep the control copy.\",\"estimated_cost_usd\":1485.24,\"available_for_test_usd\":0,\"fits_budget\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_222\",\"detail\":\"Request terms: $125 budget, cutoff 2026-12-19, late_gift_delivery_rate <= 8%.\"},{\"source_id\":\"campaign_11\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_171\",\"detail\":\"Eligible placement in Northeast; cap $125.\"},{\"source_id\":\"scope_172\",\"detail\":\"Midwest placement is not eligible for this buy.\"},{\"source_id\":\"delivery_591\",\"detail\":\"ad_159 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1238\",\"detail\":\"ad_159 Northeast: 138 qualifying outcomes.\"},{\"source_id\":\"secondary-report_682\",\"detail\":\"ad_159 Northeast: secondary count pending until 2026-12-23.\"},{\"source_id\":\"delivery_590\",\"detail\":\"ad_50 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1236\",\"detail\":\"ad_50 Northeast: 84 qualifying outcomes.\"},{\"source_id\":\"secondary-report_681\",\"detail\":\"ad_50 Northeast: 18 of 252 over 3 days.\"},{\"source_id\":\"ab-test_222\",\"detail\":\"Completed comparison used to explain what changed between arms.\"},{\"source_id\":\"ad_159\",\"detail\":\"Creative inspected: A Calico Critters ad for the Red Roof Cozy Cottage Starter Home moves from a title-branded opening scene of the cottage with figures, through children playing with the house, close-ups of the chocolate rabbit figure, and a closing product-box and interior shot.\"},{\"source_id\":\"ad_50\",\"detail\":\"Creative inspected: A Calico Critters ad for the Red Roof Cozy Cottage Starter Home moves from a title-branded opening scene of the cottage with figures, through children playing with the house, close-ups of the chocolate rabbit figure, and a closing product-box and interior shot.\"}]",
+    "rationale": "We fund ad_50 in Northeast at the USD 125 cap, which uses all available room. Its late_gift_delivery_rate is 7.14%, inside the 8% limit, and it earned USD 1,441.38 net on USD 742.62 spend. The creative edit cannot go in before the next flight: ad_159's late_gift_delivery_rate settles on 2026-12-23, after the 2026-12-22 deadline, and the test costs USD 1,485.24 against zero room, USD 742.62 short per arm. Retention through the return window is also unverified, so the plan would change only if ad_159 settles within the limit and retention is confirmed."
+   }
+  }
+ ]
+}

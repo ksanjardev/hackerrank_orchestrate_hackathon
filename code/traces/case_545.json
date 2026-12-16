@@ -1,0 +1,283 @@
+{
+ "case_id": "case_545",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_545",
+    "campaign_id": "campaign_21",
+    "question": "Can we commit the last $130 today? The client needs fulfilled first app orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+    "as_of": "2026-10-14",
+    "decision_deadline": "2026-10-18",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "puma.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_608"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_97",
+     "scope_id": "scope_608",
+     "deliveries": [
+      "delivery_1240"
+     ],
+     "spend": 118.68,
+     "outcomes": null,
+     "rate": 7.246376811594203,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2601",
+      "secondary-report_1309"
+     ]
+    },
+    {
+     "ad_id": "ad_98",
+     "scope_id": "scope_608",
+     "deliveries": [
+      "delivery_1241"
+     ],
+     "spend": 118.68,
+     "outcomes": 11,
+     "rate": 7.954545454545454,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2600",
+      "secondary-report_1310"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": 9,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "seven_day_uninstall_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "No peer or past-report benchmark was cited in the request.",
+    "notes": [
+     "ad_98 (scope_608) has 11 confirmed outcomes at $10.79 cost per outcome on $118.68 spend, so it is a proven option.",
+     "ad_98 has an approved ceiling of $65 on scope_608 (ad-limit_119, effective 2026-10-13). It has $65 of room left, so it cannot absorb the full $130 alone.",
+     "ad_97 (scope_608) has no confirmed outcomes yet: outcomes are null and primary_status is pending, with the qualification review still open. It is unproven and needs at least 9 confirmed outcomes before it can be funded.",
+     "The scope cap is $130, which is the amount available today. The ad_98 ceiling limits how much of that can go to ad_98.",
+     "The secondary guardrail is seven_day_uninstall_rate <= 10%. ad_98 is at 7.95% (7/88), with 9.09% if one more adverse event occurs, so it stays within the limit. ad_97 is at 7.25% (5/69), but its outcomes are not yet confirmed.",
+     "outcome_value_usd and incentive_cost_usd were not provided, so no contribution value is set. Ranking uses cost per outcome only.",
+     "The campaign-level testing allowance is $370 of the $740 total. No test was requested, so no test is set."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_98",
+     "scope": {
+      "scope_id": "scope_608"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 65,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_97",
+     "scope_id": "scope_608",
+     "reasons": [
+      "primary metric pending",
+      "fewer than 9 confirmed outcomes"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_545",
+     "campaign_id": "campaign_21",
+     "question": "Can we commit the last $130 today? The client needs fulfilled first app orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+     "as_of": "2026-10-14",
+     "decision_deadline": "2026-10-18",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "fulfilled_first_app_order_from_new_install",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "seven_day_uninstall_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_98",
+      "scope": {
+       "scope_id": "scope_608"
+      },
+      "allocation_usd": 65
+     }
+    ],
+    "unallocated_usd": 65,
+    "placements": [
+     {
+      "ad_id": "ad_97",
+      "scope_id": "scope_608",
+      "region": "Colorado",
+      "spend_usd": 118.68,
+      "outcomes": null,
+      "rate_pct": 7.25,
+      "numerator": 5,
+      "denominator": 69,
+      "points_inside_limit": 2.75,
+      "max_adverse_events_within_limit": 6,
+      "rate_with_one_more_adverse_event_pct": 8.7,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 65.0
+     },
+     {
+      "ad_id": "ad_98",
+      "scope_id": "scope_608",
+      "region": "Colorado",
+      "spend_usd": 118.68,
+      "outcomes": 11,
+      "cost_per_outcome_usd": 10.79,
+      "outcomes_per_100_usd": 9.27,
+      "rate_pct": 7.95,
+      "numerator": 7,
+      "denominator": 88,
+      "points_inside_limit": 2.05,
+      "max_adverse_events_within_limit": 8,
+      "rate_with_one_more_adverse_event_pct": 9.09,
+      "ad_spend_ceiling_usd": 65.0,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 65.0,
+     "historical_spend_usd": 118.68,
+     "historical_outcomes": 11,
+     "pooled_cost_per_outcome_usd": 10.79,
+     "pooled_numerator": 7,
+     "pooled_denominator": 88,
+     "pooled_rate_pct": 7.95
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_97",
+      "scope_id": "scope_608",
+      "reasons": [
+       "primary metric pending",
+       "fewer than 9 confirmed outcomes"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "ad_98 (scope_608) has 11 confirmed outcomes at $10.79 cost per outcome on $118.68 spend, so it is a proven option.",
+     "ad_98 has an approved ceiling of $65 on scope_608 (ad-limit_119, effective 2026-10-13). It has $65 of room left, so it cannot absorb the full $130 alone.",
+     "ad_97 (scope_608) has no confirmed outcomes yet: outcomes are null and primary_status is pending, with the qualification review still open. It is unproven and needs at least 9 confirmed outcomes before it can be funded.",
+     "The scope cap is $130, which is the amount available today. The ad_98 ceiling limits how much of that can go to ad_98.",
+     "The secondary guardrail is seven_day_uninstall_rate <= 10%. ad_98 is at 7.95% (7/88), with 9.09% if one more adverse event occurs, so it stays within the limit. ad_97 is at 7.25% (5/69), but its outcomes are not yet confirmed.",
+     "outcome_value_usd and incentive_cost_usd were not provided, so no contribution value is set. Ranking uses cost per outcome only.",
+     "The campaign-level testing allowance is $370 of the $740 total. No test was requested, so no test is set."
+    ],
+    "reference_note": "No peer or past-report benchmark was cited in the request.",
+    "report_status": [
+     {
+      "ad_id": "ad_97",
+      "region": "Colorado",
+      "outcome_count": "pending",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": [
+       {
+        "report_id": "outcome-report_2601",
+        "kind": "outcome",
+        "settles_on": "2026-10-19"
+       }
+      ]
+     },
+     {
+      "ad_id": "ad_98",
+      "region": "Colorado",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_97",
+      "region": "Colorado",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": null
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_545",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_608\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_608\"},\"spend_usd\":118.68,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_608\"},\"spend_usd\":118.68,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.95,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_545\",\"detail\":\"Request terms: $130 budget, cutoff 2026-10-14, seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"campaign_21\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_608\",\"detail\":\"Eligible placement in Colorado; cap $130.\"},{\"source_id\":\"delivery_1240\",\"detail\":\"ad_97 in Colorado: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2601\",\"detail\":\"ad_97 Colorado: outcome not settled.\"},{\"source_id\":\"secondary-report_1309\",\"detail\":\"ad_97 Colorado: 5 of 69 over 7 days.\"},{\"source_id\":\"ad-limit_119\",\"detail\":\"ad_98: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1241\",\"detail\":\"ad_98 in Colorado: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2600\",\"detail\":\"ad_98 Colorado: 11 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1310\",\"detail\":\"ad_98 Colorado: 7 of 88 over 7 days.\"}]",
+    "rationale": "Only $65 can be committed today, not $130: ad_98 gets $65 because it has 11 confirmed fulfilled first-app-order outcomes at $10.79 each and a 7.95% seven-day uninstall rate inside the 10% limit (9.09% if one more adverse event occurs). The other $65 stays unallocated because signed limits and results at cutoff leave no other supported booking. ad_97 is not funded because a result is not settled or not available: its outcome report, outcome-report_2601, settles on 2026-10-19, after the 2026-10-18 decision deadline, and it has no confirmed outcomes yet. Funding would change only if that report settles with at least 9 confirmed outcomes, which cannot happen before the deadline."
+   }
+  }
+ ]
+}

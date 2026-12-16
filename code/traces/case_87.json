@@ -1,0 +1,281 @@
+{
+ "case_id": "case_87",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_87",
+    "campaign_id": "campaign_03",
+    "question": "Can we commit the last $130 today? The client needs first fulfilled orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+    "as_of": "2026-06-02",
+    "decision_deadline": "2026-06-04",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.014,
+   "step": "tool:get_brief",
+   "file": "starbucks.md"
+  },
+  {
+   "t": 0.014,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_360"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_12",
+     "scope_id": "scope_360",
+     "deliveries": [
+      "delivery_862"
+     ],
+     "spend": 77.87,
+     "outcomes": 13,
+     "rate": 7.8431372549019605,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1737",
+      "secondary-report_931"
+     ]
+    },
+    {
+     "ad_id": "ad_13",
+     "scope_id": "scope_360",
+     "deliveries": [
+      "delivery_861"
+     ],
+     "spend": 77.87,
+     "outcomes": null,
+     "rate": 7.377049180327869,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1738",
+      "secondary-report_930"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.014,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.016,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": 11,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "seven_day_uninstall_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "The Dunkin' peer records are not a fair benchmark. They are a different brand, use different regions (Boston, Providence, Seattle) and different offers, and their windows and outcome definitions differ from this campaign. They were not used to set any allocation.",
+    "notes": [
+     "ad_12 in scope_360 has 13 confirmed first fulfilled app orders on $77.87 spend, a cost per outcome of $5.99. Its delivery (2026-05-22) was reported on 2026-05-26, so the cohort is settled.",
+     "ad_12 is capped at $65.00 by ad-limit_77, effective 2026-06-01. The scope cap is $130, so ad_12 can take at most $65 of today's $130.",
+     "ad_13 has no confirmed outcomes. Its outcome count is pending because the qualification review is still open, and it has 0 confirmed outcomes against the required 11. It cannot be funded yet.",
+     "Funding plan: commit up to $65 to ad_12 only. Do not commit the remaining $65 to ad_13 until its qualification review closes and it shows at least 11 confirmed outcomes.",
+     "The seven-day uninstall rate is the secondary gate, limit 10%. ad_12 shows 8 of 102 (7.84%) and ad_13 shows 9 of 122 (7.38%), both inside the limit. The adverse-event rate is not the same as the post-install uninstall rate, so keep this as a check rather than a pass.",
+     "No outcome value or incentive cost was given, so no contribution figure is set; the decision rests on cost per confirmed outcome."
+    ]
+   }
+  },
+  {
+   "t": 0.017,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_12",
+     "scope": {
+      "scope_id": "scope_360"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 65,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_13",
+     "scope_id": "scope_360",
+     "reasons": [
+      "primary metric pending",
+      "fewer than 11 confirmed outcomes"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.017,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_87",
+     "campaign_id": "campaign_03",
+     "question": "Can we commit the last $130 today? The client needs first fulfilled orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+     "as_of": "2026-06-02",
+     "decision_deadline": "2026-06-04",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "first_fulfilled_attributed_app_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "seven_day_uninstall_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_12",
+      "scope": {
+       "scope_id": "scope_360"
+      },
+      "allocation_usd": 65
+     }
+    ],
+    "unallocated_usd": 65,
+    "placements": [
+     {
+      "ad_id": "ad_12",
+      "scope_id": "scope_360",
+      "region": "Seattle",
+      "spend_usd": 77.87,
+      "outcomes": 13,
+      "cost_per_outcome_usd": 5.99,
+      "outcomes_per_100_usd": 16.69,
+      "rate_pct": 7.84,
+      "numerator": 8,
+      "denominator": 102,
+      "points_inside_limit": 2.16,
+      "max_adverse_events_within_limit": 10,
+      "rate_with_one_more_adverse_event_pct": 8.82,
+      "ad_spend_ceiling_usd": 65.0,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_13",
+      "scope_id": "scope_360",
+      "region": "Seattle",
+      "spend_usd": 77.87,
+      "outcomes": null,
+      "rate_pct": 7.38,
+      "numerator": 9,
+      "denominator": 122,
+      "points_inside_limit": 2.62,
+      "max_adverse_events_within_limit": 12,
+      "rate_with_one_more_adverse_event_pct": 8.2,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 65.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 65.0,
+     "historical_spend_usd": 77.87,
+     "historical_outcomes": 13,
+     "pooled_cost_per_outcome_usd": 5.99,
+     "pooled_numerator": 8,
+     "pooled_denominator": 102,
+     "pooled_rate_pct": 7.84
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_13",
+      "scope_id": "scope_360",
+      "reasons": [
+       "primary metric pending",
+       "fewer than 11 confirmed outcomes"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "ad_12 in scope_360 has 13 confirmed first fulfilled app orders on $77.87 spend, a cost per outcome of $5.99. Its delivery (2026-05-22) was reported on 2026-05-26, so the cohort is settled.",
+     "ad_12 is capped at $65.00 by ad-limit_77, effective 2026-06-01. The scope cap is $130, so ad_12 can take at most $65 of today's $130.",
+     "ad_13 has no confirmed outcomes. Its outcome count is pending because the qualification review is still open, and it has 0 confirmed outcomes against the required 11. It cannot be funded yet.",
+     "Funding plan: commit up to $65 to ad_12 only. Do not commit the remaining $65 to ad_13 until its qualification review closes and it shows at least 11 confirmed outcomes.",
+     "The seven-day uninstall rate is the secondary gate, limit 10%. ad_12 shows 8 of 102 (7.84%) and ad_13 shows 9 of 122 (7.38%), both inside the limit. The adverse-event rate is not the same as the post-install uninstall rate, so keep this as a check rather than a pass.",
+     "No outcome value or incentive cost was given, so no contribution figure is set; the decision rests on cost per confirmed outcome."
+    ],
+    "reference_note": "The Dunkin' peer records are not a fair benchmark. They are a different brand, use different regions (Boston, Providence, Seattle) and different offers, and their windows and outcome definitions differ from this campaign. They were not used to set any allocation.",
+    "report_status": [
+     {
+      "ad_id": "ad_12",
+      "region": "Seattle",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_13",
+      "region": "Seattle",
+      "outcome_count": "pending",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": [
+       {
+        "report_id": "outcome-report_1738",
+        "kind": "outcome",
+        "settles_on": "2026-06-05"
+       }
+      ]
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_13",
+      "region": "Seattle",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": null
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.019,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.019,
+   "step": "output",
+   "row": {
+    "case_id": "case_87",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_360\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_360\"},\"spend_usd\":77.87,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.99,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_360\"},\"spend_usd\":77.87,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_87\",\"detail\":\"Request terms: $130 budget, cutoff 2026-06-02, seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"campaign_03\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_360\",\"detail\":\"Eligible placement in Seattle; cap $130.\"},{\"source_id\":\"ad-limit_77\",\"detail\":\"ad_12: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_862\",\"detail\":\"ad_12 in Seattle: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1737\",\"detail\":\"ad_12 Seattle: 13 qualifying outcomes.\"},{\"source_id\":\"secondary-report_931\",\"detail\":\"ad_12 Seattle: 8 of 102 over 7 days.\"},{\"source_id\":\"delivery_861\",\"detail\":\"ad_13 in Seattle: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1738\",\"detail\":\"ad_13 Seattle: outcome not settled.\"},{\"source_id\":\"secondary-report_930\",\"detail\":\"ad_13 Seattle: 9 of 122 over 7 days.\"}]",
+    "rationale": "No, only $65 of the $130 can go out today, all to ad_12: its 13 confirmed first fulfilled app orders on $77.87 gave $5.99 per outcome, and its 7.84% seven-day uninstall rate is inside the 10% limit, staying there with one more adverse event at 8.82%. The $65 cap on ad_12 comes from ad-limit_77, and the other $65 is unallocated because signed limits and results at cutoff leave no other supported booking. ad_13 cannot be funded: its primary metric is pending and it has 0 confirmed outcomes against the required 11, and outcome-report_1738 settles on 2026-06-05, after the 2026-06-04 deadline. The plan would change if that report settles with at least 11 confirmed outcomes for ad_13 while it stays inside the uninstall limit."
+   }
+  }
+ ]
+}

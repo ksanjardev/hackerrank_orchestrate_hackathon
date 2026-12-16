@@ -1,0 +1,299 @@
+{
+ "case_id": "case_599",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_599",
+    "campaign_id": "campaign_13",
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the instruction point to the preview and both publishing statuses? Placement approval requires the shipped creative to use calendar-first text proof with no checklist. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+    "as_of": "2026-04-09",
+    "decision_deadline": "2026-04-12",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "two_channel_publication_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "fanout.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1358",
+    "scope_1359"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_58",
+     "scope_id": "scope_1358",
+     "deliveries": [
+      "delivery_2342"
+     ],
+     "spend": 581.98,
+     "outcomes": 105,
+     "rate": 9.67741935483871,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4918",
+      "secondary-report_2356"
+     ]
+    },
+    {
+     "ad_id": "ad_61",
+     "scope_id": "scope_1358",
+     "deliveries": [
+      "delivery_2343"
+     ],
+     "spend": 581.98,
+     "outcomes": 105,
+     "rate": 8.19672131147541,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4920",
+      "secondary-report_2357"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_61",
+      "scope_id": "scope_1358",
+      "reason": "Copy includes the line 'Scheduling checklist', which fails the placement requirement for calendar-first text proof with no checklist.",
+      "source_id": "case_599"
+     }
+    ],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "two_channel_publication_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_58",
+      "element": "Visible copy line",
+      "proposed_change": "Keep 'Open on the calendar' as the proof line and add no checklist wording.",
+      "reference": "Schedule a test post / Open on the calendar",
+      "source_id": "case_599"
+     }
+    ],
+    "comparison_details": {},
+    "reference_note": "No peer or past-report benchmark was cited in the request, so none is used.",
+    "notes": [
+     "Only ad_58 (scope_1358) passes the calendar-first, no-checklist placement rule; ad_61 is excluded for its checklist line.",
+     "ad_58 has 105 confirmed outcomes at USD 5.54 cost per outcome and a 9.68% two-channel publication failure rate, which is within the 12% limit.",
+     "ad_61 also has 105 outcomes at USD 5.54 but is excluded; its 8.2% failure rate does not make it eligible.",
+     "Scope_1358 has a cap of USD 135, which matches the request budget. The campaign brief states USD 560 total, a conflict the decision should note.",
+     "Scope_1359 is marked not eligible and has no performance records, so it is not funded.",
+     "Both ads have empty media fields, so the placement claims about a preview and both publishing statuses cannot be verified from the evidence. Do not add a preview or status instruction unless the creative confirms it.",
+     "Outcome value and incentive cost are blank, so no contribution per outcome is set and the decision rests on cost per outcome."
+    ]
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_58",
+     "scope": {
+      "scope_id": "scope_1358"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_61",
+     "scope_id": "scope_1358",
+     "reasons": [
+      "excluded: Copy includes the line 'Scheduling checklist', which fails the placement requirement for calendar-first text proof with no checklist."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_599",
+     "campaign_id": "campaign_13",
+     "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the instruction point to the preview and both publishing statuses? Placement approval requires the shipped creative to use calendar-first text proof with no checklist. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+     "as_of": "2026-04-09",
+     "decision_deadline": "2026-04-12",
+     "budget_usd": "135",
+     "objective": "cost_per_outcome",
+     "success_event": "first_confirmed_two_channel_cross_post",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "two_channel_publication_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_58",
+      "scope": {
+       "scope_id": "scope_1358"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_58",
+      "scope_id": "scope_1358",
+      "region": "US Eastern",
+      "spend_usd": 581.98,
+      "outcomes": 105,
+      "cost_per_outcome_usd": 5.54,
+      "outcomes_per_100_usd": 18.04,
+      "rate_pct": 9.68,
+      "numerator": 42,
+      "denominator": 434,
+      "points_inside_limit": 2.32,
+      "max_adverse_events_within_limit": 52,
+      "rate_with_one_more_adverse_event_pct": 9.91,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_61",
+      "scope_id": "scope_1358",
+      "region": "US Eastern",
+      "spend_usd": 581.98,
+      "outcomes": 105,
+      "cost_per_outcome_usd": 5.54,
+      "outcomes_per_100_usd": 18.04,
+      "rate_pct": 8.2,
+      "numerator": 35,
+      "denominator": 427,
+      "points_inside_limit": 3.8,
+      "max_adverse_events_within_limit": 51,
+      "rate_with_one_more_adverse_event_pct": 8.43,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 135.0,
+     "historical_spend_usd": 581.98,
+     "historical_outcomes": 105,
+     "pooled_cost_per_outcome_usd": 5.54,
+     "pooled_numerator": 42,
+     "pooled_denominator": 434,
+     "pooled_rate_pct": 9.68
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_61",
+      "scope_id": "scope_1358",
+      "reasons": [
+       "excluded: Copy includes the line 'Scheduling checklist', which fails the placement requirement for calendar-first text proof with no checklist."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Only ad_58 (scope_1358) passes the calendar-first, no-checklist placement rule; ad_61 is excluded for its checklist line.",
+     "ad_58 has 105 confirmed outcomes at USD 5.54 cost per outcome and a 9.68% two-channel publication failure rate, which is within the 12% limit.",
+     "ad_61 also has 105 outcomes at USD 5.54 but is excluded; its 8.2% failure rate does not make it eligible.",
+     "Scope_1358 has a cap of USD 135, which matches the request budget. The campaign brief states USD 560 total, a conflict the decision should note.",
+     "Scope_1359 is marked not eligible and has no performance records, so it is not funded.",
+     "Both ads have empty media fields, so the placement claims about a preview and both publishing statuses cannot be verified from the evidence. Do not add a preview or status instruction unless the creative confirms it.",
+     "Outcome value and incentive cost are blank, so no contribution per outcome is set and the decision rests on cost per outcome."
+    ],
+    "reference_note": "No peer or past-report benchmark was cited in the request, so none is used.",
+    "report_status": [
+     {
+      "ad_id": "ad_58",
+      "region": "US Eastern",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_61",
+      "region": "US Eastern",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_61",
+      "region": "US Eastern",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 5.54
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_59",
+      "region": "US Pacific",
+      "spend_usd": 614.25,
+      "outcomes": 147
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.003,
+   "step": "output",
+   "row": {
+    "case_id": "case_599",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1358\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1358\"},\"spend_usd\":581.98,\"qualifying_outcomes\":105,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.68,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1358\"},\"spend_usd\":581.98,\"qualifying_outcomes\":105,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":8.2,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_58\",\"element\":\"Visible copy line\",\"proposed_change\":\"Keep 'Open on the calendar' as the proof line and add no checklist wording.\",\"reference\":\"Schedule a test post / Open on the calendar\",\"source_id\":\"ad_58\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_599\",\"detail\":\"Request terms: $135 budget, cutoff 2026-04-09, two_channel_publication_failure_rate <= 12%.\"},{\"source_id\":\"campaign_13\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1358\",\"detail\":\"Eligible placement in US Eastern; cap $135.\"},{\"source_id\":\"scope_1359\",\"detail\":\"US Pacific placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2342\",\"detail\":\"ad_58 in US Eastern: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4918\",\"detail\":\"ad_58 US Eastern: 105 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2356\",\"detail\":\"ad_58 US Eastern: 42 of 434 over 3 days.\"},{\"source_id\":\"delivery_2343\",\"detail\":\"ad_61 in US Eastern: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4920\",\"detail\":\"ad_61 US Eastern: 105 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2357\",\"detail\":\"ad_61 US Eastern: 35 of 427 over 3 days.\"},{\"source_id\":\"ad_58\",\"detail\":\"Supports the creative recommendation on Visible copy line.\"}]",
+    "rationale": "Fund ad_58 in scope_1358 with the full USD 135, leaving nothing unallocated, as the only ad that passes the calendar-first, no-checklist rule. It shows 105 outcomes at USD 5.54 each and a 9.68% failure rate, 2.32 points inside the 12% limit, rising only to 9.91% with one more adverse event. ad_61 is not funded because its placement cap is already used by the funded ads. Keep only ad_58 visible. Do not add a preview or publishing-status instruction, since the empty media fields cannot confirm either. The brief's USD 560 total conflicts with the USD 135 cap and should be noted."
+   }
+  }
+ ]
+}

@@ -1,0 +1,273 @@
+{
+ "case_id": "case_597",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_597",
+    "campaign_id": "campaign_02",
+    "question": "Can we commit the last $125 today? The client needs net fulfilled featured Apple units and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+    "as_of": "2026-12-16",
+    "decision_deadline": "2026-12-19",
+    "budget_usd": "125",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "late_gift_fulfillment_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "6"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "target.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_642"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_09",
+     "scope_id": "scope_642",
+     "deliveries": [
+      "delivery_1293"
+     ],
+     "spend": 87.76,
+     "outcomes": null,
+     "rate": 2.962962962962963,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2720",
+      "secondary-report_1362"
+     ]
+    },
+    {
+     "ad_id": "ad_11",
+     "scope_id": "scope_642",
+     "deliveries": [
+      "delivery_1294"
+     ],
+     "spend": 87.76,
+     "outcomes": 12,
+     "rate": 3.5398230088495577,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2719",
+      "secondary-report_1363"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.004,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "min_outcomes": 10,
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "late_gift_fulfillment_rate",
+      "operator": "<=",
+      "limit_pct": 6
+     }
+    ],
+    "notes": [
+     "Only one scope (scope_642, Twin Cities, Instagram feed) is in play, with a $125 scope cap, so the full $125 can be committed only within that scope.",
+     "ad_11 (AirPods Max 2) has 12 confirmed outcomes from 113 featured units ordered, $87.76 spend and $7.31 cost per outcome, using the 2026-12-10 outcome snapshot.",
+     "ad_11 has a current ad-level ceiling of $62 (ad-limit_125, effective 2026-12-15), so only $62 of the $125 can go to it in this scope.",
+     "ad_09 (Apple Watch Series 12) has no confirmed outcomes: 135 featured units ordered, outcome snapshot still under qualification review as of 2026-12-13, so it is unproven and cannot be funded until it reaches 10 confirmed outcomes.",
+     "The 6% late_gift_fulfillment_rate limit applies to any funded option; ad_11 is at 3.54% on the rate metric in the performance data, which is a different measure, so the late-fulfillment figure itself is not in the evidence.",
+     "Best Buy peer records (Garmin fēnix 8, different brand and product, different outcome definitions and windows) are not a fair benchmark for Apple featured-unit fulfillment and were not used for allocation."
+    ],
+    "reference_note": "The Best Buy Garmin peer records are not comparable: different brand and product, different audiences and fulfillment definitions, and mixed reporting windows. They give no benchmark for this Apple campaign."
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_11",
+     "scope": {
+      "scope_id": "scope_642"
+     },
+     "allocation_usd": 62
+    }
+   ],
+   "unallocated": 63,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_09",
+     "scope_id": "scope_642",
+     "reasons": [
+      "primary metric pending",
+      "fewer than 10 confirmed outcomes"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_597",
+     "campaign_id": "campaign_02",
+     "question": "Can we commit the last $125 today? The client needs net fulfilled featured Apple units and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+     "as_of": "2026-12-16",
+     "decision_deadline": "2026-12-19",
+     "budget_usd": "125",
+     "objective": "max_confirmed_outcomes",
+     "success_event": "net_fulfilled_featured_apple_unit",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "late_gift_fulfillment_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "6"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_11",
+      "scope": {
+       "scope_id": "scope_642"
+      },
+      "allocation_usd": 62
+     }
+    ],
+    "unallocated_usd": 63,
+    "placements": [
+     {
+      "ad_id": "ad_09",
+      "scope_id": "scope_642",
+      "region": "Twin Cities",
+      "spend_usd": 87.76,
+      "outcomes": null,
+      "rate_pct": 2.96,
+      "numerator": 4,
+      "denominator": 135,
+      "points_inside_limit": 3.04,
+      "max_adverse_events_within_limit": 8,
+      "rate_with_one_more_adverse_event_pct": 3.7,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 63.0
+     },
+     {
+      "ad_id": "ad_11",
+      "scope_id": "scope_642",
+      "region": "Twin Cities",
+      "spend_usd": 87.76,
+      "outcomes": 12,
+      "cost_per_outcome_usd": 7.31,
+      "outcomes_per_100_usd": 13.67,
+      "rate_pct": 3.54,
+      "numerator": 4,
+      "denominator": 113,
+      "points_inside_limit": 2.46,
+      "max_adverse_events_within_limit": 6,
+      "rate_with_one_more_adverse_event_pct": 4.42,
+      "ad_spend_ceiling_usd": 62.0,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 62.0,
+     "historical_spend_usd": 87.76,
+     "historical_outcomes": 12,
+     "pooled_cost_per_outcome_usd": 7.31,
+     "pooled_numerator": 4,
+     "pooled_denominator": 113,
+     "pooled_rate_pct": 3.54
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_09",
+      "scope_id": "scope_642",
+      "reasons": [
+       "primary metric pending",
+       "fewer than 10 confirmed outcomes"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Only one scope (scope_642, Twin Cities, Instagram feed) is in play, with a $125 scope cap, so the full $125 can be committed only within that scope.",
+     "ad_11 (AirPods Max 2) has 12 confirmed outcomes from 113 featured units ordered, $87.76 spend and $7.31 cost per outcome, using the 2026-12-10 outcome snapshot.",
+     "ad_11 has a current ad-level ceiling of $62 (ad-limit_125, effective 2026-12-15), so only $62 of the $125 can go to it in this scope.",
+     "ad_09 (Apple Watch Series 12) has no confirmed outcomes: 135 featured units ordered, outcome snapshot still under qualification review as of 2026-12-13, so it is unproven and cannot be funded until it reaches 10 confirmed outcomes.",
+     "The 6% late_gift_fulfillment_rate limit applies to any funded option; ad_11 is at 3.54% on the rate metric in the performance data, which is a different measure, so the late-fulfillment figure itself is not in the evidence.",
+     "Best Buy peer records (Garmin fēnix 8, different brand and product, different outcome definitions and windows) are not a fair benchmark for Apple featured-unit fulfillment and were not used for allocation."
+    ],
+    "reference_note": "The Best Buy Garmin peer records are not comparable: different brand and product, different audiences and fulfillment definitions, and mixed reporting windows. They give no benchmark for this Apple campaign.",
+    "report_status": [
+     {
+      "ad_id": "ad_09",
+      "region": "Twin Cities",
+      "outcome_count": "pending",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": [
+       {
+        "report_id": "outcome-report_2720",
+        "kind": "outcome",
+        "settles_on": "2026-12-20"
+       }
+      ]
+     },
+     {
+      "ad_id": "ad_11",
+      "region": "Twin Cities",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_09",
+      "region": "Twin Cities",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": null
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.005,
+   "step": "output",
+   "row": {
+    "case_id": "case_597",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_642\"},\"allocation_usd\":62}]",
+    "unallocated_budget_usd": 63,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_642\"},\"spend_usd\":87.76,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":null,\"unit\":\"count\",\"status\":\"pending\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":2.96,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_642\"},\"spend_usd\":87.76,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":12,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.54,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_597\",\"detail\":\"Request terms: $125 budget, cutoff 2026-12-16, late_gift_fulfillment_rate <= 6%.\"},{\"source_id\":\"campaign_02\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_642\",\"detail\":\"Eligible placement in Twin Cities; cap $125.\"},{\"source_id\":\"delivery_1293\",\"detail\":\"ad_09 in Twin Cities: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2720\",\"detail\":\"ad_09 Twin Cities: outcome not settled.\"},{\"source_id\":\"secondary-report_1362\",\"detail\":\"ad_09 Twin Cities: 4 of 135 over 3 days.\"},{\"source_id\":\"ad-limit_125\",\"detail\":\"ad_11: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1294\",\"detail\":\"ad_11 in Twin Cities: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2719\",\"detail\":\"ad_11 Twin Cities: 12 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1363\",\"detail\":\"ad_11 Twin Cities: 4 of 113 over 3 days.\"}]",
+    "rationale": "We are funding $62 for ad_11 (AirPods Max 2) in scope_642, which has 12 confirmed outcomes at $7.31 each and a 3.54% rate, 2.46 points inside the limit; its late-fulfillment figure is not in the evidence. We cannot commit the full $125 today because ad_09 (Apple Watch Series 12) has no confirmed outcomes and its primary metric settles on 2026-12-20, after the 2026-12-19 deadline. The remaining $63 stays unallocated because ad_11's ceiling is $62 and signed limits and results at cutoff leave no other supported booking. The plan would change if ad_09 reached 10 confirmed outcomes before the deadline or the ceiling rose."
+   }
+  }
+ ]
+}

@@ -1,0 +1,309 @@
+{
+ "case_id": "case_316",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_316",
+    "campaign_id": "campaign_05",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for unique intended PDF downloads? Explain which breakdown matters. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+    "as_of": "2026-02-21",
+    "decision_deadline": "2026-02-24",
+    "budget_usd": "140",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_brief",
+   "file": "postman.md"
+  },
+  {
+   "t": 0.004,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_840",
+    "scope_841",
+    "scope_842",
+    "scope_843"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_24",
+     "scope_id": "scope_840",
+     "deliveries": [
+      "delivery_1604"
+     ],
+     "spend": 269.55,
+     "outcomes": 115,
+     "rate": 6.349206349206349,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3373",
+      "secondary-report_1673"
+     ]
+    },
+    {
+     "ad_id": "ad_24",
+     "scope_id": "scope_841",
+     "deliveries": [
+      "delivery_1605"
+     ],
+     "spend": 269.55,
+     "outcomes": 75,
+     "rate": 5.555555555555555,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3375",
+      "secondary-report_1674"
+     ]
+    },
+    {
+     "ad_id": "ad_25",
+     "scope_id": "scope_843",
+     "deliveries": [
+      "delivery_1607"
+     ],
+     "spend": 269.55,
+     "outcomes": 105,
+     "rate": 5.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3379",
+      "secondary-report_1676"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.005,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "failed_guide_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "notes": [
+     "Objective is cost per unique confirmed intended guide download; the best observed cost is ad_25 in scope_843 (Canada, web) at USD 2.57 per confirmed download (105 downloads on USD 269.55).",
+     "ad_24 in scope_841 (US, web) costs USD 3.59 per confirmed download (75 downloads on USD 269.55), the weakest of the three observed cells.",
+     "ad_24 in scope_840 (US, iOS) costs USD 2.34 per confirmed download (115 downloads) but its scope cap is USD 0, so it cannot receive spend.",
+     "Failed guide delivery rates are 6.35% (ad_24, scope_840), 5.56% (ad_24, scope_841) and 5.00% (ad_25, scope_843), all within the 8% limit; the 8% limit is applied as an extra gate.",
+     "scope_842 (Canada, Android) is not eligible, so it is excluded by the scope data.",
+     "The request sets a budget of USD 140, while the campaign brief sets a total of USD 560 with up to USD 280 for testing; this policy uses the request's USD 140 for the next spend decision.",
+     "Outcome snapshots (reported 2026-02-08) have null definitions, so the 48-hour window and first-per-person rule cannot be verified from the evidence and should be checked before scaling.",
+     "No completed A/B tests, peer records or referenced records were provided, so no test or comparison is proposed."
+    ]
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_25",
+     "scope": {
+      "scope_id": "scope_843"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.006,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_316",
+     "campaign_id": "campaign_05",
+     "question": "Where would the next spend be backed by the most efficient qualified delivery for unique intended PDF downloads? Explain which breakdown matters. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+     "as_of": "2026-02-21",
+     "decision_deadline": "2026-02-24",
+     "budget_usd": "140",
+     "objective": "cost_per_outcome",
+     "success_event": "unique_confirmed_intended_guide_download",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "failed_guide_delivery_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_25",
+      "scope": {
+       "scope_id": "scope_843"
+      },
+      "allocation_usd": 140
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_24",
+      "scope_id": "scope_840",
+      "region": "United States",
+      "spend_usd": 269.55,
+      "outcomes": 115,
+      "cost_per_outcome_usd": 2.34,
+      "outcomes_per_100_usd": 42.66,
+      "rate_pct": 6.35,
+      "numerator": 20,
+      "denominator": 315,
+      "points_inside_limit": 1.65,
+      "max_adverse_events_within_limit": 25,
+      "rate_with_one_more_adverse_event_pct": 6.67,
+      "scope_cap_usd": 0.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_24",
+      "scope_id": "scope_841",
+      "region": "United States",
+      "spend_usd": 269.55,
+      "outcomes": 75,
+      "cost_per_outcome_usd": 3.59,
+      "outcomes_per_100_usd": 27.82,
+      "rate_pct": 5.56,
+      "numerator": 25,
+      "denominator": 450,
+      "points_inside_limit": 2.44,
+      "max_adverse_events_within_limit": 36,
+      "rate_with_one_more_adverse_event_pct": 5.78,
+      "scope_cap_usd": 140.0,
+      "room_left_after_plan_usd": 140.0
+     },
+     {
+      "ad_id": "ad_25",
+      "scope_id": "scope_843",
+      "region": "Canada",
+      "spend_usd": 269.55,
+      "outcomes": 105,
+      "cost_per_outcome_usd": 2.57,
+      "outcomes_per_100_usd": 38.95,
+      "rate_pct": 5.0,
+      "numerator": 25,
+      "denominator": 500,
+      "points_inside_limit": 3.0,
+      "max_adverse_events_within_limit": 40,
+      "rate_with_one_more_adverse_event_pct": 5.2,
+      "scope_cap_usd": 140.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 140.0,
+     "historical_spend_usd": 269.55,
+     "historical_outcomes": 105,
+     "pooled_cost_per_outcome_usd": 2.57,
+     "pooled_numerator": 25,
+     "pooled_denominator": 500,
+     "pooled_rate_pct": 5.0
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Objective is cost per unique confirmed intended guide download; the best observed cost is ad_25 in scope_843 (Canada, web) at USD 2.57 per confirmed download (105 downloads on USD 269.55).",
+     "ad_24 in scope_841 (US, web) costs USD 3.59 per confirmed download (75 downloads on USD 269.55), the weakest of the three observed cells.",
+     "ad_24 in scope_840 (US, iOS) costs USD 2.34 per confirmed download (115 downloads) but its scope cap is USD 0, so it cannot receive spend.",
+     "Failed guide delivery rates are 6.35% (ad_24, scope_840), 5.56% (ad_24, scope_841) and 5.00% (ad_25, scope_843), all within the 8% limit; the 8% limit is applied as an extra gate.",
+     "scope_842 (Canada, Android) is not eligible, so it is excluded by the scope data.",
+     "The request sets a budget of USD 140, while the campaign brief sets a total of USD 560 with up to USD 280 for testing; this policy uses the request's USD 140 for the next spend decision.",
+     "Outcome snapshots (reported 2026-02-08) have null definitions, so the 48-hour window and first-per-person rule cannot be verified from the evidence and should be checked before scaling.",
+     "No completed A/B tests, peer records or referenced records were provided, so no test or comparison is proposed."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_24",
+      "region": "United States",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_24",
+      "region": "United States",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_25",
+      "region": "Canada",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_24",
+      "region": "United States",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 2.34
+     },
+     {
+      "ad_id": "ad_24",
+      "region": "United States",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 3.59
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_25",
+      "region": "Canada",
+      "spend_usd": 269.55,
+      "outcomes": 90
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.007,
+   "step": "output",
+   "row": {
+    "case_id": "case_316",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_843\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_840\"},\"spend_usd\":269.55,\"qualifying_outcomes\":115,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_841\"},\"spend_usd\":269.55,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.59,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_843\"},\"spend_usd\":269.55,\"qualifying_outcomes\":105,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_316\",\"detail\":\"Request terms: $140 budget, cutoff 2026-02-21, failed_guide_delivery_rate <= 8%.\"},{\"source_id\":\"campaign_05\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_840\",\"detail\":\"Eligible placement in United States; cap $0.\"},{\"source_id\":\"scope_841\",\"detail\":\"Eligible placement in United States; cap $140.\"},{\"source_id\":\"scope_842\",\"detail\":\"Canada placement is not eligible for this buy.\"},{\"source_id\":\"scope_843\",\"detail\":\"Eligible placement in Canada; cap $140.\"},{\"source_id\":\"delivery_1604\",\"detail\":\"ad_24 in United States: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3373\",\"detail\":\"ad_24 United States: 115 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1673\",\"detail\":\"ad_24 United States: 20 of 315 over 3 days.\"},{\"source_id\":\"delivery_1605\",\"detail\":\"ad_24 in United States: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3375\",\"detail\":\"ad_24 United States: 75 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1674\",\"detail\":\"ad_24 United States: 25 of 450 over 3 days.\"},{\"source_id\":\"delivery_1607\",\"detail\":\"ad_25 in Canada: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3379\",\"detail\":\"ad_25 Canada: 105 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1676\",\"detail\":\"ad_25 Canada: 25 of 500 over 3 days.\"}]",
+    "rationale": "All USD 140 goes to ad_25 in scope_843 (Canada), the cheapest option able to take spend at USD 2.57 per confirmed download, with a 5.00% failed delivery rate inside the 8% limit. Scope is the breakdown that matters, because caps and limits apply per scope. ad_24 in scope_840 (US) is cheapest at USD 2.34 but has a zero placement cap, so it cannot receive money. ad_24 in scope_841 (US) passes but ranks below the funded ads or is blocked by another signed limit, so it is not funded. Nothing is left unallocated. The plan would change if the unverified 48-hour window and first-per-person rule fail a check before scaling. One more adverse event would still leave the rate at 5.20%, inside the limit."
+   }
+  }
+ ]
+}

@@ -1,0 +1,275 @@
+{
+ "case_id": "case_469",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_469",
+    "campaign_id": "campaign_08",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first completed eligible trade-in estimates? Use delivery_2278 as the reference extract for this review. Count the first completed trade-in estimate for a supported device and condition.",
+    "as_of": "2026-11-08",
+    "decision_deadline": "2026-11-12",
+    "budget_usd": "155",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "invalid_estimate_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "apple.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1308",
+    "scope_1309",
+    "scope_1310"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_37",
+     "scope_id": "scope_1309",
+     "deliveries": [
+      "delivery_2275"
+     ],
+     "spend": 796.6,
+     "outcomes": 150,
+     "rate": 5.405405405405405,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4779",
+      "secondary-report_2299"
+     ]
+    },
+    {
+     "ad_id": "ad_38",
+     "scope_id": "scope_1309",
+     "deliveries": [
+      "delivery_2276"
+     ],
+     "spend": 796.6,
+     "outcomes": 110,
+     "rate": 5.882352941176471,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4781",
+      "secondary-report_2300"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.001,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "invalid_estimate_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "delivery_2278 (ad_37, California, 2026-10-07) is not a usable numeric benchmark. The record gives copy, audience, region and date, but no spend, outcomes, rate or platform/channel, and it is a different window from the current delivery_2275 (2026-10-28). It is the same ad as ad_37, so it can show continuity of the copy, not a comparable cost per outcome.",
+    "notes": [
+     "The only eligible scope is scope_1309 (California, Facebook feed, iOS, en-US), with a cap of USD 155. The campaign's total budget of USD 780 does not apply to this scope.",
+     "ad_37 (Android trade-in copy) reached 150 confirmed outcomes on USD 796.6 spend, a cost per outcome of USD 5.31, with an invalid-estimate rate of 5.41% (limit 8%).",
+     "ad_38 (iPhone trade-in copy) reached 110 confirmed outcomes on USD 796.6 spend, a cost per outcome of USD 7.24, with an invalid-estimate rate of 5.88% (limit 8%).",
+     "Both ads pass the invalid-estimate limit, and ad_37 has the lower cost per outcome. The campaign brief covers owners of eligible iPhones and Android phones, so the Android copy is not excluded by the brief.",
+     "The objective is cost per qualifying outcome. No outcome value or incentive cost was given, so no contribution figures are set.",
+     "No completed A/B tests are in the evidence, and no test was requested.",
+     "The decision deadline is 2026-11-12, which is within four days of the as-of date of 2026-11-08."
+    ]
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_37",
+     "scope": {
+      "scope_id": "scope_1309"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.002,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_469",
+     "campaign_id": "campaign_08",
+     "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first completed eligible trade-in estimates? Use delivery_2278 as the reference extract for this review. Count the first completed trade-in estimate for a supported device and condition.",
+     "as_of": "2026-11-08",
+     "decision_deadline": "2026-11-12",
+     "budget_usd": "155",
+     "objective": "cost_per_outcome",
+     "success_event": "first_completed_eligible_trade_in_estimate",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "invalid_estimate_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_37",
+      "scope": {
+       "scope_id": "scope_1309"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_37",
+      "scope_id": "scope_1309",
+      "region": "California",
+      "spend_usd": 796.6,
+      "outcomes": 150,
+      "cost_per_outcome_usd": 5.31,
+      "outcomes_per_100_usd": 18.83,
+      "rate_pct": 5.41,
+      "numerator": 20,
+      "denominator": 370,
+      "points_inside_limit": 2.59,
+      "max_adverse_events_within_limit": 29,
+      "rate_with_one_more_adverse_event_pct": 5.68,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_38",
+      "scope_id": "scope_1309",
+      "region": "California",
+      "spend_usd": 796.6,
+      "outcomes": 110,
+      "cost_per_outcome_usd": 7.24,
+      "outcomes_per_100_usd": 13.81,
+      "rate_pct": 5.88,
+      "numerator": 28,
+      "denominator": 476,
+      "points_inside_limit": 2.12,
+      "max_adverse_events_within_limit": 38,
+      "rate_with_one_more_adverse_event_pct": 6.09,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 155.0,
+     "historical_spend_usd": 796.6,
+     "historical_outcomes": 150,
+     "pooled_cost_per_outcome_usd": 5.31,
+     "pooled_numerator": 20,
+     "pooled_denominator": 370,
+     "pooled_rate_pct": 5.41
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "The only eligible scope is scope_1309 (California, Facebook feed, iOS, en-US), with a cap of USD 155. The campaign's total budget of USD 780 does not apply to this scope.",
+     "ad_37 (Android trade-in copy) reached 150 confirmed outcomes on USD 796.6 spend, a cost per outcome of USD 5.31, with an invalid-estimate rate of 5.41% (limit 8%).",
+     "ad_38 (iPhone trade-in copy) reached 110 confirmed outcomes on USD 796.6 spend, a cost per outcome of USD 7.24, with an invalid-estimate rate of 5.88% (limit 8%).",
+     "Both ads pass the invalid-estimate limit, and ad_37 has the lower cost per outcome. The campaign brief covers owners of eligible iPhones and Android phones, so the Android copy is not excluded by the brief.",
+     "The objective is cost per qualifying outcome. No outcome value or incentive cost was given, so no contribution figures are set.",
+     "No completed A/B tests are in the evidence, and no test was requested.",
+     "The decision deadline is 2026-11-12, which is within four days of the as-of date of 2026-11-08."
+    ],
+    "reference_note": "delivery_2278 (ad_37, California, 2026-10-07) is not a usable numeric benchmark. The record gives copy, audience, region and date, but no spend, outcomes, rate or platform/channel, and it is a different window from the current delivery_2275 (2026-10-28). It is the same ad as ad_37, so it can show continuity of the copy, not a comparable cost per outcome.",
+    "report_status": [
+     {
+      "ad_id": "ad_37",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_38",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_38",
+      "region": "California",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 7.24
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_37",
+      "region": "California",
+      "spend_usd": 752.3,
+      "outcomes": null
+     },
+     {
+      "ad_id": "ad_38",
+      "region": "New York",
+      "spend_usd": 938.2,
+      "outcomes": 250
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.002,
+   "step": "output",
+   "row": {
+    "case_id": "case_469",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_1309\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_1309\"},\"spend_usd\":796.6,\"qualifying_outcomes\":150,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.31,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":5.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_1309\"},\"spend_usd\":796.6,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_469\",\"detail\":\"Request terms: $155 budget, cutoff 2026-11-08, invalid_estimate_rate <= 8%.\"},{\"source_id\":\"campaign_08\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1308\",\"detail\":\"California placement is not eligible for this buy.\"},{\"source_id\":\"scope_1309\",\"detail\":\"Eligible placement in California; cap $155.\"},{\"source_id\":\"scope_1310\",\"detail\":\"New York placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2275\",\"detail\":\"ad_37 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4779\",\"detail\":\"ad_37 California: 150 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2299\",\"detail\":\"ad_37 California: 20 of 370 over 3 days.\"},{\"source_id\":\"delivery_2276\",\"detail\":\"ad_38 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4781\",\"detail\":\"ad_38 California: 110 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2300\",\"detail\":\"ad_38 California: 28 of 476 over 3 days.\"},{\"source_id\":\"delivery_2278\",\"detail\":\"delivery_2278 (ad_37, California, 2026-10-07) is not a usable numeric benchmark. The record gives copy, audience, region and date, but no spend, outcomes, rate or platform/channel, and it is a different window from the current delivery_2275 (2026-10-28). It is the same ad as ad_37, so it can show continuity of the copy, not a comparable cost per outcome.\"}]",
+    "rationale": "The delivery_2278 record is not a usable benchmark because it has no spend, outcomes or rate and covers a different window from delivery_2275, so it only shows that the ad_37 copy continued. Fund ad_37 in scope_1309 with the full 155 dollars: it delivered 150 confirmed outcomes at 5.31 dollars each, with an invalid-estimate rate of 5.41 percent against the 8 percent limit, and it stays within the limit even with one more adverse event at 5.68 percent. Ad_38 is not funded because its placement cap is zero or already used, even though it passes at 5.88 percent and costs 7.24 dollars per outcome. Nothing is left unallocated, and both outcome counts and secondary metrics are confirmed, so no pending report affects the plan before the 2026-11-12 deadline."
+   }
+  }
+ ]
+}

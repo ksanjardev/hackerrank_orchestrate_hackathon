@@ -1,0 +1,264 @@
+{
+ "case_id": "case_323",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_323",
+    "campaign_id": "campaign_01",
+    "question": "IKEA has $120 left for eligible New York City anchoring kit requests. The delivery dashboard has a newer result than the eligibility team’s signed seven-day reconciliation. The account counts one eligible request per household within seven days. For each delivery, the latest signed seven-day reconciliation available at the cutoff replaces earlier signed snapshots. A dashboard export marked operational can help explain demand. Which creative should get the money, and which reported counts support the plan? Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+    "as_of": "2026-01-29",
+    "decision_deadline": "2026-02-01",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "kit_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_brief",
+   "file": "ikea.md"
+  },
+  {
+   "t": 0.004,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_490",
+    "scope_491"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_01",
+     "scope_id": "scope_490",
+     "deliveries": [
+      "delivery_1061"
+     ],
+     "spend": 111.83,
+     "outcomes": 13,
+     "rate": 9.30232558139535,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2200",
+      "secondary-report_1130"
+     ]
+    },
+    {
+     "ad_id": "ad_05",
+     "scope_id": "scope_490",
+     "deliveries": [
+      "delivery_1062"
+     ],
+     "spend": 111.83,
+     "outcomes": 17,
+     "rate": 9.615384615384615,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2199",
+      "secondary-report_1131"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.005,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "kit_eligibility_rejection_rate",
+      "operator": "<=",
+      "limit_pct": 12
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "No peer or past-report benchmark was cited. The operational dashboard export (outcome-report_5211, 27 requests) is a rolling 14-day submission count that includes repeated household submissions and pending model checks, so it is not a confirmed outcome and is not used for the plan.",
+    "notes": [
+     "Scope scope_490 (New York City, eligible=1) has a $120 cap and $120 left after plan, matching the $120 remaining budget. Scope scope_491 (Toronto, eligible=0) is outside the campaign's New York City and Chicago target and is not eligible for funding.",
+     "ad_01 in delivery_1061: the latest signed seven-day reconciliation is outcome-report_2200 (2026-01-28), which has 13 confirmed eligible kit requests and replaces the earlier signed count of 23 in outcome-report_2197 (2026-01-26). Cost per outcome is $8.60 on $111.83 spend.",
+     "ad_05 in delivery_1062: the only signed seven-day reconciliation is outcome-report_2199 (2026-01-26), with 17 confirmed eligible kit requests. Cost per outcome is $6.58 on $111.83 spend, which is lower than ad_01.",
+     "Kit eligibility rejection rate is 9.3% for ad_01 (12 of 129) and 9.62% for ad_05 (10 of 104). Both are within the 12% limit, and ad_01 has 2.7 points of headroom versus ad_05's 2.38 points.",
+     "The plan favors ad_05 because it has the lower cost per confirmed eligible kit request ($6.58 versus $8.60) and passes the rejection-rate limit. Because the dashboard export is not a signed reconciliation, its 27 count is excluded from the outcome basis."
+    ]
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_05",
+     "scope": {
+      "scope_id": "scope_490"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.005,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_323",
+     "campaign_id": "campaign_01",
+     "question": "IKEA has $120 left for eligible New York City anchoring kit requests. The delivery dashboard has a newer result than the eligibility team’s signed seven-day reconciliation. The account counts one eligible request per household within seven days. For each delivery, the latest signed seven-day reconciliation available at the cutoff replaces earlier signed snapshots. A dashboard export marked operational can help explain demand. Which creative should get the money, and which reported counts support the plan? Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+     "as_of": "2026-01-29",
+     "decision_deadline": "2026-02-01",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "confirmed_eligible_kit_request",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "kit_eligibility_rejection_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_05",
+      "scope": {
+       "scope_id": "scope_490"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_01",
+      "scope_id": "scope_490",
+      "region": "New York City",
+      "spend_usd": 111.83,
+      "outcomes": 13,
+      "cost_per_outcome_usd": 8.6,
+      "outcomes_per_100_usd": 11.62,
+      "rate_pct": 9.3,
+      "numerator": 12,
+      "denominator": 129,
+      "points_inside_limit": 2.7,
+      "max_adverse_events_within_limit": 15,
+      "rate_with_one_more_adverse_event_pct": 10.08,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_05",
+      "scope_id": "scope_490",
+      "region": "New York City",
+      "spend_usd": 111.83,
+      "outcomes": 17,
+      "cost_per_outcome_usd": 6.58,
+      "outcomes_per_100_usd": 15.2,
+      "rate_pct": 9.62,
+      "numerator": 10,
+      "denominator": 104,
+      "points_inside_limit": 2.38,
+      "max_adverse_events_within_limit": 12,
+      "rate_with_one_more_adverse_event_pct": 10.58,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 120.0,
+     "historical_spend_usd": 111.83,
+     "historical_outcomes": 17,
+     "pooled_cost_per_outcome_usd": 6.58,
+     "pooled_numerator": 10,
+     "pooled_denominator": 104,
+     "pooled_rate_pct": 9.62
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Scope scope_490 (New York City, eligible=1) has a $120 cap and $120 left after plan, matching the $120 remaining budget. Scope scope_491 (Toronto, eligible=0) is outside the campaign's New York City and Chicago target and is not eligible for funding.",
+     "ad_01 in delivery_1061: the latest signed seven-day reconciliation is outcome-report_2200 (2026-01-28), which has 13 confirmed eligible kit requests and replaces the earlier signed count of 23 in outcome-report_2197 (2026-01-26). Cost per outcome is $8.60 on $111.83 spend.",
+     "ad_05 in delivery_1062: the only signed seven-day reconciliation is outcome-report_2199 (2026-01-26), with 17 confirmed eligible kit requests. Cost per outcome is $6.58 on $111.83 spend, which is lower than ad_01.",
+     "Kit eligibility rejection rate is 9.3% for ad_01 (12 of 129) and 9.62% for ad_05 (10 of 104). Both are within the 12% limit, and ad_01 has 2.7 points of headroom versus ad_05's 2.38 points.",
+     "The plan favors ad_05 because it has the lower cost per confirmed eligible kit request ($6.58 versus $8.60) and passes the rejection-rate limit. Because the dashboard export is not a signed reconciliation, its 27 count is excluded from the outcome basis."
+    ],
+    "reference_note": "No peer or past-report benchmark was cited. The operational dashboard export (outcome-report_5211, 27 requests) is a rolling 14-day submission count that includes repeated household submissions and pending model checks, so it is not a confirmed outcome and is not used for the plan.",
+    "report_status": [
+     {
+      "ad_id": "ad_01",
+      "region": "New York City",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_05",
+      "region": "New York City",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_01",
+      "region": "New York City",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 8.6
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_01",
+      "region": "Toronto",
+      "spend_usd": 111.83,
+      "outcomes": 28
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.006,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.006,
+   "step": "output",
+   "row": {
+    "case_id": "case_323",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_490\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_490\"},\"spend_usd\":111.83,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.3,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_490\"},\"spend_usd\":111.83,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.62,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_323\",\"detail\":\"Request terms: $120 budget, cutoff 2026-01-29, kit_eligibility_rejection_rate <= 12%.\"},{\"source_id\":\"campaign_01\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_490\",\"detail\":\"Eligible placement in New York City; cap $120.\"},{\"source_id\":\"scope_491\",\"detail\":\"Toronto placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1061\",\"detail\":\"ad_01 in New York City: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2200\",\"detail\":\"ad_01 New York City: 13 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1130\",\"detail\":\"ad_01 New York City: 12 of 129 over 3 days.\"},{\"source_id\":\"delivery_1062\",\"detail\":\"ad_05 in New York City: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2199\",\"detail\":\"ad_05 New York City: 17 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1131\",\"detail\":\"ad_05 New York City: 10 of 104 over 3 days.\"}]",
+    "rationale": "ad_05 gets the full $120 in New York City (scope_490), and nothing is left unallocated because the scope cap and remaining budget are both used. Its cost per confirmed eligible kit request is $6.58, against $8.60 for ad_01, which is dearer in the same market. Its rejection rate of 9.62% (10 of 104) is inside the 12% limit with 2.38 points of headroom. The supporting counts are 17 confirmed requests for ad_05 from signed outcome-report_2199 and 13 for ad_01 from signed outcome-report_2200, which replaces the earlier 23. The dashboard export of 27 is excluded because it is not a signed, confirmed outcome. ad_01 is not funded because its placement cap is already used by the funded ad. The plan would change if a later signed reconciliation altered these confirmed counts or moved the rejection rate toward 12%."
+   }
+  }
+ ]
+}

@@ -1,0 +1,600 @@
+{
+ "case_id": "case_126",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_126",
+    "campaign_id": "campaign_24",
+    "question": "The Northeast Lovable account must reserve one workspace creative. The edits came from the same master, so check the portion that actually ran and the current handoff. Explain what the readout supports and give a follow-up test for the eligible edit. Credit the first qualifying project publication after the assigned starter workflow works and the published URL is verified. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-02-06",
+    "decision_deadline": "2026-02-09",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "post_publish_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "tool:get_brief",
+   "file": "lovable.md"
+  },
+  {
+   "t": 0.005,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1120",
+    "scope_1121"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_198",
+     "scope_id": "scope_1120",
+     "deliveries": [
+      "delivery_2016"
+     ],
+     "spend": 801.9,
+     "outcomes": 39,
+     "rate": 7.352941176470588,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5231",
+      "secondary-report_2078"
+     ]
+    },
+    {
+     "ad_id": "ad_199",
+     "scope_id": "scope_1120",
+     "deliveries": [
+      "delivery_2015"
+     ],
+     "spend": 801.9,
+     "outcomes": 53,
+     "rate": 6.451612903225806,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5230",
+      "secondary-report_2077"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.005,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_126"
+   ]
+  },
+  {
+   "t": 0.31,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_198",
+   "result": {
+    "ad_id": "ad_198",
+    "brand": "Lovable",
+    "source": "campaign",
+    "copy": "Build the assigned starter workflow, check that it works, and verify the URL after you publish.",
+    "cta": null,
+    "media_path": "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+    "served_windows_s": [
+     [
+      6.3,
+      7.963
+     ],
+     [
+      7.963,
+      9.991
+     ],
+     [
+      9.991,
+      11.5
+     ]
+    ],
+    "visual": {
+     "summary": "A scheduling app ad for Damson & Rye shows a weekly shift grid, check-in status, and a time-off approval flow, ending with the headline 'One schedule the whole team can see'.",
+     "on_screen_text": [
+      "Damson & Rye",
+      "Shifts",
+      "Shared with 10",
+      "This week",
+      "Thu, Nov 12 to Sun, Nov 15",
+      "Crew",
+      "Thu 12 Today",
+      "Fri 13",
+      "Sat 14",
+      "Sun 15",
+      "Maya Chen",
+      "Shift lead",
+      "Leo Ramos",
+      "Barista",
+      "Sam Whitfield",
+      "Barista",
+      "Priya Nair",
+      "Front of house",
+      "3–10p Close",
+      "6a–1p Open",
+      "10a–4p Mid",
+      "9a–3p Mid",
+      "6a–1p Open",
+      "10a–4p Mid",
+      "7a–2p Open",
+      "Off Leave",
+      "Today",
+      "1 of 2 in",
+      "2 of 2 in",
+      "In 5:58a",
+      "In 9:10a",
+      "Time off",
+      "1 request",
+      "All caught up",
+      "Priya Nair, Fri, Nov 13 to Mon, Nov 16 · 4 days",
+      "Decline",
+      "Approve",
+      "Approved",
+      "Check in",
+      "One schedule the whole team can see"
+     ],
+     " scenes": [
+      {
+       "segment": "6.3-7.963s",
+       "shows": "Shifts app screen on a dark-to-purple gradient background. Cursor moves across the Thu 12 column and Leo Ramos and Sam Whitfield rows, then hovers the Check in button for Sam Whitfield. Today panel shows Priya Nair checked in at 5:58a with 1 of 2 in, and Sam Whitfield with a Check in button. Time off panel shows Priya Nair's request with Decline and Approve buttons. Frame at 7.80s shows the cursor on Check in, which is then clicked."
+      },
+      {
+       "segment": "7.963-9.991s",
+       "shows": "Same app screen. Sam Whitfield is checked in at 9:10a and the Today count changes to 2 of 2 in. The cursor moves to Approve, and Priya Nair's time-off request is approved, with Fri 13, Sat 14 and Sun 15 shown as Off Leave and the status reading All caught up and Approved."
+      },
+      {
+       "segment": "9.991-11.5s",
+       "shows": "Same app screen with the headline 'One schedule the whole team can see' above it on a dark background. The schedule, check-in status and approved time off are static, with no cursor visible. Frames show the grid with Sam Whitfield and Priya Nair checked in and Priya's Friday to Sunday shown as Off Leave."
+      }
+     ],
+     "details": [
+      "Product is a shift-scheduling app interface for the Damson & Rye team, shown on a phone-style card over a dark purple-to-pink gradient.",
+      "The schedule shows Thu 12 through Sun 15 with named crew members and shift times: 3–10p Close, 6a–1p Open, 10a–4p Mid, 9a–3p Mid, 7a–2p Open, and Off Leave.",
+      "Check-in flow: Priya Nair In 5:58a, Sam Whitfield In 9:10a; the Today count moves from 1 of 2 to 2 of 2.",
+      "Time-off request for Priya Nair (Fri Nov 13 to Mon Nov 16, 4 days) is approved, and the app shows All caught up.",
+      "The UI fills most of the frame, centred, with the headline text overlaid above it in the final segment. No product packaging, people using a physical product, or address is shown."
+     ]
+    },
+    "segment_engagement": [
+     {
+      "segment": "6.3-7.963s",
+      "segment_report_id": "video-segment_543",
+      "delivery_id": "delivery_2016",
+      "playbacks_at_start": 17299,
+      "playbacks_at_end": 13666,
+      "cta_clicks": 67,
+      "cta_clicks_per_100_starts": 0.39
+     },
+     {
+      "segment": "7.963-9.991s",
+      "segment_report_id": "video-segment_544",
+      "delivery_id": "delivery_2016",
+      "playbacks_at_start": 13666,
+      "playbacks_at_end": 10725,
+      "cta_clicks": 112,
+      "cta_clicks_per_100_starts": 0.82
+     },
+     {
+      "segment": "9.991-11.5s",
+      "segment_report_id": "video-segment_545",
+      "delivery_id": "delivery_2016",
+      "playbacks_at_start": 10725,
+      "playbacks_at_end": 9514,
+      "cta_clicks": 90,
+      "cta_clicks_per_100_starts": 0.84
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.528,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_199",
+   "result": {
+    "ad_id": "ad_199",
+    "brand": "Lovable",
+    "source": "campaign",
+    "copy": "Build the assigned starter workflow, check that it works, and verify the URL after you publish.",
+    "cta": null,
+    "media_path": "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+    "served_windows_s": [
+     [
+      0.0,
+      1.663
+     ],
+     [
+      1.663,
+      3.691
+     ],
+     [
+      3.691,
+      5.2
+     ]
+    ],
+    "visual": {
+     "summary": "A vertical video ad for Lovable shows a group-chat shift-scheduling pain point, then types a prompt asking to create a shared shift schedule with attendance and leave.",
+     "on_screen_text": [
+      "Still sorting shifts in the group chat?",
+      "Damson & Rye crew · 10",
+      "Anyone take my Thu close?",
+      "Running 10 late",
+      "Off Fri–Mon?",
+      "Ask Lovable...",
+      "Create a shared shift schedule with attendance and leave"
+     ],
+     "scenes": [
+      {
+       "segment": "0-1.663s",
+       "shows": "Opens on a dark-to-purple/pink gradient background with the headline 'Still sorting shifts' (then 'in the group chat?' appears by 0.50s). Below sits a mock group-chat card titled 'Damson & Rye crew · 10' with three messages: Maya 'Anyone take my Thu close?', Sam 'Running 10 late', Priya 'Off Fri–Mon?', each with a small circular avatar. The card then blurs and fades out, replaced by a dark rounded input box reading 'Ask Lovable...' with a plus button, a voice icon, and a send arrow, with the headline still above it. By 1.50s the input shows 'Cre' typed."
+      },
+      {
+       "segment": "1.663-3.691s",
+       "shows": "Same gradient background and headline 'Still sorting shifts in the group chat?' above a dark input box. The prompt types out progressively: 'Create a s', 'Create a shared sh', 'Create a shared shift sche', then 'Create a shared shift schedule wit' with a text cursor visible. No people or products shown."
+      },
+      {
+       "segment": "3.691-5.2s",
+       "shows": "Same layout with the headline above the input box. The prompt completes as 'Create a shared shift schedule with attendance and leave' across two lines. A mouse cursor appears at the lower right and moves toward the send arrow button, which is then hovered/clicked near the end at 5.05s."
+      }
+     ],
+     "details": [
+      "Product: Lovable (AI prompt input shown as 'Ask Lovable...'), dark UI with white send button turning active once text is typed.",
+      "Visual style: black-to-blue-to-pink gradient background, white bold sans-serif headline, no logos or people visible beyond small avatars in the mock chat.",
+      "Offer/location/price: none shown.",
+      "Product fills the central-lower portion of the frame as a wide rounded input bar; the mock chat card occupies the middle of the frame in the first segment.",
+      "Sequence: problem (group chat messages about shifts) transitions to product prompt demonstrating a shared shift schedule with attendance and leave."
+     ]
+    },
+    "segment_engagement": [
+     {
+      "segment": "0-1.663s",
+      "segment_report_id": "video-segment_546",
+      "delivery_id": "delivery_2015",
+      "playbacks_at_start": 13099,
+      "playbacks_at_end": 10348,
+      "cta_clicks": 39,
+      "cta_clicks_per_100_starts": 0.3
+     },
+     {
+      "segment": "1.663-3.691s",
+      "segment_report_id": "video-segment_547",
+      "delivery_id": "delivery_2015",
+      "playbacks_at_start": 10348,
+      "playbacks_at_end": 8121,
+      "cta_clicks": 66,
+      "cta_clicks_per_100_starts": 0.64
+     },
+     {
+      "segment": "3.691-5.2s",
+      "segment_report_id": "video-segment_548",
+      "delivery_id": "delivery_2015",
+      "playbacks_at_start": 8121,
+      "playbacks_at_end": 7204,
+      "cta_clicks": 52,
+      "cta_clicks_per_100_starts": 0.64
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.53,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_198",
+      "scope_id": "scope_1120",
+      "reason": "Latest signed handoff (Feb 5) requires the original group-chat problem to be visible before any build workflow. The served windows for ad_198 (6.3-11.5s) show only the populated Damson & Rye shift grid, check-in and time-off approval, with no group-chat problem. It does not meet the awareness-slot rule in this placement.",
+      "source_id": "ad-limit_808"
+     }
+    ],
+    "extra_limits": [
+     {
+      "metric": "post_publish_verification_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_199 as delivered (current prompt line)",
+      "ad_199 with revised final prompt line"
+     ],
+     "base_ad_id": "ad_199",
+     "varied": [
+      "final prompt line in the video: 'Create a shared shift schedule with attendance and leave' changed to 'Create a shared shift schedule with attendance, leave and check-ins'"
+     ],
+     "held_fixed": [
+      "group-chat problem opening cue",
+      "audience",
+      "placement scope_1120",
+      "delivery dates",
+      "offer",
+      "destination",
+      "CTA",
+      "ad copy",
+      "media asset apart from the prompt line"
+     ],
+     "decision_rule": "Choose the arm with the lower cost per confirmed verified first published working project, provided post_publish_verification_failure_rate is at or below 10%.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": "2026-02-06",
+     "result_needed_by": "2026-02-09"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_199",
+      "element": "final prompt line in the video",
+      "proposed_change": "Change the completed prompt to 'Create a shared shift schedule with attendance, leave and check-ins' as the single test edit; keep the group-chat opening unchanged.",
+      "reference": "3.691-5.2s: the prompt completes as 'Create a shared shift schedule with attendance and leave' across two lines, with the cursor moving to the send arrow.",
+      "source_id": "video-segment_548"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_126": {
+      "varied": [
+       "ad_198 (arm_01) opens on the populated shift-schedule app with check-in and time-off approval, with no group-chat problem in the served window (6.3-11.5s)",
+       "ad_199 (arm_02) opens on the group-chat problem, then shows the prompt 'Create a shared shift schedule with attendance and leave'",
+       "ad_198 shows a results-style product demo and ad_199 shows a problem-to-prompt sequence"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates (2025-10-07)",
+       "spend (801.9 USD per arm)",
+       "qualifying cohort",
+       "offer",
+       "destination"
+      ],
+      "takeaway": "Supports that ad_199 (problem-to-prompt) produced more confirmed outcomes (53 vs 39) and a lower cost per outcome (15.13 vs 20.56 USD) under this audit. It cannot isolate a single cause, because the arms differ in opening problem, product sequence, prompt presence and served window (ad_198 starts at 6.3s). The result does not show that the schedule grid itself drives the difference."
+     }
+    },
+    "reference_note": "The completed A/B test is an in-campaign owner-signed pilot with the same audience, placement and dates across arms, so it is a fair internal benchmark. It is not a clean single-variable comparison.",
+    "notes": [
+     "ad_199 in scope_1120 can go live today: confirmed 53 outcomes on 801.9 USD, cost per outcome 15.13 USD, and room left of 145 USD against the scope cap.",
+     "ad_198 is excluded in scope_1120 under the latest handoff (ad-limit_808); its served window does not show the group-chat problem. Its figures (39 outcomes, 20.56 USD per outcome) are not used to fund.",
+     "scope_1121 is not eligible (eligible=0), so no spend is allocated there.",
+     "Post-publish verification failure rate for ad_199 is 36 of 558 (6.45%), within the 10% limit.",
+     "The follow-up test changes one element (final prompt line) on the eligible ad_199 and keeps the problem cue, audience, placement, offer, destination and CTA fixed.",
+     "Test media amounts are not stated in the request, so arm_media_usd and setup_fee_usd remain null."
+    ]
+   }
+  },
+  {
+   "t": 0.53,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_199",
+     "scope": {
+      "scope_id": "scope_1120"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_198",
+     "scope_id": "scope_1120",
+     "reasons": [
+      "excluded: Latest signed handoff (Feb 5) requires the original group-chat problem to be visible before any build workflow. The served windows for ad_198 (6.3-11.5s) show only the populated Damson & Rye shift grid, check-in and time-off approval, with no group-chat problem. It does not meet the awareness-slot rule in this placement."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.531,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_126",
+     "campaign_id": "campaign_24",
+     "question": "The Northeast Lovable account must reserve one workspace creative. The edits came from the same master, so check the portion that actually ran and the current handoff. Explain what the readout supports and give a follow-up test for the eligible edit. Credit the first qualifying project publication after the assigned starter workflow works and the published URL is verified. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+     "as_of": "2026-02-06",
+     "decision_deadline": "2026-02-09",
+     "budget_usd": "145",
+     "objective": "cost_per_outcome",
+     "success_event": "verified_first_published_working_project",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "post_publish_verification_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_199",
+      "scope": {
+       "scope_id": "scope_1120"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_198",
+      "scope_id": "scope_1120",
+      "region": "Northeast",
+      "spend_usd": 801.9,
+      "outcomes": 39,
+      "cost_per_outcome_usd": 20.56,
+      "outcomes_per_100_usd": 4.86,
+      "rate_pct": 7.35,
+      "numerator": 45,
+      "denominator": 612,
+      "points_inside_limit": 2.65,
+      "max_adverse_events_within_limit": 61,
+      "rate_with_one_more_adverse_event_pct": 7.52,
+      "ad_spend_ceiling_usd": 145.0,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_199",
+      "scope_id": "scope_1120",
+      "region": "Northeast",
+      "spend_usd": 801.9,
+      "outcomes": 53,
+      "cost_per_outcome_usd": 15.13,
+      "outcomes_per_100_usd": 6.61,
+      "rate_pct": 6.45,
+      "numerator": 36,
+      "denominator": 558,
+      "points_inside_limit": 3.55,
+      "max_adverse_events_within_limit": 55,
+      "rate_with_one_more_adverse_event_pct": 6.63,
+      "ad_spend_ceiling_usd": 145.0,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 145.0,
+     "historical_spend_usd": 801.9,
+     "historical_outcomes": 53,
+     "pooled_cost_per_outcome_usd": 15.13,
+     "pooled_numerator": 36,
+     "pooled_denominator": 558,
+     "pooled_rate_pct": 6.45
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_198",
+      "scope_id": "scope_1120",
+      "reasons": [
+       "excluded: Latest signed handoff (Feb 5) requires the original group-chat problem to be visible before any build workflow. The served windows for ad_198 (6.3-11.5s) show only the populated Damson & Rye shift grid, check-in and time-off approval, with no group-chat problem. It does not meet the awareness-slot rule in this placement."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_126",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "ad_198 (arm_01) opens on the populated shift-schedule app with check-in and time-off approval, with no group-chat problem in the served window (6.3-11.5s)",
+       "ad_199 (arm_02) opens on the group-chat problem, then shows the prompt 'Create a shared shift schedule with attendance and leave'",
+       "ad_198 shows a results-style product demo and ad_199 shows a problem-to-prompt sequence"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates (2025-10-07)",
+       "spend (801.9 USD per arm)",
+       "qualifying cohort",
+       "offer",
+       "destination"
+      ],
+      "finding": "arm_01 (ad_198; delivery_2016): 39 outcomes on $801.9 ($20.56 each); post_publish_verification_failure_rate 45/612 = 7.35% (meets the 10% limit). arm_02 (ad_199; delivery_2015): 53 outcomes on $801.9 ($15.13 each); post_publish_verification_failure_rate 36/558 = 6.45% (meets the 10% limit). Supports that ad_199 (problem-to-prompt) produced more confirmed outcomes (53 vs 39) and a lower cost per outcome (15.13 vs 20.56 USD) under this audit. It cannot isolate a single cause, because the arms differ in opening problem, product sequence, prompt presence and served window (ad_198 starts at 6.3s). The result does not show that the schedule grid itself drives the difference."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_199 as delivered (current prompt line)",
+       "ad_199 with revised final prompt line"
+      ],
+      "varied": [
+       "final prompt line in the video: 'Create a shared shift schedule with attendance and leave' changed to 'Create a shared shift schedule with attendance, leave and check-ins'"
+      ],
+      "held_fixed": [
+       "group-chat problem opening cue",
+       "audience",
+       "placement scope_1120",
+       "delivery dates",
+       "offer",
+       "destination",
+       "CTA",
+       "ad copy",
+       "media asset apart from the prompt line"
+      ],
+      "decision_rule": "Choose the arm with the lower cost per confirmed verified first published working project, provided post_publish_verification_failure_rate is at or below 10%."
+     }
+    ],
+    "notes": [
+     "ad_199 in scope_1120 can go live today: confirmed 53 outcomes on 801.9 USD, cost per outcome 15.13 USD, and room left of 145 USD against the scope cap.",
+     "ad_198 is excluded in scope_1120 under the latest handoff (ad-limit_808); its served window does not show the group-chat problem. Its figures (39 outcomes, 20.56 USD per outcome) are not used to fund.",
+     "scope_1121 is not eligible (eligible=0), so no spend is allocated there.",
+     "Post-publish verification failure rate for ad_199 is 36 of 558 (6.45%), within the 10% limit.",
+     "The follow-up test changes one element (final prompt line) on the eligible ad_199 and keeps the problem cue, audience, placement, offer, destination and CTA fixed.",
+     "Test media amounts are not stated in the request, so arm_media_usd and setup_fee_usd remain null."
+    ],
+    "reference_note": "The completed A/B test is an in-campaign owner-signed pilot with the same audience, placement and dates across arms, so it is a fair internal benchmark. It is not a clean single-variable comparison.",
+    "report_status": [
+     {
+      "ad_id": "ad_198",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_199",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_198",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 20.56
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_116",
+      "region": "West Coast",
+      "spend_usd": 906.93,
+      "outcomes": 153
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.533,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.533,
+   "step": "output",
+   "row": {
+    "case_id": "case_126",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_199\",\"scope\":{\"scope_id\":\"scope_1120\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_198\",\"scope\":{\"scope_id\":\"scope_1120\"},\"spend_usd\":801.9,\"qualifying_outcomes\":39,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":20.56,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_199\",\"scope\":{\"scope_id\":\"scope_1120\"},\"spend_usd\":801.9,\"qualifying_outcomes\":53,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":15.13,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":6.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_199\",\"element\":\"final prompt line in the video\",\"proposed_change\":\"Change the completed prompt to 'Create a shared shift schedule with attendance, leave and check-ins' as the single test edit; keep the group-chat opening unchanged.\",\"reference\":\"3.691-5.2s: the prompt completes as 'Create a shared shift schedule with attendance and leave' across two lines, with the cursor moving to the send arrow.\",\"source_id\":\"video-segment_548\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_126\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_198 (arm_01) opens on the populated shift-schedule app with check-in and time-off approval, with no group-chat problem in the served window (6.3-11.5s)\",\"ad_199 (arm_02) opens on the group-chat problem, then shows the prompt 'Create a shared shift schedule with attendance and leave'\",\"ad_198 shows a results-style product demo and ad_199 shows a problem-to-prompt sequence\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates (2025-10-07)\",\"spend (801.9 USD per arm)\",\"qualifying cohort\",\"offer\",\"destination\"],\"finding\":\"arm_01 (ad_198; delivery_2016): 39 outcomes on $801.9 ($20.56 each); post_publish_verification_failure_rate 45/612 = 7.35% (meets the 10% limit). arm_02 (ad_199; delivery_2015): 53 outcomes on $801.9 ($15.13 each); post_publish_verification_failure_rate 36/558 = 6.45% (meets the 10% limit). Supports that ad_199 (problem-to-prompt) produced more confirmed outcomes (53 vs 39) and a lower cost per outcome (15.13 vs 20.56 USD) under this audit. It cannot isolate a single cause, because the arms differ in opening problem, product sequence, prompt presence and served window (ad_198 starts at 6.3s). The result does not show that the schedule grid itself drives the difference.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_199 as delivered (current prompt line)\",\"ad_199 with revised final prompt line\"],\"varied\":[\"final prompt line in the video: 'Create a shared shift schedule with attendance and leave' changed to 'Create a shared shift schedule with attendance, leave and check-ins'\"],\"held_fixed\":[\"group-chat problem opening cue\",\"audience\",\"placement scope_1120\",\"delivery dates\",\"offer\",\"destination\",\"CTA\",\"ad copy\",\"media asset apart from the prompt line\"],\"decision_rule\":\"Choose the arm with the lower cost per confirmed verified first published working project, provided post_publish_verification_failure_rate is at or below 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_126\",\"detail\":\"Request terms: $145 budget, cutoff 2026-02-06, post_publish_verification_failure_rate <= 10%.\"},{\"source_id\":\"campaign_24\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1120\",\"detail\":\"Eligible placement in Northeast; cap $145.\"},{\"source_id\":\"scope_1121\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"ad-limit_808\",\"detail\":\"ad_198: Signed trafficking handoff for both trial variants in this placement. The awareness slot requires the original group-chat problem to be visible before introducing any build workflow. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"delivery_2016\",\"detail\":\"ad_198 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5231\",\"detail\":\"ad_198 Northeast: 39 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2078\",\"detail\":\"ad_198 Northeast: 45 of 612 over 3 days.\"},{\"source_id\":\"ad-limit_807\",\"detail\":\"ad_199: Signed trafficking handoff for both trial variants in this placement. The awareness slot requires the original group-chat problem to be visible before introducing any build workflow. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"delivery_2015\",\"detail\":\"ad_199 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5230\",\"detail\":\"ad_199 Northeast: 53 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2077\",\"detail\":\"ad_199 Northeast: 36 of 558 over 3 days.\"},{\"source_id\":\"ab-test_126\",\"detail\":\"Completed comparison used to explain what changed between arms.\"},{\"source_id\":\"ad_198\",\"detail\":\"Creative inspected: A scheduling app ad for Damson & Rye shows a weekly shift grid, check-in status, and a time-off approval flow, ending with the headline 'One schedule the whole team can see'.\"},{\"source_id\":\"ad_199\",\"detail\":\"Creative inspected: A vertical video ad for Lovable shows a group-chat shift-scheduling pain point, then types a prompt asking to create a shared shift schedule with attendance and leave.\"},{\"source_id\":\"video-segment_548\",\"detail\":\"Supports the creative recommendation on final prompt line in the video.\"},{\"source_id\":\"video-segment_543\",\"detail\":\"ad_198 6.3-7.963s: 17299 starts, 67 CTA clicks.\"},{\"source_id\":\"video-segment_544\",\"detail\":\"ad_198 7.963-9.991s: 13666 starts, 112 CTA clicks.\"},{\"source_id\":\"video-segment_545\",\"detail\":\"ad_198 9.991-11.5s: 10725 starts, 90 CTA clicks.\"},{\"source_id\":\"video-segment_546\",\"detail\":\"ad_199 0-1.663s: 13099 starts, 39 CTA clicks.\"},{\"source_id\":\"video-segment_547\",\"detail\":\"ad_199 1.663-3.691s: 10348 starts, 66 CTA clicks.\"}]",
+    "rationale": "Fund ad_199 with the full $145 in scope_1120 because it produced 53 confirmed outcomes at $15.13 each, and its post-publish verification failure rate is 6.45% (36 of 558), inside the 10% limit. Nothing is unallocated. Ad_198 is not funded because its placement cap is zero or already used by the funded ads, and its cost is $20.56 per outcome. The readout supports ad_199's problem-to-prompt sequence producing more outcomes (53 vs 39) at lower cost, but it cannot isolate one cause because the arms also differed in opening and served window. The follow-up changes only the final prompt line on ad_199, from 'attendance and leave' to 'attendance, leave and check-ins', and keeps the other elements fixed. Test media cost is not stated, and the arm with the lower cost per confirmed verified working project wins if failure stays at or below 10%."
+   }
+  }
+ ]
+}

@@ -1,0 +1,261 @@
+{
+ "case_id": "case_367",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_367",
+    "campaign_id": "campaign_03",
+    "question": "Which additional spend can we actually use for first fulfilled orders before the next operating cutoff? Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+    "as_of": "2026-06-03",
+    "decision_deadline": "2026-06-05",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "starbucks.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_879",
+    "scope_880"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_13",
+     "scope_id": "scope_879",
+     "deliveries": [
+      "delivery_1664"
+     ],
+     "spend": 742.91,
+     "outcomes": 133,
+     "rate": 7.407407407407407,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3499",
+      "secondary-report_1733"
+     ]
+    },
+    {
+     "ad_id": "ad_12",
+     "scope_id": "scope_880",
+     "deliveries": [
+      "delivery_1665"
+     ],
+     "spend": 742.91,
+     "outcomes": 91,
+     "rate": 6.451612903225806,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3501",
+      "secondary-report_1734"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "seven_day_uninstall_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "notes": [
+     "Seattle scope_879 (ad_13) has zero usable capacity: ad-limit_301, effective 2026-06-02, superseded the provisional 130 cap in ad-limit_300 and sets remaining_capacity to 0, with availability local and non-transferable. ad-limit_302 (130) takes effect 2026-06-06, after the as_of date of 2026-06-03 and the decision deadline of 2026-06-05, so it cannot be used.",
+     "Boston scope_880 (ad_12) is capped at 65 USD by ad-limit_303 (effective 2026-06-02). Scope_880's own 130 cap does not raise that ad-level limit, so 65 USD is the usable amount against the 130 USD request.",
+     "ad_12 in Boston: 91 confirmed outcomes on 742.91 USD spend, cost per outcome 8.16 USD; the 14/217 (6.45%) adverse rate is within the 10% limit, and it stays within the limit with one more adverse event (6.91%).",
+     "ad_13 in Seattle had the lower observed cost per outcome (5.59 USD on 133 outcomes), but it cannot be funded before the cutoff because of the zero-capacity limit.",
+     "The 130 USD request is therefore reduced to 65 USD of usable spend, all on ad_12 in scope_880.",
+     "No completed A/B tests are present, and no outcome value or incentive cost was given, so no contribution or minimum-outcome gate is set.",
+     "Dunkin' peer records are not a fair benchmark for this decision: different brand, offer and audiences, and several records use different outcome definitions or reporting windows (for example, engagement_interaction and outbound_click rows and a Providence delivery). They are not used to set allocation."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_12",
+     "scope": {
+      "scope_id": "scope_880"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 65,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_367",
+     "campaign_id": "campaign_03",
+     "question": "Which additional spend can we actually use for first fulfilled orders before the next operating cutoff? Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+     "as_of": "2026-06-03",
+     "decision_deadline": "2026-06-05",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "first_fulfilled_attributed_app_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "seven_day_uninstall_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_12",
+      "scope": {
+       "scope_id": "scope_880"
+      },
+      "allocation_usd": 65
+     }
+    ],
+    "unallocated_usd": 65,
+    "placements": [
+     {
+      "ad_id": "ad_13",
+      "scope_id": "scope_879",
+      "region": "Seattle",
+      "spend_usd": 742.91,
+      "outcomes": 133,
+      "cost_per_outcome_usd": 5.59,
+      "outcomes_per_100_usd": 17.9,
+      "rate_pct": 7.41,
+      "numerator": 42,
+      "denominator": 567,
+      "points_inside_limit": 2.59,
+      "max_adverse_events_within_limit": 56,
+      "rate_with_one_more_adverse_event_pct": 7.58,
+      "ad_spend_ceiling_usd": 0.0,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_12",
+      "scope_id": "scope_880",
+      "region": "Boston",
+      "spend_usd": 742.91,
+      "outcomes": 91,
+      "cost_per_outcome_usd": 8.16,
+      "outcomes_per_100_usd": 12.25,
+      "rate_pct": 6.45,
+      "numerator": 14,
+      "denominator": 217,
+      "points_inside_limit": 3.55,
+      "max_adverse_events_within_limit": 21,
+      "rate_with_one_more_adverse_event_pct": 6.91,
+      "ad_spend_ceiling_usd": 65.0,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 65.0,
+     "historical_spend_usd": 742.91,
+     "historical_outcomes": 91,
+     "pooled_cost_per_outcome_usd": 8.16,
+     "pooled_numerator": 14,
+     "pooled_denominator": 217,
+     "pooled_rate_pct": 6.45
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Seattle scope_879 (ad_13) has zero usable capacity: ad-limit_301, effective 2026-06-02, superseded the provisional 130 cap in ad-limit_300 and sets remaining_capacity to 0, with availability local and non-transferable. ad-limit_302 (130) takes effect 2026-06-06, after the as_of date of 2026-06-03 and the decision deadline of 2026-06-05, so it cannot be used.",
+     "Boston scope_880 (ad_12) is capped at 65 USD by ad-limit_303 (effective 2026-06-02). Scope_880's own 130 cap does not raise that ad-level limit, so 65 USD is the usable amount against the 130 USD request.",
+     "ad_12 in Boston: 91 confirmed outcomes on 742.91 USD spend, cost per outcome 8.16 USD; the 14/217 (6.45%) adverse rate is within the 10% limit, and it stays within the limit with one more adverse event (6.91%).",
+     "ad_13 in Seattle had the lower observed cost per outcome (5.59 USD on 133 outcomes), but it cannot be funded before the cutoff because of the zero-capacity limit.",
+     "The 130 USD request is therefore reduced to 65 USD of usable spend, all on ad_12 in scope_880.",
+     "No completed A/B tests are present, and no outcome value or incentive cost was given, so no contribution or minimum-outcome gate is set.",
+     "Dunkin' peer records are not a fair benchmark for this decision: different brand, offer and audiences, and several records use different outcome definitions or reporting windows (for example, engagement_interaction and outbound_click rows and a Providence delivery). They are not used to set allocation."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_13",
+      "region": "Seattle",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_12",
+      "region": "Boston",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_13",
+      "region": "Seattle",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 5.59
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": [
+    5.0
+   ]
+  },
+  {
+   "t": 0.005,
+   "step": "rationale_check",
+   "attempt": 1,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.005,
+   "step": "output",
+   "row": {
+    "case_id": "case_367",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_880\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_879\"},\"spend_usd\":742.91,\"qualifying_outcomes\":133,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.59,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_880\"},\"spend_usd\":742.91,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.16,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_367\",\"detail\":\"Request terms: $130 budget, cutoff 2026-06-03, seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"campaign_03\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_879\",\"detail\":\"Eligible placement in Seattle; cap $130.\"},{\"source_id\":\"scope_880\",\"detail\":\"Eligible placement in Boston; cap $130.\"},{\"source_id\":\"ad-limit_301\",\"detail\":\"ad_13: Updated operations approval for participating store pickup slots. Availability is local and cannot be transferred.\"},{\"source_id\":\"delivery_1664\",\"detail\":\"ad_13 in Seattle: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3499\",\"detail\":\"ad_13 Seattle: 133 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1733\",\"detail\":\"ad_13 Seattle: 42 of 567 over 7 days.\"},{\"source_id\":\"ad-limit_303\",\"detail\":\"ad_12: Approved local backup capacity.\"},{\"source_id\":\"delivery_1665\",\"detail\":\"ad_12 in Boston: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3501\",\"detail\":\"ad_12 Boston: 91 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1734\",\"detail\":\"ad_12 Boston: 14 of 217 over 7 days.\"}]",
+    "rationale": "Only 65 USD of the 130 USD request is usable, and it funds ad_12 in Boston scope_880 at 8.16 USD per outcome. Its 6.45% adverse rate is inside the 10% limit and stays inside with one more adverse event at 6.91%. The other 65 USD is unallocated because signed limits and results at cutoff leave no other supported booking. Seattle ad_13 has a lower cost per outcome at 5.59 USD, but ad-limit_301 leaves it zero usable capacity, and ad-limit_302 starts 2026-06-06, after the 2026-06-05 deadline."
+   }
+  }
+ ]
+}

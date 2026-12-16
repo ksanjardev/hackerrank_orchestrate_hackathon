@@ -1,0 +1,264 @@
+{
+ "case_id": "case_413",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_413",
+    "campaign_id": "campaign_27",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for retained orders containing a featured Creme Bar? Use delivery_2244 as the reference extract for this review. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+    "as_of": "2026-05-09",
+    "decision_deadline": "2026-05-13",
+    "budget_usd": "160",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "featured_bar_substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "hersheys.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1283",
+    "scope_1284",
+    "scope_1285"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_127",
+     "scope_id": "scope_1284",
+     "deliveries": [
+      "delivery_2241"
+     ],
+     "spend": 923.49,
+     "outcomes": 198,
+     "rate": 8.108108108108109,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4709",
+      "secondary-report_2269"
+     ]
+    },
+    {
+     "ad_id": "ad_128",
+     "scope_id": "scope_1284",
+     "deliveries": [
+      "delivery_2242"
+     ],
+     "spend": 923.49,
+     "outcomes": 162,
+     "rate": 7.8125,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4711",
+      "secondary-report_2270"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "extra_limits": [
+     {
+      "metric": "featured_bar_substitution_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "selection_mode": "fill",
+    "reference_note": "delivery_2244 (ad_127, Northeast, Affogato copy, dated 2026-04-07) is not a fair benchmark for this review. Its window is about three weeks before the current delivery_2241 run (2026-04-28, outcomes reported 2026-05-03), and the extract contains no outcome, spend or rate figures, so it cannot be compared on cost per retained order. Its copy and audience match, but the window does not, so the claim that the past report looks stronger cannot be used to justify funding.",
+    "notes": [
+     "Only scope_1284 is eligible, with a scope cap of USD 160; the request budget is USD 160. The brief states a USD 620 total with a USD 310 testing allowance, which conflicts with the request figure and should be confirmed before spend.",
+     "ad_127 cost per confirmed outcome is USD 4.66 (198 outcomes on USD 923.49 spend); ad_128 is USD 5.70 (162 outcomes on the same spend).",
+     "The outcome snapshots (outcome-report_4709 and outcome-report_4711) have a null definition, so it is not confirmed that the 198 and 162 counts exclude returns and substitutions as the success event requires.",
+     "Funnel counts differ: ad_127 has 333 featured_bar_order_placed events (59.46% qualifying share) and ad_128 has 448 (36.16%). The qualifying share is not the same as retained orders.",
+     "featured_bar_substitution_rate is 8.11% for ad_127 and 7.81% for ad_128. Both are within the 10% limit, with ad_127 having 1.89 points of headroom and ad_128 2.19 points.",
+     "ad_127 has the lower cost per outcome and the higher spend efficiency, so it leads on the stated objective. The 'stronger' past report does not change that comparison."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_127",
+     "scope": {
+      "scope_id": "scope_1284"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_413",
+     "campaign_id": "campaign_27",
+     "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for retained orders containing a featured Creme Bar? Use delivery_2244 as the reference extract for this review. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+     "as_of": "2026-05-09",
+     "decision_deadline": "2026-05-13",
+     "budget_usd": "160",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_order_with_featured_creme_bar",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "featured_bar_substitution_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_127",
+      "scope": {
+       "scope_id": "scope_1284"
+      },
+      "allocation_usd": 160
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_127",
+      "scope_id": "scope_1284",
+      "region": "Northeast",
+      "spend_usd": 923.49,
+      "outcomes": 198,
+      "cost_per_outcome_usd": 4.66,
+      "outcomes_per_100_usd": 21.44,
+      "rate_pct": 8.11,
+      "numerator": 27,
+      "denominator": 333,
+      "points_inside_limit": 1.89,
+      "max_adverse_events_within_limit": 33,
+      "rate_with_one_more_adverse_event_pct": 8.41,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_128",
+      "scope_id": "scope_1284",
+      "region": "Northeast",
+      "spend_usd": 923.49,
+      "outcomes": 162,
+      "cost_per_outcome_usd": 5.7,
+      "outcomes_per_100_usd": 17.54,
+      "rate_pct": 7.81,
+      "numerator": 35,
+      "denominator": 448,
+      "points_inside_limit": 2.19,
+      "max_adverse_events_within_limit": 44,
+      "rate_with_one_more_adverse_event_pct": 8.04,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 160.0,
+     "historical_spend_usd": 923.49,
+     "historical_outcomes": 198,
+     "pooled_cost_per_outcome_usd": 4.66,
+     "pooled_numerator": 27,
+     "pooled_denominator": 333,
+     "pooled_rate_pct": 8.11
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Only scope_1284 is eligible, with a scope cap of USD 160; the request budget is USD 160. The brief states a USD 620 total with a USD 310 testing allowance, which conflicts with the request figure and should be confirmed before spend.",
+     "ad_127 cost per confirmed outcome is USD 4.66 (198 outcomes on USD 923.49 spend); ad_128 is USD 5.70 (162 outcomes on the same spend).",
+     "The outcome snapshots (outcome-report_4709 and outcome-report_4711) have a null definition, so it is not confirmed that the 198 and 162 counts exclude returns and substitutions as the success event requires.",
+     "Funnel counts differ: ad_127 has 333 featured_bar_order_placed events (59.46% qualifying share) and ad_128 has 448 (36.16%). The qualifying share is not the same as retained orders.",
+     "featured_bar_substitution_rate is 8.11% for ad_127 and 7.81% for ad_128. Both are within the 10% limit, with ad_127 having 1.89 points of headroom and ad_128 2.19 points.",
+     "ad_127 has the lower cost per outcome and the higher spend efficiency, so it leads on the stated objective. The 'stronger' past report does not change that comparison."
+    ],
+    "reference_note": "delivery_2244 (ad_127, Northeast, Affogato copy, dated 2026-04-07) is not a fair benchmark for this review. Its window is about three weeks before the current delivery_2241 run (2026-04-28, outcomes reported 2026-05-03), and the extract contains no outcome, spend or rate figures, so it cannot be compared on cost per retained order. Its copy and audience match, but the window does not, so the claim that the past report looks stronger cannot be used to justify funding.",
+    "report_status": [
+     {
+      "ad_id": "ad_127",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_128",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_128",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 5.7
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_127",
+      "region": "Northeast",
+      "spend_usd": 872.28,
+      "outcomes": null
+     },
+     {
+      "ad_id": "ad_128",
+      "region": "Midwest",
+      "spend_usd": 1087.65,
+      "outcomes": 288
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_413",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_1284\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_1284\"},\"spend_usd\":923.49,\"qualifying_outcomes\":198,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.66,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":8.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_1284\"},\"spend_usd\":923.49,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.7,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.81,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_413\",\"detail\":\"Request terms: $160 budget, cutoff 2026-05-09, featured_bar_substitution_rate <= 10%.\"},{\"source_id\":\"campaign_27\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1283\",\"detail\":\"Northeast placement is not eligible for this buy.\"},{\"source_id\":\"scope_1284\",\"detail\":\"Eligible placement in Northeast; cap $160.\"},{\"source_id\":\"scope_1285\",\"detail\":\"Midwest placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2241\",\"detail\":\"ad_127 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4709\",\"detail\":\"ad_127 Northeast: 198 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2269\",\"detail\":\"ad_127 Northeast: 27 of 333 over 3 days.\"},{\"source_id\":\"delivery_2242\",\"detail\":\"ad_128 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4711\",\"detail\":\"ad_128 Northeast: 162 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2270\",\"detail\":\"ad_128 Northeast: 35 of 448 over 3 days.\"},{\"source_id\":\"delivery_2244\",\"detail\":\"delivery_2244 (ad_127, Northeast, Affogato copy, dated 2026-04-07) is not a fair benchmark for this review. Its window is about three weeks before the current delivery_2241 run (2026-04-28, outcomes reported 2026-05-03), and the extract contains no outcome, spend or rate figures, so it cannot be compared on cost per retained order. Its copy and audience match, but the window does not, so the claim that the past report looks stronger cannot be used to justify funding.\"}]",
+    "rationale": "delivery_2244 is not a usable benchmark: it ran about three weeks before the current delivery_2241 window and has no outcome, spend or rate figures. Fund ad_127 in scope_1284 with the full USD 160, since it has the lower cost per confirmed outcome at USD 4.66, against USD 5.70 for ad_128 on the same spend. Its featured-bar substitution rate is 8.11%, within the 10% limit with 1.89 points of headroom, and one more adverse event would still keep it under the limit at 8.41%. Nothing is left unallocated, and ad_128 is unfunded because its placement cap is already used by ad_127. The brief's USD 620 total conflicts with the USD 160 request and should be confirmed before spend."
+   }
+  }
+ ]
+}

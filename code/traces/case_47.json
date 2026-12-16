@@ -1,0 +1,328 @@
+{
+ "case_id": "case_47",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_47",
+    "campaign_id": "campaign_13",
+    "question": "The account team credits a single creative edit for the improvement in first verified two-channel cross-posts. What can we claim and where could we repeat it? A workspace counts once its first announcement is confirmed live on both assigned channels.",
+    "as_of": "2026-04-10",
+    "decision_deadline": "2026-04-13",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "two_channel_publication_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.01,
+   "step": "tool:get_brief",
+   "file": "fanout.md"
+  },
+  {
+   "t": 0.01,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_177",
+    "scope_178"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_162",
+     "scope_id": "scope_177",
+     "deliveries": [
+      "delivery_600"
+     ],
+     "spend": 453.12,
+     "outcomes": 104,
+     "rate": 10.75268817204301,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1256",
+      "secondary-report_692"
+     ]
+    },
+    {
+     "ad_id": "ad_58",
+     "scope_id": "scope_177",
+     "deliveries": [
+      "delivery_599"
+     ],
+     "spend": 453.12,
+     "outcomes": 48,
+     "rate": 11.235955056179776,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1254",
+      "secondary-report_691"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.01,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_47"
+   ]
+  },
+  {
+   "t": 0.013,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "two_channel_publication_failure_rate_pct",
+      "operator": "<=",
+      "limit_pct": 12
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_58",
+      "element": "caption opening line",
+      "proposed_change": "Replace the opening line with \"Open the preview and check both publishing destinations.\" and keep the body copy, CTA \"Schedule a test post\", media, audience and spend unchanged.",
+      "reference": "Open the preview and check both publishing destinations.",
+      "source_id": "ab-test_47"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_47": {
+      "varied": [
+       "caption opening line: \"Schedule a test post\" (arm_01, control ad_58) vs \"Open the preview and check both publishing destinations.\" (arm_02, ad_162)"
+      ],
+      "held_fixed": [
+       "audience eligibility",
+       "platform and placement (Fanout workspace home prompt, US Eastern)",
+       "delivery date (2025-10-11)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label",
+       "total arm spend (453.12 each)"
+      ],
+      "takeaway": "Supports that the opening-line change was associated with more outcomes per dollar in US Eastern: 104 outcomes at 4.36 USD each versus 48 at 9.44 USD, with both arms inside the 12% failure limit (10.75% and 11.24%). It cannot isolate the effect from sampling noise, since each arm ran once on one delivery, and the outcome snapshots have no definition, so it is unverified that the 104 and 48 counts are confirmed two-channel cross-posts. It says nothing about Pacific or other placements."
+     }
+    },
+    "notes": [
+     "Only scope_177 (US Eastern) is eligible; scope_178 (US Pacific) has eligible 0, so the edit cannot be repeated there on this evidence.",
+     "ad_162 (opening line 'Open the preview and check both publishing destinations.') produced 104 outcomes at 4.36 USD each on 453.12 USD spend; ad_58 (control) produced 48 at 9.44 USD on the same spend.",
+     "Both outcome snapshots (outcome-report_1254 and outcome-report_1256) have definition null, so the credit for the two-channel cross-post cannot be verified against the stated success event.",
+     "Both ads pass the failure-rate limit: ad_162 at 10.75% and ad_58 at 11.24%, against a 12% maximum.",
+     "The test used one delivery per arm on a single date, so it supports a claim of association in US Eastern only, not a repeatable effect.",
+     "Scope cap is 135 USD, which equals the request budget; the campaign total of 560 USD and testing allowance of 280 USD are not binding for this single scope.",
+     "No outcome value or incentive cost was given, so no contribution per outcome is set; ranking is on cost per outcome only."
+    ]
+   }
+  },
+  {
+   "t": 0.013,
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 135,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_162",
+     "scope_id": "scope_177",
+     "reasons": [
+      "extra limit on two_channel_publication_failure_rate_pct not met"
+     ]
+    },
+    {
+     "ad_id": "ad_58",
+     "scope_id": "scope_177",
+     "reasons": [
+      "extra limit on two_channel_publication_failure_rate_pct not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.014,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_47",
+     "campaign_id": "campaign_13",
+     "question": "The account team credits a single creative edit for the improvement in first verified two-channel cross-posts. What can we claim and where could we repeat it? A workspace counts once its first announcement is confirmed live on both assigned channels.",
+     "as_of": "2026-04-10",
+     "decision_deadline": "2026-04-13",
+     "budget_usd": "135",
+     "objective": "cost_per_outcome",
+     "success_event": "first_confirmed_two_channel_cross_post",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "two_channel_publication_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [],
+    "unallocated_usd": 135,
+    "placements": [
+     {
+      "ad_id": "ad_162",
+      "scope_id": "scope_177",
+      "region": "US Eastern",
+      "spend_usd": 453.12,
+      "outcomes": 104,
+      "cost_per_outcome_usd": 4.36,
+      "outcomes_per_100_usd": 22.95,
+      "rate_pct": 10.75,
+      "numerator": 40,
+      "denominator": 372,
+      "points_inside_limit": 1.25,
+      "max_adverse_events_within_limit": 44,
+      "rate_with_one_more_adverse_event_pct": 11.02,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 135.0
+     },
+     {
+      "ad_id": "ad_58",
+      "scope_id": "scope_177",
+      "region": "US Eastern",
+      "spend_usd": 453.12,
+      "outcomes": 48,
+      "cost_per_outcome_usd": 9.44,
+      "outcomes_per_100_usd": 10.59,
+      "rate_pct": 11.24,
+      "numerator": 40,
+      "denominator": 356,
+      "points_inside_limit": 0.76,
+      "max_adverse_events_within_limit": 42,
+      "rate_with_one_more_adverse_event_pct": 11.52,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 135.0
+     }
+    ],
+    "funded_totals": null,
+    "not_fundable": [
+     {
+      "ad_id": "ad_162",
+      "scope_id": "scope_177",
+      "reasons": [
+       "extra limit on two_channel_publication_failure_rate_pct not met"
+      ]
+     },
+     {
+      "ad_id": "ad_58",
+      "scope_id": "scope_177",
+      "reasons": [
+       "extra limit on two_channel_publication_failure_rate_pct not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_47",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "caption opening line: \"Schedule a test post\" (arm_01, control ad_58) vs \"Open the preview and check both publishing destinations.\" (arm_02, ad_162)"
+      ],
+      "held_fixed": [
+       "audience eligibility",
+       "platform and placement (Fanout workspace home prompt, US Eastern)",
+       "delivery date (2025-10-11)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label",
+       "total arm spend (453.12 each)"
+      ],
+      "finding": "arm_01 (ad_58; delivery_599): 48 outcomes on $453.12 ($9.44 each); two_channel_publication_failure_rate 40/356 = 11.24% (meets the 12% limit). arm_02 (ad_162; delivery_600): 104 outcomes on $453.12 ($4.36 each); two_channel_publication_failure_rate 40/372 = 10.75% (meets the 12% limit). Supports that the opening-line change was associated with more outcomes per dollar in US Eastern: 104 outcomes at 4.36 USD each versus 48 at 9.44 USD, with both arms inside the 12% failure limit (10.75% and 11.24%). It cannot isolate the effect from sampling noise, since each arm ran once on one delivery, and the outcome snapshots have no definition, so it is unverified that the 104 and 48 counts are confirmed two-channel cross-posts. It says nothing about Pacific or other placements."
+     }
+    ],
+    "notes": [
+     "Only scope_177 (US Eastern) is eligible; scope_178 (US Pacific) has eligible 0, so the edit cannot be repeated there on this evidence.",
+     "ad_162 (opening line 'Open the preview and check both publishing destinations.') produced 104 outcomes at 4.36 USD each on 453.12 USD spend; ad_58 (control) produced 48 at 9.44 USD on the same spend.",
+     "Both outcome snapshots (outcome-report_1254 and outcome-report_1256) have definition null, so the credit for the two-channel cross-post cannot be verified against the stated success event.",
+     "Both ads pass the failure-rate limit: ad_162 at 10.75% and ad_58 at 11.24%, against a 12% maximum.",
+     "The test used one delivery per arm on a single date, so it supports a claim of association in US Eastern only, not a repeatable effect.",
+     "Scope cap is 135 USD, which equals the request budget; the campaign total of 560 USD and testing allowance of 280 USD are not binding for this single scope.",
+     "No outcome value or incentive cost was given, so no contribution per outcome is set; ranking is on cost per outcome only."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_162",
+      "region": "US Eastern",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_58",
+      "region": "US Eastern",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_162",
+      "region": "US Eastern",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 4.36
+     },
+     {
+      "ad_id": "ad_58",
+      "region": "US Eastern",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 9.44
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_61",
+      "region": "US Pacific",
+      "spend_usd": 385.16,
+      "outcomes": 124
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.016,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.016,
+   "step": "output",
+   "row": {
+    "case_id": "case_47",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 135,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_162\",\"scope\":{\"scope_id\":\"scope_177\"},\"spend_usd\":453.12,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.36,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.75,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_177\"},\"spend_usd\":453.12,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":11.24,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_58\",\"element\":\"caption opening line\",\"proposed_change\":\"Replace the opening line with \\\"Open the preview and check both publishing destinations.\\\" and keep the body copy, CTA \\\"Schedule a test post\\\", media, audience and spend unchanged.\",\"reference\":\"Open the preview and check both publishing destinations.\",\"source_id\":\"ab-test_47\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_47\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"caption opening line: \\\"Schedule a test post\\\" (arm_01, control ad_58) vs \\\"Open the preview and check both publishing destinations.\\\" (arm_02, ad_162)\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement (Fanout workspace home prompt, US Eastern)\",\"delivery date (2025-10-11)\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend (453.12 each)\"],\"finding\":\"arm_01 (ad_58; delivery_599): 48 outcomes on $453.12 ($9.44 each); two_channel_publication_failure_rate 40/356 = 11.24% (meets the 12% limit). arm_02 (ad_162; delivery_600): 104 outcomes on $453.12 ($4.36 each); two_channel_publication_failure_rate 40/372 = 10.75% (meets the 12% limit). Supports that the opening-line change was associated with more outcomes per dollar in US Eastern: 104 outcomes at 4.36 USD each versus 48 at 9.44 USD, with both arms inside the 12% failure limit (10.75% and 11.24%). It cannot isolate the effect from sampling noise, since each arm ran once on one delivery, and the outcome snapshots have no definition, so it is unverified that the 104 and 48 counts are confirmed two-channel cross-posts. It says nothing about Pacific or other placements.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_47\",\"detail\":\"Request terms: $135 budget, cutoff 2026-04-10, two_channel_publication_failure_rate <= 12%.\"},{\"source_id\":\"campaign_13\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_177\",\"detail\":\"Eligible placement in US Eastern; cap $135.\"},{\"source_id\":\"scope_178\",\"detail\":\"US Pacific placement is not eligible for this buy.\"},{\"source_id\":\"delivery_600\",\"detail\":\"ad_162 in US Eastern: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1256\",\"detail\":\"ad_162 US Eastern: 104 qualifying outcomes.\"},{\"source_id\":\"secondary-report_692\",\"detail\":\"ad_162 US Eastern: 40 of 372 over 3 days.\"},{\"source_id\":\"delivery_599\",\"detail\":\"ad_58 in US Eastern: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1254\",\"detail\":\"ad_58 US Eastern: 48 qualifying outcomes.\"},{\"source_id\":\"secondary-report_691\",\"detail\":\"ad_58 US Eastern: 40 of 356 over 3 days.\"},{\"source_id\":\"ab-test_47\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "Nothing is funded, and the $135 stays unallocated because signed limits and cutoff results leave no other supported booking. Both US Eastern ads pass the 12% failure limit but rank below or are blocked by another signed limit. On $453.12 each, ad_162's opening-line edit produced 104 outcomes at $4.36 versus 48 at $9.44 for ad_58, so you can claim only an association in US Eastern. One delivery per arm and undefined outcome snapshots leave the counts unverified as confirmed cross-posts, and US Pacific has no eligible scope to repeat it."
+   }
+  }
+ ]
+}

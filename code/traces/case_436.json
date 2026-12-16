@@ -1,0 +1,264 @@
+{
+ "case_id": "case_436",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_436",
+    "campaign_id": "campaign_15",
+    "question": "Which additional spend can we actually use for fulfilled featured multipack orders before the next operating cutoff? Count each paid order for the featured multipack once it is fulfilled.",
+    "as_of": "2026-12-17",
+    "decision_deadline": "2026-12-20",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "stock_related_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.006,
+   "step": "tool:get_brief",
+   "file": "red-bull.md"
+  },
+  {
+   "t": 0.006,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_919",
+    "scope_920"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_67",
+     "scope_id": "scope_919",
+     "deliveries": [
+      "delivery_1720"
+     ],
+     "spend": 1344.72,
+     "outcomes": 234,
+     "rate": 5.555555555555555,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3615",
+      "secondary-report_1789"
+     ]
+    },
+    {
+     "ad_id": "ad_68",
+     "scope_id": "scope_920",
+     "deliveries": [
+      "delivery_1721"
+     ],
+     "spend": 1344.72,
+     "outcomes": 156,
+     "rate": 6.349206349206349,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3617",
+      "secondary-report_1790"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.007,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.008,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "stock_related_cancellation_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "notes": [
+     "Count only paid, fulfilled featured-multipack orders, which the confirmed outcome counts represent (ad_67 scope_919: 234 outcomes; ad_68 scope_920: 156 outcomes).",
+     "ad_67 in scope_919 has a ceiling of USD 0. Its latest limit in effect at the 2026-12-17 cutoff is ad-limit_341 (max 0, effective 2026-12-16, remaining capacity 0, not transferable). ad-limit_340 (145, effective 12-11) is superseded.",
+     "ad-limit_342 (USD 145 for ad_67 in scope_919) takes effect 2026-12-21, after the cutoff and after the 2026-12-20 decision deadline, so it cannot be used.",
+     "scope_919's USD 15 scope cap does not add funding for ad_67, because the ad-level ceiling is USD 0.",
+     "ad_68 in scope_920 has a usable ceiling of USD 72 from ad-limit_343 (approved local backup capacity, effective 2026-12-16). scope_920 has no separate scope cap.",
+     "The request's USD 145 budget exceeds the usable USD 72 ceiling, so only USD 72 of additional spend can be used on ad_68.",
+     "Secondary check: ad_68 stock-related cancellation rate is 6.35% (52/819), under the 8% limit, with 1.65 points of headroom. That is about 65 adverse events allowed versus 52 today, so roughly 13 more before the limit is reached (the 8% limit still holds with one more adverse event at 6.47%).",
+     "Cost per outcome for ad_68 is USD 8.62 (1344.72 spend / 156 outcomes). No contribution value was provided, so the net value of additional spend cannot be computed.",
+     "No A/B tests are completed, no creative change was requested, and no peer or past-report benchmark was cited."
+    ]
+   }
+  },
+  {
+   "t": 0.009,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_68",
+     "scope": {
+      "scope_id": "scope_920"
+     },
+     "allocation_usd": 72
+    }
+   ],
+   "unallocated": 73,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.009,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_436",
+     "campaign_id": "campaign_15",
+     "question": "Which additional spend can we actually use for fulfilled featured multipack orders before the next operating cutoff? Count each paid order for the featured multipack once it is fulfilled.",
+     "as_of": "2026-12-17",
+     "decision_deadline": "2026-12-20",
+     "budget_usd": "145",
+     "objective": "cost_per_outcome",
+     "success_event": "fulfilled_featured_multipack_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "stock_related_cancellation_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_68",
+      "scope": {
+       "scope_id": "scope_920"
+      },
+      "allocation_usd": 72
+     }
+    ],
+    "unallocated_usd": 73,
+    "placements": [
+     {
+      "ad_id": "ad_67",
+      "scope_id": "scope_919",
+      "region": "Greater London",
+      "spend_usd": 1344.72,
+      "outcomes": 234,
+      "cost_per_outcome_usd": 5.75,
+      "outcomes_per_100_usd": 17.4,
+      "rate_pct": 5.56,
+      "numerator": 41,
+      "denominator": 738,
+      "points_inside_limit": 2.44,
+      "max_adverse_events_within_limit": 59,
+      "rate_with_one_more_adverse_event_pct": 5.69,
+      "ad_spend_ceiling_usd": 0.0,
+      "scope_cap_usd": 15.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_68",
+      "scope_id": "scope_920",
+      "region": "West Midlands",
+      "spend_usd": 1344.72,
+      "outcomes": 156,
+      "cost_per_outcome_usd": 8.62,
+      "outcomes_per_100_usd": 11.6,
+      "rate_pct": 6.35,
+      "numerator": 52,
+      "denominator": 819,
+      "points_inside_limit": 1.65,
+      "max_adverse_events_within_limit": 65,
+      "rate_with_one_more_adverse_event_pct": 6.47,
+      "ad_spend_ceiling_usd": 72.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 72.0,
+     "historical_spend_usd": 1344.72,
+     "historical_outcomes": 156,
+     "pooled_cost_per_outcome_usd": 8.62,
+     "pooled_numerator": 52,
+     "pooled_denominator": 819,
+     "pooled_rate_pct": 6.35
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Count only paid, fulfilled featured-multipack orders, which the confirmed outcome counts represent (ad_67 scope_919: 234 outcomes; ad_68 scope_920: 156 outcomes).",
+     "ad_67 in scope_919 has a ceiling of USD 0. Its latest limit in effect at the 2026-12-17 cutoff is ad-limit_341 (max 0, effective 2026-12-16, remaining capacity 0, not transferable). ad-limit_340 (145, effective 12-11) is superseded.",
+     "ad-limit_342 (USD 145 for ad_67 in scope_919) takes effect 2026-12-21, after the cutoff and after the 2026-12-20 decision deadline, so it cannot be used.",
+     "scope_919's USD 15 scope cap does not add funding for ad_67, because the ad-level ceiling is USD 0.",
+     "ad_68 in scope_920 has a usable ceiling of USD 72 from ad-limit_343 (approved local backup capacity, effective 2026-12-16). scope_920 has no separate scope cap.",
+     "The request's USD 145 budget exceeds the usable USD 72 ceiling, so only USD 72 of additional spend can be used on ad_68.",
+     "Secondary check: ad_68 stock-related cancellation rate is 6.35% (52/819), under the 8% limit, with 1.65 points of headroom. That is about 65 adverse events allowed versus 52 today, so roughly 13 more before the limit is reached (the 8% limit still holds with one more adverse event at 6.47%).",
+     "Cost per outcome for ad_68 is USD 8.62 (1344.72 spend / 156 outcomes). No contribution value was provided, so the net value of additional spend cannot be computed.",
+     "No A/B tests are completed, no creative change was requested, and no peer or past-report benchmark was cited."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_67",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_68",
+      "region": "West Midlands",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_67",
+      "region": "Greater London",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 5.75
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.013,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": [
+    100.0
+   ]
+  },
+  {
+   "t": 0.014,
+   "step": "rationale_check",
+   "attempt": 1,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.014,
+   "step": "output",
+   "row": {
+    "case_id": "case_436",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_920\"},\"allocation_usd\":72}]",
+    "unallocated_budget_usd": 73,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_919\"},\"spend_usd\":1344.72,\"qualifying_outcomes\":234,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_920\"},\"spend_usd\":1344.72,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_436\",\"detail\":\"Request terms: $145 budget, cutoff 2026-12-17, stock_related_cancellation_rate <= 8%.\"},{\"source_id\":\"campaign_15\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_919\",\"detail\":\"Eligible placement in Greater London; cap $15.\"},{\"source_id\":\"scope_920\",\"detail\":\"Eligible placement in West Midlands; cap none.\"},{\"source_id\":\"ad-limit_341\",\"detail\":\"ad_67: Updated operations approval for featured multipacks in the local fulfillment window. Availability is local and cannot be transferred.\"},{\"source_id\":\"delivery_1720\",\"detail\":\"ad_67 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3615\",\"detail\":\"ad_67 Greater London: 234 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1789\",\"detail\":\"ad_67 Greater London: 41 of 738 over 3 days.\"},{\"source_id\":\"ad-limit_343\",\"detail\":\"ad_68: Approved local backup capacity.\"},{\"source_id\":\"delivery_1721\",\"detail\":\"ad_68 in West Midlands: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3617\",\"detail\":\"ad_68 West Midlands: 156 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1790\",\"detail\":\"ad_68 West Midlands: 52 of 819 over 3 days.\"}]",
+    "rationale": "Only USD 72 can be used, all on ad_68 in scope_920 (West Midlands), under approved backup limit ad-limit_343, effective 2026-12-16. Ad_67 in Greater London cannot take funding: its current limit, ad-limit_341, is USD 0, and ad-limit_342 takes effect 2026-12-21, after the 2026-12-20 decision deadline. The remaining USD 73 stays unallocated because signed limits and results at cutoff leave no other supported booking. Ad_68 costs USD 8.62 per outcome with a 6.35% stock-related cancellation rate, under the 8% limit, so the plan would change only if a higher limit took effect before the deadline."
+   }
+  }
+ ]
+}

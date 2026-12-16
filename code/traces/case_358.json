@@ -1,0 +1,274 @@
+{
+ "case_id": "case_358",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_358",
+    "campaign_id": "campaign_30",
+    "question": "Which GitHub creative can we extend for developers in the Northeast? The practice workspace quality floor governs eligibility. Then rank on cost per verified first assigned workflow after an attributed install. The audited rate must be at least 82%. Divide audited first workflow starts in the developer’s assigned practice organization by all audited first workflow starts after attributed installs. The audit includes starts that never reach verification.",
+    "as_of": "2026-11-13",
+    "decision_deadline": "2026-11-16",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "correct_practice_org_share_of_workflow_starts",
+    "secondary_operator": ">=",
+    "secondary_limit_pct": "82"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "github.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_509",
+    "scope_510"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_139",
+     "scope_id": "scope_509",
+     "deliveries": [
+      "delivery_1089"
+     ],
+     "spend": 496.0,
+     "outcomes": 120,
+     "rate": 78.16091954022988,
+     "meets_limit": false,
+     "sources": [
+      "outcome-report_2263",
+      "secondary-report_2520"
+     ]
+    },
+    {
+     "ad_id": "ad_140",
+     "scope_id": "scope_509",
+     "deliveries": [
+      "delivery_1090"
+     ],
+     "spend": 496.0,
+     "outcomes": 90,
+     "rate": 84.44444444444444,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2265",
+      "secondary-report_2521"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "correct_practice_org_share_of_workflow_starts",
+      "operator": ">=",
+      "limit_pct": 82
+     }
+    ],
+    "notes": [
+     "Practice workspace audit floor is 82%. ad_140 in scope_509 passes at 84.44% (76/90) and ad_139 fails at 78.16% (68/87), which needs 72 successes to pass. The floor is applied by code, not excluded here.",
+     "Ranking is by cost per confirmed outcome, with the first verified assigned workflow after an attributed install as the success event. ad_139 costs 4.13 per outcome but is ineligible, so the only eligible option is ad_140 at 5.51 per outcome.",
+     "scope_509 (Northeast, YouTube in-feed, iOS) has a USD 130 cap and room left after plan of USD 130. scope_510 (Warsaw) is not eligible and is not part of the Northeast extension.",
+     "No completed A/B test exists, and the request does not ask for a new test or creative change, so no test or creative recommendation is included.",
+     "The request's USD 130 budget differs from the brief's USD 530 total. The request figure is used here because the request governs this decision."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_140",
+     "scope": {
+      "scope_id": "scope_509"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_139",
+     "scope_id": "scope_509",
+     "reasons": [
+      "secondary limit failed",
+      "extra limit on correct_practice_org_share_of_workflow_starts not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_358",
+     "campaign_id": "campaign_30",
+     "question": "Which GitHub creative can we extend for developers in the Northeast? The practice workspace quality floor governs eligibility. Then rank on cost per verified first assigned workflow after an attributed install. The audited rate must be at least 82%. Divide audited first workflow starts in the developer’s assigned practice organization by all audited first workflow starts after attributed installs. The audit includes starts that never reach verification.",
+     "as_of": "2026-11-13",
+     "decision_deadline": "2026-11-16",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "first_verified_assigned_workflow_after_install",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "correct_practice_org_share_of_workflow_starts",
+     "secondary_operator": ">=",
+     "secondary_limit_pct": "82"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_140",
+      "scope": {
+       "scope_id": "scope_509"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_139",
+      "scope_id": "scope_509",
+      "region": "Northeast",
+      "spend_usd": 496.0,
+      "outcomes": 120,
+      "cost_per_outcome_usd": 4.13,
+      "outcomes_per_100_usd": 24.19,
+      "rate_pct": 78.16,
+      "numerator": 68,
+      "denominator": 87,
+      "points_inside_limit": -3.84,
+      "min_successes_to_meet_floor": 72,
+      "rate_with_one_fewer_success_pct": 77.01,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_140",
+      "scope_id": "scope_509",
+      "region": "Northeast",
+      "spend_usd": 496.0,
+      "outcomes": 90,
+      "cost_per_outcome_usd": 5.51,
+      "outcomes_per_100_usd": 18.15,
+      "rate_pct": 84.44,
+      "numerator": 76,
+      "denominator": 90,
+      "points_inside_limit": 2.44,
+      "min_successes_to_meet_floor": 74,
+      "rate_with_one_fewer_success_pct": 83.33,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 130.0,
+     "historical_spend_usd": 496.0,
+     "historical_outcomes": 90,
+     "pooled_cost_per_outcome_usd": 5.51,
+     "pooled_numerator": 76,
+     "pooled_denominator": 90,
+     "pooled_rate_pct": 84.44
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_139",
+      "scope_id": "scope_509",
+      "reasons": [
+       "secondary limit failed",
+       "extra limit on correct_practice_org_share_of_workflow_starts not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Practice workspace audit floor is 82%. ad_140 in scope_509 passes at 84.44% (76/90) and ad_139 fails at 78.16% (68/87), which needs 72 successes to pass. The floor is applied by code, not excluded here.",
+     "Ranking is by cost per confirmed outcome, with the first verified assigned workflow after an attributed install as the success event. ad_139 costs 4.13 per outcome but is ineligible, so the only eligible option is ad_140 at 5.51 per outcome.",
+     "scope_509 (Northeast, YouTube in-feed, iOS) has a USD 130 cap and room left after plan of USD 130. scope_510 (Warsaw) is not eligible and is not part of the Northeast extension.",
+     "No completed A/B test exists, and the request does not ask for a new test or creative change, so no test or creative recommendation is included.",
+     "The request's USD 130 budget differs from the brief's USD 530 total. The request figure is used here because the request governs this decision."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_139",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_140",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_139",
+      "region": "Northeast",
+      "reason": "fails the limit",
+      "cost_per_outcome_usd": 4.13
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_139",
+      "region": "Warsaw",
+      "spend_usd": 496.0,
+      "outcomes": 145
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_358",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_509\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_509\"},\"spend_usd\":496,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.13,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"correct_practice_org_share_of_workflow_starts\",\"value\":78.16,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":82,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_509\"},\"spend_usd\":496,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.51,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"correct_practice_org_share_of_workflow_starts\",\"value\":84.44,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":82,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_358\",\"detail\":\"Request terms: $130 budget, cutoff 2026-11-13, correct_practice_org_share_of_workflow_starts >= 82%.\"},{\"source_id\":\"campaign_30\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_509\",\"detail\":\"Eligible placement in Northeast; cap $130.\"},{\"source_id\":\"scope_510\",\"detail\":\"Warsaw placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1089\",\"detail\":\"ad_139 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2263\",\"detail\":\"ad_139 Northeast: 120 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2520\",\"detail\":\"ad_139 Northeast: 68 of 87 over 7 days.\"},{\"source_id\":\"delivery_1090\",\"detail\":\"ad_140 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2265\",\"detail\":\"ad_140 Northeast: 90 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2521\",\"detail\":\"ad_140 Northeast: 76 of 90 over 7 days.\"}]",
+    "rationale": "Extend ad_140 in scope_509 with the full USD 130, since it is the only Northeast creative that passes the 82% practice-organization floor, at 84.44% (76 of 90 audited starts), 2.44 points inside the limit. Its historical cost is 5.51 per verified outcome. ad_139 is not fundable because it fails the limit at 78.16% (68 of 87), short of the 72 successes needed, even though its 4.13 cost per outcome is lower. Nothing is left unallocated, because the USD 130 budget equals the scope_509 cap and no test room exists. The plan would change if ad_140 fell below the floor, though losing one success would still leave it at 83.33%."
+   }
+  }
+ ]
+}

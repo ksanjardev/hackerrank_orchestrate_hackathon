@@ -1,0 +1,452 @@
+{
+ "case_id": "case_78",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_78",
+    "campaign_id": "campaign_20",
+    "question": "California has one Air Monarch IV placement under a retailer inventory reservation. Match the current handoff to the actual shoe still before choosing a budget plan. Explain the result of the completed test and propose a next edit that preserves the approved SKU presentation. Count one paid and fulfilled eligible Air Monarch IV order once it is retained after the returns window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-09-25",
+    "decision_deadline": "2026-09-28",
+    "budget_usd": "125",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_air_monarch_iv_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "tool:get_brief",
+   "file": "nike.md"
+  },
+  {
+   "t": 0.008,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1104",
+    "scope_1105"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_218",
+     "scope_id": "scope_1104",
+     "deliveries": [
+      "delivery_1993"
+     ],
+     "spend": 518.14,
+     "outcomes": 69,
+     "rate": 7.142857142857143,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5271",
+      "secondary-report_2057"
+     ]
+    },
+    {
+     "ad_id": "ad_219",
+     "scope_id": "scope_1104",
+     "deliveries": [
+      "delivery_1992"
+     ],
+     "spend": 518.14,
+     "outcomes": 93,
+     "rate": 7.017543859649122,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5270",
+      "secondary-report_2056"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.008,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_78"
+   ]
+  },
+  {
+   "t": 0.027,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_218",
+   "result": {
+    "ad_id": "ad_218",
+    "brand": "Nike",
+    "source": "campaign",
+    "copy": "See available sizes for the Nike Air Monarch IV before ordering.",
+    "cta": "Shop Now",
+    "media_path": "media/nike/air-monarch-work-3422506447952881.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A studio product photo of a single all-black Nike Air Monarch-style leather training shoe shown in side profile on a plain white background.",
+     "on_screen_text": [
+      "NIKE (swoosh logo on side panel)",
+      "AIR (small text on midsole heel area)"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "One black low-top athletic shoe, lateral (outer) side view facing left, laces tied, tongue and collar padded, rear pull tab at heel. Swoosh logo embossed on the upper side panel, perforated toe box detail, chunky black rubber midsole with a visible Air unit window near the heel. Plain white studio background with a soft grey floor shadow beneath the shoe. No people, no other objects, no visible price or offer."
+      }
+     ],
+     "details": [
+      "Product: Nike Air Monarch-style training shoe (Air Monarch IV appearance based on visible design)",
+      "Colour: all-black monochrome, black leather upper, black laces, black rubber sole, with a small silver/white marking near the collar",
+      "Usage: shown unworn, static display; no person wearing it",
+      "Framing: product fills most of the frame horizontally, centred on a white background, typical e-commerce catalogue shot",
+      "No location, address, offer, or pricing visible"
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.039,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_219",
+   "result": {
+    "ad_id": "ad_219",
+    "brand": "Nike",
+    "source": "campaign",
+    "copy": "See available sizes for the Nike Air Monarch IV before ordering.",
+    "cta": "Shop Now",
+    "media_path": "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A studio product photo of a white and navy Nike Air Monarch-style low-top training shoe in side profile against a plain white background.",
+     "on_screen_text": [
+      "AIR"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A single white sneaker shown in lateral profile, toe pointing left. White leather upper with navy piping along the collar, heel, and sole edge, a metallic silver Swoosh logo with navy outline on the side panel, and perforated navy-accented detail near the lace area. A visible 'AIR' label sits on the midsole at the heel. Partial lettering on the heel collar appears to read 'Monarch', cut off at the edge. Small text on the lower midsole is too small to read. Plain white background with a soft shadow beneath the shoe; no people, models, or other objects."
+      }
+     ],
+     "details": [
+      "Product: Nike Air Monarch-style training shoe, white leather upper with navy accents and metallic silver Swoosh (colourway appears to be white/metallic silver/midnight navy).",
+      "Visible 'AIR' cushioning branding on the heel midsole.",
+      "Single shoe, left-facing side view, shown in a clean studio product shot on white background.",
+      "The shoe fills most of the frame horizontally, centred with generous white margin.",
+      "No price, offer, location, or call-to-action visible."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.041,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_218",
+      "scope_id": "scope_1104",
+      "reason": "The signed trafficking handoff (2026-09-24) allows only the white SKU presentation in this California placement, with a light upper and contrasting Swoosh. The inspected still for ad_218 is an all-black shoe with a black upper and black sole, so it fails the placement rule.",
+      "source_id": "ad-limit_928"
+     }
+    ],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "eligible_air_monarch_iv_return_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_219 current caption (See available sizes for the Nike Air Monarch IV before ordering.)",
+      "new caption variant of ad_219 (same white SKU still)"
+     ],
+     "base_ad_id": "ad_219",
+     "varied": [
+      "caption line only"
+     ],
+     "held_fixed": [
+      "white/navy SKU still with light upper and contrasting silver Swoosh",
+      "Shop Now CTA",
+      "audience (shoppers comparing everyday trainers for walking and errands)",
+      "placement scope_1104 (California, Google Ads, google_display, iOS, en-US)",
+      "offer",
+      "destination",
+      "delivery dates"
+     ],
+     "decision_rule": "Keep the caption with the lower cost per retained eligible Air Monarch IV order, measured on settled returns from the comparison cohort, and only if the return rate stays at or below 10%.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-09-28"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_219",
+      "element": "caption",
+      "proposed_change": "Replace the caption with: \"Check size availability for the Nike Air Monarch IV before ordering.\" Keep the same white SKU still, Shop Now CTA and destination.",
+      "reference": "Current caption: \"See available sizes for the Nike Air Monarch IV before ordering.\" Still shows the white/navy shoe with a metallic silver Swoosh and a visible 'AIR' label on the heel midsole.",
+      "source_id": "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_78": {
+      "varied": [
+       "SKU colourway in the still: all-black shoe (ad_218, arm_01) vs white/navy shoe with metallic silver Swoosh (ad_219, arm_02)"
+      ],
+      "held_fixed": [
+       "eligible randomized audience",
+       "placement scope_1104 (California, Google Ads, google_display, iOS, en-US)",
+       "delivery dates (2026-07-26 delivery)",
+       "qualifying cohort",
+       "caption \"See available sizes for the Nike Air Monarch IV before ordering.\"",
+       "Shop Now CTA",
+       "offer",
+       "destination"
+      ],
+      "takeaway": "Final pilot counts (reported 2026-09-25) show ad_219 (white SKU) at 93 outcomes and USD 5.57 per outcome versus ad_218 (black SKU) at 69 outcomes and USD 7.51 per outcome, both on USD 518.14 spend. Each arm ran one delivery, so this supports the white SKU presentation in this placement, but it cannot isolate the colour effect from delivery-level variation. The earlier 112-outcome snapshots from 2026-08-03 are superseded and were not used."
+     }
+    },
+    "reference_note": "The New Balance peer records are not a fair benchmark. They use a different brand, a different goal (in-store footwear sales and next-step starts, with Get Directions as the CTA), and different audiences and windows, so they were not used.",
+    "notes": [
+     "Fund ad_219 only, in scope_1104, up to the USD 125 scope cap, since ad_218 fails the signed white-SKU placement rule (ad-limit_928, 2026-09-24).",
+     "ad_219 final attributed outcomes: 93 at USD 5.57 per outcome (outcome-report_5270, 2026-09-25), with a 7.02% rate inside the 10% limit.",
+     "ad_218 final attributed outcomes: 69 at USD 7.51 per outcome (outcome-report_5271), excluded from the plan.",
+     "The primary outcome is a retained eligible Air Monarch IV order after the return window. Return-rate data for the comparison cohort must be settled before the 2026-09-28 decision.",
+     "The approved white-SKU still shows a light upper with a contrasting silver Swoosh and visible 'AIR' label on the heel midsole. Keep those cues fixed in any follow-up test."
+    ]
+   }
+  },
+  {
+   "t": 0.042,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_219",
+     "scope": {
+      "scope_id": "scope_1104"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_218",
+     "scope_id": "scope_1104",
+     "reasons": [
+      "excluded: The signed trafficking handoff (2026-09-24) allows only the white SKU presentation in this California placement, with a light upper and contrasting Swoosh. The inspected still for ad_218 is an all-black shoe with a black upper and black sole, so it fails the placement rule."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.043,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_78",
+     "campaign_id": "campaign_20",
+     "question": "California has one Air Monarch IV placement under a retailer inventory reservation. Match the current handoff to the actual shoe still before choosing a budget plan. Explain the result of the completed test and propose a next edit that preserves the approved SKU presentation. Count one paid and fulfilled eligible Air Monarch IV order once it is retained after the returns window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+     "as_of": "2026-09-25",
+     "decision_deadline": "2026-09-28",
+     "budget_usd": "125",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_eligible_air_monarch_iv_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "eligible_air_monarch_iv_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_219",
+      "scope": {
+       "scope_id": "scope_1104"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_218",
+      "scope_id": "scope_1104",
+      "region": "California",
+      "spend_usd": 518.14,
+      "outcomes": 69,
+      "cost_per_outcome_usd": 7.51,
+      "outcomes_per_100_usd": 13.32,
+      "rate_pct": 7.14,
+      "numerator": 23,
+      "denominator": 322,
+      "points_inside_limit": 2.86,
+      "max_adverse_events_within_limit": 32,
+      "rate_with_one_more_adverse_event_pct": 7.45,
+      "ad_spend_ceiling_usd": 125.0,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_219",
+      "scope_id": "scope_1104",
+      "region": "California",
+      "spend_usd": 518.14,
+      "outcomes": 93,
+      "cost_per_outcome_usd": 5.57,
+      "outcomes_per_100_usd": 17.95,
+      "rate_pct": 7.02,
+      "numerator": 28,
+      "denominator": 399,
+      "points_inside_limit": 2.98,
+      "max_adverse_events_within_limit": 39,
+      "rate_with_one_more_adverse_event_pct": 7.27,
+      "ad_spend_ceiling_usd": 125.0,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 125.0,
+     "historical_spend_usd": 518.14,
+     "historical_outcomes": 93,
+     "pooled_cost_per_outcome_usd": 5.57,
+     "pooled_numerator": 28,
+     "pooled_denominator": 399,
+     "pooled_rate_pct": 7.02
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_218",
+      "scope_id": "scope_1104",
+      "reasons": [
+       "excluded: The signed trafficking handoff (2026-09-24) allows only the white SKU presentation in this California placement, with a light upper and contrasting Swoosh. The inspected still for ad_218 is an all-black shoe with a black upper and black sole, so it fails the placement rule."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_78",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "SKU colourway in the still: all-black shoe (ad_218, arm_01) vs white/navy shoe with metallic silver Swoosh (ad_219, arm_02)"
+      ],
+      "held_fixed": [
+       "eligible randomized audience",
+       "placement scope_1104 (California, Google Ads, google_display, iOS, en-US)",
+       "delivery dates (2026-07-26 delivery)",
+       "qualifying cohort",
+       "caption \"See available sizes for the Nike Air Monarch IV before ordering.\"",
+       "Shop Now CTA",
+       "offer",
+       "destination"
+      ],
+      "finding": "arm_01 (ad_218; delivery_1993): 69 outcomes on $518.14 ($7.51 each); eligible_air_monarch_iv_return_rate 23/322 = 7.14% (meets the 10% limit). arm_02 (ad_219; delivery_1992): 93 outcomes on $518.14 ($5.57 each); eligible_air_monarch_iv_return_rate 28/399 = 7.02% (meets the 10% limit). Final pilot counts (reported 2026-09-25) show ad_219 (white SKU) at 93 outcomes and USD 5.57 per outcome versus ad_218 (black SKU) at 69 outcomes and USD 7.51 per outcome, both on USD 518.14 spend. Each arm ran one delivery, so this supports the white SKU presentation in this placement, but it cannot isolate the colour effect from delivery-level variation. The earlier 112-outcome snapshots from 2026-08-03 are superseded and were not used."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_219 current caption (See available sizes for the Nike Air Monarch IV before ordering.)",
+       "new caption variant of ad_219 (same white SKU still)"
+      ],
+      "varied": [
+       "caption line only"
+      ],
+      "held_fixed": [
+       "white/navy SKU still with light upper and contrasting silver Swoosh",
+       "Shop Now CTA",
+       "audience (shoppers comparing everyday trainers for walking and errands)",
+       "placement scope_1104 (California, Google Ads, google_display, iOS, en-US)",
+       "offer",
+       "destination",
+       "delivery dates"
+      ],
+      "decision_rule": "Keep the caption with the lower cost per retained eligible Air Monarch IV order, measured on settled returns from the comparison cohort, and only if the return rate stays at or below 10%."
+     }
+    ],
+    "notes": [
+     "Fund ad_219 only, in scope_1104, up to the USD 125 scope cap, since ad_218 fails the signed white-SKU placement rule (ad-limit_928, 2026-09-24).",
+     "ad_219 final attributed outcomes: 93 at USD 5.57 per outcome (outcome-report_5270, 2026-09-25), with a 7.02% rate inside the 10% limit.",
+     "ad_218 final attributed outcomes: 69 at USD 7.51 per outcome (outcome-report_5271), excluded from the plan.",
+     "The primary outcome is a retained eligible Air Monarch IV order after the return window. Return-rate data for the comparison cohort must be settled before the 2026-09-28 decision.",
+     "The approved white-SKU still shows a light upper with a contrasting silver Swoosh and visible 'AIR' label on the heel midsole. Keep those cues fixed in any follow-up test."
+    ],
+    "reference_note": "The New Balance peer records are not a fair benchmark. They use a different brand, a different goal (in-store footwear sales and next-step starts, with Get Directions as the CTA), and different audiences and windows, so they were not used.",
+    "report_status": [
+     {
+      "ad_id": "ad_218",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_219",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_218",
+      "region": "California",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 7.51
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_173",
+      "region": "New York",
+      "spend_usd": 546.98,
+      "outcomes": 154
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.048,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.049,
+   "step": "output",
+   "row": {
+    "case_id": "case_78",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_219\",\"scope\":{\"scope_id\":\"scope_1104\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_218\",\"scope\":{\"scope_id\":\"scope_1104\"},\"spend_usd\":518.14,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.51,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_219\",\"scope\":{\"scope_id\":\"scope_1104\"},\"spend_usd\":518.14,\"qualifying_outcomes\":93,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.02,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_219\",\"element\":\"caption\",\"proposed_change\":\"Replace the caption with: \\\"Check size availability for the Nike Air Monarch IV before ordering.\\\" Keep the same white SKU still, Shop Now CTA and destination.\",\"reference\":\"Current caption: \\\"See available sizes for the Nike Air Monarch IV before ordering.\\\" Still shows the white/navy shoe with a metallic silver Swoosh and a visible 'AIR' label on the heel midsole.\",\"source_id\":\"ad_219\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_78\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"SKU colourway in the still: all-black shoe (ad_218, arm_01) vs white/navy shoe with metallic silver Swoosh (ad_219, arm_02)\"],\"held_fixed\":[\"eligible randomized audience\",\"placement scope_1104 (California, Google Ads, google_display, iOS, en-US)\",\"delivery dates (2026-07-26 delivery)\",\"qualifying cohort\",\"caption \\\"See available sizes for the Nike Air Monarch IV before ordering.\\\"\",\"Shop Now CTA\",\"offer\",\"destination\"],\"finding\":\"arm_01 (ad_218; delivery_1993): 69 outcomes on $518.14 ($7.51 each); eligible_air_monarch_iv_return_rate 23/322 = 7.14% (meets the 10% limit). arm_02 (ad_219; delivery_1992): 93 outcomes on $518.14 ($5.57 each); eligible_air_monarch_iv_return_rate 28/399 = 7.02% (meets the 10% limit). Final pilot counts (reported 2026-09-25) show ad_219 (white SKU) at 93 outcomes and USD 5.57 per outcome versus ad_218 (black SKU) at 69 outcomes and USD 7.51 per outcome, both on USD 518.14 spend. Each arm ran one delivery, so this supports the white SKU presentation in this placement, but it cannot isolate the colour effect from delivery-level variation. The earlier 112-outcome snapshots from 2026-08-03 are superseded and were not used.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_219 current caption (See available sizes for the Nike Air Monarch IV before ordering.)\",\"new caption variant of ad_219 (same white SKU still)\"],\"varied\":[\"caption line only\"],\"held_fixed\":[\"white/navy SKU still with light upper and contrasting silver Swoosh\",\"Shop Now CTA\",\"audience (shoppers comparing everyday trainers for walking and errands)\",\"placement scope_1104 (California, Google Ads, google_display, iOS, en-US)\",\"offer\",\"destination\",\"delivery dates\"],\"decision_rule\":\"Keep the caption with the lower cost per retained eligible Air Monarch IV order, measured on settled returns from the comparison cohort, and only if the return rate stays at or below 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_78\",\"detail\":\"Request terms: $125 budget, cutoff 2026-09-25, eligible_air_monarch_iv_return_rate <= 10%.\"},{\"source_id\":\"campaign_20\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1104\",\"detail\":\"Eligible placement in California; cap $125.\"},{\"source_id\":\"scope_1105\",\"detail\":\"New York placement is not eligible for this buy.\"},{\"source_id\":\"ad-limit_928\",\"detail\":\"ad_218: Signed trafficking handoff for both trial variants in this placement. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"},{\"source_id\":\"delivery_1993\",\"detail\":\"ad_218 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5271\",\"detail\":\"ad_218 California: 69 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2057\",\"detail\":\"ad_218 California: 23 of 322 over 7 days.\"},{\"source_id\":\"ad-limit_927\",\"detail\":\"ad_219: Signed trafficking handoff for both trial variants in this placement. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"},{\"source_id\":\"delivery_1992\",\"detail\":\"ad_219 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5270\",\"detail\":\"ad_219 California: 93 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2056\",\"detail\":\"ad_219 California: 28 of 399 over 7 days.\"},{\"source_id\":\"ab-test_78\",\"detail\":\"Completed comparison used to explain what changed between arms.\"},{\"source_id\":\"ad_218\",\"detail\":\"Creative inspected: A studio product photo of a single all-black Nike Air Monarch-style leather training shoe shown in side profile on a plain white background.\"},{\"source_id\":\"ad_219\",\"detail\":\"Creative inspected: A studio product photo of a white and navy Nike Air Monarch-style low-top training shoe in side profile against a plain white background.\"}]",
+    "rationale": "Ad_219 gets the $125 scope cap in scope_1104 because its white shoe matches the handoff and returned 93 outcomes at $5.57 each, with 7.02% returns inside the 10% limit. It goes live with the light upper, silver Swoosh and 'AIR' heel label under 'See available sizes for the Nike Air Monarch IV before ordering.' Ad_218 stays unfunded because the placement cap is used by ad_219. The black arm got 69 outcomes at $7.51 and the white arm 93 at $5.57, both on $518.14, but one delivery per arm cannot isolate colour. Next, test only a new caption on the same white still, holding the CTA, audience, placement, offer and destination fixed."
+   }
+  }
+ ]
+}

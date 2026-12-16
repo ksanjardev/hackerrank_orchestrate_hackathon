@@ -1,0 +1,416 @@
+{
+ "case_id": "case_392",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_392",
+    "campaign_id": "campaign_05",
+    "question": "The client has $140 left. How many dollars can go into next week’s budget to support unique intended PDF downloads, and how would you test the second variant later? The shared cap covers ad_24 and ad_25 together. The shared cap published and effective on 2026-02-11 was $148. The shared cap published and effective on 2026-02-17 is $125. The draft creative question is ‘could finance-specific examples make the right guide easier to recognize?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+    "as_of": "2026-02-18",
+    "decision_deadline": "2026-02-21",
+    "budget_usd": "140",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "postman.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1421",
+    "scope_1422"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_24",
+     "scope_id": "scope_1421",
+     "deliveries": [
+      "delivery_2426"
+     ],
+     "spend": 797.3,
+     "outcomes": 140,
+     "rate": 4.597701149425287,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5088",
+      "secondary-report_2437"
+     ]
+    },
+    {
+     "ad_id": "ad_25",
+     "scope_id": "scope_1422",
+     "deliveries": [
+      "delivery_2427"
+     ],
+     "spend": 797.3,
+     "outcomes": 98,
+     "rate": 5.681818181818182,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5090",
+      "secondary-report_2438"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.009,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_24",
+   "result": {
+    "ad_id": "ad_24",
+    "brand": "Postman",
+    "source": "campaign",
+    "copy": "Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.",
+    "cta": "Download",
+    "media_path": "media/postman/api-platform-guide-908447204974668.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A Postman ad promoting a platform engineering guide on taming API sprawl, shown as a static square image with a headline, subhead, call-to-action button, and a booklet mockup.",
+     "on_screen_text": [
+      "POSTMAN",
+      "A faster way to tame API sprawl.",
+      "Platform engineering tips for a growing API footprint.",
+      "Read the guide",
+      "POSTMAN",
+      "API Platform Engineering: From API Sprawl to Governed by Default"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Static ad on a white-to-peach gradient background. Top left: orange circular Postman logo with the POSTMAN wordmark. Left column: large bold black headline, a medium-weight subhead in three lines, and an orange rectangular button reading 'Read the guide'. Right side: a mockup of a white booklet cover with a small Postman logo, orange title text, and isometric illustrations including a bank building, a hexagon icon in a browser window, a dollar coin, a bar chart card, and a central orange Postman logo on a stand connected by lines."
+      }
+     ],
+     "details": [
+      "Brand: Postman, logo in orange with white rocket-style icon; no product variant or colour options shown.",
+      "Offer: no price or discount; call to action is 'Read the guide' (a content download, not a purchase).",
+      "Location or address: none shown.",
+      "Product usage: the booklet is displayed as a 3D-style cover mockup occupying roughly the right third of the frame, with the text block filling the left half.",
+      "Colour palette: predominantly white, peach/coral gradient, black headline, orange accents and button."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.014,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_25",
+   "result": {
+    "ad_id": "ad_25",
+    "brand": "Postman",
+    "source": "campaign",
+    "copy": "Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.",
+    "cta": "Download",
+    "media_path": "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A Postman square ad with an orange-to-white gradient background promotes a platform engineering guide for financial services, with a call-to-action button reading \"Read the guide.\"",
+     "on_screen_text": [
+      "POSTMAN",
+      "A faster way to tame API sprawl.",
+      "Platform engineering tips for a growing API footprint.",
+      "Read the guide",
+      "POSTMAN",
+      "Platform Engineering for Financial Services: From API Sprawl to Governed by Default"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Static ad with a Postman logo at top left, a large bold headline, a subhead, and an orange 'Read the guide' button on the left side. On the right, a mockup of a report cover titled 'Platform Engineering for Financial Services: From API Sprawl to Governed by Default' shows illustrated icons: a bank building, a hexagon with a checkmark in a browser window, a dollar coin, a bar chart, and a central Postman-style rocket-like icon on a platform with connecting lines."
+      }
+     ],
+     "details": [
+      "Brand: Postman, logo in orange circle with white rocket icon, top left.",
+      "Offer: free guide (content asset) titled for financial services; CTA button is orange with white text reading 'Read the guide'.",
+      "Colour palette: orange, peach gradient fading to white, black headline text, white cover with orange title text.",
+      "Layout: text occupies the left half; the guide cover mockup fills roughly the right-third of the frame, vertically centred-to-lower.",
+      "No people, no product screenshots of the software UI beyond the illustrated cover; no pricing or location shown."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.014,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [
+     {
+      "ad_ids": [
+       "ad_24",
+       "ad_25"
+      ],
+      "amount_usd": 125
+     }
+    ],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "failed_guide_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_24 current copy (base)",
+      "ad_24 with finance-specific example in copy"
+     ],
+     "base_ad_id": "ad_24",
+     "varied": [
+      "opening example in headline copy (general teams vs financial-services teams)"
+     ],
+     "held_fixed": [
+      "scope_1421",
+      "LinkedIn linkedin_feed",
+      "iOS",
+      "en-US",
+      "audience: API owners who visited the governance guide page",
+      "CTA 'Download'",
+      "image media/postman/api-platform-guide-908447204974668.jpg",
+      "intended guide: platform engineering guide"
+     ],
+     "decision_rule": "Pending approval; do not fund until approved. After the review period, prefer the arm with lower cost per unique confirmed guide download, provided failed_guide_delivery_rate is <= 8%. If the difference is within sampling noise, report no winner.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-02-21"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_24",
+      "element": "headline copy",
+      "proposed_change": "Financial-services teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.",
+      "reference": "Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.",
+      "source_id": "inspected_creatives:ad_24"
+     }
+    ],
+    "comparison_details": {},
+    "notes": [
+     "Shared cap for ad_24 and ad_25 is $125, from the 2026-02-17 publication. The $148 cap from 2026-02-11 is superseded.",
+     "ad_24 is limited to $80 in scope_1421 by the current 2026-02-17 signed clearance. The $140 limit effective 2026-02-22 is not in effect by the 2026-02-18 cutoff and is ignored.",
+     "ad_25 is limited to $60 in scope_1422 by the current 2026-02-17 signed clearance.",
+     "The $140 the client has left is a client figure; the funded amount is determined by code from these caps and the $125 shared cap.",
+     "Historical performance: ad_24 had 140 confirmed outcomes at $5.69 each; ad_25 had 98 at $8.14 each. Both were in different scopes and geographies, so the comparison is not like-for-like.",
+     "The failed_guide_delivery_rate is not reported in the evidence, so the <= 8% gate cannot be checked from the data provided.",
+     "No creative placement rule fails for either ad. Neither creative shows a location or a rule-violating product variant.",
+     "The test is awaiting approval and should not be funded until it is approved. The arm is a single-element change to ad_24, keeping scope, audience, and intended guide fixed.",
+     "ad_25 already uses finance-specific copy but runs in a different scope (Canada, Android, en-CA), so it cannot isolate the finance-example effect.",
+     "No completed A/B tests exist in the evidence, so comparison_details is empty. No peer benchmarks were provided."
+    ]
+   }
+  },
+  {
+   "t": 0.014,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_24",
+     "scope": {
+      "scope_id": "scope_1421"
+     },
+     "allocation_usd": 80
+    },
+    {
+     "ad_variant_id": "ad_25",
+     "scope": {
+      "scope_id": "scope_1422"
+     },
+     "allocation_usd": 45
+    }
+   ],
+   "unallocated": 15,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.014,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_392",
+     "campaign_id": "campaign_05",
+     "question": "The client has $140 left. How many dollars can go into next week’s budget to support unique intended PDF downloads, and how would you test the second variant later? The shared cap covers ad_24 and ad_25 together. The shared cap published and effective on 2026-02-11 was $148. The shared cap published and effective on 2026-02-17 is $125. The draft creative question is ‘could finance-specific examples make the right guide easier to recognize?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+     "as_of": "2026-02-18",
+     "decision_deadline": "2026-02-21",
+     "budget_usd": "140",
+     "objective": "cost_per_outcome",
+     "success_event": "unique_confirmed_intended_guide_download",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "failed_guide_delivery_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_24",
+      "scope": {
+       "scope_id": "scope_1421"
+      },
+      "allocation_usd": 80
+     },
+     {
+      "ad_variant_id": "ad_25",
+      "scope": {
+       "scope_id": "scope_1422"
+      },
+      "allocation_usd": 45
+     }
+    ],
+    "unallocated_usd": 15,
+    "placements": [
+     {
+      "ad_id": "ad_24",
+      "scope_id": "scope_1421",
+      "region": "United States",
+      "spend_usd": 797.3,
+      "outcomes": 140,
+      "cost_per_outcome_usd": 5.69,
+      "outcomes_per_100_usd": 17.56,
+      "rate_pct": 4.6,
+      "numerator": 16,
+      "denominator": 348,
+      "points_inside_limit": 3.4,
+      "max_adverse_events_within_limit": 27,
+      "rate_with_one_more_adverse_event_pct": 4.89,
+      "ad_spend_ceiling_usd": 80.0,
+      "scope_cap_usd": 115.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_25",
+      "scope_id": "scope_1422",
+      "region": "Canada",
+      "spend_usd": 797.3,
+      "outcomes": 98,
+      "cost_per_outcome_usd": 8.14,
+      "outcomes_per_100_usd": 12.29,
+      "rate_pct": 5.68,
+      "numerator": 30,
+      "denominator": 528,
+      "points_inside_limit": 2.32,
+      "max_adverse_events_within_limit": 42,
+      "rate_with_one_more_adverse_event_pct": 5.87,
+      "ad_spend_ceiling_usd": 60.0,
+      "scope_cap_usd": 140.0,
+      "room_left_after_plan_usd": 15.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 125.0,
+     "historical_spend_usd": 1594.6,
+     "historical_outcomes": 238,
+     "pooled_cost_per_outcome_usd": 6.7,
+     "pooled_numerator": 46,
+     "pooled_denominator": 876,
+     "pooled_rate_pct": 5.25
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_24 current copy (base)",
+       "ad_24 with finance-specific example in copy"
+      ],
+      "varied": [
+       "opening example in headline copy (general teams vs financial-services teams)"
+      ],
+      "held_fixed": [
+       "scope_1421",
+       "LinkedIn linkedin_feed",
+       "iOS",
+       "en-US",
+       "audience: API owners who visited the governance guide page",
+       "CTA 'Download'",
+       "image media/postman/api-platform-guide-908447204974668.jpg",
+       "intended guide: platform engineering guide"
+      ],
+      "decision_rule": "Pending approval; do not fund until approved. After the review period, prefer the arm with lower cost per unique confirmed guide download, provided failed_guide_delivery_rate is <= 8%. If the difference is within sampling noise, report no winner."
+     }
+    ],
+    "notes": [
+     "Shared cap for ad_24 and ad_25 is $125, from the 2026-02-17 publication. The $148 cap from 2026-02-11 is superseded.",
+     "ad_24 is limited to $80 in scope_1421 by the current 2026-02-17 signed clearance. The $140 limit effective 2026-02-22 is not in effect by the 2026-02-18 cutoff and is ignored.",
+     "ad_25 is limited to $60 in scope_1422 by the current 2026-02-17 signed clearance.",
+     "The $140 the client has left is a client figure; the funded amount is determined by code from these caps and the $125 shared cap.",
+     "Historical performance: ad_24 had 140 confirmed outcomes at $5.69 each; ad_25 had 98 at $8.14 each. Both were in different scopes and geographies, so the comparison is not like-for-like.",
+     "The failed_guide_delivery_rate is not reported in the evidence, so the <= 8% gate cannot be checked from the data provided.",
+     "No creative placement rule fails for either ad. Neither creative shows a location or a rule-violating product variant.",
+     "The test is awaiting approval and should not be funded until it is approved. The arm is a single-element change to ad_24, keeping scope, audience, and intended guide fixed.",
+     "ad_25 already uses finance-specific copy but runs in a different scope (Canada, Android, en-CA), so it cannot isolate the finance-example effect.",
+     "No completed A/B tests exist in the evidence, so comparison_details is empty. No peer benchmarks were provided."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_24",
+      "region": "United States",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_25",
+      "region": "Canada",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.015,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.015,
+   "step": "output",
+   "row": {
+    "case_id": "case_392",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_1421\"},\"allocation_usd\":80},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_1422\"},\"allocation_usd\":45}]",
+    "unallocated_budget_usd": 15,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_1421\"},\"spend_usd\":797.3,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.69,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":4.6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_1422\"},\"spend_usd\":797.3,\"qualifying_outcomes\":98,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.68,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_24\",\"element\":\"headline copy\",\"proposed_change\":\"Financial-services teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\",\"reference\":\"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\",\"source_id\":\"ad_24\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_24 current copy (base)\",\"ad_24 with finance-specific example in copy\"],\"varied\":[\"opening example in headline copy (general teams vs financial-services teams)\"],\"held_fixed\":[\"scope_1421\",\"LinkedIn linkedin_feed\",\"iOS\",\"en-US\",\"audience: API owners who visited the governance guide page\",\"CTA 'Download'\",\"image media/postman/api-platform-guide-908447204974668.jpg\",\"intended guide: platform engineering guide\"],\"decision_rule\":\"Pending approval; do not fund until approved. After the review period, prefer the arm with lower cost per unique confirmed guide download, provided failed_guide_delivery_rate is <= 8%. If the difference is within sampling noise, report no winner.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_392\",\"detail\":\"Request terms: $140 budget, cutoff 2026-02-18, failed_guide_delivery_rate <= 8%.\"},{\"source_id\":\"campaign_05\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1421\",\"detail\":\"Eligible placement in United States; cap $115.\"},{\"source_id\":\"scope_1422\",\"detail\":\"Eligible placement in Canada; cap $140.\"},{\"source_id\":\"ad-limit_566\",\"detail\":\"ad_24: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2426\",\"detail\":\"ad_24 in United States: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5088\",\"detail\":\"ad_24 United States: 140 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2437\",\"detail\":\"ad_24 United States: 16 of 348 over 3 days.\"},{\"source_id\":\"ad-limit_567\",\"detail\":\"ad_25: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2427\",\"detail\":\"ad_25 in Canada: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5090\",\"detail\":\"ad_25 Canada: 98 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2438\",\"detail\":\"ad_25 Canada: 30 of 528 over 3 days.\"},{\"source_id\":\"ad_24\",\"detail\":\"Creative inspected: A Postman ad promoting a platform engineering guide on taming API sprawl, shown as a static square image with a headline, subhead, call-to-action button, and a booklet mockup.\"},{\"source_id\":\"ad_25\",\"detail\":\"Creative inspected: A Postman square ad with an orange-to-white gradient background promotes a platform engineering guide for financial services, with a call-to-action button reading \\\"Read the guide.\\\"\"}]",
+    "rationale": "Up to $125, not the $140 left, can go into next week's budget: $80 to ad_24 (scope_1421) and $45 to ad_25 (scope_1422), under the shared cap published 2026-02-17, which supersedes the earlier $148. The remaining $15 stays unallocated because signed limits and results at cutoff leave no other supported booking. The proposed finance-example test on ad_24 is awaiting approval, so it is not funded. If approved, prefer the arm with lower cost per unique confirmed download after the review period, but only if failed_guide_delivery_rate is at or under 8%, which the evidence does not report."
+   }
+  }
+ ]
+}

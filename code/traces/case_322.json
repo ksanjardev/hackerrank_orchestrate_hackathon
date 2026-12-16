@@ -1,0 +1,349 @@
+{
+ "case_id": "case_322",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_322",
+    "campaign_id": "campaign_22",
+    "question": "Which creative earns the next $135 when the client is optimizing for fulfilled paid featured-drink orders and caps the paid pickup cancellation rate at 8%? Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+    "as_of": "2026-07-26",
+    "decision_deadline": "2026-07-28",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "paid_pickup_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "chagee.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_488",
+    "scope_489"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_101",
+     "scope_id": "scope_488",
+     "deliveries": [
+      "delivery_1059"
+     ],
+     "spend": 1002.1,
+     "outcomes": 176,
+     "rate": 6.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2193",
+      "secondary-report_1128"
+     ]
+    },
+    {
+     "ad_id": "ad_102",
+     "scope_id": "scope_488",
+     "deliveries": [
+      "delivery_1058"
+     ],
+     "spend": 1002.1,
+     "outcomes": 231,
+     "rate": 8.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2191",
+      "secondary-report_1127"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.012,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_101",
+   "result": {
+    "ad_id": "ad_101",
+    "brand": "CHAGEE",
+    "source": "campaign",
+    "copy": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+    "cta": null,
+    "media_path": "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A single static Chagee ad image comparing two tea'ramisu Matcha Latte variants, one without a cap and one with a silky cap, shown as labelled cups in a polaroid-style frame.",
+     "on_screen_text": [
+      "CHAGEE",
+      "tea'ramisu Matcha Latte",
+      "(earthy, creamy, smooth)",
+      "1",
+      "tiramisu base",
+      "Matcha tea base",
+      "2",
+      "Silky cap",
+      "tea'ramisu Matcha Latte with Cap",
+      "(layered, creamy, indulgent)"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Beige background with a brown polaroid-style photo panel. Inside the panel, two drink cups sit on a dark brown backdrop. Left: a clear plastic cup with a green matcha layer on top, a cream lower layer, and a green foam top, labelled 'CHAGEE', with the callout '1' and 'Matcha tea base'. Right: an opaque green-and-cream cup with a brown cocoa-style lid or cap, labelled 'CHAGEE', with the callout '2', 'tiramisu base' pointing to the cream layer, and 'Silky cap' pointing to the brown cap. Headline above reads 'tea'ramisu Matcha Latte' with the subline '(earthy, creamy, smooth)'; footer reads 'tea'ramisu Matcha Latte with Cap' with '(layered, creamy, indulgent)'. No people, no price, no offer, no address, no call to action visible."
+      }
+     ],
+     "details": [
+      "Two variants shown: tea'ramisu Matcha Latte (variant 1, clear cup, green foam top) and tea'ramisu Matcha Latte with Cap (variant 2, opaque cup, brown silky cap).",
+      "Colour cues: green matcha layers, cream/beige tiramisu-style layer, brown cap.",
+      "No location, address, offer, or price visible.",
+      "Drinks are not worn or held; they are shown as product cups. The cups fill the central photo panel, and the panel occupies most of the central portion of the square frame."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.022,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_102",
+   "result": {
+    "ad_id": "ad_102",
+    "brand": "CHAGEE",
+    "source": "campaign",
+    "copy": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+    "cta": null,
+    "media_path": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A static CHAGEE ad shows a tall clear cup of iced milk tea topped with a cocoa-dusted cream cap, annotated with handwritten callouts for a 'tea'ramisu Da Hong Pao Milk tea with Cap' product.",
+     "on_screen_text": [
+      "CHAGEE",
+      "layered, creamy, indulgent",
+      "silky cap & cocoa dusting",
+      "tiramisu base",
+      "Da Hong Pao tea",
+      "tea'ramisu Da Hong Pao",
+      "Milk tea with Cap"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Top: red CHAGEE logo. Centre: a Polaroid-style framed photo of a clear plastic cup of beige milk tea with ice cubes visible near the top, a dark brown cocoa-dusted cream cap on the lid, and the white 'CHAGEE' wordmark printed on the cup. The cup sits on a dark brown fabric backdrop. A second, smaller Polaroid-style frame overlaps at lower right, showing a close-up of smooth orange-amber liquid with swirl patterns, labelled Da Hong Pao tea. Handwritten annotations with arrows point to the cap, the cup base, and the tea frame. Beige textured background; large script product name at bottom."
+      }
+     ],
+     "details": [
+      "Product: tea'ramisu Da Hong Pao Milk tea with Cap, from CHAGEE",
+      "Cup is clear with a beige milk-tea body, ice visible, and a dark cocoa-dusted cream cap",
+      "Tiramisu base is labelled at the bottom of the cup",
+      "Da Hong Pao tea is shown as a smaller inset photo of amber-orange liquid",
+      "Product fills the central frame roughly half the image height; no location, address, or price is shown",
+      "No person is shown holding or drinking the product"
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.024,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "paid_pickup_cancellation_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "The Gong cha Vietnam peer (ad_105) is not a fair benchmark. It runs in Ho Chi Minh City and Hanoi, uses a mint-series product, and counts fulfilled mint pickup orders in a different market and window. It is not comparable to the Los Angeles tiramisu campaign and is not used for allocation.",
+    "notes": [
+     "Only scope_488 (Los Angeles, Facebook feed, iPadOS, en-US) is eligible with a USD 135 cap. scope_489 is marked ineligible, so it receives no funding.",
+     "ad_101 (matcha tiramisu) has 176 confirmed outcomes on USD 1,002.10 spend, about USD 5.69 per outcome, and a 6.0% cancellation rate (54/900), with 2.0 points of headroom under the 8% limit.",
+     "ad_102 (Da Hong Pao tiramisu) has 231 confirmed outcomes on USD 1,002.10 spend, about USD 4.34 per outcome, but its cancellation rate is exactly 8.0% (70/875) with no headroom. One more adverse event would take it to 8.11%, above the limit.",
+     "Both creatives are cleared for the featured-drink placement. Neither shows an address, price, offer, or call to action that would trigger an exclusion.",
+     "The objective is cost per fulfilled paid featured tiramisu drink order, deduplicated by order ID. No outcome value or incentive cost was given, so no contribution is applied.",
+     "No completed A/B test exists in the evidence, and no test was requested."
+    ]
+   }
+  },
+  {
+   "t": 0.024,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_102",
+     "scope": {
+      "scope_id": "scope_488"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.024,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_322",
+     "campaign_id": "campaign_22",
+     "question": "Which creative earns the next $135 when the client is optimizing for fulfilled paid featured-drink orders and caps the paid pickup cancellation rate at 8%? Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+     "as_of": "2026-07-26",
+     "decision_deadline": "2026-07-28",
+     "budget_usd": "135",
+     "objective": "cost_per_outcome",
+     "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "paid_pickup_cancellation_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_102",
+      "scope": {
+       "scope_id": "scope_488"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_101",
+      "scope_id": "scope_488",
+      "region": "Los Angeles",
+      "spend_usd": 1002.1,
+      "outcomes": 176,
+      "cost_per_outcome_usd": 5.69,
+      "outcomes_per_100_usd": 17.56,
+      "rate_pct": 6.0,
+      "numerator": 54,
+      "denominator": 900,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 72,
+      "rate_with_one_more_adverse_event_pct": 6.11,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_102",
+      "scope_id": "scope_488",
+      "region": "Los Angeles",
+      "spend_usd": 1002.1,
+      "outcomes": 231,
+      "cost_per_outcome_usd": 4.34,
+      "outcomes_per_100_usd": 23.05,
+      "rate_pct": 8.0,
+      "numerator": 70,
+      "denominator": 875,
+      "points_inside_limit": 0.0,
+      "max_adverse_events_within_limit": 70,
+      "rate_with_one_more_adverse_event_pct": 8.11,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 135.0,
+     "historical_spend_usd": 1002.1,
+     "historical_outcomes": 231,
+     "pooled_cost_per_outcome_usd": 4.34,
+     "pooled_numerator": 70,
+     "pooled_denominator": 875,
+     "pooled_rate_pct": 8.0
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Only scope_488 (Los Angeles, Facebook feed, iPadOS, en-US) is eligible with a USD 135 cap. scope_489 is marked ineligible, so it receives no funding.",
+     "ad_101 (matcha tiramisu) has 176 confirmed outcomes on USD 1,002.10 spend, about USD 5.69 per outcome, and a 6.0% cancellation rate (54/900), with 2.0 points of headroom under the 8% limit.",
+     "ad_102 (Da Hong Pao tiramisu) has 231 confirmed outcomes on USD 1,002.10 spend, about USD 4.34 per outcome, but its cancellation rate is exactly 8.0% (70/875) with no headroom. One more adverse event would take it to 8.11%, above the limit.",
+     "Both creatives are cleared for the featured-drink placement. Neither shows an address, price, offer, or call to action that would trigger an exclusion.",
+     "The objective is cost per fulfilled paid featured tiramisu drink order, deduplicated by order ID. No outcome value or incentive cost was given, so no contribution is applied.",
+     "No completed A/B test exists in the evidence, and no test was requested."
+    ],
+    "reference_note": "The Gong cha Vietnam peer (ad_105) is not a fair benchmark. It runs in Ho Chi Minh City and Hanoi, uses a mint-series product, and counts fulfilled mint pickup orders in a different market and window. It is not comparable to the Los Angeles tiramisu campaign and is not used for allocation.",
+    "report_status": [
+     {
+      "ad_id": "ad_101",
+      "region": "Los Angeles",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_102",
+      "region": "Los Angeles",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_101",
+      "region": "Los Angeles",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 5.69
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_102",
+      "region": "Orange County",
+      "spend_usd": 1252.68,
+      "outcomes": 297
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.027,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.027,
+   "step": "output",
+   "row": {
+    "case_id": "case_322",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_488\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_488\"},\"spend_usd\":1002.1,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.69,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_488\"},\"spend_usd\":1002.1,\"qualifying_outcomes\":231,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_322\",\"detail\":\"Request terms: $135 budget, cutoff 2026-07-26, paid_pickup_cancellation_rate <= 8%.\"},{\"source_id\":\"campaign_22\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_488\",\"detail\":\"Eligible placement in Los Angeles; cap $135.\"},{\"source_id\":\"scope_489\",\"detail\":\"Orange County placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1059\",\"detail\":\"ad_101 in Los Angeles: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2193\",\"detail\":\"ad_101 Los Angeles: 176 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1128\",\"detail\":\"ad_101 Los Angeles: 54 of 900 over 3 days.\"},{\"source_id\":\"delivery_1058\",\"detail\":\"ad_102 in Los Angeles: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2191\",\"detail\":\"ad_102 Los Angeles: 231 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1127\",\"detail\":\"ad_102 Los Angeles: 70 of 875 over 3 days.\"},{\"source_id\":\"ad_101\",\"detail\":\"Creative inspected: A single static Chagee ad image comparing two tea'ramisu Matcha Latte variants, one without a cap and one with a silky cap, shown as labelled cups in a polaroid-style frame.\"},{\"source_id\":\"ad_102\",\"detail\":\"Creative inspected: A static CHAGEE ad shows a tall clear cup of iced milk tea topped with a cocoa-dusted cream cap, annotated with handwritten callouts for a 'tea'ramisu Da Hong Pao Milk tea with Cap' product.\"}]",
+    "rationale": "Ad_102 (Da Hong Pao tiramisu) earns the $135 because it has the lowest cost per fulfilled paid featured tiramisu order in Los Angeles at $4.34, versus $5.69 for ad_101, and its 8.0% cancellation rate (70/875) meets the 8% limit. Ad_101 gets nothing because its placement cap is already used by the funded ad. Ad_102 has no headroom, since one more adverse event would push it to 8.11%. If that happens, the next dollars should shift to ad_101, which sits at 6.0% with 2.0 points inside the limit. Nothing is left unallocated, and both ads' figures are confirmed, so no pending report affects the 2026-07-28 decision."
+   }
+  }
+ ]
+}

@@ -1,0 +1,370 @@
+{
+ "case_id": "case_112",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_112",
+    "campaign_id": "campaign_19",
+    "question": "The account team credits a single creative edit for the improvement in first paid delivered eligible app orders. What can we claim and where could we repeat it? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+    "as_of": "2026-11-20",
+    "decision_deadline": "2026-11-23",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_order_delivery_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_brief",
+   "file": "flipkart.md"
+  },
+  {
+   "t": 0.004,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_204",
+    "scope_205"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_172",
+     "scope_id": "scope_204",
+     "deliveries": [
+      "delivery_641"
+     ],
+     "spend": 863.12,
+     "outcomes": 224,
+     "rate": 8.849557522123893,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1338",
+      "secondary-report_735"
+     ]
+    },
+    {
+     "ad_id": "ad_85",
+     "scope_id": "scope_204",
+     "deliveries": [
+      "delivery_640"
+     ],
+     "spend": 863.12,
+     "outcomes": 112,
+     "rate": 9.090909090909092,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1336",
+      "secondary-report_734"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_112"
+   ]
+  },
+  {
+   "t": 0.011,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "first_order_delivery_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_85 control: 'New to Flipkart? Check the first-order offer…' with CTA 'Shop Now'",
+      "new variant: ad_85 with 'Check delivery for your PIN code before browsing the first-order offer.' prepended and CTA 'Shop Now'"
+     ],
+     "base_ad_id": "ad_85",
+     "varied": [
+      "opening line"
+     ],
+     "held_fixed": [
+      "CTA Shop Now",
+      "original body copy",
+      "audience",
+      "platform",
+      "placement",
+      "media asset",
+      "offer",
+      "delivery dates",
+      "total arm spend",
+      "scope_204 Hyderabad Google display iOS en-IN"
+     ],
+     "decision_rule": "Fund the variant only if its cost per confirmed first_paid_delivered_eligible_app_order is lower than the control's and its first_order_delivery_failure_rate is at or below 10%, with the same spend per arm.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-11-23"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_85",
+      "element": "opening line of caption",
+      "proposed_change": "Prepend 'Check delivery for your PIN code before browsing the first-order offer.' to the existing copy and keep the CTA as 'Shop Now' (isolates the opening line from the CTA change).",
+      "reference": "Caption opens with 'New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.' CTA 'Shop Now'.",
+      "source_id": "ab-test_112"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_112": {
+      "varied": [
+       "added opening line 'Check delivery for your PIN code before browsing the first-order offer.'",
+       "CTA changed from 'Shop Now' to 'Learn More'"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform and placement (Google display, Hyderabad, iOS)",
+       "delivery date 2026-07-25",
+       "media asset",
+       "offer",
+       "original body copy",
+       "total arm spend (863.12 USD each)"
+      ],
+      "takeaway": "The treatment arm (ad_172) had 224 confirmed outcomes at 3.85 USD each versus 112 at 7.71 USD for control (ad_85), with failure rates of 8.85% and 9.09%. This supports a lower cost per outcome for the combined edit only. Because the opening line and CTA changed together, the test cannot attribute the gain to either the single creative edit or the CTA alone."
+     }
+    },
+    "reference_note": "Meesho peer records are not a fair benchmark: different brand, different audiences and windows (2026-11-10 to 11-12 versus the July 2026 Flipkart test), and outcome definitions differ (e.g. 'next_step_started' and 'fulfilled_returning_shopper_order' are not the same event). Use them only as context.",
+    "notes": [
+     "Claim: the combined edit (opening line plus CTA change) on ad_172 coincided with 3.85 USD per outcome versus 7.71 USD for ad_85 in Hyderabad, both with 863.12 USD spend on 2026-07-25. A single creative edit cannot be credited.",
+     "Failure rate: ad_172 80/904 = 8.85% and ad_85 55/605 = 9.09%, both within the 10% limit.",
+     "Repeat location: only scope_204 (Hyderabad, iOS) is eligible with a 120 USD cap. scope_205 (Pune, Android) is marked eligible 0, so the edit cannot be repeated there from this evidence.",
+     "Evidence age: the test and outcome reports are from 2026-07-25 to 2026-07-30, about four months before the 2026-11-20 cutoff. The offer may have changed, so confirm current eligibility before funding.",
+     "Outcome definition: the outcome snapshot definitions are null, so confirm they match first_paid_delivered_eligible_app_order before relying on the counts.",
+     "Budget: the request's 120 USD budget equals the scope_204 cap, leaving no spend for Pune."
+    ]
+   }
+  },
+  {
+   "t": 0.011,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_172",
+     "scope": {
+      "scope_id": "scope_204"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.014,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_112",
+     "campaign_id": "campaign_19",
+     "question": "The account team credits a single creative edit for the improvement in first paid delivered eligible app orders. What can we claim and where could we repeat it? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+     "as_of": "2026-11-20",
+     "decision_deadline": "2026-11-23",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "first_paid_delivered_eligible_app_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "first_order_delivery_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_172",
+      "scope": {
+       "scope_id": "scope_204"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_172",
+      "scope_id": "scope_204",
+      "region": "Hyderabad",
+      "spend_usd": 863.12,
+      "outcomes": 224,
+      "cost_per_outcome_usd": 3.85,
+      "outcomes_per_100_usd": 25.95,
+      "rate_pct": 8.85,
+      "numerator": 80,
+      "denominator": 904,
+      "points_inside_limit": 1.15,
+      "max_adverse_events_within_limit": 90,
+      "rate_with_one_more_adverse_event_pct": 8.96,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_85",
+      "scope_id": "scope_204",
+      "region": "Hyderabad",
+      "spend_usd": 863.12,
+      "outcomes": 112,
+      "cost_per_outcome_usd": 7.71,
+      "outcomes_per_100_usd": 12.98,
+      "rate_pct": 9.09,
+      "numerator": 55,
+      "denominator": 605,
+      "points_inside_limit": 0.91,
+      "max_adverse_events_within_limit": 60,
+      "rate_with_one_more_adverse_event_pct": 9.26,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 120.0,
+     "historical_spend_usd": 863.12,
+     "historical_outcomes": 224,
+     "pooled_cost_per_outcome_usd": 3.85,
+     "pooled_numerator": 80,
+     "pooled_denominator": 904,
+     "pooled_rate_pct": 8.85
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_112",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "added opening line 'Check delivery for your PIN code before browsing the first-order offer.'",
+       "CTA changed from 'Shop Now' to 'Learn More'"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform and placement (Google display, Hyderabad, iOS)",
+       "delivery date 2026-07-25",
+       "media asset",
+       "offer",
+       "original body copy",
+       "total arm spend (863.12 USD each)"
+      ],
+      "finding": "arm_01 (ad_85; delivery_640): 112 outcomes on $863.12 ($7.71 each); first_order_delivery_failure_rate 55/605 = 9.09% (meets the 10% limit). arm_02 (ad_172; delivery_641): 224 outcomes on $863.12 ($3.85 each); first_order_delivery_failure_rate 80/904 = 8.85% (meets the 10% limit). The treatment arm (ad_172) had 224 confirmed outcomes at 3.85 USD each versus 112 at 7.71 USD for control (ad_85), with failure rates of 8.85% and 9.09%. This supports a lower cost per outcome for the combined edit only. Because the opening line and CTA changed together, the test cannot attribute the gain to either the single creative edit or the CTA alone."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_85 control: 'New to Flipkart? Check the first-order offer…' with CTA 'Shop Now'",
+       "new variant: ad_85 with 'Check delivery for your PIN code before browsing the first-order offer.' prepended and CTA 'Shop Now'"
+      ],
+      "varied": [
+       "opening line"
+      ],
+      "held_fixed": [
+       "CTA Shop Now",
+       "original body copy",
+       "audience",
+       "platform",
+       "placement",
+       "media asset",
+       "offer",
+       "delivery dates",
+       "total arm spend",
+       "scope_204 Hyderabad Google display iOS en-IN"
+      ],
+      "decision_rule": "Fund the variant only if its cost per confirmed first_paid_delivered_eligible_app_order is lower than the control's and its first_order_delivery_failure_rate is at or below 10%, with the same spend per arm."
+     }
+    ],
+    "notes": [
+     "Claim: the combined edit (opening line plus CTA change) on ad_172 coincided with 3.85 USD per outcome versus 7.71 USD for ad_85 in Hyderabad, both with 863.12 USD spend on 2026-07-25. A single creative edit cannot be credited.",
+     "Failure rate: ad_172 80/904 = 8.85% and ad_85 55/605 = 9.09%, both within the 10% limit.",
+     "Repeat location: only scope_204 (Hyderabad, iOS) is eligible with a 120 USD cap. scope_205 (Pune, Android) is marked eligible 0, so the edit cannot be repeated there from this evidence.",
+     "Evidence age: the test and outcome reports are from 2026-07-25 to 2026-07-30, about four months before the 2026-11-20 cutoff. The offer may have changed, so confirm current eligibility before funding.",
+     "Outcome definition: the outcome snapshot definitions are null, so confirm they match first_paid_delivered_eligible_app_order before relying on the counts.",
+     "Budget: the request's 120 USD budget equals the scope_204 cap, leaving no spend for Pune."
+    ],
+    "reference_note": "Meesho peer records are not a fair benchmark: different brand, different audiences and windows (2026-11-10 to 11-12 versus the July 2026 Flipkart test), and outcome definitions differ (e.g. 'next_step_started' and 'fulfilled_returning_shopper_order' are not the same event). Use them only as context.",
+    "report_status": [
+     {
+      "ad_id": "ad_172",
+      "region": "Hyderabad",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_85",
+      "region": "Hyderabad",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_85",
+      "region": "Hyderabad",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 7.71
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_86",
+      "region": "Pune",
+      "spend_usd": 733.6,
+      "outcomes": 264
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.019,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.019,
+   "step": "output",
+   "row": {
+    "case_id": "case_112",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_172\",\"scope\":{\"scope_id\":\"scope_204\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_172\",\"scope\":{\"scope_id\":\"scope_204\"},\"spend_usd\":863.12,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.85,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":8.85,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_204\"},\"spend_usd\":863.12,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_85\",\"element\":\"opening line of caption\",\"proposed_change\":\"Prepend 'Check delivery for your PIN code before browsing the first-order offer.' to the existing copy and keep the CTA as 'Shop Now' (isolates the opening line from the CTA change).\",\"reference\":\"Caption opens with 'New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.' CTA 'Shop Now'.\",\"source_id\":\"ab-test_112\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_112\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"added opening line 'Check delivery for your PIN code before browsing the first-order offer.'\",\"CTA changed from 'Shop Now' to 'Learn More'\"],\"held_fixed\":[\"audience\",\"platform and placement (Google display, Hyderabad, iOS)\",\"delivery date 2026-07-25\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend (863.12 USD each)\"],\"finding\":\"arm_01 (ad_85; delivery_640): 112 outcomes on $863.12 ($7.71 each); first_order_delivery_failure_rate 55/605 = 9.09% (meets the 10% limit). arm_02 (ad_172; delivery_641): 224 outcomes on $863.12 ($3.85 each); first_order_delivery_failure_rate 80/904 = 8.85% (meets the 10% limit). The treatment arm (ad_172) had 224 confirmed outcomes at 3.85 USD each versus 112 at 7.71 USD for control (ad_85), with failure rates of 8.85% and 9.09%. This supports a lower cost per outcome for the combined edit only. Because the opening line and CTA changed together, the test cannot attribute the gain to either the single creative edit or the CTA alone.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_85 control: 'New to Flipkart? Check the first-order offer…' with CTA 'Shop Now'\",\"new variant: ad_85 with 'Check delivery for your PIN code before browsing the first-order offer.' prepended and CTA 'Shop Now'\"],\"varied\":[\"opening line\"],\"held_fixed\":[\"CTA Shop Now\",\"original body copy\",\"audience\",\"platform\",\"placement\",\"media asset\",\"offer\",\"delivery dates\",\"total arm spend\",\"scope_204 Hyderabad Google display iOS en-IN\"],\"decision_rule\":\"Fund the variant only if its cost per confirmed first_paid_delivered_eligible_app_order is lower than the control's and its first_order_delivery_failure_rate is at or below 10%, with the same spend per arm.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_112\",\"detail\":\"Request terms: $120 budget, cutoff 2026-11-20, first_order_delivery_failure_rate <= 10%.\"},{\"source_id\":\"campaign_19\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_204\",\"detail\":\"Eligible placement in Hyderabad; cap $120.\"},{\"source_id\":\"scope_205\",\"detail\":\"Pune placement is not eligible for this buy.\"},{\"source_id\":\"delivery_641\",\"detail\":\"ad_172 in Hyderabad: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1338\",\"detail\":\"ad_172 Hyderabad: 224 qualifying outcomes.\"},{\"source_id\":\"secondary-report_735\",\"detail\":\"ad_172 Hyderabad: 80 of 904 over 3 days.\"},{\"source_id\":\"delivery_640\",\"detail\":\"ad_85 in Hyderabad: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1336\",\"detail\":\"ad_85 Hyderabad: 112 qualifying outcomes.\"},{\"source_id\":\"secondary-report_734\",\"detail\":\"ad_85 Hyderabad: 55 of 605 over 3 days.\"},{\"source_id\":\"ab-test_112\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "Funds ad_172 in scope_204 (Hyderabad, iOS) with all $120: 3.85 USD per first paid delivered eligible app order and an 8.85% failure rate, inside the 10% limit. Nothing is left unallocated because the scope cap equals the budget. The only claim is that the combined edit, the PIN-code opening line plus Learn More CTA, coincided with lower cost than ad_85's 7.71 USD. The test cannot separate the two changes, so a single-edit credit is unsupported. Repeat only in Hyderabad iOS, since Pune is not eligible from this evidence. Confirm current offer eligibility and outcome definitions first, as the evidence dates from July 2026."
+   }
+  }
+ ]
+}

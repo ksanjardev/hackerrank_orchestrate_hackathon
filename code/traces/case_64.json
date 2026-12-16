@@ -1,0 +1,353 @@
+{
+ "case_id": "case_64",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_64",
+    "campaign_id": "campaign_28",
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the draft-to-publish step appear before the high-level benefit? Placement approval requires the shipped creative to use views-without-conversions creative and copy. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+    "as_of": "2026-08-27",
+    "decision_deadline": "2026-08-30",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_sandbox_publish_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_brief",
+   "file": "linkedin.md"
+  },
+  {
+   "t": 0.004,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1089",
+    "scope_1090"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_131",
+     "scope_id": "scope_1089",
+     "deliveries": [
+      "delivery_1971"
+     ],
+     "spend": 294.12,
+     "outcomes": 36,
+     "rate": 7.8431372549019605,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4142",
+      "secondary-report_2038"
+     ]
+    },
+    {
+     "ad_id": "ad_132",
+     "scope_id": "scope_1089",
+     "deliveries": [
+      "delivery_1972"
+     ],
+     "spend": 294.12,
+     "outcomes": 36,
+     "rate": 6.349206349206349,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4144",
+      "secondary-report_2039"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.17,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_131",
+   "result": {
+    "ad_id": "ad_131",
+    "brand": "LinkedIn",
+    "source": "campaign",
+    "copy": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+    "cta": "Learn More",
+    "media_path": "media/linkedin/designed-to-work-1117316390974202.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A LinkedIn advertisement shows a man in a red sweater and navy trousers reclining in a sage-green sculptural chair with his legs up, holding a laptop, beside the headline \"Cut the bull$pend.\"",
+     "on_screen_text": [
+      "Cut the bull$pend.",
+      "Linkedin"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A man with dark hair, wearing a red-orange knit sweater over a collared shirt, navy trousers and dark leather shoes, reclines in a large sage-green curved armchair with his legs raised and up over the chair back. He holds a open dark laptop against his legs and looks sideways with a pensive expression. A round green cushion sits at the base of the chair. A wristwatch is visible on his left wrist. Background shows a light wood floor and blurred interior windows. Overlaid large white sans-serif headline reads \"Cut the bull$pend.\" with the LinkedIn logo lockup below it at left."
+      }
+     ],
+     "details": [
+      "Brand: LinkedIn, shown as logo lockup (wordmark with 'in' square icon) in white at lower left of frame.",
+      "Headline in white text at left-middle of frame: \"Cut the bull$pend.\" with the dollar sign replacing the S.",
+      "Subject wears a red-orange sweater, navy trousers, dark shoes and a wristwatch; sage-green sculptural chair and round cushion are the main props.",
+      "Man and chair fill most of the right and centre of the vertical 9:16 frame; text occupies the left half.",
+      "No offer, price, address, or call-to-action button is visible."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.176,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_132",
+   "result": {
+    "ad_id": "ad_132",
+    "brand": "LinkedIn",
+    "source": "campaign",
+    "copy": "3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads",
+    "cta": "Try the campaign exercise",
+    "media_path": "media/linkedin/views-without-conversions-1132163459198338.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A LinkedIn ad shows a woman with wavy blonde hair in a rust-red sweater and layered gold necklaces, seated at a counter with a white mug, while smoke rises from a glass vessel on a round wooden coaster in the foreground, with the headline \"Cut the bull$pend.\" and the LinkedIn logo overlaid.",
+     "on_screen_text": [
+      "Cut the bull$pend.",
+      "Linkedin in"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A woman with wavy blonde hair, wearing a rust-red crew-neck sweater and layered gold necklaces, looks up and to the side with her hand raised near her face, holding a white ceramic mug in her other hand on a light grey countertop. In the foreground a glass vessel with smoke rising from it sits on a round dark wooden board scattered with coffee beans. Background shows a blurred office or cafe interior with glass partitions, ceiling lights, and a person partially visible at left. A small bread roll or pastry sits on a slate board at right. Large white headline text and the white LinkedIn logo with 'in' mark sit over the left side of the frame."
+      }
+     ],
+     "details": [
+      "Headline text reads \"Cut the bull$pend.\" in large white sans-serif type, with the dollar sign in the word 'bullspend' as shown.",
+      "LinkedIn logo in white appears below the headline on the left side.",
+      "Woman wears a rust-red sweater with layered gold necklaces; holds a white ceramic mug.",
+      "Smoke effect and wooden coaster with coffee beans in the lower-left foreground; the figure fills the centre-right of a vertical 9:16-style frame.",
+      "No price, offer, location, or product purchase details are visible."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.178,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_131",
+      "scope_id": "scope_1089",
+      "reason": "Creative and copy are not views-without-conversions; the placement approval requires that creative and copy, so this ad cannot be funded in scope_1089.",
+      "source_id": "case_64"
+     }
+    ],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "first_sandbox_publish_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "notes": [
+     "Only ad_132 is eligible under the placement review: its copy reads \"3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads\" and its image shows the views-without-conversions creative with the headline \"Cut the bull$pend.\"",
+     "Keep the headline \"Cut the bull$pend.\" and the copy line \"3M+ views and no conversions?\" visible. The inspected ad_132 creative shows no draft-to-publish step, so the ordering question does not apply to it.",
+     "ad_131 is excluded in scope_1089 because its copy and creative are not views-without-conversions. Its copy does contain the draft-to-publish line, so that ordering question only concerned this excluded ad.",
+     "ad_132 in scope_1089: 36 confirmed outcomes on USD 294.12 spend, cost per outcome USD 8.17, failure rate 6.35% (16/252), inside the 10% limit with 3.65 points of headroom.",
+     "Scope_1089 cap is USD 120, which is the request budget, so the plan is limited to USD 120 in Texas.",
+     "scope_1090 (New York) is marked eligible 0 and has no performance records, so nothing can be funded there.",
+     "No outcome value or incentive cost was given, so no contribution_by_ad is set and no net-value objective applies. The objective is cost per verified first sandbox campaign published."
+    ]
+   }
+  },
+  {
+   "t": 0.178,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_132",
+     "scope": {
+      "scope_id": "scope_1089"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_131",
+     "scope_id": "scope_1089",
+     "reasons": [
+      "excluded: Creative and copy are not views-without-conversions; the placement approval requires that creative and copy, so this ad cannot be funded in scope_1089."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.178,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_64",
+     "campaign_id": "campaign_28",
+     "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the draft-to-publish step appear before the high-level benefit? Placement approval requires the shipped creative to use views-without-conversions creative and copy. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+     "as_of": "2026-08-27",
+     "decision_deadline": "2026-08-30",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "verified_first_sandbox_campaign_published",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "first_sandbox_publish_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_132",
+      "scope": {
+       "scope_id": "scope_1089"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_131",
+      "scope_id": "scope_1089",
+      "region": "Texas",
+      "spend_usd": 294.12,
+      "outcomes": 36,
+      "cost_per_outcome_usd": 8.17,
+      "outcomes_per_100_usd": 12.24,
+      "rate_pct": 7.84,
+      "numerator": 16,
+      "denominator": 204,
+      "points_inside_limit": 2.16,
+      "max_adverse_events_within_limit": 20,
+      "rate_with_one_more_adverse_event_pct": 8.33,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_132",
+      "scope_id": "scope_1089",
+      "region": "Texas",
+      "spend_usd": 294.12,
+      "outcomes": 36,
+      "cost_per_outcome_usd": 8.17,
+      "outcomes_per_100_usd": 12.24,
+      "rate_pct": 6.35,
+      "numerator": 16,
+      "denominator": 252,
+      "points_inside_limit": 3.65,
+      "max_adverse_events_within_limit": 25,
+      "rate_with_one_more_adverse_event_pct": 6.75,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 120.0,
+     "historical_spend_usd": 294.12,
+     "historical_outcomes": 36,
+     "pooled_cost_per_outcome_usd": 8.17,
+     "pooled_numerator": 16,
+     "pooled_denominator": 252,
+     "pooled_rate_pct": 6.35
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_131",
+      "scope_id": "scope_1089",
+      "reasons": [
+       "excluded: Creative and copy are not views-without-conversions; the placement approval requires that creative and copy, so this ad cannot be funded in scope_1089."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Only ad_132 is eligible under the placement review: its copy reads \"3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads\" and its image shows the views-without-conversions creative with the headline \"Cut the bull$pend.\"",
+     "Keep the headline \"Cut the bull$pend.\" and the copy line \"3M+ views and no conversions?\" visible. The inspected ad_132 creative shows no draft-to-publish step, so the ordering question does not apply to it.",
+     "ad_131 is excluded in scope_1089 because its copy and creative are not views-without-conversions. Its copy does contain the draft-to-publish line, so that ordering question only concerned this excluded ad.",
+     "ad_132 in scope_1089: 36 confirmed outcomes on USD 294.12 spend, cost per outcome USD 8.17, failure rate 6.35% (16/252), inside the 10% limit with 3.65 points of headroom.",
+     "Scope_1089 cap is USD 120, which is the request budget, so the plan is limited to USD 120 in Texas.",
+     "scope_1090 (New York) is marked eligible 0 and has no performance records, so nothing can be funded there.",
+     "No outcome value or incentive cost was given, so no contribution_by_ad is set and no net-value objective applies. The objective is cost per verified first sandbox campaign published."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_131",
+      "region": "Texas",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_132",
+      "region": "Texas",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_131",
+      "region": "Texas",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 8.17
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_134",
+      "region": "New York",
+      "spend_usd": 358.24,
+      "outcomes": 60
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.181,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.181,
+   "step": "output",
+   "row": {
+    "case_id": "case_64",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1089\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1089\"},\"spend_usd\":294.12,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":7.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1089\"},\"spend_usd\":294.12,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_64\",\"detail\":\"Request terms: $120 budget, cutoff 2026-08-27, first_sandbox_publish_failure_rate <= 10%.\"},{\"source_id\":\"campaign_28\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1089\",\"detail\":\"Eligible placement in Texas; cap $120.\"},{\"source_id\":\"scope_1090\",\"detail\":\"New York placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1971\",\"detail\":\"ad_131 in Texas: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4142\",\"detail\":\"ad_131 Texas: 36 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2038\",\"detail\":\"ad_131 Texas: 16 of 204 over 3 days.\"},{\"source_id\":\"delivery_1972\",\"detail\":\"ad_132 in Texas: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4144\",\"detail\":\"ad_132 Texas: 36 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2039\",\"detail\":\"ad_132 Texas: 16 of 252 over 3 days.\"},{\"source_id\":\"ad_131\",\"detail\":\"Creative inspected: A LinkedIn advertisement shows a man in a red sweater and navy trousers reclining in a sage-green sculptural chair with his legs up, holding a laptop, beside the headline \\\"Cut the bull$pend.\\\"\"},{\"source_id\":\"ad_132\",\"detail\":\"Creative inspected: A LinkedIn ad shows a woman with wavy blonde hair in a rust-red sweater and layered gold necklaces, seated at a counter with a white mug, while smoke rises from a glass vessel on a round wooden coaster in the foreground, with the headline \\\"Cut the bull$pend.\\\" and the LinkedIn logo overlaid.\"}]",
+    "rationale": "Fund ad_132 in Texas (scope_1089) with the full USD 120, its cost is USD 8.17 per outcome across 36 confirmed outcomes, and it is the only ad eligible under the placement review. Keep the headline \"Cut the bull$pend.\" and the copy line \"3M+ views and no conversions?\" visible, since they carry the views-without-conversions creative. ad_132 shows no draft-to-publish step, so that ordering question does not apply. ad_131 is not funded because its placement cap is zero or already used by the funded ad. The failure rate is 6.35% (16/252), inside the 10% limit with 3.65 points of headroom, and nothing is left unallocated."
+   }
+  }
+ ]
+}

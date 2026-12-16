@@ -1,0 +1,394 @@
+{
+ "case_id": "case_261",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_261",
+    "campaign_id": "campaign_01",
+    "question": "The latest performance deck credits one creative for verified eligible kit requests. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+    "as_of": "2026-01-28",
+    "decision_deadline": "2026-01-31",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "kit_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_brief",
+   "file": "ikea.md"
+  },
+  {
+   "t": 0.005,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_804",
+    "scope_805"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_01",
+     "scope_id": "scope_804",
+     "deliveries": [
+      "delivery_1551"
+     ],
+     "spend": 328.35,
+     "outcomes": 75,
+     "rate": 9.45945945945946,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3262",
+      "secondary-report_1620"
+     ]
+    },
+    {
+     "ad_id": "ad_05",
+     "scope_id": "scope_804",
+     "deliveries": [
+      "delivery_1552"
+     ],
+     "spend": 328.35,
+     "outcomes": 105,
+     "rate": 9.375,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3264",
+      "secondary-report_1621"
+     ]
+    },
+    {
+     "ad_id": "ad_05",
+     "scope_id": "scope_805",
+     "deliveries": [
+      "delivery_1553"
+     ],
+     "spend": 348.9,
+     "outcomes": 60,
+     "rate": 9.734513274336283,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3266",
+      "secondary-report_1622"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.005,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.013,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_01",
+   "result": {
+    "ad_id": "ad_01",
+    "brand": "IKEA",
+    "source": "campaign",
+    "copy": "Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.",
+    "cta": "Learn More",
+    "media_path": "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A vertical ad shows a woman holding a cordless drill against her chest beside a white dresser, with a young child playing with blocks on the floor, under the headline about anchoring furniture.",
+     "on_screen_text": [
+      "Anchoring furniture keeps homes safer"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A smiling woman with short grey hair, a gold necklace, a red knit cardigan over a blue floral top, and burgundy trousers stands centre-frame holding a black and tan cordless drill against her chest with one hand, her other arm folded across her body. Behind her to the left is a white three-drawer dresser with a white table lamp on top. In the lower left a young child in a striped long-sleeved top and blue trousers sits on a light grey floor playing with colourful wooden blocks. The grey studio background has the headline in white bold text in the upper portion of the frame. The woman fills most of the frame height, from mid-frame to the bottom."
+      }
+     ],
+     "details": [
+      "Product shown: a black and tan cordless drill/driver held by the presenter, suggesting a tool used for fixing furniture to walls.",
+      "Setting appears to be a home interior or neutral studio with a white dresser and a child on the floor, reinforcing a child-safety theme.",
+      "No offer, price, brand logo, location or address is visible.",
+      "The presenter occupies the central and right-centre area and is the largest subject; the child is small in the lower left corner.",
+      "Headline placement is in the upper third in white text on plain grey background."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.018,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_05",
+   "result": {
+    "ad_id": "ad_05",
+    "brand": "IKEA",
+    "source": "campaign",
+    "copy": "Anchoring furniture keeps homes safer Make your home safer Safer homes start here",
+    "cta": "Learn More",
+    "media_path": "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A woman in a red cardigan and floral blouse stands beside a white four-drawer chest with its drawers pulled open, while gesturing toward it in a plain grey studio setting.",
+     "on_screen_text": [],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A woman with short dark hair, wearing a red cardigan over a blue floral blouse and maroon trousers with black shoes, stands at right with one hand extended toward the chest and the other raised near her chest. Beside her is a white chest of drawers with four drawers, all pulled partly open, with wood-grain interiors. The drawers contain folded clothing and items including a pink knitted blanket or scarf, folded fabrics, and a stack of colourful items. On top of the chest sit a white table lamp, a small framed photo, a plush teddy bear, a green glass vase or bowl, and a decorative item resembling a dried plant or wicker piece. Plain light-grey studio backdrop, no visible text.",
+       "scenes_note": "single still"
+      }
+     ],
+     "details": [
+      "Chest of drawers is white with a light wood-tone interior, four drawers, small dark handles, and tapered legs visible at the base.",
+      "Chest is shown at left-centre and occupies roughly the left 60% of the frame height-wise; the presenter fills the right side from head to shoes.",
+      "Presenter gestures toward the open drawers, suggesting a storage or organisation demonstration.",
+      "No brand name, price, offer, location, or call to action is visible.",
+      "Frame is vertical (portrait orientation)."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.019,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "rejection_rate_pct",
+      "operator": "<=",
+      "limit_pct": 12
+     }
+    ],
+    "notes": [
+     "Primary metric is cost per fulfillment-confirmed eligible kit request. The planning-deck credit for ad_01 (105) is not confirmed. Fulfillment confirms 75 outcomes for ad_01 in scope_804, at USD 4.38 per outcome.",
+     "ad_05 in scope_804 has 105 fulfillment-confirmed outcomes (outcome-report_3264) on USD 328.35 spend, which is USD 3.13 per outcome. This is the lowest cost per outcome of the three placements.",
+     "ad_05 in scope_805 has 60 confirmed outcomes on USD 348.90 spend, which is USD 5.81 per outcome, the highest cost of the three.",
+     "Rejection rates are 9.46% for ad_01 (scope_804), 9.38% for ad_05 (scope_804) and 9.73% for ad_05 (scope_805). All are inside the 12% limit.",
+     "Scope caps are USD 60 for scope_804 and USD 35 for scope_805. The ad-level limits on ad_01 and ad_05 in scope_804 are USD 60 each. The ad_05 limit in scope_805 is only the scope cap of USD 35.",
+     "The request's budget is USD 120. The campaign brief's total of USD 600 and its USD 300 testing allowance are not the operative cap for this decision.",
+     "Contribution value and incentive cost are blank, so no net-value contribution can be set. The ranking rests on cost per confirmed outcome alone.",
+     "No completed A/B tests, peer benchmarks or past-report references were provided. No creative exclusions were found in the inspected creatives. Neither ad has a written placement rule that bars it."
+    ]
+   }
+  },
+  {
+   "t": 0.019,
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 120,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_01",
+     "scope_id": "scope_804",
+     "reasons": [
+      "extra limit on rejection_rate_pct not met"
+     ]
+    },
+    {
+     "ad_id": "ad_05",
+     "scope_id": "scope_804",
+     "reasons": [
+      "extra limit on rejection_rate_pct not met"
+     ]
+    },
+    {
+     "ad_id": "ad_05",
+     "scope_id": "scope_805",
+     "reasons": [
+      "extra limit on rejection_rate_pct not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.019,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_261",
+     "campaign_id": "campaign_01",
+     "question": "The latest performance deck credits one creative for verified eligible kit requests. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+     "as_of": "2026-01-28",
+     "decision_deadline": "2026-01-31",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "confirmed_eligible_kit_request",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "kit_eligibility_rejection_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [],
+    "unallocated_usd": 120,
+    "placements": [
+     {
+      "ad_id": "ad_01",
+      "scope_id": "scope_804",
+      "region": "New York City",
+      "spend_usd": 328.35,
+      "outcomes": 75,
+      "cost_per_outcome_usd": 4.38,
+      "outcomes_per_100_usd": 22.84,
+      "rate_pct": 9.46,
+      "numerator": 70,
+      "denominator": 740,
+      "points_inside_limit": 2.54,
+      "max_adverse_events_within_limit": 88,
+      "rate_with_one_more_adverse_event_pct": 9.59,
+      "ad_spend_ceiling_usd": 60.0,
+      "scope_cap_usd": 60.0,
+      "room_left_after_plan_usd": 60.0
+     },
+     {
+      "ad_id": "ad_05",
+      "scope_id": "scope_804",
+      "region": "New York City",
+      "spend_usd": 328.35,
+      "outcomes": 105,
+      "cost_per_outcome_usd": 3.13,
+      "outcomes_per_100_usd": 31.98,
+      "rate_pct": 9.38,
+      "numerator": 45,
+      "denominator": 480,
+      "points_inside_limit": 2.62,
+      "max_adverse_events_within_limit": 57,
+      "rate_with_one_more_adverse_event_pct": 9.58,
+      "ad_spend_ceiling_usd": 60.0,
+      "scope_cap_usd": 60.0,
+      "room_left_after_plan_usd": 60.0
+     },
+     {
+      "ad_id": "ad_05",
+      "scope_id": "scope_805",
+      "region": "Chicago",
+      "spend_usd": 348.9,
+      "outcomes": 60,
+      "cost_per_outcome_usd": 5.81,
+      "outcomes_per_100_usd": 17.2,
+      "rate_pct": 9.73,
+      "numerator": 55,
+      "denominator": 565,
+      "points_inside_limit": 2.27,
+      "max_adverse_events_within_limit": 67,
+      "rate_with_one_more_adverse_event_pct": 9.91,
+      "scope_cap_usd": 35.0,
+      "room_left_after_plan_usd": 35.0
+     }
+    ],
+    "funded_totals": null,
+    "not_fundable": [
+     {
+      "ad_id": "ad_01",
+      "scope_id": "scope_804",
+      "reasons": [
+       "extra limit on rejection_rate_pct not met"
+      ]
+     },
+     {
+      "ad_id": "ad_05",
+      "scope_id": "scope_804",
+      "reasons": [
+       "extra limit on rejection_rate_pct not met"
+      ]
+     },
+     {
+      "ad_id": "ad_05",
+      "scope_id": "scope_805",
+      "reasons": [
+       "extra limit on rejection_rate_pct not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Primary metric is cost per fulfillment-confirmed eligible kit request. The planning-deck credit for ad_01 (105) is not confirmed. Fulfillment confirms 75 outcomes for ad_01 in scope_804, at USD 4.38 per outcome.",
+     "ad_05 in scope_804 has 105 fulfillment-confirmed outcomes (outcome-report_3264) on USD 328.35 spend, which is USD 3.13 per outcome. This is the lowest cost per outcome of the three placements.",
+     "ad_05 in scope_805 has 60 confirmed outcomes on USD 348.90 spend, which is USD 5.81 per outcome, the highest cost of the three.",
+     "Rejection rates are 9.46% for ad_01 (scope_804), 9.38% for ad_05 (scope_804) and 9.73% for ad_05 (scope_805). All are inside the 12% limit.",
+     "Scope caps are USD 60 for scope_804 and USD 35 for scope_805. The ad-level limits on ad_01 and ad_05 in scope_804 are USD 60 each. The ad_05 limit in scope_805 is only the scope cap of USD 35.",
+     "The request's budget is USD 120. The campaign brief's total of USD 600 and its USD 300 testing allowance are not the operative cap for this decision.",
+     "Contribution value and incentive cost are blank, so no net-value contribution can be set. The ranking rests on cost per confirmed outcome alone.",
+     "No completed A/B tests, peer benchmarks or past-report references were provided. No creative exclusions were found in the inspected creatives. Neither ad has a written placement rule that bars it."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_01",
+      "region": "New York City",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_05",
+      "region": "New York City",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_05",
+      "region": "Chicago",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_01",
+      "region": "New York City",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 4.38
+     },
+     {
+      "ad_id": "ad_05",
+      "region": "New York City",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 3.13
+     },
+     {
+      "ad_id": "ad_05",
+      "region": "Chicago",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 5.81
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.021,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.021,
+   "step": "output",
+   "row": {
+    "case_id": "case_261",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 120,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_804\"},\"spend_usd\":328.35,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.38,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_804\"},\"spend_usd\":328.35,\"qualifying_outcomes\":105,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.13,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_805\"},\"spend_usd\":348.9,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.81,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_261\",\"detail\":\"Request terms: $120 budget, cutoff 2026-01-28, kit_eligibility_rejection_rate <= 12%.\"},{\"source_id\":\"campaign_01\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_804\",\"detail\":\"Eligible placement in New York City; cap $60.\"},{\"source_id\":\"scope_805\",\"detail\":\"Eligible placement in Chicago; cap $35.\"},{\"source_id\":\"ad-limit_234\",\"detail\":\"ad_01: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1551\",\"detail\":\"ad_01 in New York City: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3262\",\"detail\":\"ad_01 New York City: 75 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1620\",\"detail\":\"ad_01 New York City: 70 of 740 over 3 days.\"},{\"source_id\":\"ad-limit_235\",\"detail\":\"ad_05: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1552\",\"detail\":\"ad_05 in New York City: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3264\",\"detail\":\"ad_05 New York City: 105 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1621\",\"detail\":\"ad_05 New York City: 45 of 480 over 3 days.\"},{\"source_id\":\"delivery_1553\",\"detail\":\"ad_05 in Chicago: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3266\",\"detail\":\"ad_05 Chicago: 60 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1622\",\"detail\":\"ad_05 Chicago: 55 of 565 over 3 days.\"},{\"source_id\":\"ad_01\",\"detail\":\"Creative inspected: A vertical ad shows a woman holding a cordless drill against her chest beside a white dresser, with a young child playing with blocks on the floor, under the headline about anchoring furniture.\"},{\"source_id\":\"ad_05\",\"detail\":\"Creative inspected: A woman in a red cardigan and floral blouse stands beside a white four-drawer chest with its drawers pulled open, while gesturing toward it in a plain grey studio setting.\"}]",
+    "rationale": "Nothing is funded today, so the full USD 120 stays unallocated because signed limits and results at cutoff leave no other supported booking. ad_05 in New York City has the lowest confirmed cost at USD 3.13 per outcome, below ad_01 there at USD 4.38 and ad_05 in Chicago at USD 5.81, and all three pass the 12% rejection limit. Each is not fundable because it passes but is blocked by another signed limit or ranked below funded ads. The plan would change if a signed limit is lifted or new confirmed results re-rank the placements before 2026-01-31."
+   }
+  }
+ ]
+}

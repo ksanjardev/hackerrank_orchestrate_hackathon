@@ -1,0 +1,362 @@
+{
+ "case_id": "case_355",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_355",
+    "campaign_id": "campaign_30",
+    "question": "For the Northeast GitHub exercise, reconstruct the opening-line experiment before we assign the next spend. Does the new line improve verified completion for this cohort, and what part of the design would you change if the evidence is inconclusive? Credit a developer’s first verified result for the assigned workflow after installation.",
+    "as_of": "2026-11-14",
+    "decision_deadline": "2026-11-17",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "workflow_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "github.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_248",
+    "scope_249"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_139",
+     "scope_id": "scope_248",
+     "deliveries": [
+      "delivery_707"
+     ],
+     "spend": 425.85,
+     "outcomes": 65,
+     "rate": 10.869565217391305,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1470",
+      "secondary-report_805"
+     ]
+    },
+    {
+     "ad_id": "ad_187",
+     "scope_id": "scope_248",
+     "deliveries": [
+      "delivery_708",
+      "delivery_709"
+     ],
+     "spend": 425.85,
+     "outcomes": 120,
+     "rate": 10.476190476190476,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1472",
+      "secondary-report_806",
+      "outcome-report_1474",
+      "secondary-report_807"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_355"
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "workflow_verification_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_139",
+      "ad_187"
+     ],
+     "base_ad_id": "ad_139",
+     "varied": [
+      "opening line: original first sentence vs. 'Verify the assigned workflow result before finishing the exercise.' prepended before it"
+     ],
+     "held_fixed": [
+      "offer and CTA",
+      "media (automate-release-notes-1123269653856922.mp4)",
+      "original body copy",
+      "market (Northeast, scope_248)",
+      "channel (YouTube in-feed, iOS)",
+      "delivery dates",
+      "mutually exclusive assignment roster",
+      "matched audit window"
+     ],
+     "decision_rule": "Fund the opening-line change only if treatment cost per first verified assigned-workflow completion is lower than control with the difference holding across both treatment deliveries and the 12% failure-rate limit is met; if inconclusive, rerun as one balanced single-delivery split with equal spend per arm and a pre-registered sample size before reading results.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-11-17"
+    },
+    "creative_recommendations": [],
+    "comparison_details": {
+     "ab-test_355": {
+      "varied": [
+       "opening line: control keeps the original first sentence; treatment prepends 'Verify the assigned workflow result before finishing the exercise.' before it",
+       "treatment ran as two deliveries (delivery_708 and delivery_709) while control ran as one delivery (delivery_707)"
+      ],
+      "held_fixed": [
+       "offer and CTA",
+       "media and original body copy",
+       "market",
+       "channel",
+       "delivery dates",
+       "mutually exclusive assignment roster",
+       "matched audit window"
+      ],
+      "takeaway": "Pooled treatment converts 120 of 525 attributed installs (22.9%) against control's 65 of 317 (20.5%), a gap of about 2.4 points (z ≈ 0.8), which is not significant. The two treatment deliveries disagree sharply (11.1% vs 35.3%), so the arm is unstable. The test supports no confirmed improvement. It cannot isolate the line from delivery-level variation because control has one delivery and treatment has two with different install counts."
+     }
+    },
+    "notes": [
+     "Control ad_139 (scope_248): spend 425.85, 65 verified outcomes, cost per outcome 6.55, failure rate 10.87% (30/276), inside the 12% limit.",
+     "Treatment ad_187 (scope_248) pooled: spend 425.85, 120 verified outcomes, cost per outcome 3.55, failure rate 10.48% (55/525), inside the limit.",
+     "Conversion per attributed install: control 65/317 = 20.5%; treatment pooled 120/525 = 22.9%; difference about 2.4 points, not significant.",
+     "Treatment delivery_708: 30 outcomes from 270 installs (11.1%) on 255.50 spend. Delivery_709: 90 outcomes from 255 installs (35.3%) on 170.35 spend. The same copy produced both results, so delivery-level variance dominates the line effect.",
+     "The lower pooled cost per outcome for treatment (3.55 vs 6.55) depends almost entirely on delivery_709, so it should not be read as a confirmed lift.",
+     "Scope_249 is not eligible and has no max spend, so it is not part of this decision. Scope_248 is capped at 130 USD.",
+     "Design change if inconclusive: run one balanced split in a single delivery window with equal spend per arm, a pre-registered sample size and decision threshold, and a read only after verification closes."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_187",
+     "scope": {
+      "scope_id": "scope_248"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_355",
+     "campaign_id": "campaign_30",
+     "question": "For the Northeast GitHub exercise, reconstruct the opening-line experiment before we assign the next spend. Does the new line improve verified completion for this cohort, and what part of the design would you change if the evidence is inconclusive? Credit a developer’s first verified result for the assigned workflow after installation.",
+     "as_of": "2026-11-14",
+     "decision_deadline": "2026-11-17",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "first_verified_assigned_workflow_after_install",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "workflow_verification_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_187",
+      "scope": {
+       "scope_id": "scope_248"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_139",
+      "scope_id": "scope_248",
+      "region": "Northeast",
+      "spend_usd": 425.85,
+      "outcomes": 65,
+      "cost_per_outcome_usd": 6.55,
+      "outcomes_per_100_usd": 15.26,
+      "rate_pct": 10.87,
+      "numerator": 30,
+      "denominator": 276,
+      "points_inside_limit": 1.13,
+      "max_adverse_events_within_limit": 33,
+      "rate_with_one_more_adverse_event_pct": 11.23,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_187",
+      "scope_id": "scope_248",
+      "region": "Northeast",
+      "spend_usd": 425.85,
+      "outcomes": 120,
+      "cost_per_outcome_usd": 3.55,
+      "outcomes_per_100_usd": 28.18,
+      "rate_pct": 10.48,
+      "numerator": 55,
+      "denominator": 525,
+      "points_inside_limit": 1.52,
+      "max_adverse_events_within_limit": 63,
+      "rate_with_one_more_adverse_event_pct": 10.67,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 130.0,
+     "historical_spend_usd": 425.85,
+     "historical_outcomes": 120,
+     "pooled_cost_per_outcome_usd": 3.55,
+     "pooled_numerator": 55,
+     "pooled_denominator": 525,
+     "pooled_rate_pct": 10.48
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_355",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening line: control keeps the original first sentence; treatment prepends 'Verify the assigned workflow result before finishing the exercise.' before it",
+       "treatment ran as two deliveries (delivery_708 and delivery_709) while control ran as one delivery (delivery_707)"
+      ],
+      "held_fixed": [
+       "offer and CTA",
+       "media and original body copy",
+       "market",
+       "channel",
+       "delivery dates",
+       "mutually exclusive assignment roster",
+       "matched audit window"
+      ],
+      "finding": "arm_01 (ad_139; delivery_707): 65 outcomes on $425.85 ($6.55 each); workflow_verification_failure_rate 30/276 = 10.87% (meets the 12% limit). arm_02 (ad_187; delivery_708, delivery_709): 120 outcomes on $425.85 ($3.55 each); workflow_verification_failure_rate 55/525 = 10.48% (meets the 12% limit). Pooled treatment converts 120 of 525 attributed installs (22.9%) against control's 65 of 317 (20.5%), a gap of about 2.4 points (z ≈ 0.8), which is not significant. The two treatment deliveries disagree sharply (11.1% vs 35.3%), so the arm is unstable. The test supports no confirmed improvement. It cannot isolate the line from delivery-level variation because control has one delivery and treatment has two with different install counts."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_139",
+       "ad_187"
+      ],
+      "varied": [
+       "opening line: original first sentence vs. 'Verify the assigned workflow result before finishing the exercise.' prepended before it"
+      ],
+      "held_fixed": [
+       "offer and CTA",
+       "media (automate-release-notes-1123269653856922.mp4)",
+       "original body copy",
+       "market (Northeast, scope_248)",
+       "channel (YouTube in-feed, iOS)",
+       "delivery dates",
+       "mutually exclusive assignment roster",
+       "matched audit window"
+      ],
+      "decision_rule": "Fund the opening-line change only if treatment cost per first verified assigned-workflow completion is lower than control with the difference holding across both treatment deliveries and the 12% failure-rate limit is met; if inconclusive, rerun as one balanced single-delivery split with equal spend per arm and a pre-registered sample size before reading results."
+     }
+    ],
+    "notes": [
+     "Control ad_139 (scope_248): spend 425.85, 65 verified outcomes, cost per outcome 6.55, failure rate 10.87% (30/276), inside the 12% limit.",
+     "Treatment ad_187 (scope_248) pooled: spend 425.85, 120 verified outcomes, cost per outcome 3.55, failure rate 10.48% (55/525), inside the limit.",
+     "Conversion per attributed install: control 65/317 = 20.5%; treatment pooled 120/525 = 22.9%; difference about 2.4 points, not significant.",
+     "Treatment delivery_708: 30 outcomes from 270 installs (11.1%) on 255.50 spend. Delivery_709: 90 outcomes from 255 installs (35.3%) on 170.35 spend. The same copy produced both results, so delivery-level variance dominates the line effect.",
+     "The lower pooled cost per outcome for treatment (3.55 vs 6.55) depends almost entirely on delivery_709, so it should not be read as a confirmed lift.",
+     "Scope_249 is not eligible and has no max spend, so it is not part of this decision. Scope_248 is capped at 130 USD.",
+     "Design change if inconclusive: run one balanced split in a single delivery window with equal spend per arm, a pre-registered sample size and decision threshold, and a read only after verification closes."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_139",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_187",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_139",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 6.55
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_140",
+      "region": "West Coast",
+      "spend_usd": 243.96,
+      "outcomes": 87
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_355",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_187\",\"scope\":{\"scope_id\":\"scope_248\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_248\"},\"spend_usd\":425.85,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10.87,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_187\",\"scope\":{\"scope_id\":\"scope_248\"},\"spend_usd\":425.85,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10.48,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_355\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line: control keeps the original first sentence; treatment prepends 'Verify the assigned workflow result before finishing the exercise.' before it\",\"treatment ran as two deliveries (delivery_708 and delivery_709) while control ran as one delivery (delivery_707)\"],\"held_fixed\":[\"offer and CTA\",\"media and original body copy\",\"market\",\"channel\",\"delivery dates\",\"mutually exclusive assignment roster\",\"matched audit window\"],\"finding\":\"arm_01 (ad_139; delivery_707): 65 outcomes on $425.85 ($6.55 each); workflow_verification_failure_rate 30/276 = 10.87% (meets the 12% limit). arm_02 (ad_187; delivery_708, delivery_709): 120 outcomes on $425.85 ($3.55 each); workflow_verification_failure_rate 55/525 = 10.48% (meets the 12% limit). Pooled treatment converts 120 of 525 attributed installs (22.9%) against control's 65 of 317 (20.5%), a gap of about 2.4 points (z ≈ 0.8), which is not significant. The two treatment deliveries disagree sharply (11.1% vs 35.3%), so the arm is unstable. The test supports no confirmed improvement. It cannot isolate the line from delivery-level variation because control has one delivery and treatment has two with different install counts.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_139\",\"ad_187\"],\"varied\":[\"opening line: original first sentence vs. 'Verify the assigned workflow result before finishing the exercise.' prepended before it\"],\"held_fixed\":[\"offer and CTA\",\"media (automate-release-notes-1123269653856922.mp4)\",\"original body copy\",\"market (Northeast, scope_248)\",\"channel (YouTube in-feed, iOS)\",\"delivery dates\",\"mutually exclusive assignment roster\",\"matched audit window\"],\"decision_rule\":\"Fund the opening-line change only if treatment cost per first verified assigned-workflow completion is lower than control with the difference holding across both treatment deliveries and the 12% failure-rate limit is met; if inconclusive, rerun as one balanced single-delivery split with equal spend per arm and a pre-registered sample size before reading results.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_355\",\"detail\":\"Request terms: $130 budget, cutoff 2026-11-14, workflow_verification_failure_rate <= 12%.\"},{\"source_id\":\"campaign_30\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_248\",\"detail\":\"Eligible placement in Northeast; cap $130.\"},{\"source_id\":\"scope_249\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_707\",\"detail\":\"ad_139 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1470\",\"detail\":\"ad_139 Northeast: 65 qualifying outcomes.\"},{\"source_id\":\"secondary-report_805\",\"detail\":\"ad_139 Northeast: 30 of 276 over 3 days.\"},{\"source_id\":\"delivery_708\",\"detail\":\"ad_187 in Northeast: historical spend and delivery.\"},{\"source_id\":\"delivery_709\",\"detail\":\"ad_187 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1472\",\"detail\":\"ad_187 Northeast: 30 qualifying outcomes.\"},{\"source_id\":\"secondary-report_806\",\"detail\":\"ad_187 Northeast: 30 of 270 over 3 days.\"},{\"source_id\":\"outcome-report_1474\",\"detail\":\"ad_187 Northeast: 90 qualifying outcomes.\"},{\"source_id\":\"secondary-report_807\",\"detail\":\"ad_187 Northeast: 25 of 255 over 3 days.\"},{\"source_id\":\"ab-test_355\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "ad_187 gets the full $130 in scope_248, the Northeast cap, because its pooled cost of $3.55 per verified outcome and 10.48% failure rate, within the 12% limit, serve the goal; nothing is unallocated since the cap is used. The line does not show a confirmed gain: treatment converted 22.9% of installs against 20.5% for control, a non-significant 2.4-point gap, and its two deliveries disagree (11.1% vs 35.3%), so the low $3.55 depends on delivery_709. If the result stays inconclusive, rerun as one balanced single-delivery split with equal spend per arm and a pre-registered sample size before reading."
+   }
+  }
+ ]
+}

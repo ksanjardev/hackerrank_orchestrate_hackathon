@@ -1,0 +1,278 @@
+{
+ "case_id": "case_351",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_351",
+    "campaign_id": "campaign_08",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for first completed eligible trade-in estimates? Explain which breakdown matters. Count the first completed trade-in estimate for a supported device and condition.",
+    "as_of": "2026-11-07",
+    "decision_deadline": "2026-11-11",
+    "budget_usd": "155",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "invalid_estimate_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "apple.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_864",
+    "scope_865",
+    "scope_866"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_37",
+     "scope_id": "scope_865",
+     "deliveries": [
+      "delivery_1641"
+     ],
+     "spend": 743.3,
+     "outcomes": 60,
+     "rate": 5.303030303030303,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3452",
+      "secondary-report_1710"
+     ]
+    },
+    {
+     "ad_id": "ad_38",
+     "scope_id": "scope_865",
+     "deliveries": [
+      "delivery_1642"
+     ],
+     "spend": 743.3,
+     "outcomes": 190,
+     "rate": 6.0606060606060606,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3454",
+      "secondary-report_1711"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "invalid_estimate_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "notes": [
+     "Qualifying outcome is the first completed eligible trade-in estimate; both ads have confirmed primary values and invalid_estimate_rate within the 8% limit (ad_37 at 5.3%, ad_38 at 6.06%).",
+     "Cost per outcome breakdown by ad within scope_865 (California, Facebook, web, en-US): ad_38 at $3.91 (190 outcomes on $743.30 spend) versus ad_37 at $12.39 (60 outcomes on $743.30 spend). The ad breakdown is the one that decides allocation.",
+     "Scope_865 is the only eligible scope with a max spend of $155, which matches the request budget; the other two scopes are not eligible.",
+     "No outcome value or incentive cost was supplied, so the decision rests on cost per outcome rather than net contribution.",
+     "Only ad_37 and ad_38 have performance evidence; both ran in one delivery on 2026-10-19 with outcomes reported on 2026-10-22.",
+     "The request's $155 is the budget being allocated, while the $743.30 figures are delivered spend to date and do not count against it."
+    ],
+    "reference_note": "No peer or past-report benchmark was cited in the request, so no benchmark comparison is applied."
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_38",
+     "scope": {
+      "scope_id": "scope_865"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_351",
+     "campaign_id": "campaign_08",
+     "question": "Where would the next spend be backed by the most efficient qualified delivery for first completed eligible trade-in estimates? Explain which breakdown matters. Count the first completed trade-in estimate for a supported device and condition.",
+     "as_of": "2026-11-07",
+     "decision_deadline": "2026-11-11",
+     "budget_usd": "155",
+     "objective": "cost_per_outcome",
+     "success_event": "first_completed_eligible_trade_in_estimate",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "invalid_estimate_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_38",
+      "scope": {
+       "scope_id": "scope_865"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_37",
+      "scope_id": "scope_865",
+      "region": "California",
+      "spend_usd": 743.3,
+      "outcomes": 60,
+      "cost_per_outcome_usd": 12.39,
+      "outcomes_per_100_usd": 8.07,
+      "rate_pct": 5.3,
+      "numerator": 49,
+      "denominator": 924,
+      "points_inside_limit": 2.7,
+      "max_adverse_events_within_limit": 73,
+      "rate_with_one_more_adverse_event_pct": 5.41,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_38",
+      "scope_id": "scope_865",
+      "region": "California",
+      "spend_usd": 743.3,
+      "outcomes": 190,
+      "cost_per_outcome_usd": 3.91,
+      "outcomes_per_100_usd": 25.56,
+      "rate_pct": 6.06,
+      "numerator": 28,
+      "denominator": 462,
+      "points_inside_limit": 1.94,
+      "max_adverse_events_within_limit": 36,
+      "rate_with_one_more_adverse_event_pct": 6.28,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 155.0,
+     "historical_spend_usd": 743.3,
+     "historical_outcomes": 190,
+     "pooled_cost_per_outcome_usd": 3.91,
+     "pooled_numerator": 28,
+     "pooled_denominator": 462,
+     "pooled_rate_pct": 6.06
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Qualifying outcome is the first completed eligible trade-in estimate; both ads have confirmed primary values and invalid_estimate_rate within the 8% limit (ad_37 at 5.3%, ad_38 at 6.06%).",
+     "Cost per outcome breakdown by ad within scope_865 (California, Facebook, web, en-US): ad_38 at $3.91 (190 outcomes on $743.30 spend) versus ad_37 at $12.39 (60 outcomes on $743.30 spend). The ad breakdown is the one that decides allocation.",
+     "Scope_865 is the only eligible scope with a max spend of $155, which matches the request budget; the other two scopes are not eligible.",
+     "No outcome value or incentive cost was supplied, so the decision rests on cost per outcome rather than net contribution.",
+     "Only ad_37 and ad_38 have performance evidence; both ran in one delivery on 2026-10-19 with outcomes reported on 2026-10-22.",
+     "The request's $155 is the budget being allocated, while the $743.30 figures are delivered spend to date and do not count against it."
+    ],
+    "reference_note": "No peer or past-report benchmark was cited in the request, so no benchmark comparison is applied.",
+    "report_status": [
+     {
+      "ad_id": "ad_37",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_38",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_37",
+      "region": "California",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 12.39
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_37",
+      "region": "California",
+      "spend_usd": 743.3,
+      "outcomes": 150
+     },
+     {
+      "ad_id": "ad_38",
+      "region": "California",
+      "spend_usd": 743.3,
+      "outcomes": 70
+     },
+     {
+      "ad_id": "ad_37",
+      "region": "New York",
+      "spend_usd": 1982.2,
+      "outcomes": 180
+     },
+     {
+      "ad_id": "ad_38",
+      "region": "New York",
+      "spend_usd": 1404.1,
+      "outcomes": 270
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_351",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_865\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_865\"},\"spend_usd\":743.3,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.39,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":5.3,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_865\"},\"spend_usd\":743.3,\"qualifying_outcomes\":190,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.91,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":6.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_351\",\"detail\":\"Request terms: $155 budget, cutoff 2026-11-07, invalid_estimate_rate <= 8%.\"},{\"source_id\":\"campaign_08\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_864\",\"detail\":\"California placement is not eligible for this buy.\"},{\"source_id\":\"scope_865\",\"detail\":\"Eligible placement in California; cap $155.\"},{\"source_id\":\"scope_866\",\"detail\":\"New York placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1641\",\"detail\":\"ad_37 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3452\",\"detail\":\"ad_37 California: 60 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1710\",\"detail\":\"ad_37 California: 49 of 924 over 3 days.\"},{\"source_id\":\"delivery_1642\",\"detail\":\"ad_38 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3454\",\"detail\":\"ad_38 California: 190 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1711\",\"detail\":\"ad_38 California: 28 of 462 over 3 days.\"}]",
+    "rationale": "The full $155 goes to ad_38 in California within scope_865, because it produced 190 first completed eligible trade-in estimates at $3.91 each, compared with $12.39 for ad_37, and its invalid_estimate_rate of 6.06% sits 1.94 points inside the 8% limit. Ad_37 is not funded because its placement cap is zero or already used by the funded ads, even though it passes the limit at 5.3%. Nothing is left unallocated, and the ad breakdown is the one that decides this allocation. The plan would change if an outcome value or incentive cost were supplied, since the decision currently rests on cost per outcome rather than net contribution."
+   }
+  }
+ ]
+}

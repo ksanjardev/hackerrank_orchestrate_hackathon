@@ -1,0 +1,281 @@
+{
+ "case_id": "case_339",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_339",
+    "campaign_id": "campaign_11",
+    "question": "The client asks why playset carts and orders placed and the final result disagree. Where should the next $125 go? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+    "as_of": "2026-12-18",
+    "decision_deadline": "2026-12-21",
+    "budget_usd": "125",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "outcome_value_usd": "26.0",
+    "incentive_cost_usd": "",
+    "secondary_metric": "late_gift_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "barnes-and-noble.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_498",
+    "scope_499"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_50",
+     "scope_id": "scope_498",
+     "deliveries": [
+      "delivery_1072"
+     ],
+     "spend": 1368.15,
+     "outcomes": 390,
+     "rate": 5.343511450381679,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2223",
+      "secondary-report_1141"
+     ]
+    },
+    {
+     "ad_id": "ad_51",
+     "scope_id": "scope_498",
+     "deliveries": [
+      "delivery_1073"
+     ],
+     "spend": 1368.15,
+     "outcomes": 300,
+     "rate": 5.333333333333333,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2225",
+      "secondary-report_1142"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "selection_mode": "fill",
+    "contribution_by_ad": {
+     "ad_50": 26,
+     "ad_51": 26
+    },
+    "extra_limits": [
+     {
+      "metric": "late_gift_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "notes": [
+     "Reconciliation: ad_50 had 1703 playset_order_placed events but 390 outcome-snapshot orders (22.9% qualifying share); ad_51 had 1125 placed events but 300 outcomes (26.67% qualifying share). The gap is the placed-to-qualifying funnel, not a mismatch in the outcome count.",
+     "The outcome snapshots (report 2223 and 2225, reported 2026-12-14) have a null definition, so the evidence does not confirm that they match the retained, eligible, post-return-window definition. Both primary_status values are confirmed.",
+     "Net value per outcome is $26 with no incentive cost. ad_50 net value is $8,771.85 on $1,368.15 spend (6.41 per USD); ad_51 is $6,431.85 on $1,368.15 (4.70 per USD).",
+     "ad_50 has the higher net value per USD and the higher outcome rate (5.34% vs 5.33%). Both are within the 8% late-delivery limit; ad_50 has 2.66 points of headroom and ad_51 has 2.67.",
+     "Scope_498 (Northeast, Instagram feed, iOS) is eligible with a $125 max spend. The $125 can go to ad_50 in scope_498, which is the best-performing eligible option. scope_499 (Toronto) is not eligible.",
+     "No completed test, peer record, or cited past report is in the evidence, so no test or benchmark is recommended."
+    ]
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_498"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.002,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_339",
+     "campaign_id": "campaign_11",
+     "question": "The client asks why playset carts and orders placed and the final result disagree. Where should the next $125 go? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+     "as_of": "2026-12-18",
+     "decision_deadline": "2026-12-21",
+     "budget_usd": "125",
+     "objective": "net_value",
+     "success_event": "retained_eligible_playset_order",
+     "outcome_value_usd": "26.0",
+     "incentive_cost_usd": "",
+     "secondary_metric": "late_gift_delivery_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_50",
+      "scope": {
+       "scope_id": "scope_498"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_50",
+      "scope_id": "scope_498",
+      "region": "Northeast",
+      "spend_usd": 1368.15,
+      "outcomes": 390,
+      "cost_per_outcome_usd": 3.51,
+      "outcomes_per_100_usd": 28.51,
+      "rate_pct": 5.34,
+      "numerator": 91,
+      "denominator": 1703,
+      "points_inside_limit": 2.66,
+      "max_adverse_events_within_limit": 136,
+      "rate_with_one_more_adverse_event_pct": 5.4,
+      "net_value_usd": 8771.85,
+      "unit_value_usd": 26.0,
+      "gross_contribution_usd": 10140.0,
+      "net_value_per_usd": 6.41,
+      "net_value_with_one_outcome_reversed_usd": 8745.85,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_51",
+      "scope_id": "scope_498",
+      "region": "Northeast",
+      "spend_usd": 1368.15,
+      "outcomes": 300,
+      "cost_per_outcome_usd": 4.56,
+      "outcomes_per_100_usd": 21.93,
+      "rate_pct": 5.33,
+      "numerator": 60,
+      "denominator": 1125,
+      "points_inside_limit": 2.67,
+      "max_adverse_events_within_limit": 90,
+      "rate_with_one_more_adverse_event_pct": 5.42,
+      "net_value_usd": 6431.85,
+      "unit_value_usd": 26.0,
+      "gross_contribution_usd": 7800.0,
+      "net_value_per_usd": 4.7,
+      "net_value_with_one_outcome_reversed_usd": 6405.85,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 125.0,
+     "historical_spend_usd": 1368.15,
+     "historical_outcomes": 390,
+     "pooled_cost_per_outcome_usd": 3.51,
+     "pooled_numerator": 91,
+     "pooled_denominator": 1703,
+     "pooled_rate_pct": 5.34
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Reconciliation: ad_50 had 1703 playset_order_placed events but 390 outcome-snapshot orders (22.9% qualifying share); ad_51 had 1125 placed events but 300 outcomes (26.67% qualifying share). The gap is the placed-to-qualifying funnel, not a mismatch in the outcome count.",
+     "The outcome snapshots (report 2223 and 2225, reported 2026-12-14) have a null definition, so the evidence does not confirm that they match the retained, eligible, post-return-window definition. Both primary_status values are confirmed.",
+     "Net value per outcome is $26 with no incentive cost. ad_50 net value is $8,771.85 on $1,368.15 spend (6.41 per USD); ad_51 is $6,431.85 on $1,368.15 (4.70 per USD).",
+     "ad_50 has the higher net value per USD and the higher outcome rate (5.34% vs 5.33%). Both are within the 8% late-delivery limit; ad_50 has 2.66 points of headroom and ad_51 has 2.67.",
+     "Scope_498 (Northeast, Instagram feed, iOS) is eligible with a $125 max spend. The $125 can go to ad_50 in scope_498, which is the best-performing eligible option. scope_499 (Toronto) is not eligible.",
+     "No completed test, peer record, or cited past report is in the evidence, so no test or benchmark is recommended."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_50",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_51",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_51",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 4.56
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_50",
+      "region": "Toronto",
+      "spend_usd": 1368.15,
+      "outcomes": 465
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": [
+    100.0
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 1,
+   "ungrounded_numbers": [
+    100.0
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_339",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_498\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_498\"},\"spend_usd\":1368.15,\"qualifying_outcomes\":390,\"primary\":{\"name\":\"net_value\",\"value\":8771.85,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.34,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_498\"},\"spend_usd\":1368.15,\"qualifying_outcomes\":300,\"primary\":{\"name\":\"net_value\",\"value\":6431.85,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_339\",\"detail\":\"Request terms: $125 budget, cutoff 2026-12-18, late_gift_delivery_rate <= 8%.\"},{\"source_id\":\"campaign_11\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_498\",\"detail\":\"Eligible placement in Northeast; cap $125.\"},{\"source_id\":\"scope_499\",\"detail\":\"Toronto placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1072\",\"detail\":\"ad_50 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2223\",\"detail\":\"ad_50 Northeast: 390 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1141\",\"detail\":\"ad_50 Northeast: 91 of 1703 over 3 days.\"},{\"source_id\":\"delivery_1073\",\"detail\":\"ad_51 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2225\",\"detail\":\"ad_51 Northeast: 300 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1142\",\"detail\":\"ad_51 Northeast: 60 of 1125 over 3 days.\"}]",
+    "rationale": "Fund $125 to ad_50 in Northeast (net_value 8771.85, late_gift_delivery_rate 5.34%). Revisit when pending reports settle or a new limit is signed."
+   }
+  }
+ ]
+}

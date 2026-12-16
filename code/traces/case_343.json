@@ -1,0 +1,315 @@
+{
+ "case_id": "case_343",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_343",
+    "campaign_id": "campaign_18",
+    "question": "Amazon Grocery wants the bigger contribution from its next Atlanta first-order placement. Check the signed per-basket contribution and the per-order offer credit as well as the approved substitution rate. Count one paid and fulfilled first grocery order per eligible customer. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+    "as_of": "2026-07-03",
+    "decision_deadline": "2026-07-07",
+    "budget_usd": "160",
+    "objective": "net_value",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "0.80",
+    "secondary_metric": "substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "amazon.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_500",
+    "scope_501"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_81",
+     "scope_id": "scope_500",
+     "deliveries": [
+      "delivery_1075"
+     ],
+     "spend": 683.04,
+     "outcomes": 176,
+     "rate": 8.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2230",
+      "secondary-report_1144"
+     ]
+    },
+    {
+     "ad_id": "ad_82",
+     "scope_id": "scope_500",
+     "deliveries": [
+      "delivery_1076"
+     ],
+     "spend": 683.04,
+     "outcomes": 128,
+     "rate": 7.228915662650603,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2232",
+      "secondary-report_1145"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "selection_mode": "single_block",
+    "blocks": [
+     {
+      "ad_id": "ad_81",
+      "scope_id": "scope_500",
+      "price_usd": 160
+     },
+     {
+      "ad_id": "ad_82",
+      "scope_id": "scope_500",
+      "price_usd": 160
+     }
+    ],
+    "contribution_by_ad": {
+     "ad_81": 6.1,
+     "ad_82": 9.4
+    },
+    "extra_limits": [
+     {
+      "metric": "substitution_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "notes": [
+     "Objective is net value on the fulfilled first grocery order. Signed contribution before incentive: ad_81 $6.10 and ad_82 $9.40 per qualifying order (limit_ids ad-limit_755 and ad-limit_757, effective 2026-07-02).",
+     "Per-order incentive for this request is $0.80, to be subtracted from each qualifying order's contribution. Net per order is $5.30 for ad_81 and $8.60 for ad_82.",
+     "Historical outcomes per ad dollar: ad_81 176 outcomes on $683.04 (about 0.2577 per dollar). ad_82 128 outcomes on $683.04 (about 0.1874 per dollar). Projected whole outcomes at the $160 reservation are 41 for ad_81 and 29 for ad_82, rounded down.",
+     "Projected net value after the $160 reservation: ad_81 is 41 × $5.30 − $160 = $57.30. ad_82 is 29 × $8.60 − $160 = $89.40. Both are positive, so the higher-value reservation (ad_82) is preferred.",
+     "Substitution check uses the settled historical rate on the same scope: ad_81 is 8.0% (52/650) and ad_82 is 7.23% (48/664). Both are at or below the 10% limit.",
+     "Each reservation is a full-budget alternative on scope_500 (Atlanta, Facebook feed, iOS, en-US). At most one is funded; the budget stays unallocated if neither has positive net value."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_82",
+     "scope": {
+      "scope_id": "scope_500"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "mode": "single_block",
+   "blocks": [
+    {
+     "ad_id": "ad_81",
+     "scope_id": "scope_500",
+     "price_usd": 160.0,
+     "projected_outcomes": 41,
+     "projected_value": 57.29999999999998
+    },
+    {
+     "ad_id": "ad_82",
+     "scope_id": "scope_500",
+     "price_usd": 160.0,
+     "projected_outcomes": 29,
+     "projected_value": 89.39999999999998
+    }
+   ],
+   "not_fundable": []
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_343",
+     "campaign_id": "campaign_18",
+     "question": "Amazon Grocery wants the bigger contribution from its next Atlanta first-order placement. Check the signed per-basket contribution and the per-order offer credit as well as the approved substitution rate. Count one paid and fulfilled first grocery order per eligible customer. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+     "as_of": "2026-07-03",
+     "decision_deadline": "2026-07-07",
+     "budget_usd": "160",
+     "objective": "net_value",
+     "success_event": "fulfilled_eligible_first_grocery_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "0.80",
+     "secondary_metric": "substitution_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_82",
+      "scope": {
+       "scope_id": "scope_500"
+      },
+      "allocation_usd": 160
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_81",
+      "scope_id": "scope_500",
+      "region": "Atlanta",
+      "spend_usd": 683.04,
+      "outcomes": 176,
+      "cost_per_outcome_usd": 3.88,
+      "outcomes_per_100_usd": 25.77,
+      "rate_pct": 8.0,
+      "numerator": 52,
+      "denominator": 650,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 65,
+      "rate_with_one_more_adverse_event_pct": 8.15,
+      "net_value_usd": 249.76,
+      "unit_value_usd": 5.3,
+      "gross_contribution_usd": 932.8,
+      "net_value_per_usd": 0.37,
+      "net_value_with_one_outcome_reversed_usd": 244.46,
+      "ad_spend_ceiling_usd": 160.0,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_82",
+      "scope_id": "scope_500",
+      "region": "Atlanta",
+      "spend_usd": 683.04,
+      "outcomes": 128,
+      "cost_per_outcome_usd": 5.34,
+      "outcomes_per_100_usd": 18.74,
+      "rate_pct": 7.23,
+      "numerator": 48,
+      "denominator": 664,
+      "points_inside_limit": 2.77,
+      "max_adverse_events_within_limit": 66,
+      "rate_with_one_more_adverse_event_pct": 7.38,
+      "net_value_usd": 417.76,
+      "unit_value_usd": 8.6,
+      "gross_contribution_usd": 1100.8,
+      "net_value_per_usd": 0.61,
+      "net_value_with_one_outcome_reversed_usd": 409.16,
+      "ad_spend_ceiling_usd": 160.0,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 160.0,
+     "historical_spend_usd": 683.04,
+     "historical_outcomes": 128,
+     "pooled_cost_per_outcome_usd": 5.34,
+     "pooled_numerator": 48,
+     "pooled_denominator": 664,
+     "pooled_rate_pct": 7.23
+    },
+    "not_fundable": [],
+    "blocks": [
+     {
+      "ad_id": "ad_81",
+      "scope_id": "scope_500",
+      "price_usd": 160.0,
+      "projected_outcomes": 41,
+      "projected_value": 57.29999999999998
+     },
+     {
+      "ad_id": "ad_82",
+      "scope_id": "scope_500",
+      "price_usd": 160.0,
+      "projected_outcomes": 29,
+      "projected_value": 89.39999999999998
+     }
+    ],
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Objective is net value on the fulfilled first grocery order. Signed contribution before incentive: ad_81 $6.10 and ad_82 $9.40 per qualifying order (limit_ids ad-limit_755 and ad-limit_757, effective 2026-07-02).",
+     "Per-order incentive for this request is $0.80, to be subtracted from each qualifying order's contribution. Net per order is $5.30 for ad_81 and $8.60 for ad_82.",
+     "Historical outcomes per ad dollar: ad_81 176 outcomes on $683.04 (about 0.2577 per dollar). ad_82 128 outcomes on $683.04 (about 0.1874 per dollar). Projected whole outcomes at the $160 reservation are 41 for ad_81 and 29 for ad_82, rounded down.",
+     "Projected net value after the $160 reservation: ad_81 is 41 × $5.30 − $160 = $57.30. ad_82 is 29 × $8.60 − $160 = $89.40. Both are positive, so the higher-value reservation (ad_82) is preferred.",
+     "Substitution check uses the settled historical rate on the same scope: ad_81 is 8.0% (52/650) and ad_82 is 7.23% (48/664). Both are at or below the 10% limit.",
+     "Each reservation is a full-budget alternative on scope_500 (Atlanta, Facebook feed, iOS, en-US). At most one is funded; the budget stays unallocated if neither has positive net value."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_81",
+      "region": "Atlanta",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_82",
+      "region": "Atlanta",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_81",
+      "region": "Atlanta",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 3.88
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_81",
+      "region": "Monterrey",
+      "spend_usd": 683.04,
+      "outcomes": 216
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_343",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_500\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_500\"},\"spend_usd\":683.04,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"net_value\",\"value\":249.76,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_500\"},\"spend_usd\":683.04,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"net_value\",\"value\":417.76,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.23,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_500\"},\"spend_usd\":160,\"qualifying_outcomes\":41,\"primary\":{\"name\":\"net_value\",\"value\":57.3,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_500\"},\"spend_usd\":160,\"qualifying_outcomes\":29,\"primary\":{\"name\":\"net_value\",\"value\":89.4,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.23,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_343\",\"detail\":\"Request terms: $160 budget, cutoff 2026-07-03, substitution_rate <= 10%.\"},{\"source_id\":\"campaign_18\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_500\",\"detail\":\"Eligible placement in Atlanta; cap $160.\"},{\"source_id\":\"scope_501\",\"detail\":\"Monterrey placement is not eligible for this buy.\"},{\"source_id\":\"ad-limit_755\",\"detail\":\"ad_81: Signed account finance terms for this full $160 booking. Contribution is $6.10 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"},{\"source_id\":\"delivery_1075\",\"detail\":\"ad_81 in Atlanta: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2230\",\"detail\":\"ad_81 Atlanta: 176 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1144\",\"detail\":\"ad_81 Atlanta: 52 of 650 over 3 days.\"},{\"source_id\":\"ad-limit_757\",\"detail\":\"ad_82: Signed account finance terms for this full $160 booking. Contribution is $9.40 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"},{\"source_id\":\"delivery_1076\",\"detail\":\"ad_82 in Atlanta: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2232\",\"detail\":\"ad_82 Atlanta: 128 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1145\",\"detail\":\"ad_82 Atlanta: 48 of 664 over 3 days.\"}]",
+    "rationale": "Ad_82 receives the full $160 on scope_500 because it projects $89.40 net value (29 qualifying orders at $8.60 each after the $0.80 incentive, less the reservation), above ad_81's $57.30. Its signed contribution is $9.40 per qualifying order versus $6.10 for ad_81, and its settled substitution rate of 7.23% is within the 10% limit. Ad_81 is not funded because its placement cap is zero or already used by the funded ads, and nothing is left unallocated. The plan would change if the signed contribution or the reservation price moved, since either would alter the projected outcomes or net value."
+   }
+  }
+ ]
+}

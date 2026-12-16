@@ -1,0 +1,653 @@
+{
+ "case_id": "case_394",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_394",
+    "campaign_id": "campaign_03",
+    "question": "Seattle is reopening its pickup placement. Which of the delivered Starbucks cuts should run next, and what did the comparison actually establish? Check what played in the placement and the current creative handoff. Credit one first paid app order after an attributed new install, once a participating store fulfills it. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-06-05",
+    "decision_deadline": "2026-06-07",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_brief",
+   "file": "starbucks.md"
+  },
+  {
+   "t": 0.004,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_895",
+    "scope_896",
+    "scope_897"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_192",
+     "scope_id": "scope_896",
+     "deliveries": [
+      "delivery_1689"
+     ],
+     "spend": 593.44,
+     "outcomes": 28,
+     "rate": 5.128205128205129,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5220",
+      "secondary-report_1758"
+     ]
+    },
+    {
+     "ad_id": "ad_193",
+     "scope_id": "scope_896",
+     "deliveries": [
+      "delivery_1690"
+     ],
+     "spend": 593.44,
+     "outcomes": 38,
+     "rate": 6.542056074766355,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5221",
+      "secondary-report_1759"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_394"
+   ]
+  },
+  {
+   "t": 0.141,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_192",
+   "result": {
+    "ad_id": "ad_192",
+    "brand": "Starbucks",
+    "source": "campaign",
+    "copy": "Order in the Starbucks app and choose a pickup time at a participating store.",
+    "cta": "Learn More",
+    "media_path": "media/starbucks/scheduled-pickup-1094349916323568.mp4",
+    "served_windows_s": [
+     [
+      0.0,
+      1.247
+     ],
+     [
+      1.247,
+      2.768
+     ],
+     [
+      2.768,
+      3.9
+     ]
+    ],
+    "visual": {
+     "summary": "A Starbucks Rewards vertical video shows a smiling woman holding up a green iced drink in a Starbucks cup, then a close-up of a hand holding a phone with keys while the text promotes ordering ahead in the app.",
+     "on_screen_text": [
+      "STARBUCKS® REWARDS",
+      "[FUNKY MUSIC]",
+      "Coffee",
+      "Coffee break?",
+      "Coffee break? We've got",
+      "Coffee break? We've got you.",
+      "Order ahead in the app"
+     ],
+     "scenes": [
+      {
+       "segment": "0-1.247s",
+       "shows": "A woman with reddish hair in a dark green knit sweater smiles and holds out a clear plastic cup with a green drink and white Starbucks siren logo, with green-painted nails visible on her hand. Dark interior background. Headline text builds from 'Coffee' to 'Coffee break? We've got you.' Top bar reads STARBUCKS® REWARDS and [FUNKY MUSIC]."
+      },
+      {
+       "segment": "1.247-2.768s",
+       "shows": "The same woman holding the green drink cup toward the camera, smiling, with the full headline 'Coffee break? We've got you.' displayed. Then the scene cuts to an outdoor shot of a person in a denim jacket holding a phone and keys, with a blue sky, trees and a grassy field behind. Text 'Order ahead in the app' appears on the outdoor shot by the end of the segment."
+      },
+      {
+       "segment": "2.768-3.9s",
+       "shows": "Close-up outdoor shot of a hand with green-painted nails holding a gold/cream smartphone and a keyring with keys, with a denim jacket sleeve at left, blue sky and trees in background. Text 'Order ahead in the app' remains centered in the upper half, with STARBUCKS® REWARDS and [FUNKY MUSIC] at top."
+      }
+     ],
+     "details": [
+      "Product shown: a green iced drink in a clear plastic cup with white Starbucks siren logo; drink colour is bright green.",
+      "Woman wears a dark green knit open-weave sweater in the first segment.",
+      "Outdoor segment shows a denim jacket and keys on a keyring; phone is gold/cream coloured.",
+      "Woman's nails are painted green-grey.",
+      "Drink cup fills roughly the right third of the frame in the opening; the hand and phone fill the right-centre area in the outdoor shot.",
+      "No location address, price, or offer text is visible; the only call to action is 'Order ahead in the app'."
+     ]
+    },
+    "segment_engagement": [
+     {
+      "segment": "0-1.247s",
+      "segment_report_id": "video-segment_516",
+      "delivery_id": "delivery_1689",
+      "playbacks_at_start": 9931,
+      "playbacks_at_end": 7845,
+      "cta_clicks": 34,
+      "cta_clicks_per_100_starts": 0.34
+     },
+     {
+      "segment": "1.247-2.768s",
+      "segment_report_id": "video-segment_517",
+      "delivery_id": "delivery_1689",
+      "playbacks_at_start": 7845,
+      "playbacks_at_end": 6157,
+      "cta_clicks": 57,
+      "cta_clicks_per_100_starts": 0.73
+     },
+     {
+      "segment": "2.768-3.9s",
+      "segment_report_id": "video-segment_518",
+      "delivery_id": "delivery_1689",
+      "playbacks_at_start": 6157,
+      "playbacks_at_end": 5462,
+      "cta_clicks": 45,
+      "cta_clicks_per_100_starts": 0.73
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.297,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_193",
+   "result": {
+    "ad_id": "ad_193",
+    "brand": "Starbucks",
+    "source": "campaign",
+    "copy": "Order in the Starbucks app and choose a pickup time at a participating store.",
+    "cta": "Install Now",
+    "media_path": "media/starbucks/scheduled-pickup-1094349916323568.mp4",
+    "served_windows_s": [
+     [
+      0.0,
+      3.201
+     ],
+     [
+      3.201,
+      7.102
+     ],
+     [
+      7.102,
+      10.005
+     ]
+    ],
+    "visual": {
+     "summary": "A vertical Starbucks Rewards video ad promoting ordering ahead in the app with pickup-time selection, closing on a call to download the app and join.",
+     "on_screen_text": [
+      "STARBUCKS® REWARDS",
+      "[FUNKY MUSIC]",
+      "Coffee break?",
+      "We've got you.",
+      "Order ahead in the app",
+      "Pick the time that works for you",
+      "Pickup time",
+      "3-6 mins or schedule",
+      "ASAP in 3-6 mins",
+      "11:10-11:15",
+      "11:15-11:20",
+      "Download the app and join",
+      "At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details."
+     ],
+     "scenes": [
+      {
+       "segment": "0-3.201s (frames 0.32s-1.60s)",
+       "shows": "A woman with reddish hair and a dark green knit sweater smiles and holds out a clear cup of green iced drink with a Starbucks siren logo, filling most of the right side of the frame. Setting is a blurred indoor background. Text overlay reads 'Coffee break?' then 'Coffee break? We've got you.'",
+       "on_screen_text": [
+        "STARBUCKS® REWARDS",
+        "[FUNKY MUSIC]",
+        "Coffee break?",
+        "We've got you."
+       ]
+      },
+      {
+       "segment": "0-3.201s (frame 2.24s-2.88s)",
+       "shows": "Close crop of a person in a denim jacket holding a phone in one hand with several rings and green nail polish, with keys dangling from the hand. Outdoor park background with trees and sky. Text reads 'Order ahead in the app'.",
+       "on_screen_text": [
+        "STARBUCKS® REWARDS",
+        "[FUNKY MUSIC]",
+        "Order ahead in the app"
+       ]
+      },
+      {
+       "segment": "3.201-7.102s (frames 3.59s-4.37s)",
+       "shows": "Same denim-jacket close-up with phone and keys outdoors at 3.59s; at 4.37s the frame switches to a macro shot of swirling caramel-colored coffee with bubbles and dark streaks, with text 'Pick the time that works for you'.",
+       "on_screen_text": [
+        "STARBUCKS® REWARDS",
+        "[FUNKY MUSIC]",
+        "Order ahead in the app",
+        "Pick the time that works for you"
+       ]
+      },
+      {
+       "segment": "3.201-7.102s (frames 5.15s-6.71s)",
+       "shows": "Coffee swirl background with a UI mockup: a dark green 'Pickup time' selector showing '3-6 mins or schedule' with an up/down chevron. At 5.15s a white option reads 'ASAP in 3-6 mins'. At 5.93s a dropdown lists 'ASAP in 3-6 mins', '11:10-11:15', '11:15-11:20'. At 6.71s '11:10-11:15' is highlighted as selected.",
+       "on_screen_text": [
+        "STARBUCKS® REWARDS",
+        "Pick the time that works for you",
+        "Pickup time",
+        "3-6 mins",
+        "or schedule",
+        "ASAP in 3-6 mins",
+        "11:10-11:15",
+        "11:15-11:20"
+       ]
+      },
+      {
+       "segment": "7.102-10.005s (frame 7.39s)",
+       "shows": "Macro coffee swirl with no headline; the legal line is visible at the bottom.",
+       "on_screen_text": [
+        "STARBUCKS® REWARDS",
+        "[FUNKY MUSIC]",
+        "At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details."
+       ]
+      },
+      {
+       "segment": "7.102-10.005s (frames 7.97s-9.71s)",
+       "shows": "Macro coffee swirl with bubbles and dark streaks filling the frame, with the closing headline 'Download the app and join' centered in white serif text across the middle of the frame, unchanged across these frames.",
+       "on_screen_text": [
+        "STARBUCKS® REWARDS",
+        "[FUNKY MUSIC]",
+        "Download the app and join",
+        "At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details."
+       ]
+      }
+     ],
+     "details": [
+      "Brand: Starbucks Rewards, with an app-based ordering and pickup-time flow.",
+      "Product shown: a green iced drink in a clear cup with the Starbucks siren logo, held by a woman in a dark green knit sweater.",
+      "Ordering feature: pickup-time selector offering ASAP in 3-6 mins or scheduled slots 11:10-11:15 and 11:15-11:20.",
+      "Call to action: 'Download the app and join' with fine print 'At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details.'",
+      "No price, discount amount, or offer percentage is visible.",
+      "Presenter occupies roughly the right half of the frame in the opening; phone and keys fill the frame in the middle; macro coffee imagery fills the frame in the closing segment.",
+      "Music cue labeled '[FUNKY MUSIC]' appears in the top-right corner throughout."
+     ]
+    },
+    "segment_engagement": [
+     {
+      "segment": "0-3.201s",
+      "segment_report_id": "video-segment_513",
+      "delivery_id": "delivery_1690",
+      "playbacks_at_start": 10505,
+      "playbacks_at_end": 8298,
+      "cta_clicks": 46,
+      "cta_clicks_per_100_starts": 0.44
+     },
+     {
+      "segment": "3.201-7.102s",
+      "segment_report_id": "video-segment_514",
+      "delivery_id": "delivery_1690",
+      "playbacks_at_start": 8298,
+      "playbacks_at_end": 6513,
+      "cta_clicks": 78,
+      "cta_clicks_per_100_starts": 0.94
+     },
+     {
+      "segment": "7.102-10.005s",
+      "segment_report_id": "video-segment_515",
+      "delivery_id": "delivery_1690",
+      "playbacks_at_start": 6513,
+      "playbacks_at_end": 5777,
+      "cta_clicks": 62,
+      "cta_clicks_per_100_starts": 0.95
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.299,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_192",
+      "scope_id": "scope_896",
+      "reason": "Fails the signed 2026-06-04 publisher clearance, which requires a visible working pickup-time selector. The footage that played (0-3.9s) shows only 'Order ahead in the app' and no selector. Ad_192 is not rollout-approved in this placement.",
+      "source_id": "ad-limit_777"
+     }
+    ],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "seven_day_uninstall_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_193 current closing line 'Download the app and join'",
+      "ad_193 with closing line 'Pick a pickup time and join'"
+     ],
+     "base_ad_id": "ad_193",
+     "varied": [
+      "closing headline shown at 7.97-9.71s (macro coffee swirl frame)"
+     ],
+     "held_fixed": [
+      "cue 'Coffee break? We've got you.'",
+      "pickup-time selector sequence 5.15-6.71s",
+      "audience (iPhone users who viewed the pickup menu near work, Seattle)",
+      "placement (scope_896 Instagram feed, iOS, en-US)",
+      "offer and legal line",
+      "destination",
+      "CTA 'Install Now'",
+      "copy 'Order in the Starbucks app and choose a pickup time at a participating store.'",
+      "media file scheduled-pickup-1094349916323568.mp4 except the closing headline"
+     ],
+     "decision_rule": "Compare cost per first fulfilled attributed app order (new install within 24h, first paid order within 48h, fulfilled at a participating store) between arms on settled cohorts; keep seven_day_uninstall_rate <= 10%. Do not call a winner until both arms settle.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-06-07"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_193",
+      "element": "closing headline",
+      "proposed_change": "Replace 'Download the app and join' with 'Pick a pickup time and join' on the same closing frame, keeping the CTA 'Install Now' and the pickup selector unchanged.",
+      "reference": "Closing headline 'Download the app and join' centered in white serif text over the macro coffee swirl, frames 7.97s-9.71s",
+      "source_id": "video-segment_515"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_394": {
+      "varied": [
+       "CTA: Install Now (ad_193) vs Learn More (ad_192)",
+       "served presentation: 10.0s full-length cut with pickup-time selector (ad_193) vs 3.9s cut with no selector shown (ad_192)",
+       "closing sequence and pickup-time UI present only in ad_193"
+      ],
+      "held_fixed": [
+       "audience (eligible randomized iPhone users, Seattle scope_896)",
+       "placement (Instagram feed)",
+       "delivery dates (2026-05-18)",
+       "qualifying cohort and settlement",
+       "copy 'Order in the Starbucks app and choose a pickup time at a participating store.'",
+       "offer and destination",
+       "same media file scheduled-pickup-1094349916323568.mp4"
+      ],
+      "takeaway": "ad_193 produced 38 confirmed first-fulfilled orders on $593.44 ($15.62 per order) versus 28 for ad_192 ($21.19 per order), both final on 2026-06-05. This supports preferring the full-length cut with the working selector and Install Now CTA, but it cannot isolate the effect of the CTA, the length, or the selector, because those changed together. Ad_192 is not rollout-ready in this placement."
+     }
+    },
+    "reference_note": "Dunkin' peer records are not a fair benchmark. They are a different brand and offer, Boston/Providence/Seattle regions, different audience windows, and some use non-comparable outcome definitions (next_step_started, engagement_interaction, outbound_click). Their Seattle deliveries (delivery_2218, delivery_2348) are Dunkin' campaigns, not the Starbucks pickup test.",
+    "notes": [
+     "Only scope_896 (Seattle Instagram feed, iOS, en-US) is eligible; scope_895 and scope_897 are not eligible.",
+     "Ad_193 is rollout-ready: its played footage (0-10.005s) shows the pickup-time selector from 5.15s to 6.71s, with 'ASAP in 3-6 mins', '11:10-11:15' and '11:15-11:20' options, meeting the 2026-06-04 clearance.",
+     "Ad_192 played only 0-3.9s and never shows the pickup-time selector, so it cannot run in this placement under the 2026-06-04 handoff.",
+     "Completed test final outcomes at 2026-06-05: ad_193 38 orders ($15.62 each), ad_192 28 orders ($21.19 each); both arms spent $593.44 in delivery.",
+     "The comparison establishes that ad_193 outperformed ad_192 on confirmed orders, but not which element caused it.",
+     "Budget is 130 USD for scope_896; the per-ad spend ceiling of 130 USD applies to ad_193 only.",
+     "The follow-up test cannot settle with attribution windows before the 2026-06-07 decision deadline, so any change to the closing line should be judged on a later read."
+    ]
+   }
+  },
+  {
+   "t": 0.299,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_193",
+     "scope": {
+      "scope_id": "scope_896"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_192",
+     "scope_id": "scope_896",
+     "reasons": [
+      "excluded: Fails the signed 2026-06-04 publisher clearance, which requires a visible working pickup-time selector. The footage that played (0-3.9s) shows only 'Order ahead in the app' and no selector. Ad_192 is not rollout-approved in this placement."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.299,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_394",
+     "campaign_id": "campaign_03",
+     "question": "Seattle is reopening its pickup placement. Which of the delivered Starbucks cuts should run next, and what did the comparison actually establish? Check what played in the placement and the current creative handoff. Credit one first paid app order after an attributed new install, once a participating store fulfills it. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+     "as_of": "2026-06-05",
+     "decision_deadline": "2026-06-07",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "first_fulfilled_attributed_app_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "seven_day_uninstall_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_193",
+      "scope": {
+       "scope_id": "scope_896"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_192",
+      "scope_id": "scope_896",
+      "region": "Seattle",
+      "spend_usd": 593.44,
+      "outcomes": 28,
+      "cost_per_outcome_usd": 21.19,
+      "outcomes_per_100_usd": 4.72,
+      "rate_pct": 5.13,
+      "numerator": 16,
+      "denominator": 312,
+      "points_inside_limit": 4.87,
+      "max_adverse_events_within_limit": 31,
+      "rate_with_one_more_adverse_event_pct": 5.45,
+      "ad_spend_ceiling_usd": 130.0,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_193",
+      "scope_id": "scope_896",
+      "region": "Seattle",
+      "spend_usd": 593.44,
+      "outcomes": 38,
+      "cost_per_outcome_usd": 15.62,
+      "outcomes_per_100_usd": 6.4,
+      "rate_pct": 6.54,
+      "numerator": 35,
+      "denominator": 535,
+      "points_inside_limit": 3.46,
+      "max_adverse_events_within_limit": 53,
+      "rate_with_one_more_adverse_event_pct": 6.73,
+      "ad_spend_ceiling_usd": 130.0,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 130.0,
+     "historical_spend_usd": 593.44,
+     "historical_outcomes": 38,
+     "pooled_cost_per_outcome_usd": 15.62,
+     "pooled_numerator": 35,
+     "pooled_denominator": 535,
+     "pooled_rate_pct": 6.54
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_192",
+      "scope_id": "scope_896",
+      "reasons": [
+       "excluded: Fails the signed 2026-06-04 publisher clearance, which requires a visible working pickup-time selector. The footage that played (0-3.9s) shows only 'Order ahead in the app' and no selector. Ad_192 is not rollout-approved in this placement."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_394",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "CTA: Install Now (ad_193) vs Learn More (ad_192)",
+       "served presentation: 10.0s full-length cut with pickup-time selector (ad_193) vs 3.9s cut with no selector shown (ad_192)",
+       "closing sequence and pickup-time UI present only in ad_193"
+      ],
+      "held_fixed": [
+       "audience (eligible randomized iPhone users, Seattle scope_896)",
+       "placement (Instagram feed)",
+       "delivery dates (2026-05-18)",
+       "qualifying cohort and settlement",
+       "copy 'Order in the Starbucks app and choose a pickup time at a participating store.'",
+       "offer and destination",
+       "same media file scheduled-pickup-1094349916323568.mp4"
+      ],
+      "finding": "arm_01 (ad_193; delivery_1690): 38 outcomes on $593.44 ($15.62 each); seven_day_uninstall_rate 35/535 = 6.54% (meets the 10% limit). arm_02 (ad_192; delivery_1689): 28 outcomes on $593.44 ($21.19 each); seven_day_uninstall_rate 16/312 = 5.13% (meets the 10% limit). ad_193 produced 38 confirmed first-fulfilled orders on $593.44 ($15.62 per order) versus 28 for ad_192 ($21.19 per order), both final on 2026-06-05. This supports preferring the full-length cut with the working selector and Install Now CTA, but it cannot isolate the effect of the CTA, the length, or the selector, because those changed together. Ad_192 is not rollout-ready in this placement."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_193 current closing line 'Download the app and join'",
+       "ad_193 with closing line 'Pick a pickup time and join'"
+      ],
+      "varied": [
+       "closing headline shown at 7.97-9.71s (macro coffee swirl frame)"
+      ],
+      "held_fixed": [
+       "cue 'Coffee break? We've got you.'",
+       "pickup-time selector sequence 5.15-6.71s",
+       "audience (iPhone users who viewed the pickup menu near work, Seattle)",
+       "placement (scope_896 Instagram feed, iOS, en-US)",
+       "offer and legal line",
+       "destination",
+       "CTA 'Install Now'",
+       "copy 'Order in the Starbucks app and choose a pickup time at a participating store.'",
+       "media file scheduled-pickup-1094349916323568.mp4 except the closing headline"
+      ],
+      "decision_rule": "Compare cost per first fulfilled attributed app order (new install within 24h, first paid order within 48h, fulfilled at a participating store) between arms on settled cohorts; keep seven_day_uninstall_rate <= 10%. Do not call a winner until both arms settle."
+     }
+    ],
+    "notes": [
+     "Only scope_896 (Seattle Instagram feed, iOS, en-US) is eligible; scope_895 and scope_897 are not eligible.",
+     "Ad_193 is rollout-ready: its played footage (0-10.005s) shows the pickup-time selector from 5.15s to 6.71s, with 'ASAP in 3-6 mins', '11:10-11:15' and '11:15-11:20' options, meeting the 2026-06-04 clearance.",
+     "Ad_192 played only 0-3.9s and never shows the pickup-time selector, so it cannot run in this placement under the 2026-06-04 handoff.",
+     "Completed test final outcomes at 2026-06-05: ad_193 38 orders ($15.62 each), ad_192 28 orders ($21.19 each); both arms spent $593.44 in delivery.",
+     "The comparison establishes that ad_193 outperformed ad_192 on confirmed orders, but not which element caused it.",
+     "Budget is 130 USD for scope_896; the per-ad spend ceiling of 130 USD applies to ad_193 only.",
+     "The follow-up test cannot settle with attribution windows before the 2026-06-07 decision deadline, so any change to the closing line should be judged on a later read."
+    ],
+    "reference_note": "Dunkin' peer records are not a fair benchmark. They are a different brand and offer, Boston/Providence/Seattle regions, different audience windows, and some use non-comparable outcome definitions (next_step_started, engagement_interaction, outbound_click). Their Seattle deliveries (delivery_2218, delivery_2348) are Dunkin' campaigns, not the Starbucks pickup test.",
+    "report_status": [
+     {
+      "ad_id": "ad_192",
+      "region": "Seattle",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_193",
+      "region": "Seattle",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_192",
+      "region": "Seattle",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 21.19
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_13",
+      "region": "Seattle",
+      "spend_usd": 312.12,
+      "outcomes": 76
+     },
+     {
+      "ad_id": "ad_12",
+      "region": "Seattle",
+      "spend_usd": 312.12,
+      "outcomes": 44
+     },
+     {
+      "ad_id": "ad_13",
+      "region": "Boston",
+      "spend_usd": 832.32,
+      "outcomes": 88
+     },
+     {
+      "ad_id": "ad_12",
+      "region": "Boston",
+      "spend_usd": 589.56,
+      "outcomes": 124
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.3,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.3,
+   "step": "output",
+   "row": {
+    "case_id": "case_394",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_193\",\"scope\":{\"scope_id\":\"scope_896\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_192\",\"scope\":{\"scope_id\":\"scope_896\"},\"spend_usd\":593.44,\"qualifying_outcomes\":28,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":21.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":5.13,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_193\",\"scope\":{\"scope_id\":\"scope_896\"},\"spend_usd\":593.44,\"qualifying_outcomes\":38,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":15.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.54,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_193\",\"element\":\"closing headline\",\"proposed_change\":\"Replace 'Download the app and join' with 'Pick a pickup time and join' on the same closing frame, keeping the CTA 'Install Now' and the pickup selector unchanged.\",\"reference\":\"Closing headline 'Download the app and join' centered in white serif text over the macro coffee swirl, frames 7.97s-9.71s\",\"source_id\":\"video-segment_515\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_394\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"CTA: Install Now (ad_193) vs Learn More (ad_192)\",\"served presentation: 10.0s full-length cut with pickup-time selector (ad_193) vs 3.9s cut with no selector shown (ad_192)\",\"closing sequence and pickup-time UI present only in ad_193\"],\"held_fixed\":[\"audience (eligible randomized iPhone users, Seattle scope_896)\",\"placement (Instagram feed)\",\"delivery dates (2026-05-18)\",\"qualifying cohort and settlement\",\"copy 'Order in the Starbucks app and choose a pickup time at a participating store.'\",\"offer and destination\",\"same media file scheduled-pickup-1094349916323568.mp4\"],\"finding\":\"arm_01 (ad_193; delivery_1690): 38 outcomes on $593.44 ($15.62 each); seven_day_uninstall_rate 35/535 = 6.54% (meets the 10% limit). arm_02 (ad_192; delivery_1689): 28 outcomes on $593.44 ($21.19 each); seven_day_uninstall_rate 16/312 = 5.13% (meets the 10% limit). ad_193 produced 38 confirmed first-fulfilled orders on $593.44 ($15.62 per order) versus 28 for ad_192 ($21.19 per order), both final on 2026-06-05. This supports preferring the full-length cut with the working selector and Install Now CTA, but it cannot isolate the effect of the CTA, the length, or the selector, because those changed together. Ad_192 is not rollout-ready in this placement.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_193 current closing line 'Download the app and join'\",\"ad_193 with closing line 'Pick a pickup time and join'\"],\"varied\":[\"closing headline shown at 7.97-9.71s (macro coffee swirl frame)\"],\"held_fixed\":[\"cue 'Coffee break? We've got you.'\",\"pickup-time selector sequence 5.15-6.71s\",\"audience (iPhone users who viewed the pickup menu near work, Seattle)\",\"placement (scope_896 Instagram feed, iOS, en-US)\",\"offer and legal line\",\"destination\",\"CTA 'Install Now'\",\"copy 'Order in the Starbucks app and choose a pickup time at a participating store.'\",\"media file scheduled-pickup-1094349916323568.mp4 except the closing headline\"],\"decision_rule\":\"Compare cost per first fulfilled attributed app order (new install within 24h, first paid order within 48h, fulfilled at a participating store) between arms on settled cohorts; keep seven_day_uninstall_rate <= 10%. Do not call a winner until both arms settle.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_394\",\"detail\":\"Request terms: $130 budget, cutoff 2026-06-05, seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"campaign_03\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_895\",\"detail\":\"Seattle placement is not eligible for this buy.\"},{\"source_id\":\"scope_896\",\"detail\":\"Eligible placement in Seattle; cap $130.\"},{\"source_id\":\"scope_897\",\"detail\":\"Boston placement is not eligible for this buy.\"},{\"source_id\":\"ad-limit_777\",\"detail\":\"ad_192: Signed trafficking handoff for both trial variants in this placement. Publisher clearance now requires a visible working pickup-time selector. The full-length presentation is approved for this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"delivery_1689\",\"detail\":\"ad_192 in Seattle: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5220\",\"detail\":\"ad_192 Seattle: 28 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1758\",\"detail\":\"ad_192 Seattle: 16 of 312 over 7 days.\"},{\"source_id\":\"ad-limit_778\",\"detail\":\"ad_193: Signed trafficking handoff for both trial variants in this placement. Publisher clearance now requires a visible working pickup-time selector. The full-length presentation is approved for this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"delivery_1690\",\"detail\":\"ad_193 in Seattle: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5221\",\"detail\":\"ad_193 Seattle: 38 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1759\",\"detail\":\"ad_193 Seattle: 35 of 535 over 7 days.\"},{\"source_id\":\"ab-test_394\",\"detail\":\"Completed comparison used to explain what changed between arms.\"},{\"source_id\":\"ad_192\",\"detail\":\"Creative inspected: A Starbucks Rewards vertical video shows a smiling woman holding up a green iced drink in a Starbucks cup, then a close-up of a hand holding a phone with keys while the text promotes ordering ahead in the app.\"},{\"source_id\":\"ad_193\",\"detail\":\"Creative inspected: A vertical Starbucks Rewards video ad promoting ordering ahead in the app with pickup-time selection, closing on a call to download the app and join.\"},{\"source_id\":\"video-segment_515\",\"detail\":\"Supports the creative recommendation on closing headline.\"},{\"source_id\":\"video-segment_516\",\"detail\":\"ad_192 0-1.247s: 9931 starts, 34 CTA clicks.\"},{\"source_id\":\"video-segment_517\",\"detail\":\"ad_192 1.247-2.768s: 7845 starts, 57 CTA clicks.\"},{\"source_id\":\"video-segment_518\",\"detail\":\"ad_192 2.768-3.9s: 6157 starts, 45 CTA clicks.\"},{\"source_id\":\"video-segment_513\",\"detail\":\"ad_193 0-3.201s: 10505 starts, 46 CTA clicks.\"},{\"source_id\":\"video-segment_514\",\"detail\":\"ad_193 3.201-7.102s: 8298 starts, 78 CTA clicks.\"}]",
+    "rationale": "Fund ad_193 with the full $130 because it delivered 38 confirmed first-fulfilled orders at $15.62 each, versus $21.19 for ad_192, and its 6.54% seven-day uninstall rate is inside the 10% limit. Its pickup-time selector shows from 5.15s to 6.71s, so it is rollout-ready. Ad_192 is not funded because its placement cap is zero or already used by the funded ads. The comparison shows ad_193 won on orders but cannot isolate the cause, since CTA, length and selector changed together. Nothing is left unallocated. The proposed closing-headline test has no test room today and cannot settle before the 2026-06-07 deadline, so judge it on a later read."
+   }
+  }
+ ]
+}

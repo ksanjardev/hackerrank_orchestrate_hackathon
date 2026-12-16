@@ -1,0 +1,365 @@
+{
+ "case_id": "case_596",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_596",
+    "campaign_id": "campaign_09",
+    "question": "Samsung has a strong Fold8 challenger result. Decide which version earns the next California booking and which part of the gain can be carried forward. Use the experiment delivery and household eligibility audit to specify any rerun. Count the first paid and fulfilled switcher order still kept after the return window, once per eligible household.",
+    "as_of": "2026-03-27",
+    "decision_deadline": "2026-03-30",
+    "budget_usd": "160",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_fold8_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "samsung.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_162",
+    "scope_163",
+    "scope_164"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_156",
+     "scope_id": "scope_162",
+     "deliveries": [
+      "delivery_578"
+     ],
+     "spend": 349.44,
+     "outcomes": 40,
+     "rate": 8.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1212",
+      "secondary-report_669"
+     ]
+    },
+    {
+     "ad_id": "ad_41",
+     "scope_id": "scope_162",
+     "deliveries": [
+      "delivery_577"
+     ],
+     "spend": 582.48,
+     "outcomes": 80,
+     "rate": 8.695652173913043,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1210",
+      "secondary-report_668"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_596"
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "eligible_fold8_return_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_41",
+      "ad_156"
+     ],
+     "base_ad_id": "ad_41",
+     "varied": [
+      "caption first sentence: adds 'See what happens to your group chats when you switch to the Fold8.' before the original first sentence"
+     ],
+     "held_fixed": [
+      "audience",
+      "placement (California Facebook feed, iOS, en-US)",
+      "offer and CTA (Learn More)",
+      "media file",
+      "original body copy",
+      "market",
+      "channel",
+      "delivery dates"
+     ],
+     "decision_rule": "Rerun on a clean household mapping with household overlap removed and no opt-in-responder-only population. Carry forward the added caption only if its cost per retained eligible Fold8 switcher order is lower than the control's and its eligible_fold8_return_rate stays at or below 10%. Otherwise keep the original first sentence.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": null
+    },
+    "creative_recommendations": [],
+    "comparison_details": {
+     "ab-test_596": {
+      "varied": [
+       "caption adds 'See what happens to your group chats when you switch to the Fold8.' before the original first sentence"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer and CTA",
+       "same media and original body copy",
+       "market",
+       "channel",
+       "delivery dates"
+      ],
+      "takeaway": "The challenger is not a clean win. On the observed primary metric, ad_156 (the caption arm) cost USD 8.74 per outcome against USD 7.28 for the control ad_41, with a lower outcome rate (8.0% vs 8.7%). The treatment arm also has a refill delivery (delivery_579) with no performance record, and the control and treatment deliveries both used the legacy CRM household mapping with unresolved household overlap. The opt-in-responder-only treatment delivery (delivery_578) is a selected population. The test cannot isolate the caption's effect, so no part of the gain can be carried forward from it."
+     }
+    },
+    "reference_note": "Peer records (Google Pixel, Android feature explorers and Fold8 shoppers, with outcomes such as next_step_started, engagement_interaction, outbound_click and completed demo) are not fair benchmarks. They use different brands, different goals and different outcome definitions from the retained Fold8 switcher order, and they are not comparable in audience or window.",
+    "notes": [
+     "ad_41 (control) is the current best option in scope_162: USD 582.48 spend, 80 confirmed outcomes, USD 7.28 cost per outcome, 8.7% eligible_fold8_return_rate (48/552), under the 10% limit.",
+     "ad_156 (caption challenger) is weaker on the primary metric: USD 349.44 spend, 40 confirmed outcomes, USD 8.74 cost per outcome, 8.0% return rate (48/600).",
+     "The 'strong challenger result' claim is not supported by the performance records; the control has the lower cost per outcome.",
+     "Scope_162 (California, Facebook feed, iOS) has a USD 160 cap with USD 160 room left after plan; the Texas and open-prospecting scopes are not eligible.",
+     "Overall budget is USD 620 with a USD 310 testing allowance; the funding decision must stay within the scope cap.",
+     "The outcome-snapshot definitions are null in the evidence, so the outcome counts are used as confirmed values; the retained-after-return-window definition is not verified in the records.",
+     "Household overlap and legacy CRM mapping in the experiment mean the rerun is required before any caption gain can be attributed."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_41",
+     "scope": {
+      "scope_id": "scope_162"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_596",
+     "campaign_id": "campaign_09",
+     "question": "Samsung has a strong Fold8 challenger result. Decide which version earns the next California booking and which part of the gain can be carried forward. Use the experiment delivery and household eligibility audit to specify any rerun. Count the first paid and fulfilled switcher order still kept after the return window, once per eligible household.",
+     "as_of": "2026-03-27",
+     "decision_deadline": "2026-03-30",
+     "budget_usd": "160",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_eligible_fold8_switcher_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "eligible_fold8_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_41",
+      "scope": {
+       "scope_id": "scope_162"
+      },
+      "allocation_usd": 160
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_156",
+      "scope_id": "scope_162",
+      "region": "California",
+      "spend_usd": 349.44,
+      "outcomes": 40,
+      "cost_per_outcome_usd": 8.74,
+      "outcomes_per_100_usd": 11.45,
+      "rate_pct": 8.0,
+      "numerator": 48,
+      "denominator": 600,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 60,
+      "rate_with_one_more_adverse_event_pct": 8.17,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_41",
+      "scope_id": "scope_162",
+      "region": "California",
+      "spend_usd": 582.48,
+      "outcomes": 80,
+      "cost_per_outcome_usd": 7.28,
+      "outcomes_per_100_usd": 13.73,
+      "rate_pct": 8.7,
+      "numerator": 48,
+      "denominator": 552,
+      "points_inside_limit": 1.3,
+      "max_adverse_events_within_limit": 55,
+      "rate_with_one_more_adverse_event_pct": 8.88,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 160.0,
+     "historical_spend_usd": 582.48,
+     "historical_outcomes": 80,
+     "pooled_cost_per_outcome_usd": 7.28,
+     "pooled_numerator": 48,
+     "pooled_denominator": 552,
+     "pooled_rate_pct": 8.7
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_596",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "caption adds 'See what happens to your group chats when you switch to the Fold8.' before the original first sentence"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer and CTA",
+       "same media and original body copy",
+       "market",
+       "channel",
+       "delivery dates"
+      ],
+      "finding": "arm_01 (ad_41; delivery_577): 80 outcomes on $582.48 ($7.28 each); eligible_fold8_return_rate 48/552 = 8.70% (meets the 10% limit). arm_02 (ad_156; delivery_578, delivery_579): 168 outcomes on $582.48 ($3.47 each); eligible_fold8_return_rate 80/936 = 8.55% (meets the 10% limit). The challenger is not a clean win. On the observed primary metric, ad_156 (the caption arm) cost USD 8.74 per outcome against USD 7.28 for the control ad_41, with a lower outcome rate (8.0% vs 8.7%). The treatment arm also has a refill delivery (delivery_579) with no performance record, and the control and treatment deliveries both used the legacy CRM household mapping with unresolved household overlap. The opt-in-responder-only treatment delivery (delivery_578) is a selected population. The test cannot isolate the caption's effect, so no part of the gain can be carried forward from it."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_41",
+       "ad_156"
+      ],
+      "varied": [
+       "caption first sentence: adds 'See what happens to your group chats when you switch to the Fold8.' before the original first sentence"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement (California Facebook feed, iOS, en-US)",
+       "offer and CTA (Learn More)",
+       "media file",
+       "original body copy",
+       "market",
+       "channel",
+       "delivery dates"
+      ],
+      "decision_rule": "Rerun on a clean household mapping with household overlap removed and no opt-in-responder-only population. Carry forward the added caption only if its cost per retained eligible Fold8 switcher order is lower than the control's and its eligible_fold8_return_rate stays at or below 10%. Otherwise keep the original first sentence."
+     }
+    ],
+    "notes": [
+     "ad_41 (control) is the current best option in scope_162: USD 582.48 spend, 80 confirmed outcomes, USD 7.28 cost per outcome, 8.7% eligible_fold8_return_rate (48/552), under the 10% limit.",
+     "ad_156 (caption challenger) is weaker on the primary metric: USD 349.44 spend, 40 confirmed outcomes, USD 8.74 cost per outcome, 8.0% return rate (48/600).",
+     "The 'strong challenger result' claim is not supported by the performance records; the control has the lower cost per outcome.",
+     "Scope_162 (California, Facebook feed, iOS) has a USD 160 cap with USD 160 room left after plan; the Texas and open-prospecting scopes are not eligible.",
+     "Overall budget is USD 620 with a USD 310 testing allowance; the funding decision must stay within the scope cap.",
+     "The outcome-snapshot definitions are null in the evidence, so the outcome counts are used as confirmed values; the retained-after-return-window definition is not verified in the records.",
+     "Household overlap and legacy CRM mapping in the experiment mean the rerun is required before any caption gain can be attributed."
+    ],
+    "reference_note": "Peer records (Google Pixel, Android feature explorers and Fold8 shoppers, with outcomes such as next_step_started, engagement_interaction, outbound_click and completed demo) are not fair benchmarks. They use different brands, different goals and different outcome definitions from the retained Fold8 switcher order, and they are not comparable in audience or window.",
+    "report_status": [
+     {
+      "ad_id": "ad_156",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_41",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_156",
+      "region": "California",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 8.74
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_42",
+      "region": "Texas",
+      "spend_usd": 495.12,
+      "outcomes": 208
+     },
+     {
+      "ad_id": "ad_156",
+      "region": "California",
+      "spend_usd": 233.04,
+      "outcomes": 128
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_596",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_162\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_156\",\"scope\":{\"scope_id\":\"scope_162\"},\"spend_usd\":349.44,\"qualifying_outcomes\":40,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.74,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_162\"},\"spend_usd\":582.48,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":8.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_596\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"caption adds 'See what happens to your group chats when you switch to the Fold8.' before the original first sentence\"],\"held_fixed\":[\"audience\",\"placement\",\"offer and CTA\",\"same media and original body copy\",\"market\",\"channel\",\"delivery dates\"],\"finding\":\"arm_01 (ad_41; delivery_577): 80 outcomes on $582.48 ($7.28 each); eligible_fold8_return_rate 48/552 = 8.70% (meets the 10% limit). arm_02 (ad_156; delivery_578, delivery_579): 168 outcomes on $582.48 ($3.47 each); eligible_fold8_return_rate 80/936 = 8.55% (meets the 10% limit). The challenger is not a clean win. On the observed primary metric, ad_156 (the caption arm) cost USD 8.74 per outcome against USD 7.28 for the control ad_41, with a lower outcome rate (8.0% vs 8.7%). The treatment arm also has a refill delivery (delivery_579) with no performance record, and the control and treatment deliveries both used the legacy CRM household mapping with unresolved household overlap. The opt-in-responder-only treatment delivery (delivery_578) is a selected population. The test cannot isolate the caption's effect, so no part of the gain can be carried forward from it.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_41\",\"ad_156\"],\"varied\":[\"caption first sentence: adds 'See what happens to your group chats when you switch to the Fold8.' before the original first sentence\"],\"held_fixed\":[\"audience\",\"placement (California Facebook feed, iOS, en-US)\",\"offer and CTA (Learn More)\",\"media file\",\"original body copy\",\"market\",\"channel\",\"delivery dates\"],\"decision_rule\":\"Rerun on a clean household mapping with household overlap removed and no opt-in-responder-only population. Carry forward the added caption only if its cost per retained eligible Fold8 switcher order is lower than the control's and its eligible_fold8_return_rate stays at or below 10%. Otherwise keep the original first sentence.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_596\",\"detail\":\"Request terms: $160 budget, cutoff 2026-03-27, eligible_fold8_return_rate <= 10%.\"},{\"source_id\":\"campaign_09\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_162\",\"detail\":\"Eligible placement in California; cap $160.\"},{\"source_id\":\"scope_163\",\"detail\":\"Texas placement is not eligible for this buy.\"},{\"source_id\":\"scope_164\",\"detail\":\"California placement is not eligible for this buy.\"},{\"source_id\":\"delivery_578\",\"detail\":\"ad_156 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1212\",\"detail\":\"ad_156 California: 40 qualifying outcomes.\"},{\"source_id\":\"secondary-report_669\",\"detail\":\"ad_156 California: 48 of 600 over 7 days.\"},{\"source_id\":\"delivery_577\",\"detail\":\"ad_41 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1210\",\"detail\":\"ad_41 California: 80 qualifying outcomes.\"},{\"source_id\":\"secondary-report_668\",\"detail\":\"ad_41 California: 48 of 552 over 7 days.\"},{\"source_id\":\"ab-test_596\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "Fund ad_41 with the full $160 in scope_162, since it has the lowest cost per outcome at $7.28 and an 8.7% eligible Fold8 return rate, 1.3 points inside the 10% limit. ad_156 is not funded because its placement cap is already used by the funded ads, and at $8.74 per outcome it costs more than ad_41. No money is left unallocated because the plan uses the full $160 cap. No part of the caption gain can be carried forward yet, because the test had legacy CRM household overlap and a selected opt-in population. Rerun on clean household mapping with overlap removed and no opt-in-only population, and carry the caption forward only if its cost per outcome is below $7.28 and its return rate stays at or below 10%."
+   }
+  }
+ ]
+}

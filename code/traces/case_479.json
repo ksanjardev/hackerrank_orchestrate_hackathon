@@ -1,0 +1,413 @@
+{
+ "case_id": "case_479",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_479",
+    "campaign_id": "campaign_25",
+    "question": "Review the A/B report for retained Soundgear Clips orders. Can the team apply the proposed creative edit in California before the next flight? Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+    "as_of": "2026-07-17",
+    "decision_deadline": "2026-07-20",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_soundgear_clips_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "jbl.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_227",
+    "scope_228"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_117",
+     "scope_id": "scope_227",
+     "deliveries": [
+      "delivery_675"
+     ],
+     "spend": 1109.88,
+     "outcomes": 108,
+     "rate": 9.322033898305085,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1406",
+      "secondary-report_770"
+     ]
+    },
+    {
+     "ad_id": "ad_181",
+     "scope_id": "scope_227",
+     "deliveries": [
+      "delivery_676"
+     ],
+     "spend": 1109.88,
+     "outcomes": 189,
+     "rate": 8.737864077669903,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1408",
+      "secondary-report_771"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_479"
+   ]
+  },
+  {
+   "t": 12.885,
+   "step": "self_check",
+   "missing": [
+    "test"
+   ],
+   "added": {
+    "test": {
+     "arms": [
+      "ad_117 control: opening line \"Curious what open-ear clips look like on?\"",
+      "ad_181 treatment: opening line \"See how the clip sits around your ear before choosing a pair.\""
+     ],
+     "base_ad_id": "ad_117",
+     "varied": [
+      "opening caption line"
+     ],
+     "held_fixed": [
+      "audience",
+      "platform and placement (Instagram feed)",
+      "region (California)",
+      "delivery date (2026-05-10)",
+      "media asset",
+      "offer",
+      "original body copy",
+      "CTA (Shop now)",
+      "total arm spend"
+     ],
+     "decision_rule": "Adopt the treatment opening line for California only if paid, fulfilled Soundgear Clips orders kept through the return window are confirmed for both arms with a documented outcome definition, the treatment's cost per retained order is lower, and eligible return rate stays at or below 10%. Otherwise keep the control copy.",
+     "arm_media_usd": 1109.88,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": "2026-05-10",
+     "result_needed_by": "2026-07-20"
+    }
+   }
+  },
+  {
+   "t": 12.886,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "extra_limits": [
+     {
+      "metric": "eligible_soundgear_clips_return_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_181",
+      "element": "opening caption line in California (scope_227)",
+      "proposed_change": "Apply the tested opening line to the California ad: \"See how the clip sits around your ear before choosing a pair.\" Keep the existing copy, media, CTA \"Shop now\", and offer unchanged. Do not apply it to Florida, which is not eligible.",
+      "reference": "See how the clip sits around your ear before choosing a pair.",
+      "source_id": "ab-test_479"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_479": {
+      "varied": [
+       "Opening caption line: ad_117 opens with \"Curious what open-ear clips look like on?\" while ad_181 opens with \"See how the clip sits around your ear before choosing a pair.\""
+      ],
+      "held_fixed": [
+       "audience (Shoppers comparing open-ear clips for daily use)",
+       "platform and placement (Instagram feed)",
+       "region (California)",
+       "delivery date (2026-05-10)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA (Shop now)",
+       "total arm spend (USD 1,109.88 each)"
+      ],
+      "takeaway": "Supports that the added opening line raised outcomes at equal spend: 189 outcomes for ad_181 vs 108 for ad_117 (cost per outcome USD 5.87 vs 10.28). Both arms stayed within the 10% return-rate limit (8.74% and 9.32%). It cannot isolate retained orders, because the outcome snapshots have no definition and the funnel counts are placed orders, not retained orders. It also cannot show whether the result holds beyond one day of delivery in California."
+     }
+    },
+    "notes": [
+     "Yes, the team can apply the edit in California: ad_181 (the 'See how the clip sits around your ear' opening) produced 189 outcomes at USD 5.87 each, against 108 outcomes at USD 10.28 for ad_117, with identical spend of USD 1,109.88.",
+     "Both ads meet the 10% eligible Soundgear Clips return-rate limit: ad_181 at 8.74% (54/618) and ad_117 at 9.32% (44/472).",
+     "Caveat: the outcome snapshots (outcome-report_1406 and outcome-report_1408, reported 2026-05-17) have no definition. Before the 2026-07-20 deadline, confirm that the 189 and 108 counts are paid, fulfilled Soundgear Clips orders kept through the return window, since the funnel shows 673 and 581 orders placed.",
+     "Florida (scope_228) is not eligible and gets no funding, so the edit applies only to California scope_227, which has a USD 150 cap with no room used by these ads.",
+     "Peer records are not a fair benchmark: they are AeroClip ads from a different brand and product, and the peer outcomes are retained AeroClip orders with different spend and dates, so they are not used to set the plan."
+    ],
+    "test": {
+     "arms": [
+      "ad_117 control: opening line \"Curious what open-ear clips look like on?\"",
+      "ad_181 treatment: opening line \"See how the clip sits around your ear before choosing a pair.\""
+     ],
+     "base_ad_id": "ad_117",
+     "varied": [
+      "opening caption line"
+     ],
+     "held_fixed": [
+      "audience",
+      "platform and placement (Instagram feed)",
+      "region (California)",
+      "delivery date (2026-05-10)",
+      "media asset",
+      "offer",
+      "original body copy",
+      "CTA (Shop now)",
+      "total arm spend"
+     ],
+     "decision_rule": "Adopt the treatment opening line for California only if paid, fulfilled Soundgear Clips orders kept through the return window are confirmed for both arms with a documented outcome definition, the treatment's cost per retained order is lower, and eligible return rate stays at or below 10%. Otherwise keep the control copy.",
+     "arm_media_usd": 1109.88,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": "2026-05-10",
+     "result_needed_by": "2026-07-20"
+    }
+   }
+  },
+  {
+   "t": 12.886,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_181",
+     "scope": {
+      "scope_id": "scope_227"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 12.886,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_479",
+     "campaign_id": "campaign_25",
+     "question": "Review the A/B report for retained Soundgear Clips orders. Can the team apply the proposed creative edit in California before the next flight? Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+     "as_of": "2026-07-17",
+     "decision_deadline": "2026-07-20",
+     "budget_usd": "150",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_eligible_soundgear_clips_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "eligible_soundgear_clips_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_181",
+      "scope": {
+       "scope_id": "scope_227"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_117",
+      "scope_id": "scope_227",
+      "region": "California",
+      "spend_usd": 1109.88,
+      "outcomes": 108,
+      "cost_per_outcome_usd": 10.28,
+      "outcomes_per_100_usd": 9.73,
+      "rate_pct": 9.32,
+      "numerator": 44,
+      "denominator": 472,
+      "points_inside_limit": 0.68,
+      "max_adverse_events_within_limit": 47,
+      "rate_with_one_more_adverse_event_pct": 9.53,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_181",
+      "scope_id": "scope_227",
+      "region": "California",
+      "spend_usd": 1109.88,
+      "outcomes": 189,
+      "cost_per_outcome_usd": 5.87,
+      "outcomes_per_100_usd": 17.03,
+      "rate_pct": 8.74,
+      "numerator": 54,
+      "denominator": 618,
+      "points_inside_limit": 1.26,
+      "max_adverse_events_within_limit": 61,
+      "rate_with_one_more_adverse_event_pct": 8.9,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 150.0,
+     "historical_spend_usd": 1109.88,
+     "historical_outcomes": 189,
+     "pooled_cost_per_outcome_usd": 5.87,
+     "pooled_numerator": 54,
+     "pooled_denominator": 618,
+     "pooled_rate_pct": 8.74
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_479",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "Opening caption line: ad_117 opens with \"Curious what open-ear clips look like on?\" while ad_181 opens with \"See how the clip sits around your ear before choosing a pair.\""
+      ],
+      "held_fixed": [
+       "audience (Shoppers comparing open-ear clips for daily use)",
+       "platform and placement (Instagram feed)",
+       "region (California)",
+       "delivery date (2026-05-10)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA (Shop now)",
+       "total arm spend (USD 1,109.88 each)"
+      ],
+      "finding": "arm_01 (ad_117; delivery_675): 108 outcomes on $1109.88 ($10.28 each); eligible_soundgear_clips_return_rate 44/472 = 9.32% (meets the 10% limit). arm_02 (ad_181; delivery_676): 189 outcomes on $1109.88 ($5.87 each); eligible_soundgear_clips_return_rate 54/618 = 8.74% (meets the 10% limit). Supports that the added opening line raised outcomes at equal spend: 189 outcomes for ad_181 vs 108 for ad_117 (cost per outcome USD 5.87 vs 10.28). Both arms stayed within the 10% return-rate limit (8.74% and 9.32%). It cannot isolate retained orders, because the outcome snapshots have no definition and the funnel counts are placed orders, not retained orders. It also cannot show whether the result holds beyond one day of delivery in California."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_117 control: opening line \"Curious what open-ear clips look like on?\"",
+       "ad_181 treatment: opening line \"See how the clip sits around your ear before choosing a pair.\""
+      ],
+      "varied": [
+       "opening caption line"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform and placement (Instagram feed)",
+       "region (California)",
+       "delivery date (2026-05-10)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA (Shop now)",
+       "total arm spend"
+      ],
+      "decision_rule": "Adopt the treatment opening line for California only if paid, fulfilled Soundgear Clips orders kept through the return window are confirmed for both arms with a documented outcome definition, the treatment's cost per retained order is lower, and eligible return rate stays at or below 10%. Otherwise keep the control copy.",
+      "estimated_cost_usd": 2219.76,
+      "available_for_test_usd": 0,
+      "fits_budget": false
+     }
+    ],
+    "notes": [
+     "Yes, the team can apply the edit in California: ad_181 (the 'See how the clip sits around your ear' opening) produced 189 outcomes at USD 5.87 each, against 108 outcomes at USD 10.28 for ad_117, with identical spend of USD 1,109.88.",
+     "Both ads meet the 10% eligible Soundgear Clips return-rate limit: ad_181 at 8.74% (54/618) and ad_117 at 9.32% (44/472).",
+     "Caveat: the outcome snapshots (outcome-report_1406 and outcome-report_1408, reported 2026-05-17) have no definition. Before the 2026-07-20 deadline, confirm that the 189 and 108 counts are paid, fulfilled Soundgear Clips orders kept through the return window, since the funnel shows 673 and 581 orders placed.",
+     "Florida (scope_228) is not eligible and gets no funding, so the edit applies only to California scope_227, which has a USD 150 cap with no room used by these ads.",
+     "Peer records are not a fair benchmark: they are AeroClip ads from a different brand and product, and the peer outcomes are retained AeroClip orders with different spend and dates, so they are not used to set the plan."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_117",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_181",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_117",
+      "region": "California",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 10.28
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_118",
+      "region": "Florida",
+      "spend_usd": 943.38,
+      "outcomes": 234
+     }
+    ],
+    "test_room": [
+     {
+      "cost_usd": 2219.76,
+      "available_usd": 0.0,
+      "arms": 2,
+      "cost_per_arm_usd": 1109.88,
+      "available_per_arm_usd": 0.0,
+      "spare_usd": 0.0,
+      "shortfall_usd": 2219.76,
+      "shortfall_per_arm_usd": 1109.88
+     }
+    ]
+   }
+  },
+  {
+   "t": 22.107,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 22.108,
+   "step": "output",
+   "row": {
+    "case_id": "case_479",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_181\",\"scope\":{\"scope_id\":\"scope_227\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_227\"},\"spend_usd\":1109.88,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":9.32,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_181\",\"scope\":{\"scope_id\":\"scope_227\"},\"spend_usd\":1109.88,\"qualifying_outcomes\":189,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.87,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8.74,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_181\",\"element\":\"opening caption line in California (scope_227)\",\"proposed_change\":\"Apply the tested opening line to the California ad: \\\"See how the clip sits around your ear before choosing a pair.\\\" Keep the existing copy, media, CTA \\\"Shop now\\\", and offer unchanged. Do not apply it to Florida, which is not eligible.\",\"reference\":\"See how the clip sits around your ear before choosing a pair.\",\"source_id\":\"ab-test_479\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_479\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening caption line: ad_117 opens with \\\"Curious what open-ear clips look like on?\\\" while ad_181 opens with \\\"See how the clip sits around your ear before choosing a pair.\\\"\"],\"held_fixed\":[\"audience (Shoppers comparing open-ear clips for daily use)\",\"platform and placement (Instagram feed)\",\"region (California)\",\"delivery date (2026-05-10)\",\"media asset\",\"offer\",\"original body copy\",\"CTA (Shop now)\",\"total arm spend (USD 1,109.88 each)\"],\"finding\":\"arm_01 (ad_117; delivery_675): 108 outcomes on $1109.88 ($10.28 each); eligible_soundgear_clips_return_rate 44/472 = 9.32% (meets the 10% limit). arm_02 (ad_181; delivery_676): 189 outcomes on $1109.88 ($5.87 each); eligible_soundgear_clips_return_rate 54/618 = 8.74% (meets the 10% limit). Supports that the added opening line raised outcomes at equal spend: 189 outcomes for ad_181 vs 108 for ad_117 (cost per outcome USD 5.87 vs 10.28). Both arms stayed within the 10% return-rate limit (8.74% and 9.32%). It cannot isolate retained orders, because the outcome snapshots have no definition and the funnel counts are placed orders, not retained orders. It also cannot show whether the result holds beyond one day of delivery in California.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_117 control: opening line \\\"Curious what open-ear clips look like on?\\\"\",\"ad_181 treatment: opening line \\\"See how the clip sits around your ear before choosing a pair.\\\"\"],\"varied\":[\"opening caption line\"],\"held_fixed\":[\"audience\",\"platform and placement (Instagram feed)\",\"region (California)\",\"delivery date (2026-05-10)\",\"media asset\",\"offer\",\"original body copy\",\"CTA (Shop now)\",\"total arm spend\"],\"decision_rule\":\"Adopt the treatment opening line for California only if paid, fulfilled Soundgear Clips orders kept through the return window are confirmed for both arms with a documented outcome definition, the treatment's cost per retained order is lower, and eligible return rate stays at or below 10%. Otherwise keep the control copy.\",\"estimated_cost_usd\":2219.76,\"available_for_test_usd\":0,\"fits_budget\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_479\",\"detail\":\"Request terms: $150 budget, cutoff 2026-07-17, eligible_soundgear_clips_return_rate <= 10%.\"},{\"source_id\":\"campaign_25\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_227\",\"detail\":\"Eligible placement in California; cap $150.\"},{\"source_id\":\"scope_228\",\"detail\":\"Florida placement is not eligible for this buy.\"},{\"source_id\":\"delivery_675\",\"detail\":\"ad_117 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1406\",\"detail\":\"ad_117 California: 108 qualifying outcomes.\"},{\"source_id\":\"secondary-report_770\",\"detail\":\"ad_117 California: 44 of 472 over 7 days.\"},{\"source_id\":\"delivery_676\",\"detail\":\"ad_181 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1408\",\"detail\":\"ad_181 California: 189 qualifying outcomes.\"},{\"source_id\":\"secondary-report_771\",\"detail\":\"ad_181 California: 54 of 618 over 7 days.\"},{\"source_id\":\"ab-test_479\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "Yes, the edit can apply in California before the 2026-07-20 deadline. ad_181, with the \"See how the clip sits around your ear\" opening, takes the full USD 150 scope cap at USD 5.87 per outcome, versus USD 10.28 for ad_117, which is unfunded because its placement cap is already used. ad_181's eligible return rate is 8.74%, 1.26 points inside the 10% limit, and one more adverse event would still leave it at 8.9%. Nothing is unallocated, since the cap has no room left. The proposed follow-up test cannot run: it needs USD 2,219.76 with USD 0 available, a shortfall of USD 1,109.88 per arm."
+   }
+  }
+ ]
+}

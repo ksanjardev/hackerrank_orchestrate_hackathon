@@ -1,0 +1,410 @@
+{
+ "case_id": "case_157",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_157",
+    "campaign_id": "campaign_21",
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Does moving the first-order cue earlier reduce low-intent installs? Placement approval requires the shipped creative to use first app order browsing wording and visual. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+    "as_of": "2026-10-16",
+    "decision_deadline": "2026-10-20",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "puma.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1141",
+    "scope_1142"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_97",
+     "scope_id": "scope_1141",
+     "deliveries": [
+      "delivery_2044"
+     ],
+     "spend": 513.18,
+     "outcomes": 114,
+     "rate": 7.407407407407407,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4295",
+      "secondary-report_2101"
+     ]
+    },
+    {
+     "ad_id": "ad_98",
+     "scope_id": "scope_1141",
+     "deliveries": [
+      "delivery_2045"
+     ],
+     "spend": 513.18,
+     "outcomes": 114,
+     "rate": 7.017543859649122,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4297",
+      "secondary-report_2102"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.007,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_97",
+   "result": {
+    "ad_id": "ad_97",
+    "brand": "PUMA",
+    "source": "campaign",
+    "copy": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+    "cta": "Install Now",
+    "media_path": "media/puma/app-early-access-1829335934289583.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A Puma-branded lifestyle still shows two models in red, orange and navy streetwear posed in a retro room beside a vintage boombox, fan and rolling cart.",
+     "on_screen_text": [
+      "Puma leaping-cat logo (top left, white; no wordmark visible)",
+      "Partial green graphic shape cropped at the left edge; no legible text"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A standing woman on the left wears a black cropped top under a red-and-orange striped cardigan or jacket, a long red patterned skirt and red sneakers. A man on the right sits on a red speaker cabinet wearing a navy patterned tracksuit with an orange side stripe down the trousers, an orange-red t-shirt, a navy cap and red sneakers with white soles. Setting: a warm yellow-beige wall with framed posters, a wooden bench holding a silver boombox on the left, a round blue-and-white electric fan and a blue-grey metal rolling cart on the right, and a beige floor. Counts: 2 models, 1 boombox, 1 fan, 1 rolling cart, 1 speaker."
+      }
+     ],
+     "details": [
+      "Brand: Puma, shown by the white leaping-cat logo at top left.",
+      "Apparel colours: red, orange and navy; navy patterned tracksuit with orange side stripe; red sneakers worn by both models.",
+      "Accessories: navy cap on the man.",
+      "Props: silver boombox on wooden bench, vintage fan, blue-grey metal rolling cart, red speaker cabinet.",
+      "Frame coverage: both models occupy the centre of the frame; the logo and a green graphic are cropped at the left edge.",
+      "No price, offer, location or call to action is visible."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.01,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_98",
+   "result": {
+    "ad_id": "ad_98",
+    "brand": "PUMA",
+    "source": "campaign",
+    "copy": "Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.",
+    "cta": "Install Now",
+    "media_path": "media/puma/app-exclusive-drops-1080446293931056.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A woman in a black-and-white PUMA track jacket leans on a white block in a purple-lit studio, holding a phone and looking toward the camera, with the PUMA cat logo in the upper right.",
+     "on_screen_text": [],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A woman with hair pulled back and small earrings, wearing a black zip-up track jacket with white sleeve stripes and a white PUMA logo on the chest, a white top underneath. She rests her forearm on a white cube or block, holds a black smartphone in her right hand, and gazes toward the camera with her mouth slightly open as if speaking. A white wristwatch or band is visible on her wrist. Background is a purple-and-pink lit studio with a white backdrop wall, dark ceiling rigging, and a light stand on the right. A large white PUMA cat logo floats in the upper right corner against the dark ceiling. Vertical framing; she fills most of the left-center of the frame."
+      }
+     ],
+     "details": [
+      "Brand: PUMA, shown by a white cat logo on the jacket chest and a floating logo graphic in the upper right.",
+      "Product: black zip track jacket with white side stripes and sleeve panels, styled as a retro-style track top; worn zipped partway over a white top.",
+      "Setting: purple-lit photo or video studio set with white cube prop; no address or location text visible.",
+      "Offer or price: none visible.",
+      "Framing: vertical, subject occupies roughly the left half and centre of the frame from waist up, with the phone held near the lower centre."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.01,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_97",
+      "scope_id": "scope_1141",
+      "reason": "Placement review requires first app order browsing wording and visual. ad_97's visual is a lifestyle still with no phone, app screen or browsing action, so it fails the visual requirement.",
+      "source_id": "campaign_21"
+     }
+    ],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "seven_day_uninstall_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_98 current opening: cue after the install prompt",
+      "ad_98 variant: first app order cue in the opening line"
+     ],
+     "base_ad_id": "ad_98",
+     "varied": [
+      "position of the first app order cue in the copy"
+     ],
+     "held_fixed": [
+      "audience",
+      "placement",
+      "creative visual",
+      "CTA",
+      "scope_1141",
+      "optimization event"
+     ],
+     "decision_rule": "Fund the variant only if it lowers cost per fulfilled first app order without breaching the 10% seven-day uninstall limit; the cue-timing test cannot show a change in low-intent installs unless uninstall or install-quality data is tracked by arm.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-10-20"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_98",
+      "element": "copy",
+      "proposed_change": "Change the opening line to: \"Place your first PUMA app order: open the app to browse what's available.\" Keep the CTA as Install Now.",
+      "reference": "Shopping PUMA on your phone? Open the app to browse what's available and place your first app order.",
+      "source_id": null
+     }
+    ],
+    "comparison_details": {},
+    "reference_note": "No peer or past-report benchmark was supplied, so no external benchmark is used.",
+    "notes": [
+     "Fund ad_98 in scope_1141 (Colorado, Instagram feed, iOS): $513.18 spend, 114 confirmed outcomes, $4.50 cost per outcome, 7.02% secondary rate versus the 10% limit.",
+     "ad_97 has the same spend, outcomes and cost per outcome ($4.50) but a 7.41% secondary rate, and its visual lacks the required app browsing element.",
+     "ad_98's visual shows a person holding a phone, but no app screen is visible. Its copy supplies the browsing wording, so keep the phone and the copy 'Open the app to browse what's available and place your first app order' visible.",
+     "scope_1141 has a $130 cap with $130 room left after plan; scope_1142 is not eligible.",
+     "The test cannot isolate low-intent installs from the current data, which tracks only the fulfilled-order outcome and seven-day uninstall rate. The test budget and sample size are not stated."
+    ]
+   }
+  },
+  {
+   "t": 0.01,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_98",
+     "scope": {
+      "scope_id": "scope_1141"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_97",
+     "scope_id": "scope_1141",
+     "reasons": [
+      "excluded: Placement review requires first app order browsing wording and visual. ad_97's visual is a lifestyle still with no phone, app screen or browsing action, so it fails the visual requirement."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.01,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_157",
+     "campaign_id": "campaign_21",
+     "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Does moving the first-order cue earlier reduce low-intent installs? Placement approval requires the shipped creative to use first app order browsing wording and visual. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+     "as_of": "2026-10-16",
+     "decision_deadline": "2026-10-20",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "fulfilled_first_app_order_from_new_install",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "seven_day_uninstall_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_98",
+      "scope": {
+       "scope_id": "scope_1141"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_97",
+      "scope_id": "scope_1141",
+      "region": "Colorado",
+      "spend_usd": 513.18,
+      "outcomes": 114,
+      "cost_per_outcome_usd": 4.5,
+      "outcomes_per_100_usd": 22.21,
+      "rate_pct": 7.41,
+      "numerator": 24,
+      "denominator": 324,
+      "points_inside_limit": 2.59,
+      "max_adverse_events_within_limit": 32,
+      "rate_with_one_more_adverse_event_pct": 7.72,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_98",
+      "scope_id": "scope_1141",
+      "region": "Colorado",
+      "spend_usd": 513.18,
+      "outcomes": 114,
+      "cost_per_outcome_usd": 4.5,
+      "outcomes_per_100_usd": 22.21,
+      "rate_pct": 7.02,
+      "numerator": 24,
+      "denominator": 342,
+      "points_inside_limit": 2.98,
+      "max_adverse_events_within_limit": 34,
+      "rate_with_one_more_adverse_event_pct": 7.31,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 130.0,
+     "historical_spend_usd": 513.18,
+     "historical_outcomes": 114,
+     "pooled_cost_per_outcome_usd": 4.5,
+     "pooled_numerator": 24,
+     "pooled_denominator": 342,
+     "pooled_rate_pct": 7.02
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_97",
+      "scope_id": "scope_1141",
+      "reasons": [
+       "excluded: Placement review requires first app order browsing wording and visual. ad_97's visual is a lifestyle still with no phone, app screen or browsing action, so it fails the visual requirement."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_98 current opening: cue after the install prompt",
+       "ad_98 variant: first app order cue in the opening line"
+      ],
+      "varied": [
+       "position of the first app order cue in the copy"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "creative visual",
+       "CTA",
+       "scope_1141",
+       "optimization event"
+      ],
+      "decision_rule": "Fund the variant only if it lowers cost per fulfilled first app order without breaching the 10% seven-day uninstall limit; the cue-timing test cannot show a change in low-intent installs unless uninstall or install-quality data is tracked by arm."
+     }
+    ],
+    "notes": [
+     "Fund ad_98 in scope_1141 (Colorado, Instagram feed, iOS): $513.18 spend, 114 confirmed outcomes, $4.50 cost per outcome, 7.02% secondary rate versus the 10% limit.",
+     "ad_97 has the same spend, outcomes and cost per outcome ($4.50) but a 7.41% secondary rate, and its visual lacks the required app browsing element.",
+     "ad_98's visual shows a person holding a phone, but no app screen is visible. Its copy supplies the browsing wording, so keep the phone and the copy 'Open the app to browse what's available and place your first app order' visible.",
+     "scope_1141 has a $130 cap with $130 room left after plan; scope_1142 is not eligible.",
+     "The test cannot isolate low-intent installs from the current data, which tracks only the fulfilled-order outcome and seven-day uninstall rate. The test budget and sample size are not stated."
+    ],
+    "reference_note": "No peer or past-report benchmark was supplied, so no external benchmark is used.",
+    "report_status": [
+     {
+      "ad_id": "ad_97",
+      "region": "Colorado",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_98",
+      "region": "Colorado",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_97",
+      "region": "Colorado",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 4.5
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_99",
+      "region": "Texas",
+      "spend_usd": 625.02,
+      "outcomes": 150
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.011,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.011,
+   "step": "output",
+   "row": {
+    "case_id": "case_157",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_1141\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1141\"},\"spend_usd\":513.18,\"qualifying_outcomes\":114,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_1141\"},\"spend_usd\":513.18,\"qualifying_outcomes\":114,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.02,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_98\",\"element\":\"copy\",\"proposed_change\":\"Change the opening line to: \\\"Place your first PUMA app order: open the app to browse what's available.\\\" Keep the CTA as Install Now.\",\"reference\":\"Shopping PUMA on your phone? Open the app to browse what's available and place your first app order.\",\"source_id\":\"ad_98\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_98 current opening: cue after the install prompt\",\"ad_98 variant: first app order cue in the opening line\"],\"varied\":[\"position of the first app order cue in the copy\"],\"held_fixed\":[\"audience\",\"placement\",\"creative visual\",\"CTA\",\"scope_1141\",\"optimization event\"],\"decision_rule\":\"Fund the variant only if it lowers cost per fulfilled first app order without breaching the 10% seven-day uninstall limit; the cue-timing test cannot show a change in low-intent installs unless uninstall or install-quality data is tracked by arm.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_157\",\"detail\":\"Request terms: $130 budget, cutoff 2026-10-16, seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"campaign_21\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1141\",\"detail\":\"Eligible placement in Colorado; cap $130.\"},{\"source_id\":\"scope_1142\",\"detail\":\"Texas placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2044\",\"detail\":\"ad_97 in Colorado: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4295\",\"detail\":\"ad_97 Colorado: 114 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2101\",\"detail\":\"ad_97 Colorado: 24 of 324 over 7 days.\"},{\"source_id\":\"delivery_2045\",\"detail\":\"ad_98 in Colorado: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4297\",\"detail\":\"ad_98 Colorado: 114 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2102\",\"detail\":\"ad_98 Colorado: 24 of 342 over 7 days.\"},{\"source_id\":\"ad_97\",\"detail\":\"Creative inspected: A Puma-branded lifestyle still shows two models in red, orange and navy streetwear posed in a retro room beside a vintage boombox, fan and rolling cart.\"},{\"source_id\":\"ad_98\",\"detail\":\"Creative inspected: A woman in a black-and-white PUMA track jacket leans on a white block in a purple-lit studio, holding a phone and looking toward the camera, with the PUMA cat logo in the upper right.\"}]",
+    "rationale": "We fund ad_98 in scope_1141 (Colorado) with the full $130: it delivered 114 confirmed outcomes at $4.50 each, with a 7.02% seven-day uninstall rate, 2.98 points inside the 10% limit. ad_97 is excluded because its lifestyle still shows no phone, app screen or browsing action. Keep the phone and the copy 'Open the app to browse what's available and place your first app order' visible. Moving the cue earlier cannot be shown to reduce low-intent installs: current data tracks only fulfilled orders and uninstalls, and the proposed test has no stated budget or sample size, so no test is funded."
+   }
+  }
+ ]
+}

@@ -1,0 +1,268 @@
+{
+ "case_id": "case_562",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_562",
+    "campaign_id": "campaign_12",
+    "question": "Which creative earns the next $130 when the client is optimizing for attended qualified demos and caps the qualified demo no-show rate at 20%? Count one attended Token Spend Management demo per qualifying company.",
+    "as_of": "2026-01-17",
+    "decision_deadline": "2026-01-21",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "qualified_demo_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "20"
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "tool:get_brief",
+   "file": "ramp.md"
+  },
+  {
+   "t": 0.005,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_623",
+    "scope_624"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_54",
+     "scope_id": "scope_623",
+     "deliveries": [
+      "delivery_1264"
+     ],
+     "spend": 324.76,
+     "outcomes": 76,
+     "rate": 20.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2654",
+      "secondary-report_1333"
+     ]
+    },
+    {
+     "ad_id": "ad_55",
+     "scope_id": "scope_623",
+     "deliveries": [
+      "delivery_1265"
+     ],
+     "spend": 324.76,
+     "outcomes": 56,
+     "rate": 18.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2656",
+      "secondary-report_1334"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.005,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.007,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "qualified_demo_no_show_rate",
+      "operator": "<=",
+      "limit_pct": 20
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "No peer or past-report benchmark was cited in the request, so no benchmark comparison is made.",
+    "notes": [
+     "Objective is cost per attended qualified Token Spend Management demo; the request gives no outcome value or incentive cost, so no contribution per outcome is set.",
+     "Only scope_623 (Northeast) is eligible with a $130 max spend; scope_624 (West Coast) is not eligible, so the $130 can only go to scope_623.",
+     "ad_54 has cost per outcome $4.27 (76 outcomes on $324.76) versus $5.80 for ad_55 (56 outcomes on $324.76).",
+     "No-show gate: ad_54 sits exactly at 20.0% (78 of 390), so it has 0 points of headroom and one more adverse event would push it to 20.26%, above the 20% limit. ad_55 is at 18.0% (18 of 100), with about 2 points of headroom.",
+     "The outcome snapshots (outcome-report_2654 and outcome-report_2656) have a null definition, so the attended-qualified basis of the counts is not confirmed in the evidence; the primary status is marked confirmed.",
+     "No completed A/B tests and no creative edit or placement request were in the evidence, so no test is set and no creative was inspected.",
+     "Decision deadline 2026-01-21 is within the four-day window after the 2026-01-17 cutoff."
+    ]
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_54",
+     "scope": {
+      "scope_id": "scope_623"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.007,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_562",
+     "campaign_id": "campaign_12",
+     "question": "Which creative earns the next $130 when the client is optimizing for attended qualified demos and caps the qualified demo no-show rate at 20%? Count one attended Token Spend Management demo per qualifying company.",
+     "as_of": "2026-01-17",
+     "decision_deadline": "2026-01-21",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "attended_qualified_token_spend_demo",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "qualified_demo_no_show_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "20"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_54",
+      "scope": {
+       "scope_id": "scope_623"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_54",
+      "scope_id": "scope_623",
+      "region": "Northeast",
+      "spend_usd": 324.76,
+      "outcomes": 76,
+      "cost_per_outcome_usd": 4.27,
+      "outcomes_per_100_usd": 23.4,
+      "rate_pct": 20.0,
+      "numerator": 78,
+      "denominator": 390,
+      "points_inside_limit": 0.0,
+      "max_adverse_events_within_limit": 78,
+      "rate_with_one_more_adverse_event_pct": 20.26,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_55",
+      "scope_id": "scope_623",
+      "region": "Northeast",
+      "spend_usd": 324.76,
+      "outcomes": 56,
+      "cost_per_outcome_usd": 5.8,
+      "outcomes_per_100_usd": 17.24,
+      "rate_pct": 18.0,
+      "numerator": 18,
+      "denominator": 100,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 20,
+      "rate_with_one_more_adverse_event_pct": 19.0,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 130.0,
+     "historical_spend_usd": 324.76,
+     "historical_outcomes": 76,
+     "pooled_cost_per_outcome_usd": 4.27,
+     "pooled_numerator": 78,
+     "pooled_denominator": 390,
+     "pooled_rate_pct": 20.0
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Objective is cost per attended qualified Token Spend Management demo; the request gives no outcome value or incentive cost, so no contribution per outcome is set.",
+     "Only scope_623 (Northeast) is eligible with a $130 max spend; scope_624 (West Coast) is not eligible, so the $130 can only go to scope_623.",
+     "ad_54 has cost per outcome $4.27 (76 outcomes on $324.76) versus $5.80 for ad_55 (56 outcomes on $324.76).",
+     "No-show gate: ad_54 sits exactly at 20.0% (78 of 390), so it has 0 points of headroom and one more adverse event would push it to 20.26%, above the 20% limit. ad_55 is at 18.0% (18 of 100), with about 2 points of headroom.",
+     "The outcome snapshots (outcome-report_2654 and outcome-report_2656) have a null definition, so the attended-qualified basis of the counts is not confirmed in the evidence; the primary status is marked confirmed.",
+     "No completed A/B tests and no creative edit or placement request were in the evidence, so no test is set and no creative was inspected.",
+     "Decision deadline 2026-01-21 is within the four-day window after the 2026-01-17 cutoff."
+    ],
+    "reference_note": "No peer or past-report benchmark was cited in the request, so no benchmark comparison is made.",
+    "report_status": [
+     {
+      "ad_id": "ad_54",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_55",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_55",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 5.8
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_54",
+      "region": "West Coast",
+      "spend_usd": 405.96,
+      "outcomes": 100
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.009,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.009,
+   "step": "output",
+   "row": {
+    "case_id": "case_562",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_623\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_623\"},\"spend_usd\":324.76,\"qualifying_outcomes\":76,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":20,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_623\"},\"spend_usd\":324.76,\"qualifying_outcomes\":56,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":18,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_562\",\"detail\":\"Request terms: $130 budget, cutoff 2026-01-17, qualified_demo_no_show_rate <= 20%.\"},{\"source_id\":\"campaign_12\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_623\",\"detail\":\"Eligible placement in Northeast; cap $130.\"},{\"source_id\":\"scope_624\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1264\",\"detail\":\"ad_54 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2654\",\"detail\":\"ad_54 Northeast: 76 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1333\",\"detail\":\"ad_54 Northeast: 78 of 390 over 3 days.\"},{\"source_id\":\"delivery_1265\",\"detail\":\"ad_55 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2656\",\"detail\":\"ad_55 Northeast: 56 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1334\",\"detail\":\"ad_55 Northeast: 18 of 100 over 3 days.\"}]",
+    "rationale": "ad_54 earns the $130 in scope_623 (Northeast), the only eligible scope, because it delivered 76 outcomes on $324.76, or $4.27 per outcome, versus $5.80 for ad_55. Its no-show rate is exactly 20.0% (78 of 390), so it has no headroom under the 20% limit, and one more adverse event would push it to 20.26%. ad_55 is not funded because its placement cap is zero or already used by the funded ads; it sits at 18.0% with 2 points of headroom. All $130 is allocated, so nothing is left unallocated. If another qualified demo no-shows, ad_54 breaches the limit and the plan should shift to ad_55 despite its higher cost per outcome."
+   }
+  }
+ ]
+}

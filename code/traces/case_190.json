@@ -1,0 +1,280 @@
+{
+ "case_id": "case_190",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_190",
+    "campaign_id": "campaign_22",
+    "question": "Can we use Gong cha Vietnam to set an engagement target for the next creative test? Which client spend still makes sense for fulfilled paid featured-drink orders? Use delivery_2071 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+    "as_of": "2026-07-26",
+    "decision_deadline": "2026-07-28",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "paid_pickup_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "chagee.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1158",
+    "scope_1159",
+    "scope_1160"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_101",
+     "scope_id": "scope_1159",
+     "deliveries": [
+      "delivery_2069"
+     ],
+     "spend": 657.76,
+     "outcomes": 120,
+     "rate": 5.555555555555555,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4348",
+      "secondary-report_2123"
+     ]
+    },
+    {
+     "ad_id": "ad_102",
+     "scope_id": "scope_1159",
+     "deliveries": [
+      "delivery_2068"
+     ],
+     "spend": 657.76,
+     "outcomes": 152,
+     "rate": 4.3478260869565215,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4346",
+      "secondary-report_2122"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "paid_pickup_cancellation_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_102",
+      "element": "headline_copy",
+      "proposed_change": "Our new tiramisu series is in: pick Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+      "reference": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+      "source_id": "ad_105"
+     }
+    ],
+    "notes": [
+     "Gong cha Vietnam is not a fair benchmark for an engagement target. It is a different brand and market (Ho Chi Minh City and Hanoi vs. Los Angeles), a different product (mint, not tiramisu), and a Vietnamese-language copy with a different audience setting.",
+     "The peer's 'next_step_started' count (488 and 456 starts) is a tracked step, not a fulfilled paid order, so it cannot set the fulfilled-order target.",
+     "The peer's qualifying outcome is 'fulfilled_mint_drink_pickup_order' (120 and 216 orders on USD 749.52 and USD 936.84 spend). Its window (July 15-16) and product do not match the tiramisu campaign.",
+     "delivery_2071 is the reference extract for ad_102 (same copy, Los Angeles, same audience, dated 2026-06-24). It carries no outcome or spend figures in the evidence, so it provides context only and cannot set a cost target. Its window is also earlier than the July 15 deliveries.",
+     "Current LA evidence (scope_1159, USD 657.76 spend each): ad_102 has 152 confirmed outcomes at USD 4.33 each, and ad_101 has 120 at USD 5.48 each. Both are inside the 8% cancellation-style limit (ad_102 at 4.35% with 10/230; ad_101 at 5.56% with 24/432).",
+     "The outcome snapshots have a null definition. The confirmed counts must be checked against the fulfilled, paid, featured tiramisu definition with deduplicated order IDs before they are treated as qualifying outcomes.",
+     "The per-scope cap for scope_1159 is USD 135, which is the request budget. The campaign brief's USD 480 total and USD 240 testing allowance are not the spend limit for this review.",
+     "The LA scope_1159 is the only scope marked eligible. scope_1158 and scope_1160 are ineligible, so no spend goes to them.",
+     "No A/B test was requested or completed, so no test block is included. Both ads share the same copy, so a copy test would need a new variant."
+    ]
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_102",
+     "scope": {
+      "scope_id": "scope_1159"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.002,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_190",
+     "campaign_id": "campaign_22",
+     "question": "Can we use Gong cha Vietnam to set an engagement target for the next creative test? Which client spend still makes sense for fulfilled paid featured-drink orders? Use delivery_2071 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+     "as_of": "2026-07-26",
+     "decision_deadline": "2026-07-28",
+     "budget_usd": "135",
+     "objective": "cost_per_outcome",
+     "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "paid_pickup_cancellation_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_102",
+      "scope": {
+       "scope_id": "scope_1159"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_101",
+      "scope_id": "scope_1159",
+      "region": "Los Angeles",
+      "spend_usd": 657.76,
+      "outcomes": 120,
+      "cost_per_outcome_usd": 5.48,
+      "outcomes_per_100_usd": 18.24,
+      "rate_pct": 5.56,
+      "numerator": 24,
+      "denominator": 432,
+      "points_inside_limit": 2.44,
+      "max_adverse_events_within_limit": 34,
+      "rate_with_one_more_adverse_event_pct": 5.79,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_102",
+      "scope_id": "scope_1159",
+      "region": "Los Angeles",
+      "spend_usd": 657.76,
+      "outcomes": 152,
+      "cost_per_outcome_usd": 4.33,
+      "outcomes_per_100_usd": 23.11,
+      "rate_pct": 4.35,
+      "numerator": 10,
+      "denominator": 230,
+      "points_inside_limit": 3.65,
+      "max_adverse_events_within_limit": 18,
+      "rate_with_one_more_adverse_event_pct": 4.78,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 135.0,
+     "historical_spend_usd": 657.76,
+     "historical_outcomes": 152,
+     "pooled_cost_per_outcome_usd": 4.33,
+     "pooled_numerator": 10,
+     "pooled_denominator": 230,
+     "pooled_rate_pct": 4.35
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Gong cha Vietnam is not a fair benchmark for an engagement target. It is a different brand and market (Ho Chi Minh City and Hanoi vs. Los Angeles), a different product (mint, not tiramisu), and a Vietnamese-language copy with a different audience setting.",
+     "The peer's 'next_step_started' count (488 and 456 starts) is a tracked step, not a fulfilled paid order, so it cannot set the fulfilled-order target.",
+     "The peer's qualifying outcome is 'fulfilled_mint_drink_pickup_order' (120 and 216 orders on USD 749.52 and USD 936.84 spend). Its window (July 15-16) and product do not match the tiramisu campaign.",
+     "delivery_2071 is the reference extract for ad_102 (same copy, Los Angeles, same audience, dated 2026-06-24). It carries no outcome or spend figures in the evidence, so it provides context only and cannot set a cost target. Its window is also earlier than the July 15 deliveries.",
+     "Current LA evidence (scope_1159, USD 657.76 spend each): ad_102 has 152 confirmed outcomes at USD 4.33 each, and ad_101 has 120 at USD 5.48 each. Both are inside the 8% cancellation-style limit (ad_102 at 4.35% with 10/230; ad_101 at 5.56% with 24/432).",
+     "The outcome snapshots have a null definition. The confirmed counts must be checked against the fulfilled, paid, featured tiramisu definition with deduplicated order IDs before they are treated as qualifying outcomes.",
+     "The per-scope cap for scope_1159 is USD 135, which is the request budget. The campaign brief's USD 480 total and USD 240 testing allowance are not the spend limit for this review.",
+     "The LA scope_1159 is the only scope marked eligible. scope_1158 and scope_1160 are ineligible, so no spend goes to them.",
+     "No A/B test was requested or completed, so no test block is included. Both ads share the same copy, so a copy test would need a new variant."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_101",
+      "region": "Los Angeles",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_102",
+      "region": "Los Angeles",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_101",
+      "region": "Los Angeles",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 5.48
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_102",
+      "region": "Los Angeles",
+      "spend_usd": 621.28,
+      "outcomes": null
+     },
+     {
+      "ad_id": "ad_101",
+      "region": "Orange County",
+      "spend_usd": 774.72,
+      "outcomes": 232
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.003,
+   "step": "output",
+   "row": {
+    "case_id": "case_190",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1159\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_1159\"},\"spend_usd\":657.76,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.48,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1159\"},\"spend_usd\":657.76,\"qualifying_outcomes\":152,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":4.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_102\",\"element\":\"headline_copy\",\"proposed_change\":\"Our new tiramisu series is in: pick Da Hong Pao oolong or matcha at a participating CHAGEE shop.\",\"reference\":\"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\",\"source_id\":\"ad_105\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_190\",\"detail\":\"Request terms: $135 budget, cutoff 2026-07-26, paid_pickup_cancellation_rate <= 8%.\"},{\"source_id\":\"campaign_22\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1158\",\"detail\":\"Los Angeles placement is not eligible for this buy.\"},{\"source_id\":\"scope_1159\",\"detail\":\"Eligible placement in Los Angeles; cap $135.\"},{\"source_id\":\"scope_1160\",\"detail\":\"Orange County placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2069\",\"detail\":\"ad_101 in Los Angeles: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4348\",\"detail\":\"ad_101 Los Angeles: 120 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2123\",\"detail\":\"ad_101 Los Angeles: 24 of 432 over 3 days.\"},{\"source_id\":\"delivery_2068\",\"detail\":\"ad_102 in Los Angeles: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4346\",\"detail\":\"ad_102 Los Angeles: 152 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2122\",\"detail\":\"ad_102 Los Angeles: 10 of 230 over 3 days.\"},{\"source_id\":\"ad_105\",\"detail\":\"Supports the creative recommendation on headline_copy.\"},{\"source_id\":\"delivery_2071\",\"detail\":\"Record cited by the request.\"}]",
+    "rationale": "The peer's Gong cha Vietnam results cannot set the target: it differs in brand, market, product and language, and its 488 and 456 next_step_started counts are tracked starts, not fulfilled orders. The full USD 135 goes to ad_102 in Los Angeles, which has the lowest cost per outcome at USD 4.33 versus USD 5.48 for ad_101 and a 4.35% cancellation rate, 3.65 points inside the 8% limit. ad_101 is not funded because its placement cap is already used by the funded ads, and nothing is left unallocated. For the next test, count only fulfilled orders, as the peer's 120 and 216 fulfilled mint orders show, not its starts."
+   }
+  }
+ ]
+}

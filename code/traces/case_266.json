@@ -1,0 +1,407 @@
+{
+ "case_id": "case_266",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_266",
+    "campaign_id": "campaign_12",
+    "question": "The latest performance deck credits one creative for attended qualified demos. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one attended Token Spend Management demo per qualifying company.",
+    "as_of": "2026-01-14",
+    "decision_deadline": "2026-01-18",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "qualified_demo_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "20"
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "tool:get_brief",
+   "file": "ramp.md"
+  },
+  {
+   "t": 0.007,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_810",
+    "scope_811"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_54",
+     "scope_id": "scope_810",
+     "deliveries": [
+      "delivery_1560"
+     ],
+     "spend": 365.16,
+     "outcomes": 52,
+     "rate": 17.96875,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3283",
+      "secondary-report_1629"
+     ]
+    },
+    {
+     "ad_id": "ad_55",
+     "scope_id": "scope_810",
+     "deliveries": [
+      "delivery_1561"
+     ],
+     "spend": 365.16,
+     "outcomes": 28,
+     "rate": 15.555555555555555,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3285",
+      "secondary-report_1630"
+     ]
+    },
+    {
+     "ad_id": "ad_55",
+     "scope_id": "scope_811",
+     "deliveries": [
+      "delivery_1562"
+     ],
+     "spend": 388.0,
+     "outcomes": 16,
+     "rate": 17.708333333333332,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3287",
+      "secondary-report_1631"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.007,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.019,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_54",
+   "result": {
+    "ad_id": "ad_54",
+    "brand": "Ramp",
+    "source": "campaign",
+    "copy": "Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.",
+    "cta": "Learn More",
+    "media_path": "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A single static ad for Ramp shows a dashboard-style card reporting $884K in weekly AI spend, with Claude Opus 4.6 as the highest-spend item, over a blurred green-grey background.",
+     "on_screen_text": [
+      "ramp",
+      "AI costs.",
+      "Clearer ownership.",
+      "See spend by team, project or key where available.",
+      "$884K spent this week",
+      "Claude Opus 4.6",
+      "$598,400",
+      "Opus 4.6",
+      "Highest spend",
+      "984M",
+      "Total tokens consumed"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Blurred green-grey background. Top-left Ramp wordmark with a small swoosh icon. Large headline 'AI costs. Clearer ownership.' with a smaller subheadline beneath. A large white dashboard card in the centre reads '$884K spent this week' with a horizontal bar labelled 'Claude Opus 4.6' at left and '$598,400' at right; the bar is filled in blue gradient to roughly three-quarters of its length. A smaller white callout card overlaps the upper-right corner of the main card, showing a circular 'A\\' icon, 'Opus 4.6' and 'Highest spend'. A third small white card overlaps the lower edge of the main card, showing '984M' and 'Total tokens consumed'."
+      }
+     ],
+     "details": [
+      "Brand: Ramp, shown by the wordmark in the top-left corner.",
+      "Product shown is an AI spend-tracking dashboard, not a physical product.",
+      "Headline message focuses on AI cost visibility and ownership by team, project or key.",
+      "Highlighted model is Claude Opus 4.6, with $598,400 of $884K weekly spend and 984M total tokens consumed.",
+      "Colour palette: muted green-grey blurred background, white UI cards, blue gradient progress bar.",
+      "Dashboard cards occupy the central and lower-middle area of the frame; headline fills the upper third.",
+      "No offer, price, address, call to action or URL is visible."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.024,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_55",
+   "result": {
+    "ad_id": "ad_55",
+    "brand": "Ramp",
+    "source": "campaign",
+    "copy": "Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management. Explore it in a demo.",
+    "cta": "Request a demo",
+    "media_path": "media/ramp/ai-spend-visibility-29895819873336825.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A Ramp ad with a blurred green-grey background promotes AI spend tracking, showing an 'AI token spend' dashboard with overlaid metric cards.",
+     "on_screen_text": [
+      "ramp",
+      "AI spend changed.",
+      "Know why.",
+      "Trace changes by provider and model.",
+      "Cursor",
+      "$1,090",
+      "Insights",
+      "AI token spend",
+      "Overview",
+      "Briefing",
+      "API keys",
+      "People",
+      "Total spend",
+      "$106K →",
+      "↑ 22%",
+      "Price per million tokens",
+      "$9.51 →",
+      "↑ 11%",
+      "2.46B",
+      "Output tokens"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Static graphic on a soft, blurred sage-green background. Top left has the ramp logo. Large white headline 'AI spend changed. Know why.' with a lighter grey subheadline below. Lower half holds a white dashboard panel titled 'Insights' / 'AI token spend' with tabs Overview, Briefing, API keys, People (Overview underlined). Two metric tiles inside: Total spend $106K with a green up-arrow badge, and Price per million tokens $9.51 with a green badge. A floating card above the panel reads 'Cursor $1,090' with a blue progress bar. A second floating card to the right reads '2.46B Output tokens'. No people, products, or physical objects shown."
+      }
+     ],
+     "details": [
+      "Brand: Ramp, shown in white wordmark at top left.",
+      "Offer: none stated; messaging is about tracing AI spend changes by provider and model.",
+      "Dashboard UI occupies roughly the lower-middle half of the frame; headline occupies the upper third.",
+      "Colour palette: blurred sage/olive green background, white and grey text, green change badges, blue progress bar on the Cursor card.",
+      "Badge percentages are partially legible (approximately 22% and 11%) and are reported as seen, not interpreted."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.027,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "qualified_demo_no_show_rate",
+      "operator": "<=",
+      "limit_pct": 20
+     }
+    ],
+    "notes": [
+     "Count only confirmed attended qualified demos as outcomes. The deck's 52 credited outcomes for ad_55 in scope_810 are a planning-deck credit, not the confirmed count of 28 in outcome-report_3285.",
+     "Cost per confirmed outcome: ad_54 in scope_810 is USD 7.02 (52 outcomes on USD 365.16). ad_55 in scope_810 is USD 13.04 (28 outcomes). ad_55 in scope_811 is USD 24.25 (16 outcomes on USD 388.00).",
+     "Scope room: scope_810 has a USD 65 cap and scope_811 has a USD 35 cap. Both ad-level limits (ad-limit_240 and ad-limit_241) cover ad_54 and ad_55 in scope_810 at USD 65 each. Code applies the scope and ad caps.",
+     "No-show guardrail: the rate is 17.97% for ad_54 in scope_810, 15.56% for ad_55 in scope_810 and 17.71% for ad_55 in scope_811. All are within the 20% limit, but ad_54 has only 2.03 points of headroom, and one more adverse event would push it to 18.36%.",
+     "Outcome value and incentive cost are blank, so no per-outcome contribution is set. Allocation is ranked on cost per confirmed outcome only.",
+     "Creative check: both ads are static Ramp dashboard graphics with no offer, price, address, or visible location. No placement rule applies, so neither ad is excluded.",
+     "No A/B test was completed and none was requested, so no test block or comparison is included."
+    ]
+   }
+  },
+  {
+   "t": 0.027,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_54",
+     "scope": {
+      "scope_id": "scope_810"
+     },
+     "allocation_usd": 65
+    },
+    {
+     "ad_variant_id": "ad_55",
+     "scope": {
+      "scope_id": "scope_811"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 30,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.03,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_266",
+     "campaign_id": "campaign_12",
+     "question": "The latest performance deck credits one creative for attended qualified demos. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one attended Token Spend Management demo per qualifying company.",
+     "as_of": "2026-01-14",
+     "decision_deadline": "2026-01-18",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "attended_qualified_token_spend_demo",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "qualified_demo_no_show_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "20"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_54",
+      "scope": {
+       "scope_id": "scope_810"
+      },
+      "allocation_usd": 65
+     },
+     {
+      "ad_variant_id": "ad_55",
+      "scope": {
+       "scope_id": "scope_811"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated_usd": 30,
+    "placements": [
+     {
+      "ad_id": "ad_54",
+      "scope_id": "scope_810",
+      "region": "Northeast",
+      "spend_usd": 365.16,
+      "outcomes": 52,
+      "cost_per_outcome_usd": 7.02,
+      "outcomes_per_100_usd": 14.24,
+      "rate_pct": 17.97,
+      "numerator": 46,
+      "denominator": 256,
+      "points_inside_limit": 2.03,
+      "max_adverse_events_within_limit": 51,
+      "rate_with_one_more_adverse_event_pct": 18.36,
+      "ad_spend_ceiling_usd": 65.0,
+      "scope_cap_usd": 65.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_55",
+      "scope_id": "scope_810",
+      "region": "Northeast",
+      "spend_usd": 365.16,
+      "outcomes": 28,
+      "cost_per_outcome_usd": 13.04,
+      "outcomes_per_100_usd": 7.67,
+      "rate_pct": 15.56,
+      "numerator": 21,
+      "denominator": 135,
+      "points_inside_limit": 4.44,
+      "max_adverse_events_within_limit": 27,
+      "rate_with_one_more_adverse_event_pct": 16.3,
+      "ad_spend_ceiling_usd": 65.0,
+      "scope_cap_usd": 65.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_55",
+      "scope_id": "scope_811",
+      "region": "West Coast",
+      "spend_usd": 388.0,
+      "outcomes": 16,
+      "cost_per_outcome_usd": 24.25,
+      "outcomes_per_100_usd": 4.12,
+      "rate_pct": 17.71,
+      "numerator": 51,
+      "denominator": 288,
+      "points_inside_limit": 2.29,
+      "max_adverse_events_within_limit": 57,
+      "rate_with_one_more_adverse_event_pct": 18.06,
+      "scope_cap_usd": 35.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 100.0,
+     "historical_spend_usd": 753.16,
+     "historical_outcomes": 68,
+     "pooled_cost_per_outcome_usd": 11.08,
+     "pooled_numerator": 97,
+     "pooled_denominator": 544,
+     "pooled_rate_pct": 17.83
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Count only confirmed attended qualified demos as outcomes. The deck's 52 credited outcomes for ad_55 in scope_810 are a planning-deck credit, not the confirmed count of 28 in outcome-report_3285.",
+     "Cost per confirmed outcome: ad_54 in scope_810 is USD 7.02 (52 outcomes on USD 365.16). ad_55 in scope_810 is USD 13.04 (28 outcomes). ad_55 in scope_811 is USD 24.25 (16 outcomes on USD 388.00).",
+     "Scope room: scope_810 has a USD 65 cap and scope_811 has a USD 35 cap. Both ad-level limits (ad-limit_240 and ad-limit_241) cover ad_54 and ad_55 in scope_810 at USD 65 each. Code applies the scope and ad caps.",
+     "No-show guardrail: the rate is 17.97% for ad_54 in scope_810, 15.56% for ad_55 in scope_810 and 17.71% for ad_55 in scope_811. All are within the 20% limit, but ad_54 has only 2.03 points of headroom, and one more adverse event would push it to 18.36%.",
+     "Outcome value and incentive cost are blank, so no per-outcome contribution is set. Allocation is ranked on cost per confirmed outcome only.",
+     "Creative check: both ads are static Ramp dashboard graphics with no offer, price, address, or visible location. No placement rule applies, so neither ad is excluded.",
+     "No A/B test was completed and none was requested, so no test block or comparison is included."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_54",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_55",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_55",
+      "region": "West Coast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_55",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 13.04
+     }
+    ],
+    "why_unallocated": "every eligible placement is at its cap, so even passing ads have no room",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.033,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.033,
+   "step": "output",
+   "row": {
+    "case_id": "case_266",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_810\"},\"allocation_usd\":65},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_811\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 30,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_810\"},\"spend_usd\":365.16,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.02,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.97,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_810\"},\"spend_usd\":365.16,\"qualifying_outcomes\":28,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":15.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_811\"},\"spend_usd\":388,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":24.25,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.71,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_266\",\"detail\":\"Request terms: $130 budget, cutoff 2026-01-14, qualified_demo_no_show_rate <= 20%.\"},{\"source_id\":\"campaign_12\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_810\",\"detail\":\"Eligible placement in Northeast; cap $65.\"},{\"source_id\":\"scope_811\",\"detail\":\"Eligible placement in West Coast; cap $35.\"},{\"source_id\":\"ad-limit_240\",\"detail\":\"ad_54: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1560\",\"detail\":\"ad_54 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3283\",\"detail\":\"ad_54 Northeast: 52 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1629\",\"detail\":\"ad_54 Northeast: 46 of 256 over 3 days.\"},{\"source_id\":\"ad-limit_241\",\"detail\":\"ad_55: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1561\",\"detail\":\"ad_55 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3285\",\"detail\":\"ad_55 Northeast: 28 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1630\",\"detail\":\"ad_55 Northeast: 21 of 135 over 3 days.\"},{\"source_id\":\"delivery_1562\",\"detail\":\"ad_55 in West Coast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3287\",\"detail\":\"ad_55 West Coast: 16 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1631\",\"detail\":\"ad_55 West Coast: 51 of 288 over 3 days.\"},{\"source_id\":\"ad_54\",\"detail\":\"Creative inspected: A single static ad for Ramp shows a dashboard-style card reporting $884K in weekly AI spend, with Claude Opus 4.6 as the highest-spend item, over a blurred green-grey background.\"},{\"source_id\":\"ad_55\",\"detail\":\"Creative inspected: A Ramp ad with a blurred green-grey background promotes AI spend tracking, showing an 'AI token spend' dashboard with overlaid metric cards.\"}]",
+    "rationale": "Fund ad_54 in the Northeast (scope_810) at $65, the lowest confirmed cost at $7.02 per outcome, with a 17.97% no-show rate under the 20% limit. Fund ad_55 in the West Coast (scope_811) at $35, costing $24.25 per confirmed outcome at 17.71%. The last $30 stays unallocated because every eligible placement is at its cap; ad_55 in the Northeast passes but costs $13.04 and has no room. The deck's 52 credited outcomes for ad_55 are not used, since only 28 are confirmed. The plan changes if a cap rises or ad_54's no-show rate, with 2.03 points of headroom, nears 20%."
+   }
+  }
+ ]
+}

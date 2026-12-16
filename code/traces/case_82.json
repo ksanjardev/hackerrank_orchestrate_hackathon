@@ -1,0 +1,429 @@
+{
+ "case_id": "case_82",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_82",
+    "campaign_id": "campaign_29",
+    "question": "The client has $125 left. How many dollars can go into next week’s budget to support first submitted reviews of passing agent changes, and how would you test the second variant later? The shared cap covers ad_135 and ad_136 together. The shared cap published and effective on 2026-09-29 was $133. The shared cap published and effective on 2026-10-05 is $110. The draft creative question is ‘should the ad show a passing test result before the demo preview?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+    "as_of": "2026-10-06",
+    "decision_deadline": "2026-10-09",
+    "budget_usd": "125",
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_exercise_test_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.008,
+   "step": "tool:get_brief",
+   "file": "cursor.md"
+  },
+  {
+   "t": 0.008,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1381",
+    "scope_1382"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_135",
+     "scope_id": "scope_1381",
+     "deliveries": [
+      "delivery_2376"
+     ],
+     "spend": 407.45,
+     "outcomes": 80,
+     "rate": 9.090909090909092,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4988",
+      "secondary-report_2387"
+     ]
+    },
+    {
+     "ad_id": "ad_136",
+     "scope_id": "scope_1382",
+     "deliveries": [
+      "delivery_2377"
+     ],
+     "spend": 407.45,
+     "outcomes": 50,
+     "rate": 10.465116279069768,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4990",
+      "secondary-report_2388"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.008,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 1.211,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_135",
+   "result": {
+    "ad_id": "ad_135",
+    "brand": "Cursor",
+    "source": "campaign",
+    "copy": "Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.",
+    "cta": "Open the starter exercise",
+    "media_path": "media/cursor/review-agent-work-faster-1594766782215046.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A vertical video ad alternates between interview-style shots of two men talking (one in an olive sweater at a table, one in a dark navy sweater, sometimes at a laptop) and closes on a white end card with a black cube mark and the CURSOR wordmark.",
+     "on_screen_text": [
+      "CURSOR"
+     ],
+     "scenes": [
+      {
+       "segment": "0-27.861s (frames at 0.87s, 2.61s)",
+       "shows": "A man with short brown hair and an olive/dark green crew-neck sweater sits at a wooden table, looking off to the side and smiling. Behind him is a framed map-style print on a light wall and a dark chalkboard-style panel with white line diagrams. Subject fills most of the frame width; table edge occupies the bottom."
+      },
+      {
+       "segment": "0-27.861s (frames at 4.35s, 6.09s, 11.32s, 18.28s, 20.03s)",
+       "shows": "Close-up shots of a man with dark curly hair in a navy crew-neck sweater against a plain grey-lavender background, talking and gesturing with his hands at 4.35s. Head and shoulders fill most of the frame."
+      },
+      {
+       "segment": "0-27.861s (frames at 7.84s, 9.58s, 13.06s, 14.80s, 16.54s, 21.77s, 23.51s)",
+       "shows": "A man with dark curly hair in a navy sweater sits behind a closed dark laptop (Apple logo visible) on a wooden table, speaking and gesturing. Background includes the dark chalkboard panel, a framed picture on the right, and a small plant on the left. Laptop fills the lower-middle of the frame."
+      },
+      {
+       "segment": "0-27.861s (frame at 25.25s)",
+       "shows": "A black, slightly tilted cube icon with a white highlight on a plain off-white background, centered in frame."
+      },
+      {
+       "segment": "0-27.861s (frame at 26.99s)",
+       "shows": "End card: the black CURSOR logo (cube mark plus wordmark) centered on an off-white background."
+      }
+     ],
+     "details": [
+      "Brand: Cursor, shown only in the closing end card with a black cube mark and uppercase CURSOR wordmark.",
+      "Laptop shown is a dark Apple-branded laptop, closed or angled toward the speaker, occupying roughly the lower half of frame in the laptop shots.",
+      "No offer, price, location, or call to action is visible in the frames.",
+      "Product is not shown in use on screen; the laptop appears as a prop in the talking-head shots.",
+      "Format is vertical (portrait) video, with interview-style talking-head framing throughout."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 1.658,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_136",
+   "result": {
+    "ad_id": "ad_136",
+    "brand": "Cursor",
+    "source": "campaign",
+    "copy": "Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.",
+    "cta": "Sign Up",
+    "media_path": "media/cursor/demo-first-review-1533986461599660.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A man in a dark navy crew-neck sweater talks to camera, sometimes seated at a dark laptop in a home-office setting, and the video closes on a black-and-white CURSOR logo card.",
+     "on_screen_text": [
+      "CURSOR"
+     ],
+     "scenes": [
+      {
+       "segment": "0-26.359s (frames 0.82s, 2.47s, 10.71s, 12.36s, 14.00s, 15.65s)",
+       "shows": "Medium shots of a man in a dark navy crew-neck sweater seated behind a dark laptop with a visible Apple logo on the lid. Background includes a chalkboard covered in diagrams and equations, framed prints on a light wall, a potted plant, and shelving with books. He gestures with his hands and looks toward the screen or off-camera. No on-screen text visible except the logo card later."
+      },
+      {
+       "segment": "0-26.359s (frames 4.12s, 5.77s, 7.41s, 9.06s, 17.30s, 18.95s, 20.59s, 22.24s)",
+       "shows": "Tight close-up and head-and-shoulders shots of the same man in the navy sweater, talking, gesturing, and looking off-frame. A framed colour-swatch print is visible behind him in some frames. No laptop or product is visible in these shots."
+      },
+      {
+       "segment": "0-26.359s (frame 23.89s)",
+       "shows": "A plain off-white frame with a single dark hexagon shape centred, acting as a logo animation start."
+      },
+      {
+       "segment": "0-26.359s (frame 25.54s)",
+       "shows": "Off-white end card with a dark hexagon-cube icon containing a stylised arrow/cursor shape, next to the wordmark 'CURSOR' in dark uppercase letters."
+      }
+     ],
+     "details": [
+      "Brand shown at end: Cursor, identified by the hexagon-cube icon and CURSOR wordmark in dark grey/black on an off-white background.",
+      "Laptop is dark (near-black or dark grey) with an Apple logo centred on the lid; it fills roughly the lower-centre third of the frame in seated shots.",
+      "The man wears a dark navy crew-neck sweater with a light collar line visible under it in close-ups.",
+      "Setting appears to be a home or studio office: chalkboard with diagrams, framed wall art, plant, and shelves.",
+      "No address, price, offer, or call-to-action text is visible in the supplied frames."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 1.661,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [
+     {
+      "ad_ids": [
+       "ad_135",
+       "ad_136"
+      ],
+      "amount_usd": 110
+     }
+    ],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "first_exercise_test_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_136 current copy: 'Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.'",
+      "ad_136 with passing-result line added at the start of the copy"
+     ],
+     "base_ad_id": "ad_136",
+     "varied": [
+      "opening line showing a passing exercise-test result before the demo preview"
+     ],
+     "held_fixed": [
+      "audience",
+      "placement",
+      "scope_1382",
+      "media file media/cursor/demo-first-review-1533986461599660.mp4",
+      "call to action 'Sign Up'",
+      "bid and budget"
+     ],
+     "decision_rule": "Compare cost per first submitted review of a passing agent change between arms; keep the variant only if its cost per outcome is lower and first_exercise_test_failure_rate stays at or below 12%.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": null
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_136",
+      "element": "opening copy line before the demo preview",
+      "proposed_change": "Add a passing-result line at the start: 'Tests passed on the starter change. Try Cursor on the starter repository and check that the assigned change passes the exercise tests before submitting your first review.' Keep the video, CTA and audience unchanged.",
+      "reference": "Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.",
+      "source_id": "inspected_creative:ad_136"
+     }
+    ],
+    "comparison_details": {},
+    "reference_note": "No peer or past-report benchmark was cited in the request, so no benchmark is applied.",
+    "notes": [
+     "Latest shared cap in effect on 2026-10-06 is $110 (published 2026-10-05), which supersedes the $133 cap from 2026-09-29; it covers ad_135 and ad_136 together, so total next-week funding cannot exceed $110 even though $125 remains.",
+     "Per-placement limits in effect: ad_135 in scope_1381 at $72 (effective 2026-10-05) and ad_136 in scope_1382 at $53 (effective 2026-10-05); together they total $125, so the shared $110 cap is the binding constraint.",
+     "The $125 limit for ad_135 effective 2026-10-10 is not in effect at the 2026-10-06 cutoff and is not used.",
+     "Observed to date: ad_135 spent $407.45 for 80 outcomes (cost per outcome $5.09, failure-rate headroom 2.91 points); ad_136 spent $407.45 for 50 outcomes (cost per outcome $8.15, headroom 1.53 points).",
+     "No outcome value or incentive cost was supplied, so no contribution value is set and cost per outcome is the ranking metric.",
+     "Test arms, media cost, sample size and dates were not provided, so those fields are left null; the test is awaiting approval and no completed A/B tests exist.",
+     "Both ads show the CURSOR end card and no ad shows a location or excluded claim, so no placement is excluded."
+    ]
+   }
+  },
+  {
+   "t": 1.661,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_135",
+     "scope": {
+      "scope_id": "scope_1381"
+     },
+     "allocation_usd": 72
+    },
+    {
+     "ad_variant_id": "ad_136",
+     "scope": {
+      "scope_id": "scope_1382"
+     },
+     "allocation_usd": 38
+    }
+   ],
+   "unallocated": 15,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 1.662,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_82",
+     "campaign_id": "campaign_29",
+     "question": "The client has $125 left. How many dollars can go into next week’s budget to support first submitted reviews of passing agent changes, and how would you test the second variant later? The shared cap covers ad_135 and ad_136 together. The shared cap published and effective on 2026-09-29 was $133. The shared cap published and effective on 2026-10-05 is $110. The draft creative question is ‘should the ad show a passing test result before the demo preview?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+     "as_of": "2026-10-06",
+     "decision_deadline": "2026-10-09",
+     "budget_usd": "125",
+     "objective": "cost_per_outcome",
+     "success_event": "first_submitted_review_of_passing_agent_change",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "first_exercise_test_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_135",
+      "scope": {
+       "scope_id": "scope_1381"
+      },
+      "allocation_usd": 72
+     },
+     {
+      "ad_variant_id": "ad_136",
+      "scope": {
+       "scope_id": "scope_1382"
+      },
+      "allocation_usd": 38
+     }
+    ],
+    "unallocated_usd": 15,
+    "placements": [
+     {
+      "ad_id": "ad_135",
+      "scope_id": "scope_1381",
+      "region": "Northeast",
+      "spend_usd": 407.45,
+      "outcomes": 80,
+      "cost_per_outcome_usd": 5.09,
+      "outcomes_per_100_usd": 19.63,
+      "rate_pct": 9.09,
+      "numerator": 60,
+      "denominator": 660,
+      "points_inside_limit": 2.91,
+      "max_adverse_events_within_limit": 79,
+      "rate_with_one_more_adverse_event_pct": 9.24,
+      "ad_spend_ceiling_usd": 72.0,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_136",
+      "scope_id": "scope_1382",
+      "region": "West Coast",
+      "spend_usd": 407.45,
+      "outcomes": 50,
+      "cost_per_outcome_usd": 8.15,
+      "outcomes_per_100_usd": 12.27,
+      "rate_pct": 10.47,
+      "numerator": 36,
+      "denominator": 344,
+      "points_inside_limit": 1.53,
+      "max_adverse_events_within_limit": 41,
+      "rate_with_one_more_adverse_event_pct": 10.76,
+      "ad_spend_ceiling_usd": 53.0,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 15.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 110.0,
+     "historical_spend_usd": 814.9,
+     "historical_outcomes": 130,
+     "pooled_cost_per_outcome_usd": 6.27,
+     "pooled_numerator": 96,
+     "pooled_denominator": 1004,
+     "pooled_rate_pct": 9.56
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_136 current copy: 'Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.'",
+       "ad_136 with passing-result line added at the start of the copy"
+      ],
+      "varied": [
+       "opening line showing a passing exercise-test result before the demo preview"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "scope_1382",
+       "media file media/cursor/demo-first-review-1533986461599660.mp4",
+       "call to action 'Sign Up'",
+       "bid and budget"
+      ],
+      "decision_rule": "Compare cost per first submitted review of a passing agent change between arms; keep the variant only if its cost per outcome is lower and first_exercise_test_failure_rate stays at or below 12%."
+     }
+    ],
+    "notes": [
+     "Latest shared cap in effect on 2026-10-06 is $110 (published 2026-10-05), which supersedes the $133 cap from 2026-09-29; it covers ad_135 and ad_136 together, so total next-week funding cannot exceed $110 even though $125 remains.",
+     "Per-placement limits in effect: ad_135 in scope_1381 at $72 (effective 2026-10-05) and ad_136 in scope_1382 at $53 (effective 2026-10-05); together they total $125, so the shared $110 cap is the binding constraint.",
+     "The $125 limit for ad_135 effective 2026-10-10 is not in effect at the 2026-10-06 cutoff and is not used.",
+     "Observed to date: ad_135 spent $407.45 for 80 outcomes (cost per outcome $5.09, failure-rate headroom 2.91 points); ad_136 spent $407.45 for 50 outcomes (cost per outcome $8.15, headroom 1.53 points).",
+     "No outcome value or incentive cost was supplied, so no contribution value is set and cost per outcome is the ranking metric.",
+     "Test arms, media cost, sample size and dates were not provided, so those fields are left null; the test is awaiting approval and no completed A/B tests exist.",
+     "Both ads show the CURSOR end card and no ad shows a location or excluded claim, so no placement is excluded."
+    ],
+    "reference_note": "No peer or past-report benchmark was cited in the request, so no benchmark is applied.",
+    "report_status": [
+     {
+      "ad_id": "ad_135",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_136",
+      "region": "West Coast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 1.664,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 1.664,
+   "step": "output",
+   "row": {
+    "case_id": "case_82",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1381\"},\"allocation_usd\":72},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1382\"},\"allocation_usd\":38}]",
+    "unallocated_budget_usd": 15,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1381\"},\"spend_usd\":407.45,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.09,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1382\"},\"spend_usd\":407.45,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_136\",\"element\":\"opening copy line before the demo preview\",\"proposed_change\":\"Add a passing-result line at the start: 'Tests passed on the starter change. Try Cursor on the starter repository and check that the assigned change passes the exercise tests before submitting your first review.' Keep the video, CTA and audience unchanged.\",\"reference\":\"Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.\",\"source_id\":\"ad_136\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_136 current copy: 'Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.'\",\"ad_136 with passing-result line added at the start of the copy\"],\"varied\":[\"opening line showing a passing exercise-test result before the demo preview\"],\"held_fixed\":[\"audience\",\"placement\",\"scope_1382\",\"media file media/cursor/demo-first-review-1533986461599660.mp4\",\"call to action 'Sign Up'\",\"bid and budget\"],\"decision_rule\":\"Compare cost per first submitted review of a passing agent change between arms; keep the variant only if its cost per outcome is lower and first_exercise_test_failure_rate stays at or below 12%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_82\",\"detail\":\"Request terms: $125 budget, cutoff 2026-10-06, first_exercise_test_failure_rate <= 12%.\"},{\"source_id\":\"campaign_29\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1381\",\"detail\":\"Eligible placement in Northeast; cap $125.\"},{\"source_id\":\"scope_1382\",\"detail\":\"Eligible placement in West Coast; cap $125.\"},{\"source_id\":\"ad-limit_490\",\"detail\":\"ad_135: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2376\",\"detail\":\"ad_135 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4988\",\"detail\":\"ad_135 Northeast: 80 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2387\",\"detail\":\"ad_135 Northeast: 60 of 660 over 3 days.\"},{\"source_id\":\"ad-limit_491\",\"detail\":\"ad_136: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2377\",\"detail\":\"ad_136 in West Coast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4990\",\"detail\":\"ad_136 West Coast: 50 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2388\",\"detail\":\"ad_136 West Coast: 36 of 344 over 3 days.\"},{\"source_id\":\"ad_135\",\"detail\":\"Creative inspected: A vertical video ad alternates between interview-style shots of two men talking (one in an olive sweater at a table, one in a dark navy sweater, sometimes at a laptop) and closes on a white end card with a black cube mark and the CURSOR wordmark.\"},{\"source_id\":\"ad_136\",\"detail\":\"Creative inspected: A man in a dark navy crew-neck sweater talks to camera, sometimes seated at a dark laptop in a home-office setting, and the video closes on a black-and-white CURSOR logo card.\"}]",
+    "rationale": "Next week can fund $110, not $125, because the shared cap published 2026-10-05 supersedes the $133 cap and binds ad_135 and ad_136 together. The plan funds ad_135 in Northeast at $72 and ad_136 in West Coast at $38; ad_135 costs $5.09 per outcome versus $8.15 for ad_136, and both failure rates stay within 12% at 9.09% and 10.47%. The $15 left is unallocated because signed limits and results at cutoff leave no other supported booking. The proposed test adds a passing-result line to ad_136's opening copy, but it awaits approval and has no test room, so neither arm receives money and no test cost is set."
+   }
+  }
+ ]
+}

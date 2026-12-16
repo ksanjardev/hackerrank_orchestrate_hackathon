@@ -1,0 +1,478 @@
+{
+ "case_id": "case_128",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_128",
+    "campaign_id": "campaign_02",
+    "question": "Review the A/B report for net fulfilled featured Apple units. Can the team apply the proposed creative edit in Twin Cities before the next flight? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+    "as_of": "2026-12-19",
+    "decision_deadline": "2026-12-22",
+    "budget_usd": "125",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "late_gift_fulfillment_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "6"
+   }
+  },
+  {
+   "t": 0.008,
+   "step": "tool:get_brief",
+   "file": "target.md"
+  },
+  {
+   "t": 0.008,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_133",
+    "scope_134"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_09",
+     "scope_id": "scope_133",
+     "deliveries": [
+      "delivery_532"
+     ],
+     "spend": 814.87,
+     "outcomes": 91,
+     "rate": 5.4945054945054945,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1120",
+      "secondary-report_621"
+     ]
+    },
+    {
+     "ad_id": "ad_145",
+     "scope_id": "scope_133",
+     "deliveries": [
+      "delivery_533"
+     ],
+     "spend": 814.87,
+     "outcomes": 154,
+     "rate": null,
+     "meets_limit": null,
+     "sources": [
+      "outcome-report_1122",
+      "secondary-report_622"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.008,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_128"
+   ]
+  },
+  {
+   "t": 0.019,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_09",
+   "result": {
+    "ad_id": "ad_09",
+    "brand": "Target",
+    "source": "campaign",
+    "copy": "Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target",
+    "cta": "Shop Now",
+    "media_path": "media/target/apple-watch-series-12-1413050974101019.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A white-background product ad for the Apple Watch Series 12 shows two dark bronze milanese-loop watches, one front-facing with a red heart-rate display and one showing its green rear sensor light, under the headline about heart rate sensing accuracy.",
+     "on_screen_text": [
+      "New",
+      "The most accurate heart rate sensing in a wearable.",
+      "APPLE WATCH SERIES 12",
+      "Apple Watch Series 12 requires iPhone 11 or later with iOS 27 or later. Apple-conducted study of heart rate accuracy, July-Aug, 2026, using wearables commercially available as of June 2026. Visit http://apple.com/HRAccuracy"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Two Apple Watch Series 12 units on a light grey background. The front watch displays a red heart-rate screen with a large heart icon, the reading 62 with a BPM label, and a small heart-rate graph. The second watch is angled behind it, showing its back with a glowing green sensor light. Red 'New' badge at top centre, headline in black text above the products, Apple logo and 'WATCH SERIES 12' wordmark below, and small fine print at the bottom.",
+       "on_screen_text": [
+        "New",
+        "The most accurate heart rate sensing in a wearable.",
+        "APPLE WATCH SERIES 12",
+        "fine print disclaimer and URL"
+       ]
+      }
+     ],
+     "details": [
+      "Product variant: Apple Watch Series 12 in a dark bronze/brown case with a matching dark bronze milanese-loop band.",
+      "Two watches shown: one front-facing with the heart-rate display (reading 62 BPM and graph), one rear-facing showing the green optical sensor glow.",
+      "Product fills roughly the middle third of the frame, with generous white space above and below.",
+      "Stated requirement: iPhone 11 or later with iOS 27 or later.",
+      "Claim is the accuracy of heart rate sensing, backed by an Apple-conducted study referenced in fine print with URL apple.com/HRAccuracy.",
+      "No price, offer, or purchase call to action is visible; the only link is the study URL in the fine print.",
+      "Red 'New' badge is the only red element apart from the on-watch heart graphic."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.028,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_145",
+   "result": {
+    "ad_id": "ad_145",
+    "brand": "Target",
+    "source": "campaign",
+    "copy": "Check holiday pickup availability for this Apple Watch before you order.\nApple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target",
+    "cta": "Shop Now",
+    "media_path": "media/target/apple-watch-series-12-1413050974101019.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A white-background product ad for the Apple Watch Series 12 shows two dark bronze milanese-loop watches, one front-facing with a red heart-rate display and one showing its green rear sensor light, under the headline about heart rate sensing accuracy.",
+     "on_screen_text": [
+      "New",
+      "The most accurate heart rate sensing in a wearable.",
+      "APPLE WATCH SERIES 12",
+      "Apple Watch Series 12 requires iPhone 11 or later with iOS 27 or later. Apple-conducted study of heart rate accuracy, July-Aug, 2026, using wearables commercially available as of June 2026. Visit http://apple.com/HRAccuracy"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Two Apple Watch Series 12 units on a light grey background. The front watch displays a red heart-rate screen with a large heart icon, the reading 62 with a BPM label, and a small heart-rate graph. The second watch is angled behind it, showing its back with a glowing green sensor light. Red 'New' badge at top centre, headline in black text above the products, Apple logo and 'WATCH SERIES 12' wordmark below, and small fine print at the bottom.",
+       "on_screen_text": [
+        "New",
+        "The most accurate heart rate sensing in a wearable.",
+        "APPLE WATCH SERIES 12",
+        "fine print disclaimer and URL"
+       ]
+      }
+     ],
+     "details": [
+      "Product variant: Apple Watch Series 12 in a dark bronze/brown case with a matching dark bronze milanese-loop band.",
+      "Two watches shown: one front-facing with the heart-rate display (reading 62 BPM and graph), one rear-facing showing the green optical sensor glow.",
+      "Product fills roughly the middle third of the frame, with generous white space above and below.",
+      "Stated requirement: iPhone 11 or later with iOS 27 or later.",
+      "Claim is the accuracy of heart rate sensing, backed by an Apple-conducted study referenced in fine print with URL apple.com/HRAccuracy.",
+      "No price, offer, or purchase call to action is visible; the only link is the study URL in the fine print.",
+      "Red 'New' badge is the only red element apart from the on-watch heart graphic."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.029,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "late_gift_fulfillment_rate",
+      "operator": "<=",
+      "limit_pct": 6
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_09",
+      "ad_145"
+     ],
+     "base_ad_id": "ad_09",
+     "varied": [
+      "opening line of ad copy: 'Check holiday pickup availability for this Apple Watch before you order.'"
+     ],
+     "held_fixed": [
+      "audience",
+      "platform and placement (Facebook feed, Twin Cities)",
+      "delivery date 2026-12-05",
+      "media asset",
+      "offer",
+      "original body copy",
+      "CTA 'Shop Now'",
+      "total arm spend"
+     ],
+     "decision_rule": "Apply the opening line to Twin Cities only if the net fulfilled featured Apple unit outcome (cancellations and returns deducted) is confirmed for both arms and the late_gift_fulfillment_rate for the treatment stays at or below 6%.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-12-22"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_145",
+      "element": "opening line of ad copy",
+      "proposed_change": "Keep the opening line 'Check holiday pickup availability for this Apple Watch before you order.' in the Twin Cities Facebook feed ad, but only after the net fulfilled outcome definition and the late-gift rate are confirmed.",
+      "reference": "Check holiday pickup availability for this Apple Watch before you order.",
+      "source_id": "outcome-report_1122"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_128": {
+      "varied": [
+       "opening line of ad copy: 'Check holiday pickup availability for this Apple Watch before you order.' added in arm B (ad_145) only"
+      ],
+      "held_fixed": [
+       "audience (Holiday shoppers browsing Apple gifts at Target)",
+       "platform and placement (Facebook feed)",
+       "region (Twin Cities)",
+       "delivery date (2026-12-05)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA 'Shop Now'",
+       "total arm spend (USD 814.87)"
+      ],
+      "takeaway": "Supports that the added pickup-availability opening line went with more confirmed outcomes (154 vs 91) and lower cost per outcome (USD 5.29 vs 8.95) in one delivery on one day. It cannot confirm the net-of-returns definition because the outcome snapshot definition is null, and it cannot separate the effect from random noise, since there is one delivery per arm."
+     }
+    },
+    "reference_note": "The A/B report is an internal completed test in the same campaign, audience, region and dates, so it is a fair benchmark for the Twin Cities edit. The peer Best Buy Garmin records are a different brand, product and goal and are not used.",
+    "notes": [
+     "ad_145 produced 154 confirmed outcomes on USD 814.87 (USD 5.29 each); ad_09 produced 91 on the same spend (USD 8.95 each).",
+     "Featured units ordered: 953 for ad_145 vs 731 for ad_09; qualifying share 16.16% vs 12.45%.",
+     "The outcome snapshot definitions are null, so the report does not show that the counts are net of cancellations and returns, as the request requires.",
+     "ad_09 late_gift_fulfillment_rate is 5.49% (35 of 637), inside the 6% limit; ad_145 has no late-gift rate in the evidence, so it is pending.",
+     "Scope cap for scope_133 is USD 125, and the campaign budget is USD 125 for this scope.",
+     "Scope_134 (Chicago, Android) is not eligible and is not part of this decision.",
+     "Both creatives show a requirement of iPhone 11 or later with iOS 27 or later, which matches the iOS scope_133 target. No written placement rule excludes either ad."
+    ]
+   }
+  },
+  {
+   "t": 0.029,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_09",
+     "scope": {
+      "scope_id": "scope_133"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_145",
+     "scope_id": "scope_133",
+     "reasons": [
+      "secondary pending",
+      "extra limit on late_gift_fulfillment_rate not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.03,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_128",
+     "campaign_id": "campaign_02",
+     "question": "Review the A/B report for net fulfilled featured Apple units. Can the team apply the proposed creative edit in Twin Cities before the next flight? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+     "as_of": "2026-12-19",
+     "decision_deadline": "2026-12-22",
+     "budget_usd": "125",
+     "objective": "max_confirmed_outcomes",
+     "success_event": "net_fulfilled_featured_apple_unit",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "late_gift_fulfillment_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "6"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_09",
+      "scope": {
+       "scope_id": "scope_133"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_09",
+      "scope_id": "scope_133",
+      "region": "Twin Cities",
+      "spend_usd": 814.87,
+      "outcomes": 91,
+      "cost_per_outcome_usd": 8.95,
+      "outcomes_per_100_usd": 11.17,
+      "rate_pct": 5.49,
+      "numerator": 35,
+      "denominator": 637,
+      "points_inside_limit": 0.51,
+      "max_adverse_events_within_limit": 38,
+      "rate_with_one_more_adverse_event_pct": 5.65,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_145",
+      "scope_id": "scope_133",
+      "region": "Twin Cities",
+      "spend_usd": 814.87,
+      "outcomes": 154,
+      "cost_per_outcome_usd": 5.29,
+      "outcomes_per_100_usd": 18.9,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 125.0,
+     "historical_spend_usd": 814.87,
+     "historical_outcomes": 91,
+     "pooled_cost_per_outcome_usd": 8.95,
+     "pooled_numerator": 35,
+     "pooled_denominator": 637,
+     "pooled_rate_pct": 5.49
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_145",
+      "scope_id": "scope_133",
+      "reasons": [
+       "secondary pending",
+       "extra limit on late_gift_fulfillment_rate not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_128",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening line of ad copy: 'Check holiday pickup availability for this Apple Watch before you order.' added in arm B (ad_145) only"
+      ],
+      "held_fixed": [
+       "audience (Holiday shoppers browsing Apple gifts at Target)",
+       "platform and placement (Facebook feed)",
+       "region (Twin Cities)",
+       "delivery date (2026-12-05)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA 'Shop Now'",
+       "total arm spend (USD 814.87)"
+      ],
+      "finding": "arm_01 (ad_09; delivery_532): 91 outcomes on $814.87; late_gift_fulfillment_rate 35/637 = 5.49% (meets the 6% limit). arm_02 (ad_145; delivery_533): 154 outcomes on $814.87; late_gift_fulfillment_rate pending. Supports that the added pickup-availability opening line went with more confirmed outcomes (154 vs 91) and lower cost per outcome (USD 5.29 vs 8.95) in one delivery on one day. It cannot confirm the net-of-returns definition because the outcome snapshot definition is null, and it cannot separate the effect from random noise, since there is one delivery per arm."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_09",
+       "ad_145"
+      ],
+      "varied": [
+       "opening line of ad copy: 'Check holiday pickup availability for this Apple Watch before you order.'"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform and placement (Facebook feed, Twin Cities)",
+       "delivery date 2026-12-05",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA 'Shop Now'",
+       "total arm spend"
+      ],
+      "decision_rule": "Apply the opening line to Twin Cities only if the net fulfilled featured Apple unit outcome (cancellations and returns deducted) is confirmed for both arms and the late_gift_fulfillment_rate for the treatment stays at or below 6%."
+     }
+    ],
+    "notes": [
+     "ad_145 produced 154 confirmed outcomes on USD 814.87 (USD 5.29 each); ad_09 produced 91 on the same spend (USD 8.95 each).",
+     "Featured units ordered: 953 for ad_145 vs 731 for ad_09; qualifying share 16.16% vs 12.45%.",
+     "The outcome snapshot definitions are null, so the report does not show that the counts are net of cancellations and returns, as the request requires.",
+     "ad_09 late_gift_fulfillment_rate is 5.49% (35 of 637), inside the 6% limit; ad_145 has no late-gift rate in the evidence, so it is pending.",
+     "Scope cap for scope_133 is USD 125, and the campaign budget is USD 125 for this scope.",
+     "Scope_134 (Chicago, Android) is not eligible and is not part of this decision.",
+     "Both creatives show a requirement of iPhone 11 or later with iOS 27 or later, which matches the iOS scope_133 target. No written placement rule excludes either ad."
+    ],
+    "reference_note": "The A/B report is an internal completed test in the same campaign, audience, region and dates, so it is a fair benchmark for the Twin Cities edit. The peer Best Buy Garmin records are a different brand, product and goal and are not used.",
+    "report_status": [
+     {
+      "ad_id": "ad_09",
+      "region": "Twin Cities",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_145",
+      "region": "Twin Cities",
+      "outcome_count": "confirmed",
+      "secondary_metric": "pending",
+      "unsettled_reports": [
+       {
+        "report_id": "secondary-report_622",
+        "kind": "secondary",
+        "settles_on": "2026-12-23"
+       }
+      ]
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_145",
+      "region": "Twin Cities",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": 5.29
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_11",
+      "region": "Chicago",
+      "spend_usd": 692.65,
+      "outcomes": 189
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.031,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.031,
+   "step": "output",
+   "row": {
+    "case_id": "case_128",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_133\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_133\"},\"spend_usd\":814.87,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":91,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":5.49,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_145\",\"scope\":{\"scope_id\":\"scope_133\"},\"spend_usd\":814.87,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":154,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_145\",\"element\":\"opening line of ad copy\",\"proposed_change\":\"Keep the opening line 'Check holiday pickup availability for this Apple Watch before you order.' in the Twin Cities Facebook feed ad, but only after the net fulfilled outcome definition and the late-gift rate are confirmed.\",\"reference\":\"Check holiday pickup availability for this Apple Watch before you order.\",\"source_id\":\"outcome-report_1122\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_128\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line of ad copy: 'Check holiday pickup availability for this Apple Watch before you order.' added in arm B (ad_145) only\"],\"held_fixed\":[\"audience (Holiday shoppers browsing Apple gifts at Target)\",\"platform and placement (Facebook feed)\",\"region (Twin Cities)\",\"delivery date (2026-12-05)\",\"media asset\",\"offer\",\"original body copy\",\"CTA 'Shop Now'\",\"total arm spend (USD 814.87)\"],\"finding\":\"arm_01 (ad_09; delivery_532): 91 outcomes on $814.87; late_gift_fulfillment_rate 35/637 = 5.49% (meets the 6% limit). arm_02 (ad_145; delivery_533): 154 outcomes on $814.87; late_gift_fulfillment_rate pending. Supports that the added pickup-availability opening line went with more confirmed outcomes (154 vs 91) and lower cost per outcome (USD 5.29 vs 8.95) in one delivery on one day. It cannot confirm the net-of-returns definition because the outcome snapshot definition is null, and it cannot separate the effect from random noise, since there is one delivery per arm.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_09\",\"ad_145\"],\"varied\":[\"opening line of ad copy: 'Check holiday pickup availability for this Apple Watch before you order.'\"],\"held_fixed\":[\"audience\",\"platform and placement (Facebook feed, Twin Cities)\",\"delivery date 2026-12-05\",\"media asset\",\"offer\",\"original body copy\",\"CTA 'Shop Now'\",\"total arm spend\"],\"decision_rule\":\"Apply the opening line to Twin Cities only if the net fulfilled featured Apple unit outcome (cancellations and returns deducted) is confirmed for both arms and the late_gift_fulfillment_rate for the treatment stays at or below 6%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_128\",\"detail\":\"Request terms: $125 budget, cutoff 2026-12-19, late_gift_fulfillment_rate <= 6%.\"},{\"source_id\":\"campaign_02\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_133\",\"detail\":\"Eligible placement in Twin Cities; cap $125.\"},{\"source_id\":\"scope_134\",\"detail\":\"Chicago placement is not eligible for this buy.\"},{\"source_id\":\"delivery_532\",\"detail\":\"ad_09 in Twin Cities: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1120\",\"detail\":\"ad_09 Twin Cities: 91 qualifying outcomes.\"},{\"source_id\":\"secondary-report_621\",\"detail\":\"ad_09 Twin Cities: 35 of 637 over 3 days.\"},{\"source_id\":\"delivery_533\",\"detail\":\"ad_145 in Twin Cities: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1122\",\"detail\":\"ad_145 Twin Cities: 154 qualifying outcomes.\"},{\"source_id\":\"secondary-report_622\",\"detail\":\"ad_145 Twin Cities: secondary count pending until 2026-12-23.\"},{\"source_id\":\"ab-test_128\",\"detail\":\"Completed comparison used to explain what changed between arms.\"},{\"source_id\":\"ad_09\",\"detail\":\"Creative inspected: A white-background product ad for the Apple Watch Series 12 shows two dark bronze milanese-loop watches, one front-facing with a red heart-rate display and one showing its green rear sensor light, under the headline about heart rate sensing accuracy.\"},{\"source_id\":\"ad_145\",\"detail\":\"Creative inspected: A white-background product ad for the Apple Watch Series 12 shows two dark bronze milanese-loop watches, one front-facing with a red heart-rate display and one showing its green rear sensor light, under the headline about heart rate sensing accuracy.\"}]",
+    "rationale": "Funding goes entirely to ad_09 in Twin Cities, using the full $125 scope cap with nothing left unallocated, because it is the only eligible option with a settled late-gift rate of 5.49%. That rate sits 0.51 points inside the 6% limit and would stay within it after one more adverse event at 5.65%. The proposed opening-line edit cannot be applied before the next flight because ad_145's late_gift_fulfillment_rate is still pending in secondary-report_622, which settles on 2026-12-23, one day after the 2026-12-22 decision deadline. The edit could be reconsidered once that rate settles at or below 6%, although ad_145's lower cost of $5.29 per outcome does not allow it to be funded now."
+   }
+  }
+ ]
+}

@@ -1,0 +1,272 @@
+{
+ "case_id": "case_141",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_141",
+    "campaign_id": "campaign_22",
+    "question": "Which creative earns the next $135 when the client is optimizing for fulfilled paid featured-drink orders and caps the paid pickup cancellation rate at 8%? Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+    "as_of": "2026-07-26",
+    "decision_deadline": "2026-07-28",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "paid_pickup_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "chagee.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_387",
+    "scope_388"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_101",
+     "scope_id": "scope_387",
+     "deliveries": [
+      "delivery_904"
+     ],
+     "spend": 898.7,
+     "outcomes": 160,
+     "rate": 6.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1837",
+      "secondary-report_973"
+     ]
+    },
+    {
+     "ad_id": "ad_102",
+     "scope_id": "scope_387",
+     "deliveries": [
+      "delivery_903"
+     ],
+     "spend": 898.7,
+     "outcomes": 210,
+     "rate": 9.0,
+     "meets_limit": false,
+     "sources": [
+      "outcome-report_1835",
+      "secondary-report_972"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.007,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "extra_limits": [
+     {
+      "metric": "paid_pickup_cancellation_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "selection_mode": "fill",
+    "notes": [
+     "Only ad_101 in scope_387 meets the 8% paid pickup cancellation limit (6.0%, 45/750). ad_102 is 9.0% (45/500) and fails it, even though its cost per outcome is lower ($4.28 vs $5.62).",
+     "scope_387 has a $135 cap and $135 room left after plan, so the full $135 can go to ad_101 in that scope.",
+     "scope_388 is not eligible (eligible=0, no max spend).",
+     "Outcome snapshots (outcome-report_1837 for ad_101, outcome-report_1835 for ad_102) have a null definition. The funnel counts are for featured_drink_order_placed, not fulfilled paid featured tiramisu orders. Confirm that the snapshot counts match the fulfilled, paid, deduplicated-by-order-ID success event before relying on the $5.62 figure.",
+     "The peer record (Gong cha Vietnam, mint drinks, Ho Chi Minh City and Hanoi, 2026-07-15/16) is not a fair benchmark: different brand, product, region and audience setting, so it is not used."
+    ]
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_387"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_102",
+     "scope_id": "scope_387",
+     "reasons": [
+      "secondary limit failed",
+      "extra limit on paid_pickup_cancellation_rate not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.008,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_141",
+     "campaign_id": "campaign_22",
+     "question": "Which creative earns the next $135 when the client is optimizing for fulfilled paid featured-drink orders and caps the paid pickup cancellation rate at 8%? Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+     "as_of": "2026-07-26",
+     "decision_deadline": "2026-07-28",
+     "budget_usd": "135",
+     "objective": "cost_per_outcome",
+     "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "paid_pickup_cancellation_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_101",
+      "scope": {
+       "scope_id": "scope_387"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_101",
+      "scope_id": "scope_387",
+      "region": "Los Angeles",
+      "spend_usd": 898.7,
+      "outcomes": 160,
+      "cost_per_outcome_usd": 5.62,
+      "outcomes_per_100_usd": 17.8,
+      "rate_pct": 6.0,
+      "numerator": 45,
+      "denominator": 750,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 60,
+      "rate_with_one_more_adverse_event_pct": 6.13,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_102",
+      "scope_id": "scope_387",
+      "region": "Los Angeles",
+      "spend_usd": 898.7,
+      "outcomes": 210,
+      "cost_per_outcome_usd": 4.28,
+      "outcomes_per_100_usd": 23.37,
+      "rate_pct": 9.0,
+      "numerator": 45,
+      "denominator": 500,
+      "points_inside_limit": -1.0,
+      "max_adverse_events_within_limit": 40,
+      "rate_with_one_more_adverse_event_pct": 9.2,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 135.0,
+     "historical_spend_usd": 898.7,
+     "historical_outcomes": 160,
+     "pooled_cost_per_outcome_usd": 5.62,
+     "pooled_numerator": 45,
+     "pooled_denominator": 750,
+     "pooled_rate_pct": 6.0
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_102",
+      "scope_id": "scope_387",
+      "reasons": [
+       "secondary limit failed",
+       "extra limit on paid_pickup_cancellation_rate not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Only ad_101 in scope_387 meets the 8% paid pickup cancellation limit (6.0%, 45/750). ad_102 is 9.0% (45/500) and fails it, even though its cost per outcome is lower ($4.28 vs $5.62).",
+     "scope_387 has a $135 cap and $135 room left after plan, so the full $135 can go to ad_101 in that scope.",
+     "scope_388 is not eligible (eligible=0, no max spend).",
+     "Outcome snapshots (outcome-report_1837 for ad_101, outcome-report_1835 for ad_102) have a null definition. The funnel counts are for featured_drink_order_placed, not fulfilled paid featured tiramisu orders. Confirm that the snapshot counts match the fulfilled, paid, deduplicated-by-order-ID success event before relying on the $5.62 figure.",
+     "The peer record (Gong cha Vietnam, mint drinks, Ho Chi Minh City and Hanoi, 2026-07-15/16) is not a fair benchmark: different brand, product, region and audience setting, so it is not used."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_101",
+      "region": "Los Angeles",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_102",
+      "region": "Los Angeles",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_102",
+      "region": "Los Angeles",
+      "reason": "fails the limit",
+      "cost_per_outcome_usd": 4.28
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_102",
+      "region": "Orange County",
+      "spend_usd": 1123.4,
+      "outcomes": 270
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.01,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.01,
+   "step": "output",
+   "row": {
+    "case_id": "case_141",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_387\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_387\"},\"spend_usd\":898.7,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_387\"},\"spend_usd\":898.7,\"qualifying_outcomes\":210,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":9,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_141\",\"detail\":\"Request terms: $135 budget, cutoff 2026-07-26, paid_pickup_cancellation_rate <= 8%.\"},{\"source_id\":\"campaign_22\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_387\",\"detail\":\"Eligible placement in Los Angeles; cap $135.\"},{\"source_id\":\"scope_388\",\"detail\":\"Orange County placement is not eligible for this buy.\"},{\"source_id\":\"delivery_904\",\"detail\":\"ad_101 in Los Angeles: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1837\",\"detail\":\"ad_101 Los Angeles: 160 qualifying outcomes.\"},{\"source_id\":\"secondary-report_973\",\"detail\":\"ad_101 Los Angeles: 45 of 750 over 3 days.\"},{\"source_id\":\"delivery_903\",\"detail\":\"ad_102 in Los Angeles: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1835\",\"detail\":\"ad_102 Los Angeles: 210 qualifying outcomes.\"},{\"source_id\":\"secondary-report_972\",\"detail\":\"ad_102 Los Angeles: 45 of 500 over 3 days.\"}]",
+    "rationale": "Ad_101 in Los Angeles (scope_387) earns the full $135, its remaining cap, so nothing is left unallocated. Its paid pickup cancellation rate is 6.0% (45 of 750), 2.0 points inside the 8% limit, and it can take 60 more adverse events before breaching it. Its historical cost is $5.62 per outcome (160 outcomes on $898.7 spend). Ad_102 is cheaper at $4.28 per outcome but runs at 9.0% (45 of 500), failing the limit, so it cannot be funded. The plan would change only if ad_101's cancellation rate rose above 8%."
+   }
+  }
+ ]
+}

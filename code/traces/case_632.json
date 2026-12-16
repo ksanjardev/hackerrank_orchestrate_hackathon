@@ -1,0 +1,337 @@
+{
+ "case_id": "case_632",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_632",
+    "campaign_id": "campaign_17",
+    "question": "The account team credits a single creative edit for the improvement in attended eligible Kangoo E-Tech test drives. What can we claim and where could we repeat it? Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+    "as_of": "2026-04-25",
+    "decision_deadline": "2026-04-29",
+    "budget_usd": "155",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "dealer_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "18"
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_brief",
+   "file": "renault.md"
+  },
+  {
+   "t": 0.004,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_194",
+    "scope_195"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_168",
+     "scope_id": "scope_194",
+     "deliveries": [
+      "delivery_626"
+     ],
+     "spend": 461.32,
+     "outcomes": 104,
+     "rate": 17.142857142857142,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1308",
+      "secondary-report_719"
+     ]
+    },
+    {
+     "ad_id": "ad_75",
+     "scope_id": "scope_194",
+     "deliveries": [
+      "delivery_625"
+     ],
+     "spend": 461.32,
+     "outcomes": 48,
+     "rate": 16.666666666666668,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1306",
+      "secondary-report_718"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_632"
+   ]
+  },
+  {
+   "t": 8.817,
+   "step": "self_check",
+   "missing": [
+    "creative_recommendations"
+   ],
+   "added": {
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_168",
+      "element": "Caption opening line",
+      "proposed_change": "Keep the dealer-booking opening line only in scope_194 (Greater London, Instagram feed). Do not repeat it in scope_195 (West Midlands) because that scope is marked ineligible. Before claiming the edit drove attended eligible Kangoo E-Tech trim test drives, re-run it with a defined attended-trim outcome.",
+      "reference": "Ask a participating dealer to book a Kangoo E-Tech electric test drive.",
+      "source_id": "ab-test_632"
+     }
+    ]
+   }
+  },
+  {
+   "t": 8.817,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "dealer_no_show_rate",
+      "operator": "<=",
+      "limit_pct": 18
+     }
+    ],
+    "comparison_details": {
+     "ab-test_632": {
+      "varied": [
+       "Opening caption line: arm B adds \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\" before the existing copy; arm A (control) opens with \"Could the Kangoo E-Tech electric work for your next route?\""
+      ],
+      "held_fixed": [
+       "audience (Small fleet buyers planning a van replacement)",
+       "platform and placement (Instagram feed)",
+       "region (Greater London)",
+       "delivery date (2025-08-01)",
+       "media asset (discover-kangoo-28046608111677272.jpg)",
+       "offer",
+       "original body copy",
+       "CTA (Learn More)",
+       "total arm spend (USD 461.32)"
+      ],
+      "takeaway": "Supports a claim that, in one Greater London run on one day, the arm with the added dealer-booking opening line produced 104 outcomes at USD 4.44 each versus 48 at USD 9.61 for the control, with booked test drives at 420 versus 379. It cannot isolate attended-eligible Kangoo trim tests, because both outcome snapshots have no definition, and it does not show the effect in the West Midlands, where scope_195 is ineligible. It is a single pair of deliveries with no significance test, so the size of the lift is uncertain."
+     }
+    },
+    "reference_note": "The request does not cite a peer or past report. The peer records (Ford Pro Ranger and E-Transit) are a different product, goal and window, so they are not a fair benchmark for this Kangoo result.",
+    "notes": [
+     "Only scope_194 (Greater London, eligible 1, cap USD 155) can be funded. scope_195 (West Midlands) is marked ineligible, so the edit cannot be repeated there under this campaign's eligibility.",
+     "ad_168 (dealer-booking opening line) shows USD 4.44 cost per outcome from 104 outcomes on USD 461.32 spend; ad_75 (control) shows USD 9.61 from 48 outcomes on the same spend.",
+     "The outcome snapshots (outcome-report_1308 and outcome-report_1306) have null definitions, so the claim of attended, eligible, featured-trim test drives cannot be confirmed from the evidence.",
+     "Booked test drives: 420 for ad_168 and 379 for ad_75, from the funnel reports. Outcomes do not map one-to-one to bookings in the evidence.",
+     "Dealer no-show rate for ad_168 is 17.14% (72 of 420), inside the 18% limit with 0.86 points of headroom. One more adverse event would make it 17.38%, which is still inside the limit.",
+     "No outcome value or incentive cost was given, so no contribution per outcome is set. The USD 155 request budget is used as the scope_194 cap; the campaign total of USD 810 and testing allowance of USD 420 are not applied here.",
+     "No placement or clearance rule was found in the evidence, so no ad is excluded."
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_168",
+      "element": "Caption opening line",
+      "proposed_change": "Keep the dealer-booking opening line only in scope_194 (Greater London, Instagram feed). Do not repeat it in scope_195 (West Midlands) because that scope is marked ineligible. Before claiming the edit drove attended eligible Kangoo E-Tech trim test drives, re-run it with a defined attended-trim outcome.",
+      "reference": "Ask a participating dealer to book a Kangoo E-Tech electric test drive.",
+      "source_id": "ab-test_632"
+     }
+    ]
+   }
+  },
+  {
+   "t": 8.818,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_168",
+     "scope": {
+      "scope_id": "scope_194"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 8.818,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_632",
+     "campaign_id": "campaign_17",
+     "question": "The account team credits a single creative edit for the improvement in attended eligible Kangoo E-Tech test drives. What can we claim and where could we repeat it? Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+     "as_of": "2026-04-25",
+     "decision_deadline": "2026-04-29",
+     "budget_usd": "155",
+     "objective": "cost_per_outcome",
+     "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "dealer_no_show_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "18"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_168",
+      "scope": {
+       "scope_id": "scope_194"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_168",
+      "scope_id": "scope_194",
+      "region": "Greater London",
+      "spend_usd": 461.32,
+      "outcomes": 104,
+      "cost_per_outcome_usd": 4.44,
+      "outcomes_per_100_usd": 22.54,
+      "rate_pct": 17.14,
+      "numerator": 72,
+      "denominator": 420,
+      "points_inside_limit": 0.86,
+      "max_adverse_events_within_limit": 75,
+      "rate_with_one_more_adverse_event_pct": 17.38,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_75",
+      "scope_id": "scope_194",
+      "region": "Greater London",
+      "spend_usd": 461.32,
+      "outcomes": 48,
+      "cost_per_outcome_usd": 9.61,
+      "outcomes_per_100_usd": 10.4,
+      "rate_pct": 16.67,
+      "numerator": 63,
+      "denominator": 378,
+      "points_inside_limit": 1.33,
+      "max_adverse_events_within_limit": 68,
+      "rate_with_one_more_adverse_event_pct": 16.93,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 155.0,
+     "historical_spend_usd": 461.32,
+     "historical_outcomes": 104,
+     "pooled_cost_per_outcome_usd": 4.44,
+     "pooled_numerator": 72,
+     "pooled_denominator": 420,
+     "pooled_rate_pct": 17.14
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_632",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "Opening caption line: arm B adds \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\" before the existing copy; arm A (control) opens with \"Could the Kangoo E-Tech electric work for your next route?\""
+      ],
+      "held_fixed": [
+       "audience (Small fleet buyers planning a van replacement)",
+       "platform and placement (Instagram feed)",
+       "region (Greater London)",
+       "delivery date (2025-08-01)",
+       "media asset (discover-kangoo-28046608111677272.jpg)",
+       "offer",
+       "original body copy",
+       "CTA (Learn More)",
+       "total arm spend (USD 461.32)"
+      ],
+      "finding": "arm_01 (ad_75; delivery_625): 48 outcomes on $461.32 ($9.61 each); dealer_no_show_rate 63/378 = 16.67% (meets the 18% limit). arm_02 (ad_168; delivery_626): 104 outcomes on $461.32 ($4.44 each); dealer_no_show_rate 72/420 = 17.14% (meets the 18% limit). Supports a claim that, in one Greater London run on one day, the arm with the added dealer-booking opening line produced 104 outcomes at USD 4.44 each versus 48 at USD 9.61 for the control, with booked test drives at 420 versus 379. It cannot isolate attended-eligible Kangoo trim tests, because both outcome snapshots have no definition, and it does not show the effect in the West Midlands, where scope_195 is ineligible. It is a single pair of deliveries with no significance test, so the size of the lift is uncertain."
+     }
+    ],
+    "notes": [
+     "Only scope_194 (Greater London, eligible 1, cap USD 155) can be funded. scope_195 (West Midlands) is marked ineligible, so the edit cannot be repeated there under this campaign's eligibility.",
+     "ad_168 (dealer-booking opening line) shows USD 4.44 cost per outcome from 104 outcomes on USD 461.32 spend; ad_75 (control) shows USD 9.61 from 48 outcomes on the same spend.",
+     "The outcome snapshots (outcome-report_1308 and outcome-report_1306) have null definitions, so the claim of attended, eligible, featured-trim test drives cannot be confirmed from the evidence.",
+     "Booked test drives: 420 for ad_168 and 379 for ad_75, from the funnel reports. Outcomes do not map one-to-one to bookings in the evidence.",
+     "Dealer no-show rate for ad_168 is 17.14% (72 of 420), inside the 18% limit with 0.86 points of headroom. One more adverse event would make it 17.38%, which is still inside the limit.",
+     "No outcome value or incentive cost was given, so no contribution per outcome is set. The USD 155 request budget is used as the scope_194 cap; the campaign total of USD 810 and testing allowance of USD 420 are not applied here.",
+     "No placement or clearance rule was found in the evidence, so no ad is excluded."
+    ],
+    "reference_note": "The request does not cite a peer or past report. The peer records (Ford Pro Ranger and E-Transit) are a different product, goal and window, so they are not a fair benchmark for this Kangoo result.",
+    "report_status": [
+     {
+      "ad_id": "ad_168",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_75",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_75",
+      "region": "Greater London",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 9.61
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_76",
+      "region": "West Midlands",
+      "spend_usd": 392.16,
+      "outcomes": 124
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 8.82,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 8.82,
+   "step": "output",
+   "row": {
+    "case_id": "case_632",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_168\",\"scope\":{\"scope_id\":\"scope_194\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_168\",\"scope\":{\"scope_id\":\"scope_194\"},\"spend_usd\":461.32,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":17.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_194\"},\"spend_usd\":461.32,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.61,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":16.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_168\",\"element\":\"Caption opening line\",\"proposed_change\":\"Keep the dealer-booking opening line only in scope_194 (Greater London, Instagram feed). Do not repeat it in scope_195 (West Midlands) because that scope is marked ineligible. Before claiming the edit drove attended eligible Kangoo E-Tech trim test drives, re-run it with a defined attended-trim outcome.\",\"reference\":\"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\",\"source_id\":\"ab-test_632\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_632\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening caption line: arm B adds \\\"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\\\" before the existing copy; arm A (control) opens with \\\"Could the Kangoo E-Tech electric work for your next route?\\\"\"],\"held_fixed\":[\"audience (Small fleet buyers planning a van replacement)\",\"platform and placement (Instagram feed)\",\"region (Greater London)\",\"delivery date (2025-08-01)\",\"media asset (discover-kangoo-28046608111677272.jpg)\",\"offer\",\"original body copy\",\"CTA (Learn More)\",\"total arm spend (USD 461.32)\"],\"finding\":\"arm_01 (ad_75; delivery_625): 48 outcomes on $461.32 ($9.61 each); dealer_no_show_rate 63/378 = 16.67% (meets the 18% limit). arm_02 (ad_168; delivery_626): 104 outcomes on $461.32 ($4.44 each); dealer_no_show_rate 72/420 = 17.14% (meets the 18% limit). Supports a claim that, in one Greater London run on one day, the arm with the added dealer-booking opening line produced 104 outcomes at USD 4.44 each versus 48 at USD 9.61 for the control, with booked test drives at 420 versus 379. It cannot isolate attended-eligible Kangoo trim tests, because both outcome snapshots have no definition, and it does not show the effect in the West Midlands, where scope_195 is ineligible. It is a single pair of deliveries with no significance test, so the size of the lift is uncertain.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_632\",\"detail\":\"Request terms: $155 budget, cutoff 2026-04-25, dealer_no_show_rate <= 18%.\"},{\"source_id\":\"campaign_17\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_194\",\"detail\":\"Eligible placement in Greater London; cap $155.\"},{\"source_id\":\"scope_195\",\"detail\":\"West Midlands placement is not eligible for this buy.\"},{\"source_id\":\"delivery_626\",\"detail\":\"ad_168 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1308\",\"detail\":\"ad_168 Greater London: 104 qualifying outcomes.\"},{\"source_id\":\"secondary-report_719\",\"detail\":\"ad_168 Greater London: 72 of 420 over 3 days.\"},{\"source_id\":\"delivery_625\",\"detail\":\"ad_75 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1306\",\"detail\":\"ad_75 Greater London: 48 qualifying outcomes.\"},{\"source_id\":\"secondary-report_718\",\"detail\":\"ad_75 Greater London: 63 of 378 over 3 days.\"},{\"source_id\":\"ab-test_632\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "In one Greater London run, the dealer-booking opening line (ad_168) produced 104 outcomes at $4.44 each versus 48 at $9.61 for the control (ad_75) on the same spend. We cannot claim attended, eligible, featured-trim test drives, since both outcome definitions are blank, and one pair of deliveries without a significance test leaves the lift size uncertain. Repeat only in Greater London (scope_194); West Midlands (scope_195) is ineligible. All $155 goes to ad_168, leaving 0.86 points under the 18% no-show limit (17.14% now). ad_75 is not funded because its placement cap is used, and nothing is left unallocated."
+   }
+  }
+ ]
+}

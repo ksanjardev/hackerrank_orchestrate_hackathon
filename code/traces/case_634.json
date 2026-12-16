@@ -1,0 +1,251 @@
+{
+ "case_id": "case_634",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_634",
+    "campaign_id": "campaign_08",
+    "question": "Can we commit the last $155 today? The client needs first completed eligible trade-in estimates and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. Count the first completed trade-in estimate for a supported device and condition.",
+    "as_of": "2026-11-04",
+    "decision_deadline": "2026-11-08",
+    "budget_usd": "155",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "invalid_estimate_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "apple.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_653"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_37",
+     "scope_id": "scope_653",
+     "deliveries": [
+      "delivery_1310"
+     ],
+     "spend": 94.36,
+     "outcomes": 19,
+     "rate": 6.185567010309279,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2761",
+      "secondary-report_1379"
+     ]
+    },
+    {
+     "ad_id": "ad_38",
+     "scope_id": "scope_653",
+     "deliveries": [
+      "delivery_1311"
+     ],
+     "spend": 94.36,
+     "outcomes": 10,
+     "rate": 5.4945054945054945,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2759",
+      "secondary-report_1380"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": 8,
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "invalid_estimate_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "notes": [
+     "Budget to commit today is $155. The campaign brief sets a $780 total with up to $390 for testing, but no test is requested here.",
+     "ad_37 (scope_653): $94.36 spend, 19 confirmed outcomes, $4.97 cost per outcome, invalid_estimate_rate 6.19% (6/97), within the 8% limit with no ad-level cap.",
+     "ad_38 (scope_653): $94.36 spend, 10 confirmed outcomes, $9.44 cost per outcome, invalid_estimate_rate 5.49% (5/91), within the 8% limit. Its ad-level ceiling is $77.00 (ad-limit_129, effective 2026-11-03), so it can receive at most $77 more of the $155.",
+     "Both ads clear the 8-outcome minimum with confirmed outcomes, so neither is an unproven option.",
+     "The ad_37 copy targets Android-to-iPhone trade-ins, while its scope audience is iPhone shoppers who opened a trade-in quote. The brief covers both iPhone and Android owners, so no exclusion is applied, but the fit should be checked.",
+     "No outcome value or incentive cost was given, so no contribution or net-value model is applied. Ranking uses cost per outcome.",
+     "No completed A/B tests and no peer records are in the evidence, so comparison_details and test are omitted."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_37",
+     "scope": {
+      "scope_id": "scope_653"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_634",
+     "campaign_id": "campaign_08",
+     "question": "Can we commit the last $155 today? The client needs first completed eligible trade-in estimates and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. Count the first completed trade-in estimate for a supported device and condition.",
+     "as_of": "2026-11-04",
+     "decision_deadline": "2026-11-08",
+     "budget_usd": "155",
+     "objective": "cost_per_outcome",
+     "success_event": "first_completed_eligible_trade_in_estimate",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "invalid_estimate_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_37",
+      "scope": {
+       "scope_id": "scope_653"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_37",
+      "scope_id": "scope_653",
+      "region": "California",
+      "spend_usd": 94.36,
+      "outcomes": 19,
+      "cost_per_outcome_usd": 4.97,
+      "outcomes_per_100_usd": 20.14,
+      "rate_pct": 6.19,
+      "numerator": 6,
+      "denominator": 97,
+      "points_inside_limit": 1.81,
+      "max_adverse_events_within_limit": 7,
+      "rate_with_one_more_adverse_event_pct": 7.22
+     },
+     {
+      "ad_id": "ad_38",
+      "scope_id": "scope_653",
+      "region": "California",
+      "spend_usd": 94.36,
+      "outcomes": 10,
+      "cost_per_outcome_usd": 9.44,
+      "outcomes_per_100_usd": 10.6,
+      "rate_pct": 5.49,
+      "numerator": 5,
+      "denominator": 91,
+      "points_inside_limit": 2.51,
+      "max_adverse_events_within_limit": 7,
+      "rate_with_one_more_adverse_event_pct": 6.59,
+      "ad_spend_ceiling_usd": 77.0,
+      "room_left_after_plan_usd": 77.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 155.0,
+     "historical_spend_usd": 94.36,
+     "historical_outcomes": 19,
+     "pooled_cost_per_outcome_usd": 4.97,
+     "pooled_numerator": 6,
+     "pooled_denominator": 97,
+     "pooled_rate_pct": 6.19
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Budget to commit today is $155. The campaign brief sets a $780 total with up to $390 for testing, but no test is requested here.",
+     "ad_37 (scope_653): $94.36 spend, 19 confirmed outcomes, $4.97 cost per outcome, invalid_estimate_rate 6.19% (6/97), within the 8% limit with no ad-level cap.",
+     "ad_38 (scope_653): $94.36 spend, 10 confirmed outcomes, $9.44 cost per outcome, invalid_estimate_rate 5.49% (5/91), within the 8% limit. Its ad-level ceiling is $77.00 (ad-limit_129, effective 2026-11-03), so it can receive at most $77 more of the $155.",
+     "Both ads clear the 8-outcome minimum with confirmed outcomes, so neither is an unproven option.",
+     "The ad_37 copy targets Android-to-iPhone trade-ins, while its scope audience is iPhone shoppers who opened a trade-in quote. The brief covers both iPhone and Android owners, so no exclusion is applied, but the fit should be checked.",
+     "No outcome value or incentive cost was given, so no contribution or net-value model is applied. Ranking uses cost per outcome.",
+     "No completed A/B tests and no peer records are in the evidence, so comparison_details and test are omitted."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_37",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_38",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_38",
+      "region": "California",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 9.44
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.005,
+   "step": "output",
+   "row": {
+    "case_id": "case_634",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_653\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_653\"},\"spend_usd\":94.36,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":6.19,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_653\"},\"spend_usd\":94.36,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":5.49,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_634\",\"detail\":\"Request terms: $155 budget, cutoff 2026-11-04, invalid_estimate_rate <= 8%.\"},{\"source_id\":\"campaign_08\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_653\",\"detail\":\"Eligible placement in California; cap none.\"},{\"source_id\":\"delivery_1310\",\"detail\":\"ad_37 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2761\",\"detail\":\"ad_37 California: 19 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1379\",\"detail\":\"ad_37 California: 6 of 97 over 3 days.\"},{\"source_id\":\"ad-limit_129\",\"detail\":\"ad_38: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1311\",\"detail\":\"ad_38 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2759\",\"detail\":\"ad_38 California: 10 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1380\",\"detail\":\"ad_38 California: 5 of 91 over 3 days.\"}]",
+    "rationale": "Yes, commit the full $155 today to ad_37 in scope_653, which leaves nothing unallocated. Its cost per outcome is $4.97 across 19 confirmed outcomes, and its invalid estimate rate of 6.19% is within the 8% limit with 1.81 points to spare, staying inside even if one more adverse event occurred (7.22%). Ad_38 was not funded because it passes the limit but ranks below the funded ad, at $9.44 per outcome. Both reports are confirmed, so these figures are final ahead of the November 8 deadline. Before launch, check that ad_37's Android-to-iPhone copy fits its iPhone-shopper audience."
+   }
+  }
+ ]
+}

@@ -1,0 +1,368 @@
+{
+ "case_id": "case_117",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_117",
+    "campaign_id": "campaign_04",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for confirmed free-gift claims? Explain which breakdown matters. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+    "as_of": "2026-12-12",
+    "decision_deadline": "2026-12-14",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "rejected_eligible_area_claim_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "cadbury.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_706",
+    "scope_707",
+    "scope_708"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_21",
+     "scope_id": "scope_706",
+     "deliveries": [
+      "delivery_1393"
+     ],
+     "spend": 627.75,
+     "outcomes": 153,
+     "rate": 4.918032786885246,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2934",
+      "secondary-report_1462"
+     ]
+    },
+    {
+     "ad_id": "ad_23",
+     "scope_id": "scope_706",
+     "deliveries": [
+      "delivery_1394"
+     ],
+     "spend": 627.75,
+     "outcomes": 81,
+     "rate": 3.4482758620689653,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2936",
+      "secondary-report_1463"
+     ]
+    },
+    {
+     "ad_id": "ad_21",
+     "scope_id": "scope_707",
+     "deliveries": [
+      "delivery_1395"
+     ],
+     "spend": 627.75,
+     "outcomes": 72,
+     "rate": 5.617977528089888,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2938",
+      "secondary-report_1464"
+     ]
+    },
+    {
+     "ad_id": "ad_23",
+     "scope_id": "scope_707",
+     "deliveries": [
+      "delivery_1396"
+     ],
+     "spend": 627.75,
+     "outcomes": 189,
+     "rate": 3.508771929824561,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2940",
+      "secondary-report_1465"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "selection_mode": "fill",
+    "secondary_metric_limit": {
+     "metric": "rejected_eligible_area_claim_rate",
+     "operator": "<=",
+     "limit_pct": 8
+    },
+    "notes": [
+     "Budget for the next spend is USD 135 per the request. The brief states a USD 640 total, so the request figure is used as the decision budget.",
+     "Scope_706 (Greater London, iOS) has a USD 135 cap, so the whole budget can go to one ad there.",
+     "Scope_707 has a USD 0 cap, so ad_21 and ad_23 in scope_707 cannot receive spend despite the lowest cost per outcome (USD 3.32 for ad_23 in scope_707).",
+     "Scope_708 is marked eligible 0 with no spend cap and has no performance rows, so it is not funded.",
+     "Historical cost per confirmed claim: ad_21 in scope_706 USD 4.10 (153 claims), ad_23 in scope_706 USD 7.75 (81 claims), ad_21 in scope_707 USD 8.72 (72 claims), ad_23 in scope_707 USD 3.32 (189 claims).",
+     "All four rows are within the rejected-claim limit of 8%: 4.92%, 3.45%, 5.62% and 3.51%.",
+     "The outcome report definitions are null, so the confirmed-claim count is taken from the reported confirmed status and snapshot counts.",
+     "The Lindt peer records are not a fair benchmark: different brand, different success event (paid chocolate order or outbound click, not confirmed eligible free-gift claim), and different audience.",
+     "No outcome value or incentive cost was given, so no contribution-based ranking is applied.",
+     "No completed A/B tests exist, and the request does not ask for a test, so no test is proposed."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_21",
+     "scope": {
+      "scope_id": "scope_706"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_117",
+     "campaign_id": "campaign_04",
+     "question": "Where would the next spend be backed by the most efficient qualified delivery for confirmed free-gift claims? Explain which breakdown matters. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+     "as_of": "2026-12-12",
+     "decision_deadline": "2026-12-14",
+     "budget_usd": "135",
+     "objective": "cost_per_outcome",
+     "success_event": "confirmed_eligible_gift_claim",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "rejected_eligible_area_claim_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_21",
+      "scope": {
+       "scope_id": "scope_706"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_21",
+      "scope_id": "scope_706",
+      "region": "Greater London",
+      "spend_usd": 627.75,
+      "outcomes": 153,
+      "cost_per_outcome_usd": 4.1,
+      "outcomes_per_100_usd": 24.37,
+      "rate_pct": 4.92,
+      "numerator": 24,
+      "denominator": 488,
+      "points_inside_limit": 3.08,
+      "max_adverse_events_within_limit": 39,
+      "rate_with_one_more_adverse_event_pct": 5.12,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_23",
+      "scope_id": "scope_706",
+      "region": "Greater London",
+      "spend_usd": 627.75,
+      "outcomes": 81,
+      "cost_per_outcome_usd": 7.75,
+      "outcomes_per_100_usd": 12.9,
+      "rate_pct": 3.45,
+      "numerator": 9,
+      "denominator": 261,
+      "points_inside_limit": 4.55,
+      "max_adverse_events_within_limit": 20,
+      "rate_with_one_more_adverse_event_pct": 3.83,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_21",
+      "scope_id": "scope_707",
+      "region": "Greater London",
+      "spend_usd": 627.75,
+      "outcomes": 72,
+      "cost_per_outcome_usd": 8.72,
+      "outcomes_per_100_usd": 11.47,
+      "rate_pct": 5.62,
+      "numerator": 30,
+      "denominator": 534,
+      "points_inside_limit": 2.38,
+      "max_adverse_events_within_limit": 42,
+      "rate_with_one_more_adverse_event_pct": 5.81,
+      "scope_cap_usd": 0.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_23",
+      "scope_id": "scope_707",
+      "region": "Greater London",
+      "spend_usd": 627.75,
+      "outcomes": 189,
+      "cost_per_outcome_usd": 3.32,
+      "outcomes_per_100_usd": 30.11,
+      "rate_pct": 3.51,
+      "numerator": 18,
+      "denominator": 513,
+      "points_inside_limit": 4.49,
+      "max_adverse_events_within_limit": 41,
+      "rate_with_one_more_adverse_event_pct": 3.7,
+      "scope_cap_usd": 0.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 135.0,
+     "historical_spend_usd": 627.75,
+     "historical_outcomes": 153,
+     "pooled_cost_per_outcome_usd": 4.1,
+     "pooled_numerator": 24,
+     "pooled_denominator": 488,
+     "pooled_rate_pct": 4.92
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Budget for the next spend is USD 135 per the request. The brief states a USD 640 total, so the request figure is used as the decision budget.",
+     "Scope_706 (Greater London, iOS) has a USD 135 cap, so the whole budget can go to one ad there.",
+     "Scope_707 has a USD 0 cap, so ad_21 and ad_23 in scope_707 cannot receive spend despite the lowest cost per outcome (USD 3.32 for ad_23 in scope_707).",
+     "Scope_708 is marked eligible 0 with no spend cap and has no performance rows, so it is not funded.",
+     "Historical cost per confirmed claim: ad_21 in scope_706 USD 4.10 (153 claims), ad_23 in scope_706 USD 7.75 (81 claims), ad_21 in scope_707 USD 8.72 (72 claims), ad_23 in scope_707 USD 3.32 (189 claims).",
+     "All four rows are within the rejected-claim limit of 8%: 4.92%, 3.45%, 5.62% and 3.51%.",
+     "The outcome report definitions are null, so the confirmed-claim count is taken from the reported confirmed status and snapshot counts.",
+     "The Lindt peer records are not a fair benchmark: different brand, different success event (paid chocolate order or outbound click, not confirmed eligible free-gift claim), and different audience.",
+     "No outcome value or incentive cost was given, so no contribution-based ranking is applied.",
+     "No completed A/B tests exist, and the request does not ask for a test, so no test is proposed."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_21",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_23",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_21",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_23",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_23",
+      "region": "Greater London",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 7.75
+     },
+     {
+      "ad_id": "ad_21",
+      "region": "Greater London",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 8.72
+     },
+     {
+      "ad_id": "ad_23",
+      "region": "Greater London",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 3.32
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_21",
+      "region": "West Midlands",
+      "spend_usd": 1673.82,
+      "outcomes": 180
+     },
+     {
+      "ad_id": "ad_23",
+      "region": "West Midlands",
+      "spend_usd": 1185.57,
+      "outcomes": 261
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": [
+    100.0
+   ]
+  },
+  {
+   "t": 0.006,
+   "step": "rationale_check",
+   "attempt": 1,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.006,
+   "step": "output",
+   "row": {
+    "case_id": "case_117",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_706\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_706\"},\"spend_usd\":627.75,\"qualifying_outcomes\":153,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":4.92,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_706\"},\"spend_usd\":627.75,\"qualifying_outcomes\":81,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":3.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_707\"},\"spend_usd\":627.75,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.62,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_707\"},\"spend_usd\":627.75,\"qualifying_outcomes\":189,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":3.51,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_117\",\"detail\":\"Request terms: $135 budget, cutoff 2026-12-12, rejected_eligible_area_claim_rate <= 8%.\"},{\"source_id\":\"campaign_04\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_706\",\"detail\":\"Eligible placement in Greater London; cap $135.\"},{\"source_id\":\"scope_707\",\"detail\":\"Eligible placement in Greater London; cap $0.\"},{\"source_id\":\"scope_708\",\"detail\":\"West Midlands placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1393\",\"detail\":\"ad_21 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2934\",\"detail\":\"ad_21 Greater London: 153 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1462\",\"detail\":\"ad_21 Greater London: 24 of 488 over 3 days.\"},{\"source_id\":\"delivery_1394\",\"detail\":\"ad_23 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2936\",\"detail\":\"ad_23 Greater London: 81 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1463\",\"detail\":\"ad_23 Greater London: 9 of 261 over 3 days.\"},{\"source_id\":\"delivery_1395\",\"detail\":\"ad_21 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2938\",\"detail\":\"ad_21 Greater London: 72 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1464\",\"detail\":\"ad_21 Greater London: 30 of 534 over 3 days.\"},{\"source_id\":\"delivery_1396\",\"detail\":\"ad_23 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2940\",\"detail\":\"ad_23 Greater London: 189 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1465\",\"detail\":\"ad_23 Greater London: 18 of 513 over 3 days.\"}]",
+    "rationale": "All USD 135 goes to ad_21 in scope_706 (Greater London), which delivers confirmed claims at USD 4.10 each across 153 claims. Its rejected-claim rate is 4.92%, 3.08 points inside the 8% limit. The placement breakdown matters most: ad_23 in scope_707 is cheapest at USD 3.32 but has a USD 0 cap, so it cannot take spend. Nothing is left unallocated. Ad_23 in scope_706 at USD 7.75 and ad_21 in scope_707 at USD 8.72 are unfunded because their caps are zero or already used. The plan would change if scope_707 received a cap."
+   }
+  }
+ ]
+}

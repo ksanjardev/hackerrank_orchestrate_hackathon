@@ -1,0 +1,305 @@
+{
+ "case_id": "case_569",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_569",
+    "campaign_id": "campaign_11",
+    "question": "We can run one more $125 block for Barnes & Noble. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $18 per qualifying unit for ad_50 and $25 for ad_51. These amounts already reflect returns and offer credits. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+    "as_of": "2026-12-16",
+    "decision_deadline": "2026-12-19",
+    "budget_usd": "125",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "late_gift_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "barnes-and-noble.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1444"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_50",
+     "scope_id": "scope_1444",
+     "deliveries": [
+      "delivery_2454"
+     ],
+     "spend": 921.05,
+     "outcomes": 260,
+     "rate": 4.285714285714286,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5144",
+      "secondary-report_2465"
+     ]
+    },
+    {
+     "ad_id": "ad_51",
+     "scope_id": "scope_1444",
+     "deliveries": [
+      "delivery_2455"
+     ],
+     "spend": 921.05,
+     "outcomes": 208,
+     "rate": 4.838709677419355,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5146",
+      "secondary-report_2466"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "selection_mode": "single_block",
+    "blocks": [
+     {
+      "ad_id": "ad_50",
+      "scope_id": "scope_1444",
+      "price_usd": 125
+     },
+     {
+      "ad_id": "ad_51",
+      "scope_id": "scope_1444",
+      "price_usd": 125
+     }
+    ],
+    "contribution_by_ad": {
+     "ad_50": 18,
+     "ad_51": 25
+    },
+    "extra_limits": [
+     {
+      "metric": "late_gift_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "notes": [
+     "Signed contribution per qualifying unit, effective 2026-12-15: ad_51 $25, ad_50 $18.",
+     "The request offers one $125 block, and the scope max spend is $125, so only one block can be funded.",
+     "Both ads are confirmed on the same scope (scope_1444) with the same $921.05 historical spend, and both meet the stated rate limit.",
+     "Historical outcome counts are 260 for ad_50 (cost per outcome $3.54) and 208 for ad_51 (cost per outcome $4.43). These counts are not net contribution, because the stated contribution per unit already reflects returns and offer credits.",
+     "The late_gift_delivery_rate limit of 8% is applied as an extra gate. No delivery-rate figure appears in the evidence, so code must confirm it for the chosen option.",
+     "Lead with ad_51 on contribution per unit ($25 vs $18), subject to the late-delivery gate."
+    ]
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_51",
+     "scope": {
+      "scope_id": "scope_1444"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "mode": "single_block",
+   "blocks": [
+    {
+     "ad_id": "ad_50",
+     "scope_id": "scope_1444",
+     "price_usd": 125.0,
+     "projected_outcomes": 35,
+     "projected_value": 505.0
+    },
+    {
+     "ad_id": "ad_51",
+     "scope_id": "scope_1444",
+     "price_usd": 125.0,
+     "projected_outcomes": 28,
+     "projected_value": 575.0
+    }
+   ],
+   "not_fundable": []
+  },
+  {
+   "t": 0.002,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_569",
+     "campaign_id": "campaign_11",
+     "question": "We can run one more $125 block for Barnes & Noble. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $18 per qualifying unit for ad_50 and $25 for ad_51. These amounts already reflect returns and offer credits. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+     "as_of": "2026-12-16",
+     "decision_deadline": "2026-12-19",
+     "budget_usd": "125",
+     "objective": "net_value",
+     "success_event": "retained_eligible_playset_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "late_gift_delivery_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_51",
+      "scope": {
+       "scope_id": "scope_1444"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_50",
+      "scope_id": "scope_1444",
+      "region": "Northeast",
+      "spend_usd": 921.05,
+      "outcomes": 260,
+      "cost_per_outcome_usd": 3.54,
+      "outcomes_per_100_usd": 28.23,
+      "rate_pct": 4.29,
+      "numerator": 36,
+      "denominator": 840,
+      "points_inside_limit": 3.71,
+      "max_adverse_events_within_limit": 67,
+      "rate_with_one_more_adverse_event_pct": 4.4,
+      "net_value_usd": 3758.95,
+      "unit_value_usd": 18.0,
+      "gross_contribution_usd": 4680.0,
+      "net_value_per_usd": 4.08,
+      "net_value_with_one_outcome_reversed_usd": 3740.95,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_51",
+      "scope_id": "scope_1444",
+      "region": "Northeast",
+      "spend_usd": 921.05,
+      "outcomes": 208,
+      "cost_per_outcome_usd": 4.43,
+      "outcomes_per_100_usd": 22.58,
+      "rate_pct": 4.84,
+      "numerator": 39,
+      "denominator": 806,
+      "points_inside_limit": 3.16,
+      "max_adverse_events_within_limit": 64,
+      "rate_with_one_more_adverse_event_pct": 4.96,
+      "net_value_usd": 4278.95,
+      "unit_value_usd": 25.0,
+      "gross_contribution_usd": 5200.0,
+      "net_value_per_usd": 4.65,
+      "net_value_with_one_outcome_reversed_usd": 4253.95,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 125.0,
+     "historical_spend_usd": 921.05,
+     "historical_outcomes": 208,
+     "pooled_cost_per_outcome_usd": 4.43,
+     "pooled_numerator": 39,
+     "pooled_denominator": 806,
+     "pooled_rate_pct": 4.84
+    },
+    "not_fundable": [],
+    "blocks": [
+     {
+      "ad_id": "ad_50",
+      "scope_id": "scope_1444",
+      "price_usd": 125.0,
+      "projected_outcomes": 35,
+      "projected_value": 505.0
+     },
+     {
+      "ad_id": "ad_51",
+      "scope_id": "scope_1444",
+      "price_usd": 125.0,
+      "projected_outcomes": 28,
+      "projected_value": 575.0
+     }
+    ],
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Signed contribution per qualifying unit, effective 2026-12-15: ad_51 $25, ad_50 $18.",
+     "The request offers one $125 block, and the scope max spend is $125, so only one block can be funded.",
+     "Both ads are confirmed on the same scope (scope_1444) with the same $921.05 historical spend, and both meet the stated rate limit.",
+     "Historical outcome counts are 260 for ad_50 (cost per outcome $3.54) and 208 for ad_51 (cost per outcome $4.43). These counts are not net contribution, because the stated contribution per unit already reflects returns and offer credits.",
+     "The late_gift_delivery_rate limit of 8% is applied as an extra gate. No delivery-rate figure appears in the evidence, so code must confirm it for the chosen option.",
+     "Lead with ad_51 on contribution per unit ($25 vs $18), subject to the late-delivery gate."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_50",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_51",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_50",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 3.54
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.002,
+   "step": "output",
+   "row": {
+    "case_id": "case_569",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1444\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1444\"},\"spend_usd\":921.05,\"qualifying_outcomes\":260,\"primary\":{\"name\":\"net_value\",\"value\":3758.95,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":4.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1444\"},\"spend_usd\":921.05,\"qualifying_outcomes\":208,\"primary\":{\"name\":\"net_value\",\"value\":4278.95,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":4.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1444\"},\"spend_usd\":125,\"qualifying_outcomes\":35,\"primary\":{\"name\":\"net_value\",\"value\":505,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":4.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1444\"},\"spend_usd\":125,\"qualifying_outcomes\":28,\"primary\":{\"name\":\"net_value\",\"value\":575,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":4.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_569\",\"detail\":\"Request terms: $125 budget, cutoff 2026-12-16, late_gift_delivery_rate <= 8%.\"},{\"source_id\":\"campaign_11\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1444\",\"detail\":\"Eligible placement in Northeast; cap $125.\"},{\"source_id\":\"delivery_2454\",\"detail\":\"ad_50 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5144\",\"detail\":\"ad_50 Northeast: 260 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2465\",\"detail\":\"ad_50 Northeast: 36 of 840 over 3 days.\"},{\"source_id\":\"delivery_2455\",\"detail\":\"ad_51 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5146\",\"detail\":\"ad_51 Northeast: 208 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2466\",\"detail\":\"ad_51 Northeast: 39 of 806 over 3 days.\"}]",
+    "rationale": "The $125 block goes to ad_51 on scope_1444 because its $25 signed contribution per qualifying unit beats ad_50's $18, giving 4.65 net value per dollar against 4.08. Both ads meet the 8% limit on reported rates, with ad_51 at 4.84%, but no late-delivery figure appears in the evidence, so that gate must be confirmed first. ad_50 is not funded because its scope_1444 placement cap is already used by the funded ads, and nothing is left unallocated. The plan changes if the late-delivery check fails or the contribution terms move before the 2026-12-19 deadline."
+   }
+  }
+ ]
+}

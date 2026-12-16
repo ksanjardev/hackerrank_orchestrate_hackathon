@@ -1,0 +1,260 @@
+{
+ "case_id": "case_361",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_361",
+    "campaign_id": "campaign_19",
+    "question": "Which creative earns the next $120 when the client is optimizing for first paid delivered eligible app orders and caps the first-order delivery failure rate at 10%? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+    "as_of": "2026-11-21",
+    "decision_deadline": "2026-11-24",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_order_delivery_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "flipkart.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_513",
+    "scope_514"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_85",
+     "scope_id": "scope_513",
+     "deliveries": [
+      "delivery_1095"
+     ],
+     "spend": 708.62,
+     "outcomes": 187,
+     "rate": 10.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2276",
+      "secondary-report_1164"
+     ]
+    },
+    {
+     "ad_id": "ad_86",
+     "scope_id": "scope_513",
+     "deliveries": [
+      "delivery_1096"
+     ],
+     "spend": 708.62,
+     "outcomes": 132,
+     "rate": 8.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2278",
+      "secondary-report_1165"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "first_order_delivery_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "comparison_details": {},
+    "reference_note": "The Meesho peers (ad_88, ad_91) are not fair benchmarks. They are a different brand, with different offers (Rs.99 returning-shopper offer; 35% off first order) and different audiences, and some windows do not match the campaign window. Their outcome counts cannot be compared with campaign_19 results.",
+    "notes": [
+     "Only scope_513 (Hyderabad, Facebook feed, iOS) is eligible and funded in this data. scope_514 (Pune, Android) is marked eligible 0 and has no performance records, so it gets no spend.",
+     "ad_85 has the lower cost per first paid delivered eligible app order: 3.79 USD (187 outcomes on 708.62 USD spend). ad_86 costs 5.37 USD per outcome (132 outcomes on 708.62 USD).",
+     "Both ads meet the 10% first-order delivery failure cap. ad_85 is at 10.0% (87 of 870), so it sits exactly on the limit with no headroom; one more adverse event would move it to 10.11%. ad_86 is at 8.0% (88 of 1100).",
+     "The 120 USD next-spend fits within scope_513's max spend of 120 USD and room left of 120 USD for both ads. Ranking by cost per outcome, ad_85 is the choice for the next 120 USD.",
+     "No outcome value or incentive cost is given, so no contribution margin is set. The ranking uses cost per outcome only.",
+     "No A/B test is requested or completed, so no test block is included."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_85",
+     "scope": {
+      "scope_id": "scope_513"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_361",
+     "campaign_id": "campaign_19",
+     "question": "Which creative earns the next $120 when the client is optimizing for first paid delivered eligible app orders and caps the first-order delivery failure rate at 10%? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+     "as_of": "2026-11-21",
+     "decision_deadline": "2026-11-24",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "first_paid_delivered_eligible_app_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "first_order_delivery_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_85",
+      "scope": {
+       "scope_id": "scope_513"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_85",
+      "scope_id": "scope_513",
+      "region": "Hyderabad",
+      "spend_usd": 708.62,
+      "outcomes": 187,
+      "cost_per_outcome_usd": 3.79,
+      "outcomes_per_100_usd": 26.39,
+      "rate_pct": 10.0,
+      "numerator": 87,
+      "denominator": 870,
+      "points_inside_limit": 0.0,
+      "max_adverse_events_within_limit": 87,
+      "rate_with_one_more_adverse_event_pct": 10.11,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_86",
+      "scope_id": "scope_513",
+      "region": "Hyderabad",
+      "spend_usd": 708.62,
+      "outcomes": 132,
+      "cost_per_outcome_usd": 5.37,
+      "outcomes_per_100_usd": 18.63,
+      "rate_pct": 8.0,
+      "numerator": 88,
+      "denominator": 1100,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 110,
+      "rate_with_one_more_adverse_event_pct": 8.09,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 120.0,
+     "historical_spend_usd": 708.62,
+     "historical_outcomes": 187,
+     "pooled_cost_per_outcome_usd": 3.79,
+     "pooled_numerator": 87,
+     "pooled_denominator": 870,
+     "pooled_rate_pct": 10.0
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Only scope_513 (Hyderabad, Facebook feed, iOS) is eligible and funded in this data. scope_514 (Pune, Android) is marked eligible 0 and has no performance records, so it gets no spend.",
+     "ad_85 has the lower cost per first paid delivered eligible app order: 3.79 USD (187 outcomes on 708.62 USD spend). ad_86 costs 5.37 USD per outcome (132 outcomes on 708.62 USD).",
+     "Both ads meet the 10% first-order delivery failure cap. ad_85 is at 10.0% (87 of 870), so it sits exactly on the limit with no headroom; one more adverse event would move it to 10.11%. ad_86 is at 8.0% (88 of 1100).",
+     "The 120 USD next-spend fits within scope_513's max spend of 120 USD and room left of 120 USD for both ads. Ranking by cost per outcome, ad_85 is the choice for the next 120 USD.",
+     "No outcome value or incentive cost is given, so no contribution margin is set. The ranking uses cost per outcome only.",
+     "No A/B test is requested or completed, so no test block is included."
+    ],
+    "reference_note": "The Meesho peers (ad_88, ad_91) are not fair benchmarks. They are a different brand, with different offers (Rs.99 returning-shopper offer; 35% off first order) and different audiences, and some windows do not match the campaign window. Their outcome counts cannot be compared with campaign_19 results.",
+    "report_status": [
+     {
+      "ad_id": "ad_85",
+      "region": "Hyderabad",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_86",
+      "region": "Hyderabad",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_86",
+      "region": "Hyderabad",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 5.37
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_85",
+      "region": "Pune",
+      "spend_usd": 885.72,
+      "outcomes": 253
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.003,
+   "step": "output",
+   "row": {
+    "case_id": "case_361",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_513\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_513\"},\"spend_usd\":708.62,\"qualifying_outcomes\":187,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":10,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_513\"},\"spend_usd\":708.62,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.37,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_361\",\"detail\":\"Request terms: $120 budget, cutoff 2026-11-21, first_order_delivery_failure_rate <= 10%.\"},{\"source_id\":\"campaign_19\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_513\",\"detail\":\"Eligible placement in Hyderabad; cap $120.\"},{\"source_id\":\"scope_514\",\"detail\":\"Pune placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1095\",\"detail\":\"ad_85 in Hyderabad: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2276\",\"detail\":\"ad_85 Hyderabad: 187 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1164\",\"detail\":\"ad_85 Hyderabad: 87 of 870 over 3 days.\"},{\"source_id\":\"delivery_1096\",\"detail\":\"ad_86 in Hyderabad: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2278\",\"detail\":\"ad_86 Hyderabad: 132 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1165\",\"detail\":\"ad_86 Hyderabad: 88 of 1100 over 3 days.\"}]",
+    "rationale": "ad_85 earns the next 120 USD in scope_513 (Hyderabad) because it has the lowest cost per first paid, delivered, eligible app order at 3.79 USD, against 5.37 USD for ad_86 in the same market. ad_86 is not funded because its placement cap is zero or already used by the funded ads. ad_85 meets the 10% first-order delivery failure cap, but it sits exactly at 10.0% (87 of 870) with no headroom, and one more adverse event would move it to 10.11%. No money is left unallocated, since the full 120 USD fits within scope_513's cap, and a further failed delivery would breach the limit and force a new decision."
+   }
+  }
+ ]
+}

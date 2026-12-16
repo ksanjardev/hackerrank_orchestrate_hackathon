@@ -1,0 +1,330 @@
+{
+ "case_id": "case_281",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_281",
+    "campaign_id": "campaign_29",
+    "question": "The client asks whether to revise the next creative after a disappointing launch for first submitted reviews of passing agent changes. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_135 only if the current cohort has a settled count of zero. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+    "as_of": "2026-10-06",
+    "decision_deadline": "2026-10-09",
+    "budget_usd": "125",
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_exercise_test_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "cursor.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_469",
+    "scope_470"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_135",
+     "scope_id": "scope_469",
+     "deliveries": [
+      "delivery_1028"
+     ],
+     "spend": 440.28,
+     "outcomes": 0,
+     "rate": 10.15625,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2125",
+      "secondary-report_1097"
+     ]
+    },
+    {
+     "ad_id": "ad_136",
+     "scope_id": "scope_469",
+     "deliveries": [
+      "delivery_1029"
+     ],
+     "spend": 522.84,
+     "outcomes": 44,
+     "rate": 10.465116279069768,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2123",
+      "secondary-report_1098"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.005,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "extra_limits": [
+     {
+      "metric": "first_exercise_test_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_135",
+      "ad_135_variant_pass_check_copy"
+     ],
+     "base_ad_id": "ad_135",
+     "varied": [
+      "ad copy: replace the first two sentences with the passing-test check line"
+     ],
+     "held_fixed": [
+      "audience",
+      "placement",
+      "scope_469",
+      "media file",
+      "CTA",
+      "budget",
+      "success event"
+     ],
+     "decision_rule": "Keep the new variant only if its settled first-review count is above zero by the decision deadline; otherwise stop the ad_135 line and do not extend spend.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": "2026-10-06",
+     "result_needed_by": "2026-10-09"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_135",
+      "element": "ad copy",
+      "proposed_change": "Replace \"Run one prompt across multiple models. Pick the best output, then ship.\" with \"Check that the assigned change passes the exercise tests before submitting your first review.\" Keep the rest of the copy, media and CTA unchanged.",
+      "reference": "Run one prompt across multiple models. Pick the best output, then ship.",
+      "source_id": "outcome-report_2125"
+     }
+    ],
+    "notes": [
+     "ad_135 in scope_469 has a settled final count of 0 first qualifying outcomes from 512 starter reviews opened (outcome-report_2125, reported 2026-10-06), so the follow-up test condition is met.",
+     "ad_136 in scope_469 has 44 confirmed outcomes at $11.88 cost per outcome on $522.84 spend, so it is the only passing line in the evidence.",
+     "ad_136's limit record caps it at $62.00, but its recorded spend is $522.84 and the derived room left is $62.00. This conflict needs confirmation before any further ad_136 spend is committed.",
+     "scope_470 (West Coast) is marked eligible 0 and has no delivery, so it cannot be funded.",
+     "first_exercise_test_failure_rate is 10.16% for ad_135 and 10.47% for ad_136, both within the 12% limit.",
+     "No completed A/B tests are in the evidence, so comparison_details is empty.",
+     "Outcome value and incentive cost are blank, so no contribution per outcome is set.",
+     "The request gives a $125 budget, while the campaign brief gives a $660 total with up to $330 for testing; the policy uses the request figure only."
+    ]
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_136",
+     "scope": {
+      "scope_id": "scope_469"
+     },
+     "allocation_usd": 62
+    }
+   ],
+   "unallocated": 63,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_135",
+     "scope_id": "scope_469",
+     "reasons": [
+      "primary metric unavailable"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.005,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_281",
+     "campaign_id": "campaign_29",
+     "question": "The client asks whether to revise the next creative after a disappointing launch for first submitted reviews of passing agent changes. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_135 only if the current cohort has a settled count of zero. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+     "as_of": "2026-10-06",
+     "decision_deadline": "2026-10-09",
+     "budget_usd": "125",
+     "objective": "cost_per_outcome",
+     "success_event": "first_submitted_review_of_passing_agent_change",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "first_exercise_test_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_136",
+      "scope": {
+       "scope_id": "scope_469"
+      },
+      "allocation_usd": 62
+     }
+    ],
+    "unallocated_usd": 63,
+    "placements": [
+     {
+      "ad_id": "ad_135",
+      "scope_id": "scope_469",
+      "region": "Northeast",
+      "spend_usd": 440.28,
+      "outcomes": 0,
+      "rate_pct": 10.16,
+      "numerator": 52,
+      "denominator": 512,
+      "points_inside_limit": 1.84,
+      "max_adverse_events_within_limit": 61,
+      "rate_with_one_more_adverse_event_pct": 10.35
+     },
+     {
+      "ad_id": "ad_136",
+      "scope_id": "scope_469",
+      "region": "Northeast",
+      "spend_usd": 522.84,
+      "outcomes": 44,
+      "cost_per_outcome_usd": 11.88,
+      "outcomes_per_100_usd": 8.42,
+      "rate_pct": 10.47,
+      "numerator": 36,
+      "denominator": 344,
+      "points_inside_limit": 1.53,
+      "max_adverse_events_within_limit": 41,
+      "rate_with_one_more_adverse_event_pct": 10.76,
+      "ad_spend_ceiling_usd": 62.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 62.0,
+     "historical_spend_usd": 522.84,
+     "historical_outcomes": 44,
+     "pooled_cost_per_outcome_usd": 11.88,
+     "pooled_numerator": 36,
+     "pooled_denominator": 344,
+     "pooled_rate_pct": 10.47
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_135",
+      "scope_id": "scope_469",
+      "reasons": [
+       "primary metric unavailable"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_135",
+       "ad_135_variant_pass_check_copy"
+      ],
+      "varied": [
+       "ad copy: replace the first two sentences with the passing-test check line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "scope_469",
+       "media file",
+       "CTA",
+       "budget",
+       "success event"
+      ],
+      "decision_rule": "Keep the new variant only if its settled first-review count is above zero by the decision deadline; otherwise stop the ad_135 line and do not extend spend."
+     }
+    ],
+    "notes": [
+     "ad_135 in scope_469 has a settled final count of 0 first qualifying outcomes from 512 starter reviews opened (outcome-report_2125, reported 2026-10-06), so the follow-up test condition is met.",
+     "ad_136 in scope_469 has 44 confirmed outcomes at $11.88 cost per outcome on $522.84 spend, so it is the only passing line in the evidence.",
+     "ad_136's limit record caps it at $62.00, but its recorded spend is $522.84 and the derived room left is $62.00. This conflict needs confirmation before any further ad_136 spend is committed.",
+     "scope_470 (West Coast) is marked eligible 0 and has no delivery, so it cannot be funded.",
+     "first_exercise_test_failure_rate is 10.16% for ad_135 and 10.47% for ad_136, both within the 12% limit.",
+     "No completed A/B tests are in the evidence, so comparison_details is empty.",
+     "Outcome value and incentive cost are blank, so no contribution per outcome is set.",
+     "The request gives a $125 budget, while the campaign brief gives a $660 total with up to $330 for testing; the policy uses the request figure only."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_135",
+      "region": "Northeast",
+      "outcome_count": "unavailable",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_136",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_135",
+      "region": "Northeast",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": null
+     }
+    ],
+    "why_unallocated": "every eligible placement is at its cap, so even passing ads have no room",
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_135",
+      "region": "West Coast",
+      "spend_usd": 220.16,
+      "outcomes": 8
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.006,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.006,
+   "step": "output",
+   "row": {
+    "case_id": "case_281",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_469\"},\"allocation_usd\":62}]",
+    "unallocated_budget_usd": 63,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_469\"},\"spend_usd\":440.28,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.16,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_469\"},\"spend_usd\":522.84,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_135\",\"element\":\"ad copy\",\"proposed_change\":\"Replace \\\"Run one prompt across multiple models. Pick the best output, then ship.\\\" with \\\"Check that the assigned change passes the exercise tests before submitting your first review.\\\" Keep the rest of the copy, media and CTA unchanged.\",\"reference\":\"Run one prompt across multiple models. Pick the best output, then ship.\",\"source_id\":\"outcome-report_2125\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_135\",\"ad_135_variant_pass_check_copy\"],\"varied\":[\"ad copy: replace the first two sentences with the passing-test check line\"],\"held_fixed\":[\"audience\",\"placement\",\"scope_469\",\"media file\",\"CTA\",\"budget\",\"success event\"],\"decision_rule\":\"Keep the new variant only if its settled first-review count is above zero by the decision deadline; otherwise stop the ad_135 line and do not extend spend.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_281\",\"detail\":\"Request terms: $125 budget, cutoff 2026-10-06, first_exercise_test_failure_rate <= 12%.\"},{\"source_id\":\"campaign_29\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_469\",\"detail\":\"Eligible placement in Northeast; cap none.\"},{\"source_id\":\"scope_470\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1028\",\"detail\":\"ad_135 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2125\",\"detail\":\"ad_135 Northeast: 0 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1097\",\"detail\":\"ad_135 Northeast: 52 of 512 over 3 days.\"},{\"source_id\":\"ad-limit_100\",\"detail\":\"ad_136: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1029\",\"detail\":\"ad_136 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2123\",\"detail\":\"ad_136 Northeast: 44 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1098\",\"detail\":\"ad_136 Northeast: 36 of 344 over 3 days.\"}]",
+    "rationale": "We can commit $62 to ad_136 in scope_469, which has 44 confirmed outcomes at $11.88 each and a 10.47% first-test failure rate, 1.53 points inside the 12% limit. The remaining $63 stays unallocated because every eligible placement is at its cap, so even passing ads have no room. Do not revise ad_135 or start its copy test yet: its outcome count is unavailable and no settles_on date shows it settling by the 2026-10-09 deadline. The test could be reconsidered if that count settles before the deadline."
+   }
+  }
+ ]
+}

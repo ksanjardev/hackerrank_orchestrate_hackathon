@@ -1,0 +1,339 @@
+{
+ "case_id": "case_188",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_188",
+    "campaign_id": "campaign_07",
+    "question": "The Mumbai DailyObjects team needs a recommendation for the mobile placement before trafficking. The product and caption are shared. Check the signed render and say what should stay if design creates a new still. Count only eligible Stack Leatherette orders paid, fulfilled, and kept after returns close.",
+    "as_of": "2026-05-15",
+    "decision_deadline": "2026-05-17",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_stack_case_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_case_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "dailyobjects.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1156",
+    "scope_1157"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_33",
+     "scope_id": "scope_1156",
+     "deliveries": [
+      "delivery_2065"
+     ],
+     "spend": 539.52,
+     "outcomes": 128,
+     "rate": 8.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4340",
+      "secondary-report_2119"
+     ]
+    },
+    {
+     "ad_id": "ad_34",
+     "scope_id": "scope_1156",
+     "deliveries": [
+      "delivery_2066"
+     ],
+     "spend": 539.52,
+     "outcomes": 128,
+     "rate": 7.547169811320755,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4342",
+      "secondary-report_2120"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_33",
+   "result": {
+    "ad_id": "ad_33",
+    "brand": "DailyObjects",
+    "source": "campaign",
+    "copy": "Find the Stack Leatherette case for your phone model and pick the colour that suits you.",
+    "cta": null,
+    "media_path": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg",
+    "served_windows_s": [],
+    "visual": "media file could not be read"
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_34",
+   "result": {
+    "ad_id": "ad_34",
+    "brand": "DailyObjects",
+    "source": "campaign",
+    "copy": "Find the Stack Leatherette case for your phone model and pick the colour that suits you.",
+    "cta": null,
+    "media_path": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A still image of a woman in a black blazer holding a burgundy phone case on a phone, with the back of the case and camera bump as the focal point.",
+     "on_screen_text": [],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A seated woman in a black blazer, dark top, and dark trousers, looking down at a phone she holds in her right hand. The phone shows its back in a burgundy/maroon case with a raised camera bezel housing three lenses. Four small circular cutouts sit along the case's left edge, and a small logo is near the bottom right of the case, too small to read. A thin ring is on the hand holding the phone. Her left wrist wears a brown leather-strap watch. The background is a plain light grey wall."
+      }
+     ],
+     "details": [
+      "Product: a burgundy/maroon phone case with a raised camera bezel, shown on a phone with a three-lens camera array.",
+      "Case colour: deep burgundy/maroon, matte-looking finish.",
+      "Case features visible: four small circular cutouts along the left edge; small logo at bottom right, not legible.",
+      "How it is used: held in the hand and displayed facing the camera, back side up.",
+      "Framing: the phone and case fill roughly the upper-centre of the frame; the model's torso, arms and hands fill most of the rest.",
+      "Styling: all-black outfit (blazer, top, trousers) that contrasts with the red case; brown leather watch and a ring are visible accessories.",
+      "No price, offer, location, or other promotional text is visible."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_33",
+      "scope_id": "scope_1156",
+      "reason": "Current written rule (ad-limit_665, 2026-05-14) says the paid unit accepts exactly one image. ad_33 has eight media files in its fit-and-finish gallery, so it fails the rule. Its media file also could not be read, so compliance cannot be confirmed.",
+      "source_id": "ad-limit_665"
+     }
+    ],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "eligible_case_return_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_34",
+      "element": "still image: hand and case",
+      "proposed_change": "Keep one image. Show a real hand holding the dark-red case, with the visible camera cutout. Do not use a multi-colourway cover or a swipe gallery. Keep the copy unchanged: \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\"",
+      "reference": "Current signed still: a seated woman holds a phone in a burgundy/maroon case with a raised camera bezel housing three lenses and four small circular cutouts along the left edge.",
+      "source_id": "ad-limit_662"
+     }
+    ],
+    "notes": [
+     "ad_34 is the only ad with a single media file and the latest signed render; it is capped at USD 118 by the 2026-05-14 limit, which supersedes the earlier USD 150 cap.",
+     "ad_34 cost per outcome in the report is USD 4.21 (USD 539.52 for 128 outcomes), but the outcome definition is null, so the retained eligible Stack Leatherette count is not confirmed.",
+     "ad_33 has the same copy and a USD 150 cap, but it fails the one-image rule, so it is excluded from Mumbai placement scope_1156.",
+     "scope_1157 (Delhi NCR) is not eligible, so no funding goes there.",
+     "The eligible_case_return_rate is not in the performance evidence; the USD 10% limit is applied by code."
+    ]
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_34",
+     "scope": {
+      "scope_id": "scope_1156"
+     },
+     "allocation_usd": 118
+    }
+   ],
+   "unallocated": 32,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_33",
+     "scope_id": "scope_1156",
+     "reasons": [
+      "excluded: Current written rule (ad-limit_665, 2026-05-14) says the paid unit accepts exactly one image. ad_33 has eight media files in its fit-and-finish gallery, so it fails the rule. Its media file also could not be read, so compliance cannot be confirmed."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.007,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_188",
+     "campaign_id": "campaign_07",
+     "question": "The Mumbai DailyObjects team needs a recommendation for the mobile placement before trafficking. The product and caption are shared. Check the signed render and say what should stay if design creates a new still. Count only eligible Stack Leatherette orders paid, fulfilled, and kept after returns close.",
+     "as_of": "2026-05-15",
+     "decision_deadline": "2026-05-17",
+     "budget_usd": "150",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_eligible_stack_case_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "eligible_case_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_34",
+      "scope": {
+       "scope_id": "scope_1156"
+      },
+      "allocation_usd": 118
+     }
+    ],
+    "unallocated_usd": 32,
+    "placements": [
+     {
+      "ad_id": "ad_33",
+      "scope_id": "scope_1156",
+      "region": "Mumbai",
+      "spend_usd": 539.52,
+      "outcomes": 128,
+      "cost_per_outcome_usd": 4.21,
+      "outcomes_per_100_usd": 23.72,
+      "rate_pct": 8.0,
+      "numerator": 32,
+      "denominator": 400,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 40,
+      "rate_with_one_more_adverse_event_pct": 8.25,
+      "ad_spend_ceiling_usd": 150.0,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 32.0
+     },
+     {
+      "ad_id": "ad_34",
+      "scope_id": "scope_1156",
+      "region": "Mumbai",
+      "spend_usd": 539.52,
+      "outcomes": 128,
+      "cost_per_outcome_usd": 4.21,
+      "outcomes_per_100_usd": 23.72,
+      "rate_pct": 7.55,
+      "numerator": 32,
+      "denominator": 424,
+      "points_inside_limit": 2.45,
+      "max_adverse_events_within_limit": 42,
+      "rate_with_one_more_adverse_event_pct": 7.78,
+      "ad_spend_ceiling_usd": 118.0,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 118.0,
+     "historical_spend_usd": 539.52,
+     "historical_outcomes": 128,
+     "pooled_cost_per_outcome_usd": 4.21,
+     "pooled_numerator": 32,
+     "pooled_denominator": 424,
+     "pooled_rate_pct": 7.55
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_33",
+      "scope_id": "scope_1156",
+      "reasons": [
+       "excluded: Current written rule (ad-limit_665, 2026-05-14) says the paid unit accepts exactly one image. ad_33 has eight media files in its fit-and-finish gallery, so it fails the rule. Its media file also could not be read, so compliance cannot be confirmed."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "ad_34 is the only ad with a single media file and the latest signed render; it is capped at USD 118 by the 2026-05-14 limit, which supersedes the earlier USD 150 cap.",
+     "ad_34 cost per outcome in the report is USD 4.21 (USD 539.52 for 128 outcomes), but the outcome definition is null, so the retained eligible Stack Leatherette count is not confirmed.",
+     "ad_33 has the same copy and a USD 150 cap, but it fails the one-image rule, so it is excluded from Mumbai placement scope_1156.",
+     "scope_1157 (Delhi NCR) is not eligible, so no funding goes there.",
+     "The eligible_case_return_rate is not in the performance evidence; the USD 10% limit is applied by code."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_33",
+      "region": "Mumbai",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_34",
+      "region": "Mumbai",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_33",
+      "region": "Mumbai",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 4.21
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_153",
+      "region": "Delhi NCR",
+      "spend_usd": 657.2,
+      "outcomes": 176
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.008,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.008,
+   "step": "output",
+   "row": {
+    "case_id": "case_188",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_1156\"},\"allocation_usd\":118}]",
+    "unallocated_budget_usd": 32,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_1156\"},\"spend_usd\":539.52,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_1156\"},\"spend_usd\":539.52,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_34\",\"element\":\"still image: hand and case\",\"proposed_change\":\"Keep one image. Show a real hand holding the dark-red case, with the visible camera cutout. Do not use a multi-colourway cover or a swipe gallery. Keep the copy unchanged: \\\"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\\\"\",\"reference\":\"Current signed still: a seated woman holds a phone in a burgundy/maroon case with a raised camera bezel housing three lenses and four small circular cutouts along the left edge.\",\"source_id\":\"ad-limit_662\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_188\",\"detail\":\"Request terms: $150 budget, cutoff 2026-05-15, eligible_case_return_rate <= 10%.\"},{\"source_id\":\"campaign_07\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1156\",\"detail\":\"Eligible placement in Mumbai; cap $150.\"},{\"source_id\":\"scope_1157\",\"detail\":\"Delhi NCR placement is not eligible for this buy.\"},{\"source_id\":\"ad-limit_665\",\"detail\":\"ad_33: Cross-check this unit against the same placement sign-off. The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render.\"},{\"source_id\":\"delivery_2065\",\"detail\":\"ad_33 in Mumbai: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4340\",\"detail\":\"ad_33 Mumbai: 128 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2119\",\"detail\":\"ad_33 Mumbai: 32 of 400 over 7 days.\"},{\"source_id\":\"ad-limit_662\",\"detail\":\"ad_34: The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render.\"},{\"source_id\":\"delivery_2066\",\"detail\":\"ad_34 in Mumbai: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4342\",\"detail\":\"ad_34 Mumbai: 128 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2120\",\"detail\":\"ad_34 Mumbai: 32 of 424 over 7 days.\"},{\"source_id\":\"ad_33\",\"detail\":\"Creative inspected: media file could not be read\"},{\"source_id\":\"ad_34\",\"detail\":\"Creative inspected: A still image of a woman in a black blazer holding a burgundy phone case on a phone, with the back of the case and camera bump as the focal point.\"}]",
+    "rationale": "ad_34 is the only funded ad, at USD 118 in Mumbai scope_1156, because it is the only single-file placement with the latest signed render. Its pooled return rate of 7.55% sits inside the 10% limit. The 128 reported outcomes are not yet confirmed as retained eligible orders. The USD 32 left over stays unallocated because signed limits and cutoff results leave no other supported booking. ad_33 fails the one-image rule with eight media files, and its media file is unreadable. A new still should keep the shared product and caption as one image, but it has no results, so it cannot be funded by 2026-05-17."
+   }
+  }
+ ]
+}

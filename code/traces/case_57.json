@@ -1,0 +1,269 @@
+{
+ "case_id": "case_57",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_57",
+    "campaign_id": "campaign_06",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for households with four active lines and completed ports? Use delivery_1967 as the reference extract for this review. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+    "as_of": "2026-03-15",
+    "decision_deadline": "2026-03-19",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "number_transfer_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "att.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1084",
+    "scope_1085",
+    "scope_1086"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_28",
+     "scope_id": "scope_1085",
+     "deliveries": [
+      "delivery_1964"
+     ],
+     "spend": 428.28,
+     "outcomes": 84,
+     "rate": 6.666666666666667,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4128",
+      "secondary-report_2032"
+     ]
+    },
+    {
+     "ad_id": "ad_29",
+     "scope_id": "scope_1085",
+     "deliveries": [
+      "delivery_1965"
+     ],
+     "spend": 428.28,
+     "outcomes": 68,
+     "rate": 6.666666666666667,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4130",
+      "secondary-report_2033"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.005,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "number_transfer_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "reference_note": "delivery_1967 is not a usable benchmark for this review. It shares the ad_28 copy, Dallas-Fort Worth region and audience, but it is dated 2026-02-11 and has no outcome, spend or cost figures, so it cannot show that it is stronger. The current evidence covers deliveries from 2026-03-04 with outcome snapshots on 2026-03-12. The windows also differ, so compare only against the current delivery_1964 and delivery_1965 results.",
+    "notes": [
+     "ad_28 in scope_1085: 84 confirmed outcomes on USD 428.28, cost per outcome USD 5.10, transfer failure rate 6.67% (12/180), inside the 10% limit with 3.33 points of headroom.",
+     "ad_29 in scope_1085: 68 confirmed outcomes on USD 428.28, cost per outcome USD 6.30, transfer failure rate 6.67% (16/240), inside the 10% limit.",
+     "Both results come from the 2026-03-04 delivery. The outcome snapshots are dated 2026-03-12, after the seven-day window for that delivery closed on 2026-03-11.",
+     "scope_1084 and scope_1086 have eligible = 0, so no spend there is supported by the evidence.",
+     "scope_1085 has a max_spend_usd of 145.0, which equals the request budget of USD 145. Code should enforce that cap.",
+     "The campaign brief states a total budget of USD 700 with up to USD 350 for testing. The request states a budget of USD 145. The policy uses the request figure for this review; the brief total should be confirmed before any wider allocation.",
+     "outcome_value_usd and incentive_cost_usd are blank, so no per-outcome contribution is set and no contribution_by_ad is provided.",
+     "No completed A/B tests are in the evidence and the request does not ask for a new test, so no test block is included."
+    ]
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_28",
+     "scope": {
+      "scope_id": "scope_1085"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.005,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_57",
+     "campaign_id": "campaign_06",
+     "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for households with four active lines and completed ports? Use delivery_1967 as the reference extract for this review. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+     "as_of": "2026-03-15",
+     "decision_deadline": "2026-03-19",
+     "budget_usd": "145",
+     "objective": "cost_per_outcome",
+     "success_event": "four_distinct_lines_active_and_ports_complete",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "number_transfer_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_28",
+      "scope": {
+       "scope_id": "scope_1085"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_28",
+      "scope_id": "scope_1085",
+      "region": "Dallas–Fort Worth",
+      "spend_usd": 428.28,
+      "outcomes": 84,
+      "cost_per_outcome_usd": 5.1,
+      "outcomes_per_100_usd": 19.61,
+      "rate_pct": 6.67,
+      "numerator": 12,
+      "denominator": 180,
+      "points_inside_limit": 3.33,
+      "max_adverse_events_within_limit": 18,
+      "rate_with_one_more_adverse_event_pct": 7.22,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_29",
+      "scope_id": "scope_1085",
+      "region": "Dallas–Fort Worth",
+      "spend_usd": 428.28,
+      "outcomes": 68,
+      "cost_per_outcome_usd": 6.3,
+      "outcomes_per_100_usd": 15.88,
+      "rate_pct": 6.67,
+      "numerator": 16,
+      "denominator": 240,
+      "points_inside_limit": 3.33,
+      "max_adverse_events_within_limit": 24,
+      "rate_with_one_more_adverse_event_pct": 7.08,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 145.0,
+     "historical_spend_usd": 428.28,
+     "historical_outcomes": 84,
+     "pooled_cost_per_outcome_usd": 5.1,
+     "pooled_numerator": 12,
+     "pooled_denominator": 180,
+     "pooled_rate_pct": 6.67
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "ad_28 in scope_1085: 84 confirmed outcomes on USD 428.28, cost per outcome USD 5.10, transfer failure rate 6.67% (12/180), inside the 10% limit with 3.33 points of headroom.",
+     "ad_29 in scope_1085: 68 confirmed outcomes on USD 428.28, cost per outcome USD 6.30, transfer failure rate 6.67% (16/240), inside the 10% limit.",
+     "Both results come from the 2026-03-04 delivery. The outcome snapshots are dated 2026-03-12, after the seven-day window for that delivery closed on 2026-03-11.",
+     "scope_1084 and scope_1086 have eligible = 0, so no spend there is supported by the evidence.",
+     "scope_1085 has a max_spend_usd of 145.0, which equals the request budget of USD 145. Code should enforce that cap.",
+     "The campaign brief states a total budget of USD 700 with up to USD 350 for testing. The request states a budget of USD 145. The policy uses the request figure for this review; the brief total should be confirmed before any wider allocation.",
+     "outcome_value_usd and incentive_cost_usd are blank, so no per-outcome contribution is set and no contribution_by_ad is provided.",
+     "No completed A/B tests are in the evidence and the request does not ask for a new test, so no test block is included."
+    ],
+    "reference_note": "delivery_1967 is not a usable benchmark for this review. It shares the ad_28 copy, Dallas-Fort Worth region and audience, but it is dated 2026-02-11 and has no outcome, spend or cost figures, so it cannot show that it is stronger. The current evidence covers deliveries from 2026-03-04 with outcome snapshots on 2026-03-12. The windows also differ, so compare only against the current delivery_1964 and delivery_1965 results.",
+    "report_status": [
+     {
+      "ad_id": "ad_28",
+      "region": "Dallas–Fort Worth",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_29",
+      "region": "Dallas–Fort Worth",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_29",
+      "region": "Dallas–Fort Worth",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 6.3
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_28",
+      "region": "Dallas–Fort Worth",
+      "spend_usd": 404.44,
+      "outcomes": null
+     },
+     {
+      "ad_id": "ad_29",
+      "region": "Houston",
+      "spend_usd": 504.4,
+      "outcomes": 124
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.007,
+   "step": "output",
+   "row": {
+    "case_id": "case_57",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_1085\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_1085\"},\"spend_usd\":428.28,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1085\"},\"spend_usd\":428.28,\"qualifying_outcomes\":68,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_57\",\"detail\":\"Request terms: $145 budget, cutoff 2026-03-15, number_transfer_failure_rate <= 10%.\"},{\"source_id\":\"campaign_06\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1084\",\"detail\":\"Dallas–Fort Worth placement is not eligible for this buy.\"},{\"source_id\":\"scope_1085\",\"detail\":\"Eligible placement in Dallas–Fort Worth; cap $145.\"},{\"source_id\":\"scope_1086\",\"detail\":\"Houston placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1964\",\"detail\":\"ad_28 in Dallas–Fort Worth: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4128\",\"detail\":\"ad_28 Dallas–Fort Worth: 84 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2032\",\"detail\":\"ad_28 Dallas–Fort Worth: 12 of 180 over 3 days.\"},{\"source_id\":\"delivery_1965\",\"detail\":\"ad_29 in Dallas–Fort Worth: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4130\",\"detail\":\"ad_29 Dallas–Fort Worth: 68 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2033\",\"detail\":\"ad_29 Dallas–Fort Worth: 16 of 240 over 3 days.\"},{\"source_id\":\"delivery_1967\",\"detail\":\"delivery_1967 is not a usable benchmark for this review. It shares the ad_28 copy, Dallas-Fort Worth region and audience, but it is dated 2026-02-11 and has no outcome, spend or cost figures, so it cannot show that it is stronger. The current evidence covers deliveries from 2026-03-04 with outcome snapshots on 2026-03-12. The windows also differ, so compare only against the current delivery_1964 and delivery_1965 results.\"}]",
+    "rationale": "Fund ad_28 in scope_1085 (Dallas–Fort Worth) with the full USD 145. It produced 84 confirmed outcomes at USD 5.10 each, with a 6.67% transfer failure rate inside the 10% limit and 3.33 points of headroom. All USD 145 is allocated, so nothing is left unallocated. ad_29 is not funded because its placement cap is zero or already used by the funded ad, even though it passes the limit at USD 6.30 per outcome in the same market. The past report delivery_1967 is not a usable benchmark: it has no outcome, spend or cost figures and is dated 2026-02-11, so compare only with delivery_1964 and delivery_1965. The campaign brief's USD 700 total should be confirmed before any wider allocation, since that could change the plan."
+   }
+  }
+ ]
+}

@@ -1,0 +1,254 @@
+{
+ "case_id": "case_622",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_622",
+    "campaign_id": "campaign_21",
+    "question": "Which additional spend can we actually use for fulfilled first app orders before the next operating cutoff? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+    "as_of": "2026-10-15",
+    "decision_deadline": "2026-10-19",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "puma.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1070",
+    "scope_1071"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_97",
+     "scope_id": "scope_1070",
+     "deliveries": [
+      "delivery_1945"
+     ],
+     "spend": 1642.35,
+     "outcomes": 315,
+     "rate": 6.122448979591836,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4089",
+      "secondary-report_2014"
+     ]
+    },
+    {
+     "ad_id": "ad_98",
+     "scope_id": "scope_1071",
+     "deliveries": [
+      "delivery_1946"
+     ],
+     "spend": 1642.35,
+     "outcomes": 225,
+     "rate": 6.451612903225806,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4091",
+      "secondary-report_2015"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.004,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "extra_limits": [
+     {
+      "metric": "seven_day_uninstall_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "notes": [
+     "Request budget is USD 130 for additional spend; the campaign brief total is USD 740 with up to USD 370 for testing.",
+     "Scope_1070 (Colorado, ad_97): the limit effective 2026-10-14 caps spend at USD 130. A later limit (ad-limit_477) is effective 2026-10-20, after the 2026-10-15 cutoff, so it is not applied.",
+     "Scope_1071 (Texas, ad_98): the approved backup limit effective 2026-10-14 caps spend at USD 65, below the scope max of USD 115.",
+     "Limits are local to each ad and scope and cannot be transferred, so no shared cap is set.",
+     "Observed cost per fulfilled first order to date: ad_97 USD 5.21 (315 outcomes on USD 1642.35); ad_98 USD 7.30 (225 outcomes on USD 1642.35).",
+     "Outcome value and incentive cost are not provided, so no contribution margin is set and the objective is cost per outcome only.",
+     "Seven-day uninstall rate is not in the performance records; the secondary gate is applied as stated (<= 10%).",
+     "No completed tests or peer benchmarks were provided, so no comparison or test is recommended."
+    ]
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_97",
+     "scope": {
+      "scope_id": "scope_1070"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.004,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_622",
+     "campaign_id": "campaign_21",
+     "question": "Which additional spend can we actually use for fulfilled first app orders before the next operating cutoff? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+     "as_of": "2026-10-15",
+     "decision_deadline": "2026-10-19",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "fulfilled_first_app_order_from_new_install",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "seven_day_uninstall_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_97",
+      "scope": {
+       "scope_id": "scope_1070"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_97",
+      "scope_id": "scope_1070",
+      "region": "Colorado",
+      "spend_usd": 1642.35,
+      "outcomes": 315,
+      "cost_per_outcome_usd": 5.21,
+      "outcomes_per_100_usd": 19.18,
+      "rate_pct": 6.12,
+      "numerator": 45,
+      "denominator": 735,
+      "points_inside_limit": 3.88,
+      "max_adverse_events_within_limit": 73,
+      "rate_with_one_more_adverse_event_pct": 6.26,
+      "ad_spend_ceiling_usd": 130.0,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_98",
+      "scope_id": "scope_1071",
+      "region": "Texas",
+      "spend_usd": 1642.35,
+      "outcomes": 225,
+      "cost_per_outcome_usd": 7.3,
+      "outcomes_per_100_usd": 13.7,
+      "rate_pct": 6.45,
+      "numerator": 60,
+      "denominator": 930,
+      "points_inside_limit": 3.55,
+      "max_adverse_events_within_limit": 93,
+      "rate_with_one_more_adverse_event_pct": 6.56,
+      "ad_spend_ceiling_usd": 65.0,
+      "scope_cap_usd": 115.0,
+      "room_left_after_plan_usd": 65.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 130.0,
+     "historical_spend_usd": 1642.35,
+     "historical_outcomes": 315,
+     "pooled_cost_per_outcome_usd": 5.21,
+     "pooled_numerator": 45,
+     "pooled_denominator": 735,
+     "pooled_rate_pct": 6.12
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Request budget is USD 130 for additional spend; the campaign brief total is USD 740 with up to USD 370 for testing.",
+     "Scope_1070 (Colorado, ad_97): the limit effective 2026-10-14 caps spend at USD 130. A later limit (ad-limit_477) is effective 2026-10-20, after the 2026-10-15 cutoff, so it is not applied.",
+     "Scope_1071 (Texas, ad_98): the approved backup limit effective 2026-10-14 caps spend at USD 65, below the scope max of USD 115.",
+     "Limits are local to each ad and scope and cannot be transferred, so no shared cap is set.",
+     "Observed cost per fulfilled first order to date: ad_97 USD 5.21 (315 outcomes on USD 1642.35); ad_98 USD 7.30 (225 outcomes on USD 1642.35).",
+     "Outcome value and incentive cost are not provided, so no contribution margin is set and the objective is cost per outcome only.",
+     "Seven-day uninstall rate is not in the performance records; the secondary gate is applied as stated (<= 10%).",
+     "No completed tests or peer benchmarks were provided, so no comparison or test is recommended."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_97",
+      "region": "Colorado",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_98",
+      "region": "Texas",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_98",
+      "region": "Texas",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 7.3
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.005,
+   "step": "output",
+   "row": {
+    "case_id": "case_622",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1070\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1070\"},\"spend_usd\":1642.35,\"qualifying_outcomes\":315,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.12,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_1071\"},\"spend_usd\":1642.35,\"qualifying_outcomes\":225,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_622\",\"detail\":\"Request terms: $130 budget, cutoff 2026-10-15, seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"campaign_21\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1070\",\"detail\":\"Eligible placement in Colorado; cap $130.\"},{\"source_id\":\"scope_1071\",\"detail\":\"Eligible placement in Texas; cap $115.\"},{\"source_id\":\"ad-limit_476\",\"detail\":\"ad_97: Updated operations approval for eligible first-order stock while drop is live. Availability is local and cannot be transferred.\"},{\"source_id\":\"delivery_1945\",\"detail\":\"ad_97 in Colorado: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4089\",\"detail\":\"ad_97 Colorado: 315 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2014\",\"detail\":\"ad_97 Colorado: 45 of 735 over 7 days.\"},{\"source_id\":\"ad-limit_478\",\"detail\":\"ad_98: Approved local backup capacity.\"},{\"source_id\":\"delivery_1946\",\"detail\":\"ad_98 in Texas: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4091\",\"detail\":\"ad_98 Texas: 225 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2015\",\"detail\":\"ad_98 Texas: 60 of 930 over 7 days.\"}]",
+    "rationale": "All USD 130 goes to ad_97 in Colorado (scope_1070), at USD 5.21 per fulfilled first app order across 315 outcomes to date. Its 6.12% seven-day uninstall rate is within the 10% limit, and stays there with one more adverse event (6.26%). The USD 130 ceiling comes from the limit effective 2026-10-14; the limit effective 2026-10-20 falls after the 2026-10-15 cutoff, so it is not applied. Nothing is left unallocated. ad_98 in Texas passes the uninstall gate but costs USD 7.30 per outcome, more than ad_97, and its backup limit caps it at USD 65, so it is not funded."
+   }
+  }
+ ]
+}

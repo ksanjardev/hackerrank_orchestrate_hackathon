@@ -1,0 +1,306 @@
+{
+ "case_id": "case_463",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_463",
+    "campaign_id": "campaign_20",
+    "question": "The latest performance deck credits one creative for retained eligible Air Monarch IV orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+    "as_of": "2026-09-24",
+    "decision_deadline": "2026-09-27",
+    "budget_usd": "125",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_air_monarch_iv_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "nike.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_940",
+    "scope_941"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_92",
+     "scope_id": "scope_940",
+     "deliveries": [
+      "delivery_1753"
+     ],
+     "spend": 662.3,
+     "outcomes": 200,
+     "rate": 6.666666666666667,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3684",
+      "secondary-report_1822"
+     ]
+    },
+    {
+     "ad_id": "ad_93",
+     "scope_id": "scope_940",
+     "deliveries": [
+      "delivery_1754"
+     ],
+     "spend": 662.3,
+     "outcomes": 140,
+     "rate": 7.5,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3686",
+      "secondary-report_1823"
+     ]
+    },
+    {
+     "ad_id": "ad_93",
+     "scope_id": "scope_941",
+     "deliveries": [
+      "delivery_1755"
+     ],
+     "spend": 703.7,
+     "outcomes": 110,
+     "rate": 4.761904761904762,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3688",
+      "secondary-report_1824"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "eligible_air_monarch_iv_return_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "notes": [
+     "Budget is USD 125 for this decision. Per-line caps: ad_92 in scope_940 is capped at USD 62 by ad-limit_358, ad_93 in scope_940 at USD 62 by ad-limit_359, and ad_93 in scope_941 at USD 35 by the scope max_spend. Ad_92 has no delivery results in scope_941, so it is not funded there.",
+     "Cost per confirmed outcome from the delivery-level results: ad_92 in scope_940 USD 3.31 (200 outcomes on USD 662.30 spend); ad_93 in scope_940 USD 4.73 (140 outcomes); ad_93 in scope_941 USD 6.40 (110 outcomes). Lower cost per outcome is better, so the fill should favor ad_92 in scope_940 first.",
+     "The planning deck's 200 credited outcomes for ad_93 in scope_940 are not confirmed. The confirmed snapshot count of 140 is used instead.",
+     "Return rate check: ad_92 scope_940 6.67% (16/240), ad_93 scope_940 7.50% (33/440), ad_93 scope_941 4.76% (9/189). All are at or below the 10% limit, so none is excluded on returns.",
+     "Outcome value and incentive cost are blank, so no contribution per outcome is set and the ranking rests on cost per outcome alone.",
+     "The New Balance peer records are not a fair benchmark: different brand, a different success event (in-store footwear sale or next step started), and different audiences and windows. They were not used.",
+     "No completed A/B tests are in the evidence and no test was requested, so no test is defined. The creative copy and CTA differences between ad_92 and ad_93 were not isolated by any test."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_92",
+     "scope": {
+      "scope_id": "scope_940"
+     },
+     "allocation_usd": 62
+    },
+    {
+     "ad_variant_id": "ad_93",
+     "scope": {
+      "scope_id": "scope_941"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 28,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_463",
+     "campaign_id": "campaign_20",
+     "question": "The latest performance deck credits one creative for retained eligible Air Monarch IV orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+     "as_of": "2026-09-24",
+     "decision_deadline": "2026-09-27",
+     "budget_usd": "125",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_eligible_air_monarch_iv_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "eligible_air_monarch_iv_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_92",
+      "scope": {
+       "scope_id": "scope_940"
+      },
+      "allocation_usd": 62
+     },
+     {
+      "ad_variant_id": "ad_93",
+      "scope": {
+       "scope_id": "scope_941"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated_usd": 28,
+    "placements": [
+     {
+      "ad_id": "ad_92",
+      "scope_id": "scope_940",
+      "region": "California",
+      "spend_usd": 662.3,
+      "outcomes": 200,
+      "cost_per_outcome_usd": 3.31,
+      "outcomes_per_100_usd": 30.2,
+      "rate_pct": 6.67,
+      "numerator": 16,
+      "denominator": 240,
+      "points_inside_limit": 3.33,
+      "max_adverse_events_within_limit": 24,
+      "rate_with_one_more_adverse_event_pct": 7.08,
+      "ad_spend_ceiling_usd": 62.0,
+      "scope_cap_usd": 62.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_93",
+      "scope_id": "scope_940",
+      "region": "California",
+      "spend_usd": 662.3,
+      "outcomes": 140,
+      "cost_per_outcome_usd": 4.73,
+      "outcomes_per_100_usd": 21.14,
+      "rate_pct": 7.5,
+      "numerator": 33,
+      "denominator": 440,
+      "points_inside_limit": 2.5,
+      "max_adverse_events_within_limit": 44,
+      "rate_with_one_more_adverse_event_pct": 7.73,
+      "ad_spend_ceiling_usd": 62.0,
+      "scope_cap_usd": 62.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_93",
+      "scope_id": "scope_941",
+      "region": "New York",
+      "spend_usd": 703.7,
+      "outcomes": 110,
+      "cost_per_outcome_usd": 6.4,
+      "outcomes_per_100_usd": 15.63,
+      "rate_pct": 4.76,
+      "numerator": 9,
+      "denominator": 189,
+      "points_inside_limit": 5.24,
+      "max_adverse_events_within_limit": 18,
+      "rate_with_one_more_adverse_event_pct": 5.29,
+      "scope_cap_usd": 35.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 97.0,
+     "historical_spend_usd": 1366.0,
+     "historical_outcomes": 310,
+     "pooled_cost_per_outcome_usd": 4.41,
+     "pooled_numerator": 25,
+     "pooled_denominator": 429,
+     "pooled_rate_pct": 5.83
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Budget is USD 125 for this decision. Per-line caps: ad_92 in scope_940 is capped at USD 62 by ad-limit_358, ad_93 in scope_940 at USD 62 by ad-limit_359, and ad_93 in scope_941 at USD 35 by the scope max_spend. Ad_92 has no delivery results in scope_941, so it is not funded there.",
+     "Cost per confirmed outcome from the delivery-level results: ad_92 in scope_940 USD 3.31 (200 outcomes on USD 662.30 spend); ad_93 in scope_940 USD 4.73 (140 outcomes); ad_93 in scope_941 USD 6.40 (110 outcomes). Lower cost per outcome is better, so the fill should favor ad_92 in scope_940 first.",
+     "The planning deck's 200 credited outcomes for ad_93 in scope_940 are not confirmed. The confirmed snapshot count of 140 is used instead.",
+     "Return rate check: ad_92 scope_940 6.67% (16/240), ad_93 scope_940 7.50% (33/440), ad_93 scope_941 4.76% (9/189). All are at or below the 10% limit, so none is excluded on returns.",
+     "Outcome value and incentive cost are blank, so no contribution per outcome is set and the ranking rests on cost per outcome alone.",
+     "The New Balance peer records are not a fair benchmark: different brand, a different success event (in-store footwear sale or next step started), and different audiences and windows. They were not used.",
+     "No completed A/B tests are in the evidence and no test was requested, so no test is defined. The creative copy and CTA differences between ad_92 and ad_93 were not isolated by any test."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_92",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_93",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_93",
+      "region": "New York",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_93",
+      "region": "California",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 4.73
+     }
+    ],
+    "why_unallocated": "every eligible placement is at its cap, so even passing ads have no room",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_463",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_940\"},\"allocation_usd\":62},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_941\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 28,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_940\"},\"spend_usd\":662.3,\"qualifying_outcomes\":200,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.31,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_940\"},\"spend_usd\":662.3,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.73,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_941\"},\"spend_usd\":703.7,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":4.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_463\",\"detail\":\"Request terms: $125 budget, cutoff 2026-09-24, eligible_air_monarch_iv_return_rate <= 10%.\"},{\"source_id\":\"campaign_20\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_940\",\"detail\":\"Eligible placement in California; cap $62.\"},{\"source_id\":\"scope_941\",\"detail\":\"Eligible placement in New York; cap $35.\"},{\"source_id\":\"ad-limit_358\",\"detail\":\"ad_92: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1753\",\"detail\":\"ad_92 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3684\",\"detail\":\"ad_92 California: 200 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1822\",\"detail\":\"ad_92 California: 16 of 240 over 7 days.\"},{\"source_id\":\"ad-limit_359\",\"detail\":\"ad_93: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1754\",\"detail\":\"ad_93 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3686\",\"detail\":\"ad_93 California: 140 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1823\",\"detail\":\"ad_93 California: 33 of 440 over 7 days.\"},{\"source_id\":\"delivery_1755\",\"detail\":\"ad_93 in New York: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3688\",\"detail\":\"ad_93 New York: 110 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1824\",\"detail\":\"ad_93 New York: 9 of 189 over 7 days.\"}]",
+    "rationale": "Fund ad_92 in California at $62, which has the lowest cost per retained eligible order at $3.31 across 200 confirmed outcomes, and ad_93 in New York at $35 at $6.40 per outcome, for $97 in total. Ad_93 in California passes the return limit but costs $4.73 per outcome against ad_92's $3.31 in the same market, and its placement cap is already used, so it is not funded. The remaining $28 is unallocated because every eligible placement is at its cap, so more room in those caps would be needed to deploy it. The planning deck's 200 outcomes for ad_93 in California are unconfirmed, so the confirmed 140 was used. All return rates are within the 10% limit: ad_92 in California at 6.67% and ad_93 in New York at 4.76%."
+   }
+  }
+ ]
+}

@@ -1,0 +1,405 @@
+{
+ "case_id": "case_523",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_523",
+    "campaign_id": "campaign_19",
+    "question": "The client has $120 left. How many dollars can go into next week’s budget to support first paid delivered eligible app orders, and how would you test the second variant later? The shared cap covers ad_85 and ad_86 together. The shared cap published and effective on 2026-11-10 was $128. The shared cap published and effective on 2026-11-16 is $105. The draft creative question is ‘would stating PIN-code eligibility reduce mismatched clicks?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+    "as_of": "2026-11-17",
+    "decision_deadline": "2026-11-20",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_order_delivery_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "flipkart.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1439",
+    "scope_1440"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_85",
+     "scope_id": "scope_1439",
+     "deliveries": [
+      "delivery_2447"
+     ],
+     "spend": 591.4,
+     "outcomes": 270,
+     "rate": 7.968127490039841,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5130",
+      "secondary-report_2458"
+     ]
+    },
+    {
+     "ad_id": "ad_86",
+     "scope_id": "scope_1440",
+     "deliveries": [
+      "delivery_2448"
+     ],
+     "spend": 591.4,
+     "outcomes": 210,
+     "rate": 7.792207792207792,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5132",
+      "secondary-report_2459"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.006,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_85",
+   "result": {
+    "ad_id": "ad_85",
+    "brand": "Flipkart",
+    "source": "campaign",
+    "copy": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+    "cta": "Shop Now",
+    "media_path": "media/flipkart/apparel-first-order-2747340085716616.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A studio product shot of a man in a black short-sleeve polo shirt with a small white Nike Swoosh logo on the left chest, against a plain white background.",
+     "on_screen_text": [
+      "NIKE (logo only, no words visible)"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A young man with short dark braided or twisted hair stands facing slightly left, wearing a black short-sleeve polo with a two-button placket and a small white Nike Swoosh on the left chest. His left hand is in his pocket and his right arm hangs at his side. He wears black pants with a dark plaid or grid pattern. The background is plain white or light grey with no props or other text."
+      }
+     ],
+     "details": [
+      "Garment: black short-sleeve polo shirt, two-button placket, ribbed collar, small white Nike Swoosh embroidered on left chest",
+      "Colour: black shirt with white logo; bottoms appear black with a subtle grid pattern",
+      "Setting: plain studio backdrop, no location, address, or offer visible",
+      "Worn as a casual fit with the shirt untucked and one hand in pocket",
+      "Model fills roughly the central two-thirds of the frame from head to mid-thigh; the shirt and logo are clearly visible at centre-left"
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.01,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_86",
+   "result": {
+    "ad_id": "ad_86",
+    "brand": "Flipkart",
+    "source": "campaign",
+    "copy": "Start with something for your home. Check delivery to your PIN code and review the first-order offer in the Flipkart app.",
+    "cta": "Shop Now",
+    "media_path": "media/flipkart/pet-accessory-first-order-4829636330599991.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A studio product photo of a red twist-board style disc with raised textured bumps, silver magnetic inserts, and a white underside rim, on a plain white background.",
+     "on_screen_text": [],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A single red circular disc viewed at an angle from above, with its white lower edge visible along the bottom-right. The surface has raised dot-like bumps arranged in swirling, wave-like patterns. About ten small silver/grey magnetic dots are set into the surface. A translucent-looking circular hub sits at the centre. No people, hands, or text appear. The plain white background is empty.",
+       "objects": [
+        "red disc",
+        "raised textured bumps",
+        "silver magnetic dots (about 10)",
+        "central hub",
+        "white base rim"
+       ]
+      }
+     ],
+     "details": [
+      "Colour: red top surface with a white underside/rim.",
+      "Form: round disc, roughly circular, with a textured, bumpy surface pattern.",
+      "Features: visible magnetic inserts arranged across the surface.",
+      "Framing: the product fills most of the frame, shown on a plain white studio background.",
+      "No people, wearing or use demonstration, location, address, price, or offer appear in the image."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.011,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [
+     {
+      "ad_ids": [
+       "ad_85",
+       "ad_86"
+      ],
+      "amount_usd": 105
+     }
+    ],
+    "selection_mode": "fill",
+    "test": {
+     "arms": [
+      "ad_85 current copy",
+      "ad_85 with explicit PIN-code eligibility line"
+     ],
+     "base_ad_id": "ad_85",
+     "varied": [
+      "copy: explicit statement that the first-order offer applies only if the PIN code is serviceable"
+     ],
+     "held_fixed": [
+      "image (media/flipkart/apparel-first-order-2747340085716616.jpg)",
+      "CTA (Shop Now)",
+      "audience",
+      "placement (scope_1439, Facebook feed, iOS, en-IN)",
+      "budget"
+     ],
+     "decision_rule": "Compare cost per first_paid_delivered_eligible app order and first_order_delivery_failure_rate (must be <= 10%). Mismatched clicks are not measured in the evidence, so this test cannot confirm the mismatched-click question. Run only after approval.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": null
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_85",
+      "element": "copy",
+      "proposed_change": "Add an explicit eligibility line in the test arm, e.g. 'The first-order offer applies only if your PIN code is serviceable.' Keep everything else unchanged.",
+      "reference": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+      "source_id": null
+     }
+    ],
+    "comparison_details": {
+     "ab-test_1": {
+      "varied": [
+       "none completed; the proposed test is awaiting approval"
+      ],
+      "held_fixed": [
+       "none completed"
+      ],
+      "takeaway": "No completed test exists in the evidence. Both current ads already reference the PIN code (ad_85 and ad_86), so the proposed arm would isolate only the explicitness of the statement."
+     }
+    },
+    "reference_note": "Peer ad_91 (Meesho) uses the same outcome label but a different brand, offer and audience window, so it is not a fair benchmark. Peer ad_88 targets returning shoppers with a different outcome, so it is not comparable.",
+    "notes": [
+     "Shared cap for ad_85 and ad_86 is USD 105, the latest cap effective on 2026-11-16. The USD 128 cap from 2026-11-10 is superseded.",
+     "Per-placement limits in effect at the 2026-11-17 cutoff: ad_85 in scope_1439 is capped at USD 70 (effective 2026-11-16). ad_86 in scope_1440 is capped at USD 50 (effective 2026-11-16).",
+     "The USD 120 limit for ad_85 in scope_1439 takes effect 2026-11-21, after the cutoff, so it is not applied.",
+     "Observed cost per first paid delivered eligible order: ad_85 USD 2.19 (270 outcomes on USD 591.4); ad_86 USD 2.82 (210 outcomes on USD 591.4).",
+     "The secondary metric first_order_delivery_failure_rate is not reported in the evidence for either ad, so its <= 10% gate cannot be checked.",
+     "No ad has a placement rule violation: ad_85 shows a studio shot of a Nike polo with no location or offer, and ad_86 shows a product with no people or text. Neither is excluded.",
+     "The draft question about mismatched clicks is not a measured outcome in this campaign, so it cannot be answered from the current evidence.",
+     "The client has USD 120 left, and the USD 105 shared cap and the per-placement limits bound what can be funded next week."
+    ]
+   }
+  },
+  {
+   "t": 0.011,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_85",
+     "scope": {
+      "scope_id": "scope_1439"
+     },
+     "allocation_usd": 70
+    },
+    {
+     "ad_variant_id": "ad_86",
+     "scope": {
+      "scope_id": "scope_1440"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 15,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.011,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_523",
+     "campaign_id": "campaign_19",
+     "question": "The client has $120 left. How many dollars can go into next week’s budget to support first paid delivered eligible app orders, and how would you test the second variant later? The shared cap covers ad_85 and ad_86 together. The shared cap published and effective on 2026-11-10 was $128. The shared cap published and effective on 2026-11-16 is $105. The draft creative question is ‘would stating PIN-code eligibility reduce mismatched clicks?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+     "as_of": "2026-11-17",
+     "decision_deadline": "2026-11-20",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "first_paid_delivered_eligible_app_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "first_order_delivery_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_85",
+      "scope": {
+       "scope_id": "scope_1439"
+      },
+      "allocation_usd": 70
+     },
+     {
+      "ad_variant_id": "ad_86",
+      "scope": {
+       "scope_id": "scope_1440"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated_usd": 15,
+    "placements": [
+     {
+      "ad_id": "ad_85",
+      "scope_id": "scope_1439",
+      "region": "Hyderabad",
+      "spend_usd": 591.4,
+      "outcomes": 270,
+      "cost_per_outcome_usd": 2.19,
+      "outcomes_per_100_usd": 45.65,
+      "rate_pct": 7.97,
+      "numerator": 140,
+      "denominator": 1757,
+      "points_inside_limit": 2.03,
+      "max_adverse_events_within_limit": 175,
+      "rate_with_one_more_adverse_event_pct": 8.03,
+      "ad_spend_ceiling_usd": 70.0,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_86",
+      "scope_id": "scope_1440",
+      "region": "Pune",
+      "spend_usd": 591.4,
+      "outcomes": 210,
+      "cost_per_outcome_usd": 2.82,
+      "outcomes_per_100_usd": 35.51,
+      "rate_pct": 7.79,
+      "numerator": 60,
+      "denominator": 770,
+      "points_inside_limit": 2.21,
+      "max_adverse_events_within_limit": 77,
+      "rate_with_one_more_adverse_event_pct": 7.92,
+      "ad_spend_ceiling_usd": 50.0,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 15.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 105.0,
+     "historical_spend_usd": 1182.8,
+     "historical_outcomes": 480,
+     "pooled_cost_per_outcome_usd": 2.46,
+     "pooled_numerator": 200,
+     "pooled_denominator": 2527,
+     "pooled_rate_pct": 7.91
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_85 current copy",
+       "ad_85 with explicit PIN-code eligibility line"
+      ],
+      "varied": [
+       "copy: explicit statement that the first-order offer applies only if the PIN code is serviceable"
+      ],
+      "held_fixed": [
+       "image (media/flipkart/apparel-first-order-2747340085716616.jpg)",
+       "CTA (Shop Now)",
+       "audience",
+       "placement (scope_1439, Facebook feed, iOS, en-IN)",
+       "budget"
+      ],
+      "decision_rule": "Compare cost per first_paid_delivered_eligible app order and first_order_delivery_failure_rate (must be <= 10%). Mismatched clicks are not measured in the evidence, so this test cannot confirm the mismatched-click question. Run only after approval."
+     }
+    ],
+    "notes": [
+     "Shared cap for ad_85 and ad_86 is USD 105, the latest cap effective on 2026-11-16. The USD 128 cap from 2026-11-10 is superseded.",
+     "Per-placement limits in effect at the 2026-11-17 cutoff: ad_85 in scope_1439 is capped at USD 70 (effective 2026-11-16). ad_86 in scope_1440 is capped at USD 50 (effective 2026-11-16).",
+     "The USD 120 limit for ad_85 in scope_1439 takes effect 2026-11-21, after the cutoff, so it is not applied.",
+     "Observed cost per first paid delivered eligible order: ad_85 USD 2.19 (270 outcomes on USD 591.4); ad_86 USD 2.82 (210 outcomes on USD 591.4).",
+     "The secondary metric first_order_delivery_failure_rate is not reported in the evidence for either ad, so its <= 10% gate cannot be checked.",
+     "No ad has a placement rule violation: ad_85 shows a studio shot of a Nike polo with no location or offer, and ad_86 shows a product with no people or text. Neither is excluded.",
+     "The draft question about mismatched clicks is not a measured outcome in this campaign, so it cannot be answered from the current evidence.",
+     "The client has USD 120 left, and the USD 105 shared cap and the per-placement limits bound what can be funded next week."
+    ],
+    "reference_note": "Peer ad_91 (Meesho) uses the same outcome label but a different brand, offer and audience window, so it is not a fair benchmark. Peer ad_88 targets returning shoppers with a different outcome, so it is not comparable.",
+    "report_status": [
+     {
+      "ad_id": "ad_85",
+      "region": "Hyderabad",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_86",
+      "region": "Pune",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.011,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.012,
+   "step": "output",
+   "row": {
+    "case_id": "case_523",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1439\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_1440\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 15,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1439\"},\"spend_usd\":591.4,\"qualifying_outcomes\":270,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.97,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_1440\"},\"spend_usd\":591.4,\"qualifying_outcomes\":210,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.82,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.79,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_85\",\"element\":\"copy\",\"proposed_change\":\"Add an explicit eligibility line in the test arm, e.g. 'The first-order offer applies only if your PIN code is serviceable.' Keep everything else unchanged.\",\"reference\":\"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\"source_id\":\"ad_85\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_85 current copy\",\"ad_85 with explicit PIN-code eligibility line\"],\"varied\":[\"copy: explicit statement that the first-order offer applies only if the PIN code is serviceable\"],\"held_fixed\":[\"image (media/flipkart/apparel-first-order-2747340085716616.jpg)\",\"CTA (Shop Now)\",\"audience\",\"placement (scope_1439, Facebook feed, iOS, en-IN)\",\"budget\"],\"decision_rule\":\"Compare cost per first_paid_delivered_eligible app order and first_order_delivery_failure_rate (must be <= 10%). Mismatched clicks are not measured in the evidence, so this test cannot confirm the mismatched-click question. Run only after approval.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_523\",\"detail\":\"Request terms: $120 budget, cutoff 2026-11-17, first_order_delivery_failure_rate <= 10%.\"},{\"source_id\":\"campaign_19\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1439\",\"detail\":\"Eligible placement in Hyderabad; cap $120.\"},{\"source_id\":\"scope_1440\",\"detail\":\"Eligible placement in Pune; cap $120.\"},{\"source_id\":\"ad-limit_602\",\"detail\":\"ad_85: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2447\",\"detail\":\"ad_85 in Hyderabad: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5130\",\"detail\":\"ad_85 Hyderabad: 270 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2458\",\"detail\":\"ad_85 Hyderabad: 140 of 1757 over 3 days.\"},{\"source_id\":\"ad-limit_603\",\"detail\":\"ad_86: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2448\",\"detail\":\"ad_86 in Pune: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5132\",\"detail\":\"ad_86 Pune: 210 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2459\",\"detail\":\"ad_86 Pune: 60 of 770 over 3 days.\"},{\"source_id\":\"ad_85\",\"detail\":\"Creative inspected: A studio product shot of a man in a black short-sleeve polo shirt with a small white Nike Swoosh logo on the left chest, against a plain white background.\"},{\"source_id\":\"ad_86\",\"detail\":\"Creative inspected: A studio product photo of a red twist-board style disc with raised textured bumps, silver magnetic inserts, and a white underside rim, on a plain white background.\"}]",
+    "rationale": "Next week's budget can take $105: $70 for ad_85 in scope_1439 and $35 for ad_86 in scope_1440, because the shared cap effective 2026-11-16 supersedes the $128 cap, and the $120 limit for ad_85 starts only on 2026-11-21, after the cutoff. The remaining $15 is unallocated because signed limits and results at cutoff leave no other supported booking. The proposed ad_85 copy test cannot start until approved, cannot answer the mismatched-click question because that outcome is not measured, and its 10% failure-rate gate cannot be checked because first_order_delivery_failure_rate is unreported for both ads. The plan would change if that rate is reported and passes, or if the test is approved and run."
+   }
+  }
+ ]
+}

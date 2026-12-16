@@ -1,0 +1,252 @@
+{
+ "case_id": "case_535",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_535",
+    "campaign_id": "campaign_14",
+    "question": "Can we commit the last $140 today? The client needs eligible attributed first app opens and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count one eligible first app open following a new install attributed to the ad.",
+    "as_of": "2026-09-15",
+    "decision_deadline": "2026-09-17",
+    "budget_usd": "140",
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "install_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "5"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "draftkings.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_605"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_63",
+     "scope_id": "scope_605",
+     "deliveries": [
+      "delivery_1235"
+     ],
+     "spend": 99.16,
+     "outcomes": 21,
+     "rate": 2.3076923076923075,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2591",
+      "secondary-report_1304"
+     ]
+    },
+    {
+     "ad_id": "ad_64",
+     "scope_id": "scope_605",
+     "deliveries": [
+      "delivery_1236"
+     ],
+     "spend": 99.16,
+     "outcomes": 12,
+     "rate": 2.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2589",
+      "secondary-report_1305"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": 10,
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "install_eligibility_rejection_rate",
+      "operator": "<=",
+      "limit_pct": 5
+     }
+    ],
+    "notes": [
+     "Primary metric is cost per eligible attributed first app open; no outcome value or incentive cost was given, so no contribution figure is set.",
+     "ad_63 in scope_605: $99.16 spend, 21 confirmed outcomes (final snapshot reported 2026-09-15), $4.72 per outcome, rejection rate 2.31%, inside the 5% limit. Scope cap is $140 and the ad has no ad-level ceiling, so room left is $140.",
+     "ad_64 in scope_605: $99.16 spend, 12 confirmed outcomes, $8.26 per outcome, rejection rate 2.0%, inside the 5% limit. Active ad-level ceiling of $70 (ad-limit_118, effective 2026-09-14) limits room left to $70 of the $140 scope cap.",
+     "Both ads already exceed the 10-outcome threshold, so neither is an unproven option under the requested rule.",
+     "No completed A/B tests, peer records, or referenced past reports were provided, so no benchmark comparison applies.",
+     "Decision deadline is 2026-09-17 and the as-of date is 2026-09-15; the $140 remainder sits within the scope_605 cap of $140."
+    ]
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_63",
+     "scope": {
+      "scope_id": "scope_605"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.002,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_535",
+     "campaign_id": "campaign_14",
+     "question": "Can we commit the last $140 today? The client needs eligible attributed first app opens and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count one eligible first app open following a new install attributed to the ad.",
+     "as_of": "2026-09-15",
+     "decision_deadline": "2026-09-17",
+     "budget_usd": "140",
+     "objective": "cost_per_outcome",
+     "success_event": "eligible_attributed_first_app_open",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "install_eligibility_rejection_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "5"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_63",
+      "scope": {
+       "scope_id": "scope_605"
+      },
+      "allocation_usd": 140
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_63",
+      "scope_id": "scope_605",
+      "region": "designated area A",
+      "spend_usd": 99.16,
+      "outcomes": 21,
+      "cost_per_outcome_usd": 4.72,
+      "outcomes_per_100_usd": 21.18,
+      "rate_pct": 2.31,
+      "numerator": 3,
+      "denominator": 130,
+      "points_inside_limit": 2.69,
+      "max_adverse_events_within_limit": 6,
+      "rate_with_one_more_adverse_event_pct": 3.08,
+      "scope_cap_usd": 140.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_64",
+      "scope_id": "scope_605",
+      "region": "designated area A",
+      "spend_usd": 99.16,
+      "outcomes": 12,
+      "cost_per_outcome_usd": 8.26,
+      "outcomes_per_100_usd": 12.1,
+      "rate_pct": 2.0,
+      "numerator": 2,
+      "denominator": 100,
+      "points_inside_limit": 3.0,
+      "max_adverse_events_within_limit": 5,
+      "rate_with_one_more_adverse_event_pct": 3.0,
+      "ad_spend_ceiling_usd": 70.0,
+      "scope_cap_usd": 140.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 140.0,
+     "historical_spend_usd": 99.16,
+     "historical_outcomes": 21,
+     "pooled_cost_per_outcome_usd": 4.72,
+     "pooled_numerator": 3,
+     "pooled_denominator": 130,
+     "pooled_rate_pct": 2.31
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Primary metric is cost per eligible attributed first app open; no outcome value or incentive cost was given, so no contribution figure is set.",
+     "ad_63 in scope_605: $99.16 spend, 21 confirmed outcomes (final snapshot reported 2026-09-15), $4.72 per outcome, rejection rate 2.31%, inside the 5% limit. Scope cap is $140 and the ad has no ad-level ceiling, so room left is $140.",
+     "ad_64 in scope_605: $99.16 spend, 12 confirmed outcomes, $8.26 per outcome, rejection rate 2.0%, inside the 5% limit. Active ad-level ceiling of $70 (ad-limit_118, effective 2026-09-14) limits room left to $70 of the $140 scope cap.",
+     "Both ads already exceed the 10-outcome threshold, so neither is an unproven option under the requested rule.",
+     "No completed A/B tests, peer records, or referenced past reports were provided, so no benchmark comparison applies.",
+     "Decision deadline is 2026-09-17 and the as-of date is 2026-09-15; the $140 remainder sits within the scope_605 cap of $140."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_63",
+      "region": "designated area A",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_64",
+      "region": "designated area A",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_64",
+      "region": "designated area A",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 8.26
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.003,
+   "step": "output",
+   "row": {
+    "case_id": "case_535",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_605\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_605\"},\"spend_usd\":99.16,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.31,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_605\"},\"spend_usd\":99.16,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.26,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_535\",\"detail\":\"Request terms: $140 budget, cutoff 2026-09-15, install_eligibility_rejection_rate <= 5%.\"},{\"source_id\":\"campaign_14\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_605\",\"detail\":\"Eligible placement in designated area A; cap $140.\"},{\"source_id\":\"delivery_1235\",\"detail\":\"ad_63 in designated area A: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2591\",\"detail\":\"ad_63 designated area A: 21 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1304\",\"detail\":\"ad_63 designated area A: 3 of 130 over 3 days.\"},{\"source_id\":\"ad-limit_118\",\"detail\":\"ad_64: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1236\",\"detail\":\"ad_64 in designated area A: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2589\",\"detail\":\"ad_64 designated area A: 12 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1305\",\"detail\":\"ad_64 designated area A: 2 of 100 over 3 days.\"}]",
+    "rationale": "Yes, commit the full $140 today to ad_63 in scope_605, the only funded ad. It has 21 confirmed outcomes from $99.16 spend at $4.72 each, versus $8.26 for ad_64, which is not funded because its placement cap is zero or already used by the funded ads. Its rejection rate of 2.31% sits 2.69 points inside the 5% limit, and one more adverse event would still keep it inside at 3.08%. Nothing is left unallocated, and all counts and rejection metrics are confirmed, so no unsettled report blocks the decision before 2026-09-17. Neither ad is unproven, since both exceed 10 confirmed outcomes."
+   }
+  }
+ ]
+}

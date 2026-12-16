@@ -1,0 +1,278 @@
+{
+ "case_id": "case_235",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_235",
+    "campaign_id": "campaign_12",
+    "question": "The client asks whether to revise the next creative after a disappointing launch for attended qualified demos. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_54 only if the current cohort has a settled count of zero. Count one attended Token Spend Management demo per qualifying company.",
+    "as_of": "2026-01-13",
+    "decision_deadline": "2026-01-17",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "qualified_demo_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "20"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "ramp.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_442",
+    "scope_443"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_54",
+     "scope_id": "scope_442",
+     "deliveries": [
+      "delivery_986"
+     ],
+     "spend": 415.25,
+     "outcomes": null,
+     "rate": 17.647058823529413,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2026",
+      "secondary-report_1055"
+     ]
+    },
+    {
+     "ad_id": "ad_55",
+     "scope_id": "scope_442",
+     "deliveries": [
+      "delivery_987"
+     ],
+     "spend": 493.1,
+     "outcomes": 50,
+     "rate": 18.055555555555557,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2025",
+      "secondary-report_1056"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "extra_limits": [
+     {
+      "metric": "qualified_demo_no_show_rate",
+      "operator": "<=",
+      "limit_pct": 20
+     }
+    ],
+    "selection_mode": "fill",
+    "notes": [
+     "Commit only ad_55 in scope_442 as the confirmed performer: 50 confirmed outcomes at USD 9.86 per outcome on USD 493.10 spend (outcome-report_2025, snapshot 2026-01-07).",
+     "ad_55's ad-specific ceiling of USD 65.00 in scope_442 (ad-limit_94, effective 2026-01-12) applies only to ad_55 in scope_442 and does not limit ad_54 or ad_55 in other scopes.",
+     "ad_54 in scope_442 is not decided: spend USD 415.25, 170 demos booked, but outcomes are null and primary_status is pending. The qualification review for this cohort was still open on 2026-01-10 (outcome-report_2026), and dashboard_display_count is 0.",
+     "The account condition for a follow-up creative test on ad_54 is not met, because the current cohort has no settled count of zero. No test is recommended now. Revisit after qualification review settles and the decision deadline of 2026-01-17 is checked.",
+     "ad_54 rate is 17.65% (30/170) and ad_55 rate is 18.06% (52/288). Both are within the 20% no-show limit, with ad_54 at 2.35 points inside and ad_55 at 1.94 points inside.",
+     "Budget mismatch: the request states budget_usd 130, while the campaign brief states a total budget of USD 770 with a testing allowance of up to USD 380. Use the request figure only if the client confirms it applies to this decision.",
+     "No completed A/B tests and no peer records are in the evidence, so no comparison or benchmark is drawn.",
+     "No outcome value or incentive cost is given, so no contribution per outcome is set; the objective is cost per attended qualified demo."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_55",
+     "scope": {
+      "scope_id": "scope_442"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 65,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_54",
+     "scope_id": "scope_442",
+     "reasons": [
+      "primary metric pending"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_235",
+     "campaign_id": "campaign_12",
+     "question": "The client asks whether to revise the next creative after a disappointing launch for attended qualified demos. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_54 only if the current cohort has a settled count of zero. Count one attended Token Spend Management demo per qualifying company.",
+     "as_of": "2026-01-13",
+     "decision_deadline": "2026-01-17",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "attended_qualified_token_spend_demo",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "qualified_demo_no_show_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "20"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_55",
+      "scope": {
+       "scope_id": "scope_442"
+      },
+      "allocation_usd": 65
+     }
+    ],
+    "unallocated_usd": 65,
+    "placements": [
+     {
+      "ad_id": "ad_54",
+      "scope_id": "scope_442",
+      "region": "Northeast",
+      "spend_usd": 415.25,
+      "outcomes": null,
+      "rate_pct": 17.65,
+      "numerator": 30,
+      "denominator": 170,
+      "points_inside_limit": 2.35,
+      "max_adverse_events_within_limit": 34,
+      "rate_with_one_more_adverse_event_pct": 18.24
+     },
+     {
+      "ad_id": "ad_55",
+      "scope_id": "scope_442",
+      "region": "Northeast",
+      "spend_usd": 493.1,
+      "outcomes": 50,
+      "cost_per_outcome_usd": 9.86,
+      "outcomes_per_100_usd": 10.14,
+      "rate_pct": 18.06,
+      "numerator": 52,
+      "denominator": 288,
+      "points_inside_limit": 1.94,
+      "max_adverse_events_within_limit": 57,
+      "rate_with_one_more_adverse_event_pct": 18.4,
+      "ad_spend_ceiling_usd": 65.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 65.0,
+     "historical_spend_usd": 493.1,
+     "historical_outcomes": 50,
+     "pooled_cost_per_outcome_usd": 9.86,
+     "pooled_numerator": 52,
+     "pooled_denominator": 288,
+     "pooled_rate_pct": 18.06
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_54",
+      "scope_id": "scope_442",
+      "reasons": [
+       "primary metric pending"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Commit only ad_55 in scope_442 as the confirmed performer: 50 confirmed outcomes at USD 9.86 per outcome on USD 493.10 spend (outcome-report_2025, snapshot 2026-01-07).",
+     "ad_55's ad-specific ceiling of USD 65.00 in scope_442 (ad-limit_94, effective 2026-01-12) applies only to ad_55 in scope_442 and does not limit ad_54 or ad_55 in other scopes.",
+     "ad_54 in scope_442 is not decided: spend USD 415.25, 170 demos booked, but outcomes are null and primary_status is pending. The qualification review for this cohort was still open on 2026-01-10 (outcome-report_2026), and dashboard_display_count is 0.",
+     "The account condition for a follow-up creative test on ad_54 is not met, because the current cohort has no settled count of zero. No test is recommended now. Revisit after qualification review settles and the decision deadline of 2026-01-17 is checked.",
+     "ad_54 rate is 17.65% (30/170) and ad_55 rate is 18.06% (52/288). Both are within the 20% no-show limit, with ad_54 at 2.35 points inside and ad_55 at 1.94 points inside.",
+     "Budget mismatch: the request states budget_usd 130, while the campaign brief states a total budget of USD 770 with a testing allowance of up to USD 380. Use the request figure only if the client confirms it applies to this decision.",
+     "No completed A/B tests and no peer records are in the evidence, so no comparison or benchmark is drawn.",
+     "No outcome value or incentive cost is given, so no contribution per outcome is set; the objective is cost per attended qualified demo."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_54",
+      "region": "Northeast",
+      "outcome_count": "pending",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": [
+       {
+        "report_id": "outcome-report_2026",
+        "kind": "outcome",
+        "settles_on": "2026-01-18"
+       }
+      ]
+     },
+     {
+      "ad_id": "ad_55",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_54",
+      "region": "Northeast",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": null
+     }
+    ],
+    "why_unallocated": "every eligible placement is at its cap, so even passing ads have no room",
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_54",
+      "region": "West Coast",
+      "spend_usd": 207.6,
+      "outcomes": 10
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_235",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_442\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_442\"},\"spend_usd\":415.25,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.65,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_442\"},\"spend_usd\":493.1,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.86,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":18.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_235\",\"detail\":\"Request terms: $130 budget, cutoff 2026-01-13, qualified_demo_no_show_rate <= 20%.\"},{\"source_id\":\"campaign_12\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_442\",\"detail\":\"Eligible placement in Northeast; cap none.\"},{\"source_id\":\"scope_443\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_986\",\"detail\":\"ad_54 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2026\",\"detail\":\"ad_54 Northeast: outcome not settled.\"},{\"source_id\":\"secondary-report_1055\",\"detail\":\"ad_54 Northeast: 30 of 170 over 3 days.\"},{\"source_id\":\"ad-limit_94\",\"detail\":\"ad_55: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_987\",\"detail\":\"ad_55 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2025\",\"detail\":\"ad_55 Northeast: 50 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1056\",\"detail\":\"ad_55 Northeast: 52 of 288 over 3 days.\"}]",
+    "rationale": "We can commit USD 65 to ad_55 in scope_442, the confirmed performer with 50 outcomes at USD 9.86 each, and its 18.06% no-show rate sits 1.94 points inside the 20% limit, staying inside even with one more adverse event. The other USD 65 stays unallocated because every eligible placement is at its cap. Do not run a follow-up creative test on ad_54 now: its outcome count is pending until qualification review settles on 2026-01-18, after the 2026-01-17 decision deadline, so the settled-zero condition cannot be met, and ad_54 cannot be funded for the same reason. Revisit after settlement, and confirm whether the USD 130 budget applies, since the brief states USD 770."
+   }
+  }
+ ]
+}

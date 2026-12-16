@@ -1,0 +1,274 @@
+{
+ "case_id": "case_619",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_619",
+    "campaign_id": "campaign_18",
+    "question": "Can we commit the last $160 today? The client needs fulfilled first grocery orders and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count one paid and fulfilled first grocery order per eligible customer.",
+    "as_of": "2026-07-01",
+    "decision_deadline": "2026-07-05",
+    "budget_usd": "160",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.0,
+   "step": "tool:get_brief",
+   "file": "amazon.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_647"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_81",
+     "scope_id": "scope_647",
+     "deliveries": [
+      "delivery_1300"
+     ],
+     "spend": 106.89,
+     "outcomes": null,
+     "rate": 7.894736842105263,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2737",
+      "secondary-report_1369"
+     ]
+    },
+    {
+     "ad_id": "ad_82",
+     "scope_id": "scope_647",
+     "deliveries": [
+      "delivery_1301"
+     ],
+     "spend": 106.89,
+     "outcomes": 12,
+     "rate": 7.526881720430108,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2736",
+      "secondary-report_1370"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.001,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": 10,
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "substitution_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "notes": [
+     "ad_82 in scope_647 has 12 confirmed outcomes at $106.89 spend, $8.91 cost per outcome, and substitution rate 7.53% (7/93), inside the 10% limit.",
+     "ad_82 has an ad-level spend ceiling of $80 (ad-limit_127, effective 2026-06-30), so only $80 of the $160 scope cap can go to it; the remaining $80 is limited by the scope cap.",
+     "ad_81 in scope_647 has $106.89 spend, 0 confirmed outcomes (primary_status pending; qualification review open), and 114 first_grocery_cart_started events, so it is unproven and needs 10 confirmed outcomes before it can be funded.",
+     "ad_81 substitution rate is 7.89% (9/114), inside the 10% limit, but this does not replace the outcome requirement.",
+     "No outcome_value_usd or incentive_cost_usd was provided, so no contribution margin is set and cost per outcome is the only economic measure.",
+     "No completed A/B tests or peer benchmarks were provided, so no test design or comparison is recommended."
+    ]
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_82",
+     "scope": {
+      "scope_id": "scope_647"
+     },
+     "allocation_usd": 80
+    }
+   ],
+   "unallocated": 80,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_81",
+     "scope_id": "scope_647",
+     "reasons": [
+      "primary metric pending",
+      "fewer than 10 confirmed outcomes"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_619",
+     "campaign_id": "campaign_18",
+     "question": "Can we commit the last $160 today? The client needs fulfilled first grocery orders and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count one paid and fulfilled first grocery order per eligible customer.",
+     "as_of": "2026-07-01",
+     "decision_deadline": "2026-07-05",
+     "budget_usd": "160",
+     "objective": "cost_per_outcome",
+     "success_event": "fulfilled_eligible_first_grocery_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "substitution_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_82",
+      "scope": {
+       "scope_id": "scope_647"
+      },
+      "allocation_usd": 80
+     }
+    ],
+    "unallocated_usd": 80,
+    "placements": [
+     {
+      "ad_id": "ad_81",
+      "scope_id": "scope_647",
+      "region": "Atlanta",
+      "spend_usd": 106.89,
+      "outcomes": null,
+      "rate_pct": 7.89,
+      "numerator": 9,
+      "denominator": 114,
+      "points_inside_limit": 2.11,
+      "max_adverse_events_within_limit": 11,
+      "rate_with_one_more_adverse_event_pct": 8.77,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 80.0
+     },
+     {
+      "ad_id": "ad_82",
+      "scope_id": "scope_647",
+      "region": "Atlanta",
+      "spend_usd": 106.89,
+      "outcomes": 12,
+      "cost_per_outcome_usd": 8.91,
+      "outcomes_per_100_usd": 11.23,
+      "rate_pct": 7.53,
+      "numerator": 7,
+      "denominator": 93,
+      "points_inside_limit": 2.47,
+      "max_adverse_events_within_limit": 9,
+      "rate_with_one_more_adverse_event_pct": 8.6,
+      "ad_spend_ceiling_usd": 80.0,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 80.0,
+     "historical_spend_usd": 106.89,
+     "historical_outcomes": 12,
+     "pooled_cost_per_outcome_usd": 8.91,
+     "pooled_numerator": 7,
+     "pooled_denominator": 93,
+     "pooled_rate_pct": 7.53
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_81",
+      "scope_id": "scope_647",
+      "reasons": [
+       "primary metric pending",
+       "fewer than 10 confirmed outcomes"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "ad_82 in scope_647 has 12 confirmed outcomes at $106.89 spend, $8.91 cost per outcome, and substitution rate 7.53% (7/93), inside the 10% limit.",
+     "ad_82 has an ad-level spend ceiling of $80 (ad-limit_127, effective 2026-06-30), so only $80 of the $160 scope cap can go to it; the remaining $80 is limited by the scope cap.",
+     "ad_81 in scope_647 has $106.89 spend, 0 confirmed outcomes (primary_status pending; qualification review open), and 114 first_grocery_cart_started events, so it is unproven and needs 10 confirmed outcomes before it can be funded.",
+     "ad_81 substitution rate is 7.89% (9/114), inside the 10% limit, but this does not replace the outcome requirement.",
+     "No outcome_value_usd or incentive_cost_usd was provided, so no contribution margin is set and cost per outcome is the only economic measure.",
+     "No completed A/B tests or peer benchmarks were provided, so no test design or comparison is recommended."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_81",
+      "region": "Atlanta",
+      "outcome_count": "pending",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": [
+       {
+        "report_id": "outcome-report_2737",
+        "kind": "outcome",
+        "settles_on": "2026-07-06"
+       }
+      ]
+     },
+     {
+      "ad_id": "ad_82",
+      "region": "Atlanta",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_81",
+      "region": "Atlanta",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": null
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.002,
+   "step": "output",
+   "row": {
+    "case_id": "case_619",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_647\"},\"allocation_usd\":80}]",
+    "unallocated_budget_usd": 80,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_647\"},\"spend_usd\":106.89,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_647\"},\"spend_usd\":106.89,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.91,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.53,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_619\",\"detail\":\"Request terms: $160 budget, cutoff 2026-07-01, substitution_rate <= 10%.\"},{\"source_id\":\"campaign_18\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_647\",\"detail\":\"Eligible placement in Atlanta; cap $160.\"},{\"source_id\":\"delivery_1300\",\"detail\":\"ad_81 in Atlanta: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2737\",\"detail\":\"ad_81 Atlanta: outcome not settled.\"},{\"source_id\":\"secondary-report_1369\",\"detail\":\"ad_81 Atlanta: 9 of 114 over 3 days.\"},{\"source_id\":\"ad-limit_127\",\"detail\":\"ad_82: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1301\",\"detail\":\"ad_82 in Atlanta: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2736\",\"detail\":\"ad_82 Atlanta: 12 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1370\",\"detail\":\"ad_82 Atlanta: 7 of 93 over 3 days.\"}]",
+    "rationale": "We can commit only $80 today, not $160: all of it goes to ad_82 in Atlanta (scope_647), which has 12 confirmed outcomes at $8.91 each and a 7.53% substitution rate, inside the 10% limit even with one more adverse event at 8.6%. The $80 ad-level ceiling caps ad_82, and the other $80 stays unallocated because signed limits and results at cutoff leave no other supported booking. ad_81 is not funded: its primary metric is pending with fewer than 10 confirmed outcomes, and its outcome report settles on 2026-07-06, after the 2026-07-05 deadline. If that report later confirms at least 10 outcomes within the limit, ad_81 could be reconsidered."
+   }
+  }
+ ]
+}

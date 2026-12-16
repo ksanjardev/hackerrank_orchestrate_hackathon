@@ -1,0 +1,308 @@
+{
+ "case_id": "case_296",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_296",
+    "campaign_id": "campaign_26",
+    "question": "We can run one more $155 block for Bose. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-06-16 are $18 per qualifying unit for ad_123 and $25 for ad_124. These amounts already reflect returns and offer credits. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+    "as_of": "2026-06-17",
+    "decision_deadline": "2026-06-20",
+    "budget_usd": "155",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "coastal_collection_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "bose.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1402"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_123",
+     "scope_id": "scope_1402",
+     "deliveries": [
+      "delivery_2402"
+     ],
+     "spend": 1090.08,
+     "outcomes": 240,
+     "rate": 5.128205128205129,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5040",
+      "secondary-report_2413"
+     ]
+    },
+    {
+     "ad_id": "ad_124",
+     "scope_id": "scope_1402",
+     "deliveries": [
+      "delivery_2403"
+     ],
+     "spend": 1090.08,
+     "outcomes": 192,
+     "rate": 4.166666666666667,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5042",
+      "secondary-report_2414"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "single_block",
+    "blocks": [
+     {
+      "ad_id": "ad_123",
+      "scope_id": "scope_1402",
+      "price_usd": 155
+     },
+     {
+      "ad_id": "ad_124",
+      "scope_id": "scope_1402",
+      "price_usd": 155
+     }
+    ],
+    "contribution_by_ad": {
+     "ad_123": 18,
+     "ad_124": 25
+    },
+    "extra_limits": [
+     {
+      "metric": "coastal_collection_return_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "notes": [
+     "Only one $155 block is available for scope_1402, so at most one product can be funded.",
+     "Signed contribution per qualifying unit, effective 2026-06-16 (before the 2026-06-17 as_of date): ad_124 is $25 and ad_123 is $18. These already reflect returns and offer credits.",
+     "Current performance is within the return-rate limit of 8%: ad_123 is at 5.13% and ad_124 at 4.17%.",
+     "Historical net_value is -1090.08 for each ad at $1,090.08 spend, but no outcome_value_usd is given, so these figures do not decide the choice.",
+     "Both ads are Coastal Collection products. ad_124 has the higher contribution per qualifying unit and the lower return rate, so it should lead.",
+     "No peer records or completed tests were provided, so no benchmark or test is included."
+    ],
+    "reference_note": "No peer or past-report benchmark was cited, so none is used."
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_1402"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "mode": "single_block",
+   "blocks": [
+    {
+     "ad_id": "ad_123",
+     "scope_id": "scope_1402",
+     "price_usd": 155.0,
+     "projected_outcomes": 34,
+     "projected_value": 457.0
+    },
+    {
+     "ad_id": "ad_124",
+     "scope_id": "scope_1402",
+     "price_usd": 155.0,
+     "projected_outcomes": 27,
+     "projected_value": 520.0
+    }
+   ],
+   "not_fundable": []
+  },
+  {
+   "t": 0.002,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_296",
+     "campaign_id": "campaign_26",
+     "question": "We can run one more $155 block for Bose. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-06-16 are $18 per qualifying unit for ad_123 and $25 for ad_124. These amounts already reflect returns and offer credits. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+     "as_of": "2026-06-17",
+     "decision_deadline": "2026-06-20",
+     "budget_usd": "155",
+     "objective": "net_value",
+     "success_event": "retained_eligible_coastal_collection_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "coastal_collection_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_124",
+      "scope": {
+       "scope_id": "scope_1402"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_123",
+      "scope_id": "scope_1402",
+      "region": "New York",
+      "spend_usd": 1090.08,
+      "outcomes": 240,
+      "cost_per_outcome_usd": 4.54,
+      "outcomes_per_100_usd": 22.02,
+      "rate_pct": 5.13,
+      "numerator": 48,
+      "denominator": 936,
+      "points_inside_limit": 2.87,
+      "max_adverse_events_within_limit": 74,
+      "rate_with_one_more_adverse_event_pct": 5.24,
+      "net_value_usd": 3229.92,
+      "unit_value_usd": 18.0,
+      "gross_contribution_usd": 4320.0,
+      "net_value_per_usd": 2.96,
+      "net_value_with_one_outcome_reversed_usd": 3211.92,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_124",
+      "scope_id": "scope_1402",
+      "region": "New York",
+      "spend_usd": 1090.08,
+      "outcomes": 192,
+      "cost_per_outcome_usd": 5.68,
+      "outcomes_per_100_usd": 17.61,
+      "rate_pct": 4.17,
+      "numerator": 28,
+      "denominator": 672,
+      "points_inside_limit": 3.83,
+      "max_adverse_events_within_limit": 53,
+      "rate_with_one_more_adverse_event_pct": 4.32,
+      "net_value_usd": 3709.92,
+      "unit_value_usd": 25.0,
+      "gross_contribution_usd": 4800.0,
+      "net_value_per_usd": 3.4,
+      "net_value_with_one_outcome_reversed_usd": 3684.92,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 155.0,
+     "historical_spend_usd": 1090.08,
+     "historical_outcomes": 192,
+     "pooled_cost_per_outcome_usd": 5.68,
+     "pooled_numerator": 28,
+     "pooled_denominator": 672,
+     "pooled_rate_pct": 4.17
+    },
+    "not_fundable": [],
+    "blocks": [
+     {
+      "ad_id": "ad_123",
+      "scope_id": "scope_1402",
+      "price_usd": 155.0,
+      "projected_outcomes": 34,
+      "projected_value": 457.0
+     },
+     {
+      "ad_id": "ad_124",
+      "scope_id": "scope_1402",
+      "price_usd": 155.0,
+      "projected_outcomes": 27,
+      "projected_value": 520.0
+     }
+    ],
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Only one $155 block is available for scope_1402, so at most one product can be funded.",
+     "Signed contribution per qualifying unit, effective 2026-06-16 (before the 2026-06-17 as_of date): ad_124 is $25 and ad_123 is $18. These already reflect returns and offer credits.",
+     "Current performance is within the return-rate limit of 8%: ad_123 is at 5.13% and ad_124 at 4.17%.",
+     "Historical net_value is -1090.08 for each ad at $1,090.08 spend, but no outcome_value_usd is given, so these figures do not decide the choice.",
+     "Both ads are Coastal Collection products. ad_124 has the higher contribution per qualifying unit and the lower return rate, so it should lead.",
+     "No peer records or completed tests were provided, so no benchmark or test is included."
+    ],
+    "reference_note": "No peer or past-report benchmark was cited, so none is used.",
+    "report_status": [
+     {
+      "ad_id": "ad_123",
+      "region": "New York",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_124",
+      "region": "New York",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_123",
+      "region": "New York",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 4.54
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.003,
+   "step": "output",
+   "row": {
+    "case_id": "case_296",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1402\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1402\"},\"spend_usd\":1090.08,\"qualifying_outcomes\":240,\"primary\":{\"name\":\"net_value\",\"value\":3229.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.13,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1402\"},\"spend_usd\":1090.08,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"net_value\",\"value\":3709.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1402\"},\"spend_usd\":155,\"qualifying_outcomes\":34,\"primary\":{\"name\":\"net_value\",\"value\":457,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.13,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1402\"},\"spend_usd\":155,\"qualifying_outcomes\":27,\"primary\":{\"name\":\"net_value\",\"value\":520,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_296\",\"detail\":\"Request terms: $155 budget, cutoff 2026-06-17, coastal_collection_return_rate <= 8%.\"},{\"source_id\":\"campaign_26\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1402\",\"detail\":\"Eligible placement in New York; cap $155.\"},{\"source_id\":\"delivery_2402\",\"detail\":\"ad_123 in New York: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5040\",\"detail\":\"ad_123 New York: 240 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2413\",\"detail\":\"ad_123 New York: 48 of 936 over 7 days.\"},{\"source_id\":\"delivery_2403\",\"detail\":\"ad_124 in New York: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5042\",\"detail\":\"ad_124 New York: 192 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2414\",\"detail\":\"ad_124 New York: 28 of 672 over 7 days.\"}]",
+    "rationale": "ad_124 should lead the $155 block in scope_1402. Its signed contribution is $25 per qualifying unit against $18 for ad_123, and its return rate is 4.17%, below ad_123's 5.13%, leaving 3.83 points inside the 8% limit. Its projected value is $520 against $457 for ad_123. ad_123 is not funded because its placement cap is already used by the funded ads. None of the $155 is left unallocated, and both reports are confirmed with nothing unsettled, so this choice holds ahead of the 2026-06-20 deadline."
+   }
+  }
+ ]
+}

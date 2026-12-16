@@ -1,0 +1,394 @@
+{
+ "case_id": "case_121",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_121",
+    "campaign_id": "campaign_20",
+    "question": "Nike wants more first purchases to stay sold after the returns window. Propose a test that gives buyers a size cue earlier. Use the mature evidence to fund the approved rollout placements in California and New York up to their applicable caps. Assess a separate test slot in California using the balance after those rollout allocations. A useful comparison requires at least $27 of media per arm plus a one-time $6 setup fee. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+    "as_of": "2026-09-23",
+    "decision_deadline": "2026-09-26",
+    "budget_usd": "184",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_air_monarch_iv_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.01,
+   "step": "tool:get_brief",
+   "file": "nike.md"
+  },
+  {
+   "t": 0.011,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_319",
+    "scope_320"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_92",
+     "scope_id": "scope_319",
+     "deliveries": [
+      "delivery_798"
+     ],
+     "spend": 92.0,
+     "outcomes": 26,
+     "rate": 7.547169811320755,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1595",
+      "secondary-report_867"
+     ]
+    },
+    {
+     "ad_id": "ad_93",
+     "scope_id": "scope_319",
+     "deliveries": [
+      "delivery_800"
+     ],
+     "spend": 92.0,
+     "outcomes": 33,
+     "rate": 13.114754098360656,
+     "meets_limit": false,
+     "sources": [
+      "outcome-report_1599",
+      "secondary-report_869"
+     ]
+    },
+    {
+     "ad_id": "ad_93",
+     "scope_id": "scope_320",
+     "deliveries": [
+      "delivery_799"
+     ],
+     "spend": 92.0,
+     "outcomes": 19,
+     "rate": 8.16326530612245,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1597",
+      "secondary-report_868"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.012,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.017,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "eligible_air_monarch_iv_return_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "base: ad_92 with size cue at end of copy",
+      "variant: ad_92 with size cue in first line"
+     ],
+     "base_ad_id": "ad_92",
+     "varied": [
+      "position of the 'See available sizes' cue (end of copy vs first line)"
+     ],
+     "held_fixed": [
+      "CTA 'Shop Now'",
+      "image media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+      "scope_319 California, Facebook feed, iOS, en-US",
+      "audience: eligible Air Monarch IV shoppers"
+     ],
+     "decision_rule": "Switch to the variant only if, on settled returns from the comparison cohort, its retained eligible Air Monarch IV cost per outcome is lower than the base's and its eligible return rate is at or below 10%. Otherwise keep ad_92 at its current cap. If neither arm clears both conditions, make no change and report as inconclusive.",
+     "arm_media_usd": 27,
+     "setup_fee_usd": 6,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-09-26"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_92",
+      "element": "headline/body copy: position of the size cue",
+      "proposed_change": "Change the copy to: 'See available sizes for the Nike Air Monarch IV. A trainer for days on and off the field.' Keep the Shop Now CTA and image unchanged.",
+      "reference": "A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.",
+      "source_id": "ad_92"
+     }
+    ],
+    "notes": [
+     "Rollout: scope_319 (California) funds ad_92 up to $52, the signed clearance effective 2026-09-22. It supersedes the provisional $83 cap effective 2026-09-18.",
+     "Rollout: scope_320 (New York) funds ad_93, which has a 70 USD scope cap and a 7.55 to 8.16 return-rate level inside the 10% limit. Its 19 outcomes cost $4.84 each.",
+     "California ad_93 (scope_319) has a 13.11% eligible return rate, above the 10% limit, so it is not funded there. ad_92 in California has a 7.55% rate and 26 outcomes at $3.54 each.",
+     "Budget: the request states $184 total, while the brief states $540 total with up to $270 for testing. This plan uses the request's $184. Rollout allocations are $52 (CA ad_92) plus $70 (NY ad_93) = $122, leaving $62 for the test slot.",
+     "The test needs $60 (2 arms × $27 + $6 setup), which fits the $62 balance with $2 left. Per the test rules, the base arm is ad_92 in California.",
+     "Power: $27 per arm buys roughly 7 to 8 placed orders at ad_92's current $3.54 cost per outcome, far too few to detect a cost-per-retained-order difference. Retained status is also unsettled for a 2026-09-26 decision, so treat the result as directional at most.",
+     "Timing: the decision deadline is 2026-09-26, three days after as_of, and the return window length is not stated. Settled returns for a same-week test may not exist by the deadline, so a switch decision may need to wait for settled returns.",
+     "No completed A/B tests are in the evidence. The New Balance peer record is not a fair benchmark: different brand, goal (in-store footwear sales), and audience, so it is not used."
+    ]
+   }
+  },
+  {
+   "t": 0.017,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_92",
+     "scope": {
+      "scope_id": "scope_319"
+     },
+     "allocation_usd": 52
+    },
+    {
+     "ad_variant_id": "ad_93",
+     "scope": {
+      "scope_id": "scope_320"
+     },
+     "allocation_usd": 70
+    }
+   ],
+   "unallocated": 62,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_93",
+     "scope_id": "scope_319",
+     "reasons": [
+      "secondary limit failed",
+      "extra limit on eligible_air_monarch_iv_return_rate not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.018,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_121",
+     "campaign_id": "campaign_20",
+     "question": "Nike wants more first purchases to stay sold after the returns window. Propose a test that gives buyers a size cue earlier. Use the mature evidence to fund the approved rollout placements in California and New York up to their applicable caps. Assess a separate test slot in California using the balance after those rollout allocations. A useful comparison requires at least $27 of media per arm plus a one-time $6 setup fee. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+     "as_of": "2026-09-23",
+     "decision_deadline": "2026-09-26",
+     "budget_usd": "184",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_eligible_air_monarch_iv_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "eligible_air_monarch_iv_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_92",
+      "scope": {
+       "scope_id": "scope_319"
+      },
+      "allocation_usd": 52
+     },
+     {
+      "ad_variant_id": "ad_93",
+      "scope": {
+       "scope_id": "scope_320"
+      },
+      "allocation_usd": 70
+     }
+    ],
+    "unallocated_usd": 62,
+    "placements": [
+     {
+      "ad_id": "ad_92",
+      "scope_id": "scope_319",
+      "region": "California",
+      "spend_usd": 92.0,
+      "outcomes": 26,
+      "cost_per_outcome_usd": 3.54,
+      "outcomes_per_100_usd": 28.26,
+      "rate_pct": 7.55,
+      "numerator": 4,
+      "denominator": 53,
+      "points_inside_limit": 2.45,
+      "max_adverse_events_within_limit": 5,
+      "rate_with_one_more_adverse_event_pct": 9.43,
+      "ad_spend_ceiling_usd": 52.0,
+      "scope_cap_usd": 91.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_93",
+      "scope_id": "scope_319",
+      "region": "California",
+      "spend_usd": 92.0,
+      "outcomes": 33,
+      "cost_per_outcome_usd": 2.79,
+      "outcomes_per_100_usd": 35.87,
+      "rate_pct": 13.11,
+      "numerator": 8,
+      "denominator": 61,
+      "points_inside_limit": -3.11,
+      "max_adverse_events_within_limit": 6,
+      "rate_with_one_more_adverse_event_pct": 14.75,
+      "scope_cap_usd": 91.0,
+      "room_left_after_plan_usd": 39.0
+     },
+     {
+      "ad_id": "ad_93",
+      "scope_id": "scope_320",
+      "region": "New York",
+      "spend_usd": 92.0,
+      "outcomes": 19,
+      "cost_per_outcome_usd": 4.84,
+      "outcomes_per_100_usd": 20.65,
+      "rate_pct": 8.16,
+      "numerator": 4,
+      "denominator": 49,
+      "points_inside_limit": 1.84,
+      "max_adverse_events_within_limit": 4,
+      "rate_with_one_more_adverse_event_pct": 10.2,
+      "scope_cap_usd": 70.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 122.0,
+     "historical_spend_usd": 184.0,
+     "historical_outcomes": 45,
+     "pooled_cost_per_outcome_usd": 4.09,
+     "pooled_numerator": 8,
+     "pooled_denominator": 102,
+     "pooled_rate_pct": 7.84
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_93",
+      "scope_id": "scope_319",
+      "reasons": [
+       "secondary limit failed",
+       "extra limit on eligible_air_monarch_iv_return_rate not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "base: ad_92 with size cue at end of copy",
+       "variant: ad_92 with size cue in first line"
+      ],
+      "varied": [
+       "position of the 'See available sizes' cue (end of copy vs first line)"
+      ],
+      "held_fixed": [
+       "CTA 'Shop Now'",
+       "image media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+       "scope_319 California, Facebook feed, iOS, en-US",
+       "audience: eligible Air Monarch IV shoppers"
+      ],
+      "decision_rule": "Switch to the variant only if, on settled returns from the comparison cohort, its retained eligible Air Monarch IV cost per outcome is lower than the base's and its eligible return rate is at or below 10%. Otherwise keep ad_92 at its current cap. If neither arm clears both conditions, make no change and report as inconclusive.",
+      "estimated_cost_usd": 60,
+      "available_for_test_usd": 62,
+      "fits_budget": true
+     }
+    ],
+    "notes": [
+     "Rollout: scope_319 (California) funds ad_92 up to $52, the signed clearance effective 2026-09-22. It supersedes the provisional $83 cap effective 2026-09-18.",
+     "Rollout: scope_320 (New York) funds ad_93, which has a 70 USD scope cap and a 7.55 to 8.16 return-rate level inside the 10% limit. Its 19 outcomes cost $4.84 each.",
+     "California ad_93 (scope_319) has a 13.11% eligible return rate, above the 10% limit, so it is not funded there. ad_92 in California has a 7.55% rate and 26 outcomes at $3.54 each.",
+     "Budget: the request states $184 total, while the brief states $540 total with up to $270 for testing. This plan uses the request's $184. Rollout allocations are $52 (CA ad_92) plus $70 (NY ad_93) = $122, leaving $62 for the test slot.",
+     "The test needs $60 (2 arms × $27 + $6 setup), which fits the $62 balance with $2 left. Per the test rules, the base arm is ad_92 in California.",
+     "Power: $27 per arm buys roughly 7 to 8 placed orders at ad_92's current $3.54 cost per outcome, far too few to detect a cost-per-retained-order difference. Retained status is also unsettled for a 2026-09-26 decision, so treat the result as directional at most.",
+     "Timing: the decision deadline is 2026-09-26, three days after as_of, and the return window length is not stated. Settled returns for a same-week test may not exist by the deadline, so a switch decision may need to wait for settled returns.",
+     "No completed A/B tests are in the evidence. The New Balance peer record is not a fair benchmark: different brand, goal (in-store footwear sales), and audience, so it is not used."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_92",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_93",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_93",
+      "region": "New York",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_93",
+      "region": "California",
+      "reason": "fails the limit",
+      "cost_per_outcome_usd": 2.79
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": [
+     {
+      "cost_usd": 60,
+      "available_usd": 62.0,
+      "arms": 2,
+      "cost_per_arm_usd": 30.0,
+      "available_per_arm_usd": 31.0,
+      "spare_usd": 2.0,
+      "shortfall_usd": 0.0,
+      "shortfall_per_arm_usd": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.022,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.022,
+   "step": "output",
+   "row": {
+    "case_id": "case_121",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_319\"},\"allocation_usd\":52},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_320\"},\"allocation_usd\":70}]",
+    "unallocated_budget_usd": 62,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_319\"},\"spend_usd\":92,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_319\"},\"spend_usd\":92,\"qualifying_outcomes\":33,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":13.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_320\"},\"spend_usd\":92,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.84,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":8.16,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_92\",\"element\":\"headline/body copy: position of the size cue\",\"proposed_change\":\"Change the copy to: 'See available sizes for the Nike Air Monarch IV. A trainer for days on and off the field.' Keep the Shop Now CTA and image unchanged.\",\"reference\":\"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\",\"source_id\":\"ad_92\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"base: ad_92 with size cue at end of copy\",\"variant: ad_92 with size cue in first line\"],\"varied\":[\"position of the 'See available sizes' cue (end of copy vs first line)\"],\"held_fixed\":[\"CTA 'Shop Now'\",\"image media/nike/air-monarch-on-and-off-field-1362780035846833.jpg\",\"scope_319 California, Facebook feed, iOS, en-US\",\"audience: eligible Air Monarch IV shoppers\"],\"decision_rule\":\"Switch to the variant only if, on settled returns from the comparison cohort, its retained eligible Air Monarch IV cost per outcome is lower than the base's and its eligible return rate is at or below 10%. Otherwise keep ad_92 at its current cap. If neither arm clears both conditions, make no change and report as inconclusive.\",\"estimated_cost_usd\":60,\"available_for_test_usd\":62,\"fits_budget\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_121\",\"detail\":\"Request terms: $184 budget, cutoff 2026-09-23, eligible_air_monarch_iv_return_rate <= 10%.\"},{\"source_id\":\"campaign_20\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_319\",\"detail\":\"Eligible placement in California; cap $91.\"},{\"source_id\":\"scope_320\",\"detail\":\"Eligible placement in New York; cap $70.\"},{\"source_id\":\"ad-limit_58\",\"detail\":\"ad_92: Signed placement clearance for the current rollout.\"},{\"source_id\":\"delivery_798\",\"detail\":\"ad_92 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1595\",\"detail\":\"ad_92 California: 26 qualifying outcomes.\"},{\"source_id\":\"secondary-report_867\",\"detail\":\"ad_92 California: 4 of 53 over 7 days.\"},{\"source_id\":\"delivery_800\",\"detail\":\"ad_93 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1599\",\"detail\":\"ad_93 California: 33 qualifying outcomes.\"},{\"source_id\":\"secondary-report_869\",\"detail\":\"ad_93 California: 8 of 61 over 7 days.\"},{\"source_id\":\"delivery_799\",\"detail\":\"ad_93 in New York: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1597\",\"detail\":\"ad_93 New York: 19 qualifying outcomes.\"},{\"source_id\":\"secondary-report_868\",\"detail\":\"ad_93 New York: 4 of 49 over 7 days.\"},{\"source_id\":\"ad_92\",\"detail\":\"Supports the creative recommendation on headline/body copy: position of the size cue.\"}]",
+    "rationale": "We fund ad_92 in California at $52 (7.55% return rate, inside the 10% limit) and ad_93 in New York at $70 (8.16%). California ad_93 is excluded for failing the limit at 13.11%, and the $62 left is unallocated because signed limits and results leave no other supported booking. The proposed test puts $30 per arm, including the $6 setup, on ad_92 with the size cue moved to the first line, leaving $2 spare. Switch only if the variant's retained cost per outcome is lower and its return rate stays at or below 10% on settled returns; otherwise keep $52. The budget supports the test, but the return window length is unstated, so settled returns may not exist by 2026-09-26 and the switch decision may need to wait."
+   }
+  }
+ ]
+}

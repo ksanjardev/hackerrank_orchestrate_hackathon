@@ -1,0 +1,329 @@
+{
+ "case_id": "case_629",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_629",
+    "campaign_id": "campaign_17",
+    "question": "Which additional spend can we actually use for attended eligible Kangoo E-Tech test drives before the next operating cutoff? Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+    "as_of": "2026-04-23",
+    "decision_deadline": "2026-04-27",
+    "budget_usd": "155",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "dealer_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "18"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "renault.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1077",
+    "scope_1078"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_75",
+     "scope_id": "scope_1077",
+     "deliveries": [
+      "delivery_1955"
+     ],
+     "spend": 290.96,
+     "outcomes": 88,
+     "rate": 15.625,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4109",
+      "secondary-report_2024"
+     ]
+    },
+    {
+     "ad_id": "ad_76",
+     "scope_id": "scope_1078",
+     "deliveries": [
+      "delivery_1956"
+     ],
+     "spend": 290.96,
+     "outcomes": 64,
+     "rate": 15.068493150684931,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4111",
+      "secondary-report_2025"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.006,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_75",
+   "result": {
+    "ad_id": "ad_75",
+    "brand": "Renault",
+    "source": "campaign",
+    "copy": "Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.",
+    "cta": "Learn More",
+    "media_path": "media/renault/discover-kangoo-28046608111677272.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A vertical studio product shot of a white Renault Kangoo Van viewed from the front three-quarter angle against a soft grey gradient backdrop, with the Renault name and model text at the top and the Renault diamond logo at lower right.",
+     "on_screen_text": [
+      "RENAULT",
+      "KANGOO VAN",
+      "KANGOO VAN"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A white Renault Kangoo Van angled toward the camera from the front left, with its front grille, headlights and bumper visible, and a small black-and-white 'KANGOO VAN' badge on the front bumper. The van sits on a light grey studio floor with a soft shadow beneath it. Top-left text reads 'RENAULT' above 'KANGOO VAN'. A large outlined Renault diamond logo sits at lower right. No people, no setting beyond the studio backdrop, no offer text visible."
+      }
+     ],
+     "details": [
+      "Vehicle: Renault Kangoo Van, white body colour, front three-quarter view",
+      "Model name shown on front bumper badge and in top-left headline",
+      "Van occupies roughly the middle-to-upper-middle portion of the vertical frame, with the lower third showing empty grey gradient and the Renault diamond logo",
+      "Vehicle appears to be a panel van with side windows absent in the rear-side panel; roof antenna visible",
+      "No location, address, price, offer, or call-to-action visible"
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.008,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_76",
+   "result": {
+    "ad_id": "ad_76",
+    "brand": "Renault",
+    "source": "campaign",
+    "copy": "Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.",
+    "cta": "Book Now",
+    "media_path": "media/renault/kangoo-electric-test-drive-958576530566999.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A vertical still ad showing a white Renault Kangoo E-Tech Electric van parked on a paved surface in front of a blue-painted building and a green wall, with the Renault diamond logo and product name overlaid.",
+     "on_screen_text": [
+      "RENAULT KANGOO",
+      "E-TECH ELECTRIC"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A single white Renault Kangoo E-Tech Electric panel van, three-quarter front view angled to the right, parked on a grey paved ground. Behind it is a dark green wall on the left and a blue-painted brick building with a window and dark awning on the right, under a clear blue sky. Two-line white uppercase text sits in the upper left over the sky. The white Renault diamond logo sits in the lower right over the pavement. The van occupies roughly the middle third of the frame's height and about half its width."
+      }
+     ],
+     "details": [
+      "Vehicle: Renault Kangoo E-Tech Electric, white, panel van body with a windowless rear side panel and front side windows on the cab",
+      "Vehicle is shown front three-quarter, with headlights, grille and Renault badge visible on the front",
+      "Location: no address or place name visible",
+      "Offer or price: none visible",
+      "Vehicle fills roughly half the frame width and sits in the central band of a 9:16 vertical layout",
+      "Logo: white Renault diamond in the lower right, product name in white uppercase at upper left"
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.009,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "dealer_no_show_rate",
+      "operator": "<=",
+      "limit_pct": 18
+     }
+    ],
+    "notes": [
+     "Question asks for spend usable before the operating cutoff; decision deadline is 2026-04-27.",
+     "ad_75 in scope_1077: the 2026-04-22 limit (ad-limit_484) sets max_spend_usd and remaining_capacity to 0, and it is local and non-transferable. It is the latest limit effective by the as_of date of 2026-04-23, so ad_75 has no usable spend in scope_1077.",
+     "The ad-limit_485 release of 155 USD for ad_75 is effective 2026-04-28, one day after the 2026-04-27 decision deadline, so it cannot be counted as spend usable before the cutoff.",
+     "ad_76 in scope_1078: the 2026-04-22 approved local backup capacity (ad-limit_486) is 77 USD. The scope cap is 130 USD and the ad-level ceiling is 77 USD, so the usable additional spend for ad_76 is 77 USD.",
+     "Observed cost per outcome to date: ad_75 about 3.31 USD (88 outcomes on 290.96 USD); ad_76 about 4.55 USD (64 outcomes on 290.96 USD). These are historical results and do not change the capacity limits.",
+     "The dealer_no_show_rate gate (<= 18%) is applied as an extra limit; the current ad_75 and ad_76 rates in the evidence (15.62% and 15.07%) are reported as the funnel rate and are not confirmed as the no-show metric.",
+     "No creative placement rule was found to exclude ad_75 or ad_76. Neither creative shows a location, address, price or offer, and no test was requested.",
+     "The campaign brief's total budget of USD 810 and testing allowance of USD 420 are not the additional-spend ceiling; the request's budget_usd of 155 is not used as a cap because capacity is set by the limit records."
+    ],
+    "reference_note": "The Ford Pro UK peer records (ad_77, ad_78) are not fair benchmarks. They promote Ford products (Ranger Plug-In Hybrid, E-Transit Custom) with different outcome definitions (attended Ranger test drive, qualified E-Transit enquiry) and different windows, so they should not be used to set the Kangoo target or cost per outcome."
+   }
+  },
+  {
+   "t": 0.009,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_76",
+     "scope": {
+      "scope_id": "scope_1078"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated": 78,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.009,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_629",
+     "campaign_id": "campaign_17",
+     "question": "Which additional spend can we actually use for attended eligible Kangoo E-Tech test drives before the next operating cutoff? Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+     "as_of": "2026-04-23",
+     "decision_deadline": "2026-04-27",
+     "budget_usd": "155",
+     "objective": "cost_per_outcome",
+     "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "dealer_no_show_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "18"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_76",
+      "scope": {
+       "scope_id": "scope_1078"
+      },
+      "allocation_usd": 77
+     }
+    ],
+    "unallocated_usd": 78,
+    "placements": [
+     {
+      "ad_id": "ad_75",
+      "scope_id": "scope_1077",
+      "region": "Greater London",
+      "spend_usd": 290.96,
+      "outcomes": 88,
+      "cost_per_outcome_usd": 3.31,
+      "outcomes_per_100_usd": 30.24,
+      "rate_pct": 15.62,
+      "numerator": 60,
+      "denominator": 384,
+      "points_inside_limit": 2.38,
+      "max_adverse_events_within_limit": 69,
+      "rate_with_one_more_adverse_event_pct": 15.89,
+      "ad_spend_ceiling_usd": 0.0,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_76",
+      "scope_id": "scope_1078",
+      "region": "West Midlands",
+      "spend_usd": 290.96,
+      "outcomes": 64,
+      "cost_per_outcome_usd": 4.55,
+      "outcomes_per_100_usd": 22.0,
+      "rate_pct": 15.07,
+      "numerator": 44,
+      "denominator": 292,
+      "points_inside_limit": 2.93,
+      "max_adverse_events_within_limit": 52,
+      "rate_with_one_more_adverse_event_pct": 15.41,
+      "ad_spend_ceiling_usd": 77.0,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 77.0,
+     "historical_spend_usd": 290.96,
+     "historical_outcomes": 64,
+     "pooled_cost_per_outcome_usd": 4.55,
+     "pooled_numerator": 44,
+     "pooled_denominator": 292,
+     "pooled_rate_pct": 15.07
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Question asks for spend usable before the operating cutoff; decision deadline is 2026-04-27.",
+     "ad_75 in scope_1077: the 2026-04-22 limit (ad-limit_484) sets max_spend_usd and remaining_capacity to 0, and it is local and non-transferable. It is the latest limit effective by the as_of date of 2026-04-23, so ad_75 has no usable spend in scope_1077.",
+     "The ad-limit_485 release of 155 USD for ad_75 is effective 2026-04-28, one day after the 2026-04-27 decision deadline, so it cannot be counted as spend usable before the cutoff.",
+     "ad_76 in scope_1078: the 2026-04-22 approved local backup capacity (ad-limit_486) is 77 USD. The scope cap is 130 USD and the ad-level ceiling is 77 USD, so the usable additional spend for ad_76 is 77 USD.",
+     "Observed cost per outcome to date: ad_75 about 3.31 USD (88 outcomes on 290.96 USD); ad_76 about 4.55 USD (64 outcomes on 290.96 USD). These are historical results and do not change the capacity limits.",
+     "The dealer_no_show_rate gate (<= 18%) is applied as an extra limit; the current ad_75 and ad_76 rates in the evidence (15.62% and 15.07%) are reported as the funnel rate and are not confirmed as the no-show metric.",
+     "No creative placement rule was found to exclude ad_75 or ad_76. Neither creative shows a location, address, price or offer, and no test was requested.",
+     "The campaign brief's total budget of USD 810 and testing allowance of USD 420 are not the additional-spend ceiling; the request's budget_usd of 155 is not used as a cap because capacity is set by the limit records."
+    ],
+    "reference_note": "The Ford Pro UK peer records (ad_77, ad_78) are not fair benchmarks. They promote Ford products (Ranger Plug-In Hybrid, E-Transit Custom) with different outcome definitions (attended Ranger test drive, qualified E-Transit enquiry) and different windows, so they should not be used to set the Kangoo target or cost per outcome.",
+    "report_status": [
+     {
+      "ad_id": "ad_75",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_76",
+      "region": "West Midlands",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_75",
+      "region": "Greater London",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 3.31
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.01,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.01,
+   "step": "output",
+   "row": {
+    "case_id": "case_629",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_1078\"},\"allocation_usd\":77}]",
+    "unallocated_budget_usd": 78,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1077\"},\"spend_usd\":290.96,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.31,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.62,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_1078\"},\"spend_usd\":290.96,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.07,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_629\",\"detail\":\"Request terms: $155 budget, cutoff 2026-04-23, dealer_no_show_rate <= 18%.\"},{\"source_id\":\"campaign_17\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1077\",\"detail\":\"Eligible placement in Greater London; cap $120.\"},{\"source_id\":\"scope_1078\",\"detail\":\"Eligible placement in West Midlands; cap $130.\"},{\"source_id\":\"ad-limit_484\",\"detail\":\"ad_75: Updated operations approval for eligible dealer appointments by trim and market. Availability is local and cannot be transferred.\"},{\"source_id\":\"delivery_1955\",\"detail\":\"ad_75 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4109\",\"detail\":\"ad_75 Greater London: 88 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2024\",\"detail\":\"ad_75 Greater London: 60 of 384 over 3 days.\"},{\"source_id\":\"ad-limit_486\",\"detail\":\"ad_76: Approved local backup capacity.\"},{\"source_id\":\"delivery_1956\",\"detail\":\"ad_76 in West Midlands: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4111\",\"detail\":\"ad_76 West Midlands: 64 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2025\",\"detail\":\"ad_76 West Midlands: 44 of 292 over 3 days.\"},{\"source_id\":\"ad_75\",\"detail\":\"Creative inspected: A vertical studio product shot of a white Renault Kangoo Van viewed from the front three-quarter angle against a soft grey gradient backdrop, with the Renault name and model text at the top and the Renault diamond logo at lower right.\"},{\"source_id\":\"ad_76\",\"detail\":\"Creative inspected: A vertical still ad showing a white Renault Kangoo E-Tech Electric van parked on a paved surface in front of a blue-painted building and a green wall, with the Renault diamond logo and product name overlaid.\"}]",
+    "rationale": "Only 77 USD is usable before the 2026-04-27 cutoff, and it goes to ad_76 in West Midlands, which has approved local backup capacity at its ad-level ceiling. Its observed cost is 4.55 USD per outcome, and its funnel rate of 15.07% sits 2.93 points inside the 18% limit, staying within it even with one more adverse event. ad_75 in Greater London cannot receive money because a 2026-04-22 limit sets its capacity to 0, and its 155 USD release takes effect on 2026-04-28, after the deadline. The remaining 78 USD stays unallocated because signed limits and results at cutoff leave no other supported booking. The plan would change only if the ad_75 release took effect before 2026-04-27 or new capacity was approved."
+   }
+  }
+ ]
+}

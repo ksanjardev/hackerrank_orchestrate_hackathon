@@ -1,0 +1,282 @@
+{
+ "case_id": "case_487",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_487",
+    "campaign_id": "campaign_01",
+    "question": "Can we commit the last $120 today? The client needs verified eligible kit requests and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+    "as_of": "2026-01-27",
+    "decision_deadline": "2026-01-30",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "kit_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_brief",
+   "file": "ikea.md"
+  },
+  {
+   "t": 0.004,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_576"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_01",
+     "scope_id": "scope_576",
+     "deliveries": [
+      "delivery_1190"
+     ],
+     "spend": 89.35,
+     "outcomes": null,
+     "rate": 9.523809523809524,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2491",
+      "secondary-report_1259"
+     ]
+    },
+    {
+     "ad_id": "ad_05",
+     "scope_id": "scope_576",
+     "deliveries": [
+      "delivery_1191"
+     ],
+     "spend": 89.35,
+     "outcomes": 11,
+     "rate": 9.876543209876543,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2490",
+      "secondary-report_1260"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.006,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": 9,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "kit_eligibility_rejection_rate",
+      "operator": "<=",
+      "limit_pct": 12
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "No peer records or past reports were cited in the request, so no external benchmark is used.",
+    "notes": [
+     "Budget for this decision is USD 120; the campaign total is USD 600 with up to USD 300 for testing.",
+     "ad_05 in scope_576 has 11 confirmed outcomes, which meets the 9-outcome minimum, at USD 8.12 per outcome on USD 89.35 spend.",
+     "ad_05 rejection rate is 9.88% (8 of 81 kit requests started), within the 12% limit, with 2.12 points of headroom.",
+     "ad_05 has a current approved ceiling of USD 60.00 on scope_576 (limit ad-limit_114, effective 2026-01-26). Prior spend of USD 89.35 already exceeds that figure, so the ceiling must be confirmed before committing more.",
+     "ad_01 in scope_576 is unproven: its primary outcome is pending, with 0 confirmed outcomes against the 9 required, and its qualification review is still open as of 2026-01-24.",
+     "ad_01 has 105 kit requests started and a 9.52% rejection rate, but this does not count as confirmed eligible kit requests, so it cannot be funded until its outcomes are confirmed.",
+     "No outcome value or incentive cost was provided, so no contribution or net-value figure is computed.",
+     "Decision deadline is 2026-01-30, and the reporting cutoff is 2026-01-27."
+    ]
+   }
+  },
+  {
+   "t": 0.006,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_05",
+     "scope": {
+      "scope_id": "scope_576"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated": 60,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_01",
+     "scope_id": "scope_576",
+     "reasons": [
+      "primary metric pending",
+      "fewer than 9 confirmed outcomes"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.006,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_487",
+     "campaign_id": "campaign_01",
+     "question": "Can we commit the last $120 today? The client needs verified eligible kit requests and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+     "as_of": "2026-01-27",
+     "decision_deadline": "2026-01-30",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "confirmed_eligible_kit_request",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "kit_eligibility_rejection_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_05",
+      "scope": {
+       "scope_id": "scope_576"
+      },
+      "allocation_usd": 60
+     }
+    ],
+    "unallocated_usd": 60,
+    "placements": [
+     {
+      "ad_id": "ad_01",
+      "scope_id": "scope_576",
+      "region": "New York City",
+      "spend_usd": 89.35,
+      "outcomes": null,
+      "rate_pct": 9.52,
+      "numerator": 10,
+      "denominator": 105,
+      "points_inside_limit": 2.48,
+      "max_adverse_events_within_limit": 12,
+      "rate_with_one_more_adverse_event_pct": 10.48
+     },
+     {
+      "ad_id": "ad_05",
+      "scope_id": "scope_576",
+      "region": "New York City",
+      "spend_usd": 89.35,
+      "outcomes": 11,
+      "cost_per_outcome_usd": 8.12,
+      "outcomes_per_100_usd": 12.31,
+      "rate_pct": 9.88,
+      "numerator": 8,
+      "denominator": 81,
+      "points_inside_limit": 2.12,
+      "max_adverse_events_within_limit": 9,
+      "rate_with_one_more_adverse_event_pct": 11.11,
+      "ad_spend_ceiling_usd": 60.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 60.0,
+     "historical_spend_usd": 89.35,
+     "historical_outcomes": 11,
+     "pooled_cost_per_outcome_usd": 8.12,
+     "pooled_numerator": 8,
+     "pooled_denominator": 81,
+     "pooled_rate_pct": 9.88
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_01",
+      "scope_id": "scope_576",
+      "reasons": [
+       "primary metric pending",
+       "fewer than 9 confirmed outcomes"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Budget for this decision is USD 120; the campaign total is USD 600 with up to USD 300 for testing.",
+     "ad_05 in scope_576 has 11 confirmed outcomes, which meets the 9-outcome minimum, at USD 8.12 per outcome on USD 89.35 spend.",
+     "ad_05 rejection rate is 9.88% (8 of 81 kit requests started), within the 12% limit, with 2.12 points of headroom.",
+     "ad_05 has a current approved ceiling of USD 60.00 on scope_576 (limit ad-limit_114, effective 2026-01-26). Prior spend of USD 89.35 already exceeds that figure, so the ceiling must be confirmed before committing more.",
+     "ad_01 in scope_576 is unproven: its primary outcome is pending, with 0 confirmed outcomes against the 9 required, and its qualification review is still open as of 2026-01-24.",
+     "ad_01 has 105 kit requests started and a 9.52% rejection rate, but this does not count as confirmed eligible kit requests, so it cannot be funded until its outcomes are confirmed.",
+     "No outcome value or incentive cost was provided, so no contribution or net-value figure is computed.",
+     "Decision deadline is 2026-01-30, and the reporting cutoff is 2026-01-27."
+    ],
+    "reference_note": "No peer records or past reports were cited in the request, so no external benchmark is used.",
+    "report_status": [
+     {
+      "ad_id": "ad_01",
+      "region": "New York City",
+      "outcome_count": "pending",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": [
+       {
+        "report_id": "outcome-report_2491",
+        "kind": "outcome",
+        "settles_on": "2026-01-31"
+       }
+      ]
+     },
+     {
+      "ad_id": "ad_05",
+      "region": "New York City",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_01",
+      "region": "New York City",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": null
+     }
+    ],
+    "why_unallocated": "every eligible placement is at its cap, so even passing ads have no room",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.008,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.008,
+   "step": "output",
+   "row": {
+    "case_id": "case_487",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_576\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": 60,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_576\"},\"spend_usd\":89.35,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_576\"},\"spend_usd\":89.35,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_487\",\"detail\":\"Request terms: $120 budget, cutoff 2026-01-27, kit_eligibility_rejection_rate <= 12%.\"},{\"source_id\":\"campaign_01\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_576\",\"detail\":\"Eligible placement in New York City; cap none.\"},{\"source_id\":\"delivery_1190\",\"detail\":\"ad_01 in New York City: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2491\",\"detail\":\"ad_01 New York City: outcome not settled.\"},{\"source_id\":\"secondary-report_1259\",\"detail\":\"ad_01 New York City: 10 of 105 over 3 days.\"},{\"source_id\":\"ad-limit_114\",\"detail\":\"ad_05: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1191\",\"detail\":\"ad_05 in New York City: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2490\",\"detail\":\"ad_05 New York City: 11 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1260\",\"detail\":\"ad_05 New York City: 8 of 81 over 3 days.\"}]",
+    "rationale": "Only $60 is funded today, all to ad_05 in scope_576, which has 11 confirmed eligible kit requests at $8.12 each and a 9.88% rejection rate, within the 12% limit with 2.12 points of headroom. The other $60 stays unallocated because every eligible placement is at its cap, so no further money can be placed. ad_01 cannot be funded because its outcome count is pending and settles on 2026-01-31, one day after the 2026-01-30 decision deadline. Before committing the $60, the $60.00 ceiling on ad_05 (ad-limit_114) must be confirmed, since prior spend of $89.35 already exceeds it. So the full $120 cannot be committed today."
+   }
+  }
+ ]
+}

@@ -1,0 +1,315 @@
+{
+ "case_id": "case_518",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_518",
+    "campaign_id": "campaign_27",
+    "question": "Which Northeast Creme Bar placement offers the larger positive contribution on retained baskets? Finance signed the economics for both options. Use the published offer credit and media cost, and apply the substitution ceiling before ranking. Count one paid and fulfilled order when it still contains an eligible featured Creme Bar after returns and substitutions. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+    "as_of": "2026-05-07",
+    "decision_deadline": "2026-05-11",
+    "budget_usd": "160",
+    "objective": "net_value",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "0.70",
+    "secondary_metric": "featured_bar_substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "hersheys.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_594",
+    "scope_595"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_127",
+     "scope_id": "scope_594",
+     "deliveries": [
+      "delivery_1218"
+     ],
+     "spend": 630.14,
+     "outcomes": 126,
+     "rate": 7.6923076923076925,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2551",
+      "secondary-report_1287"
+     ]
+    },
+    {
+     "ad_id": "ad_128",
+     "scope_id": "scope_594",
+     "deliveries": [
+      "delivery_1219"
+     ],
+     "spend": 630.14,
+     "outcomes": 154,
+     "rate": 7.462686567164179,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2550",
+      "secondary-report_1288"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "selection_mode": "single_block",
+    "blocks": [
+     {
+      "ad_id": "ad_127",
+      "scope_id": "scope_594",
+      "price_usd": 160
+     },
+     {
+      "ad_id": "ad_128",
+      "scope_id": "scope_594",
+      "price_usd": 160
+     }
+    ],
+    "contribution_by_ad": {
+     "ad_127": 8.15,
+     "ad_128": 6.1
+    },
+    "extra_limits": [
+     {
+      "metric": "featured_bar_substitution_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "notes": [
+     "Incentive is $0.70 per qualifying order, so net contribution per order is $7.45 for ad_127 and $5.40 for ad_128.",
+     "Projected qualifying outcomes at the $160 reservation price: ad_127 = floor(160 × 126 / 630.14) = 31; ad_128 = floor(160 × 154 / 630.14) = 39.",
+     "Projected net value: ad_127 = 31 × $7.45 − $160 = $70.95; ad_128 = 39 × $5.40 − $160 = $50.60. ad_127 has the larger positive net value and is the recommended single reservation.",
+     "Substitution rate check: ad_127 is 7.69% (44/572) and ad_128 is 7.46% (35/469). Both are at or below the 10% limit, so both pass the secondary gate.",
+     "ad_127 outcome count (126) comes from the signed review dated 2026-05-06, which excludes substitution removes of the last featured bar and returned eligible items. ad_128 outcome count (154) is the 2026-05-01 cumulative snapshot with no stated definition and no signed review, so its outcome count may include orders the signed definition would exclude. Its projection could be overstated.",
+     "Both reservations are full-budget alternatives on scope_594 with a $160 cap. Use at most one; the budget is not split. The decision is limited to the Northeast scope; scope_595 is not eligible."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_127",
+     "scope": {
+      "scope_id": "scope_594"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "mode": "single_block",
+   "blocks": [
+    {
+     "ad_id": "ad_127",
+     "scope_id": "scope_594",
+     "price_usd": 160.0,
+     "projected_outcomes": 31,
+     "projected_value": 70.95000000000002
+    },
+    {
+     "ad_id": "ad_128",
+     "scope_id": "scope_594",
+     "price_usd": 160.0,
+     "projected_outcomes": 39,
+     "projected_value": 50.599999999999966
+    }
+   ],
+   "not_fundable": []
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_518",
+     "campaign_id": "campaign_27",
+     "question": "Which Northeast Creme Bar placement offers the larger positive contribution on retained baskets? Finance signed the economics for both options. Use the published offer credit and media cost, and apply the substitution ceiling before ranking. Count one paid and fulfilled order when it still contains an eligible featured Creme Bar after returns and substitutions. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+     "as_of": "2026-05-07",
+     "decision_deadline": "2026-05-11",
+     "budget_usd": "160",
+     "objective": "net_value",
+     "success_event": "retained_order_with_featured_creme_bar",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "0.70",
+     "secondary_metric": "featured_bar_substitution_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_127",
+      "scope": {
+       "scope_id": "scope_594"
+      },
+      "allocation_usd": 160
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_127",
+      "scope_id": "scope_594",
+      "region": "Northeast",
+      "spend_usd": 630.14,
+      "outcomes": 126,
+      "cost_per_outcome_usd": 5.0,
+      "outcomes_per_100_usd": 20.0,
+      "rate_pct": 7.69,
+      "numerator": 44,
+      "denominator": 572,
+      "points_inside_limit": 2.31,
+      "max_adverse_events_within_limit": 57,
+      "rate_with_one_more_adverse_event_pct": 7.87,
+      "net_value_usd": 308.56,
+      "unit_value_usd": 7.45,
+      "gross_contribution_usd": 938.7,
+      "net_value_per_usd": 0.49,
+      "net_value_with_one_outcome_reversed_usd": 301.11,
+      "ad_spend_ceiling_usd": 160.0,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_128",
+      "scope_id": "scope_594",
+      "region": "Northeast",
+      "spend_usd": 630.14,
+      "outcomes": 154,
+      "cost_per_outcome_usd": 4.09,
+      "outcomes_per_100_usd": 24.44,
+      "rate_pct": 7.46,
+      "numerator": 35,
+      "denominator": 469,
+      "points_inside_limit": 2.54,
+      "max_adverse_events_within_limit": 46,
+      "rate_with_one_more_adverse_event_pct": 7.68,
+      "net_value_usd": 201.46,
+      "unit_value_usd": 5.4,
+      "gross_contribution_usd": 831.6,
+      "net_value_per_usd": 0.32,
+      "net_value_with_one_outcome_reversed_usd": 196.06,
+      "ad_spend_ceiling_usd": 160.0,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 160.0,
+     "historical_spend_usd": 630.14,
+     "historical_outcomes": 126,
+     "pooled_cost_per_outcome_usd": 5.0,
+     "pooled_numerator": 44,
+     "pooled_denominator": 572,
+     "pooled_rate_pct": 7.69
+    },
+    "not_fundable": [],
+    "blocks": [
+     {
+      "ad_id": "ad_127",
+      "scope_id": "scope_594",
+      "price_usd": 160.0,
+      "projected_outcomes": 31,
+      "projected_value": 70.95000000000002
+     },
+     {
+      "ad_id": "ad_128",
+      "scope_id": "scope_594",
+      "price_usd": 160.0,
+      "projected_outcomes": 39,
+      "projected_value": 50.599999999999966
+     }
+    ],
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Incentive is $0.70 per qualifying order, so net contribution per order is $7.45 for ad_127 and $5.40 for ad_128.",
+     "Projected qualifying outcomes at the $160 reservation price: ad_127 = floor(160 × 126 / 630.14) = 31; ad_128 = floor(160 × 154 / 630.14) = 39.",
+     "Projected net value: ad_127 = 31 × $7.45 − $160 = $70.95; ad_128 = 39 × $5.40 − $160 = $50.60. ad_127 has the larger positive net value and is the recommended single reservation.",
+     "Substitution rate check: ad_127 is 7.69% (44/572) and ad_128 is 7.46% (35/469). Both are at or below the 10% limit, so both pass the secondary gate.",
+     "ad_127 outcome count (126) comes from the signed review dated 2026-05-06, which excludes substitution removes of the last featured bar and returned eligible items. ad_128 outcome count (154) is the 2026-05-01 cumulative snapshot with no stated definition and no signed review, so its outcome count may include orders the signed definition would exclude. Its projection could be overstated.",
+     "Both reservations are full-budget alternatives on scope_594 with a $160 cap. Use at most one; the budget is not split. The decision is limited to the Northeast scope; scope_595 is not eligible."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_127",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_128",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_128",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 4.09
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_127",
+      "region": "Toronto",
+      "spend_usd": 630.14,
+      "outcomes": 231
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_518",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_594\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_594\"},\"spend_usd\":630.14,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"net_value\",\"value\":308.56,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_594\"},\"spend_usd\":630.14,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"net_value\",\"value\":201.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_594\"},\"spend_usd\":160,\"qualifying_outcomes\":31,\"primary\":{\"name\":\"net_value\",\"value\":70.95,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_594\"},\"spend_usd\":160,\"qualifying_outcomes\":39,\"primary\":{\"name\":\"net_value\",\"value\":50.6,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_518\",\"detail\":\"Request terms: $160 budget, cutoff 2026-05-07, featured_bar_substitution_rate <= 10%.\"},{\"source_id\":\"campaign_27\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_594\",\"detail\":\"Eligible placement in Northeast; cap $160.\"},{\"source_id\":\"scope_595\",\"detail\":\"Toronto placement is not eligible for this buy.\"},{\"source_id\":\"ad-limit_764\",\"detail\":\"ad_127: Signed account finance terms for this full $160 booking. Contribution is $8.15 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"},{\"source_id\":\"delivery_1218\",\"detail\":\"ad_127 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2551\",\"detail\":\"ad_127 Northeast: 126 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1287\",\"detail\":\"ad_127 Northeast: 44 of 572 over 3 days.\"},{\"source_id\":\"ad-limit_766\",\"detail\":\"ad_128: Signed account finance terms for this full $160 booking. Contribution is $6.10 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"},{\"source_id\":\"delivery_1219\",\"detail\":\"ad_128 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2550\",\"detail\":\"ad_128 Northeast: 154 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1288\",\"detail\":\"ad_128 Northeast: 35 of 469 over 3 days.\"}]",
+    "rationale": "Ad_127 offers the larger positive contribution on retained baskets, with a projected net value of $70.95 against $50.60 for ad_128. It takes the full $160 in Northeast scope_594, and both ads pass the 10% substitution limit at 7.69% and 7.46%. No budget is left unallocated because only one full-budget reservation can be used. Ad_128 was not funded because its placement cap was zero or already used by the funded ads. Its 154-outcome count has no signed review, so its projection could be overstated."
+   }
+  }
+ ]
+}

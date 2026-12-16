@@ -1,0 +1,492 @@
+{
+ "case_id": "case_237",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_237",
+    "campaign_id": "campaign_04",
+    "question": "We need a London Cadbury Secret Santa placement that works without sound. Check the signed production note against what is actually visible in the first seconds. Which version is bookable, and which on-screen wording must be retained? A claim counts after an eligible participant receives confirmation that their bar will be sent.",
+    "as_of": "2026-12-11",
+    "decision_deadline": "2026-12-13",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "rejected_eligible_area_claim_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "cadbury.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1181",
+    "scope_1182"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_21",
+     "scope_id": "scope_1181",
+     "deliveries": [
+      "delivery_2100"
+     ],
+     "spend": 554.64,
+     "outcomes": 108,
+     "rate": 5.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4412",
+      "secondary-report_2149"
+     ]
+    },
+    {
+     "ad_id": "ad_23",
+     "scope_id": "scope_1181",
+     "deliveries": [
+      "delivery_2101"
+     ],
+     "spend": 554.64,
+     "outcomes": 108,
+     "rate": 4.545454545454546,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4414",
+      "secondary-report_2150"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.19,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_21",
+   "result": {
+    "ad_id": "ad_21",
+    "brand": "Cadbury",
+    "source": "campaign",
+    "copy": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+    "cta": "Learn More",
+    "media_path": "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+    "served_windows_s": [
+     [
+      0.0,
+      1.5
+     ],
+     [
+      1.5,
+      3.3
+     ],
+     [
+      3.3,
+      4.8
+     ],
+     [
+      4.8,
+      6.059
+     ]
+    ],
+    "visual": {
+     "summary": "A purple Cadbury Secret Santa Postal Service shopfront ad in which a man in a grey gilet holds up a card reading \"Send a free gift secretly\", then the window fades to a blank logo-branded blind with a UK 18+ promotional footer.",
+     "on_screen_text": [
+      "Cadbury",
+      "Secret Santa",
+      "Postal Service",
+      "Send a free gift secretly",
+      "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar p/mobile number. Visit - www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+     ],
+     "scenes": [
+      {
+       "segment": "0-1.5s",
+       "shows": "Frames at 0.19s, 0.56s, 0.94s and 1.31s. At 0.19s the empty shopfront window shows a blurred Secret Santa logo projected on a purple blind, with Christmas lights along the frame. At 0.56s a man in a grey gilet over a purple shirt walks into the window, waving. At 0.94s he raises one hand and holds a purple parcel with partly visible text. At 1.31s he stands in the window holding a purple card reading \"Send a free gift secretly\". Shelves of purple parcels and a decorated Christmas tree are in the background."
+      },
+      {
+       "segment": "1.5-3.3s",
+       "shows": "Frames at 1.73s, 2.17s, 2.62s and 3.07s. The same man stands centred in the window holding the purple \"Send a free gift secretly\" card with both hands at different positions and slight gestures. Shelves of purple parcels, filing drawers and the Christmas tree stay in the background. The on-screen text and footer remain unchanged."
+      },
+      {
+       "segment": "3.3-4.8s",
+       "shows": "Frames at 3.49s, 3.86s, 4.24s and 4.61s. The man continues holding the \"Send a free gift secretly\" card in the window, with gestures and slight movement. At 4.61s he leans forward, partly obscured by the card. The setting, Christmas tree and shelves stay constant."
+      },
+      {
+       "segment": "4.8-6.059s",
+       "shows": "Frames at 4.96s, 5.26s, 5.58s and 5.88s. The man is no longer visible. The window shows a purple blind with the large Secret Santa logo centred and Christmas lights along the edges. The Postal Service sign and footer remain. The final frames hold on the logo."
+      }
+     ],
+     "details": [
+      "Branding is Cadbury Secret Santa Postal Service, with the Santa logo (finger to lips) on the purple fascia sign.",
+      "Product: purple Cadbury-style parcels/packaging are visible on shelves and in the man's hands; no specific bar variant or colour is named beyond the purple branding.",
+      "Offer: 'Send a free gift secretly' is the main call to action. The footer states UK 18+, ends 20/12/2026, daily redemption cap applies, scan QR code, max 1 bar per mobile number.",
+      "Location: a shopfront-style window set in a purple wall; no street address is visible.",
+      "Presenter wears a grey gilet with a small Cadbury logo over a purple shirt and tie. He holds the card at chest height, filling roughly the central third of the frame.",
+      "The Secret Santa logo fills the top of the frame throughout, and the final segment fills the frame with the logo projected on the blind."
+     ]
+    },
+    "segment_engagement": [
+     {
+      "segment": "0-1.5s",
+      "segment_report_id": "video-segment_452",
+      "delivery_id": "delivery_2100",
+      "playbacks_at_start": 13986,
+      "playbacks_at_end": 11730,
+      "cta_clicks": 68,
+      "cta_clicks_per_100_starts": 0.49
+     },
+     {
+      "segment": "1.5-3.3s",
+      "segment_report_id": "video-segment_453",
+      "delivery_id": "delivery_2100",
+      "playbacks_at_start": 11730,
+      "playbacks_at_end": 10744,
+      "cta_clicks": 91,
+      "cta_clicks_per_100_starts": 0.78
+     },
+     {
+      "segment": "3.3-4.8s",
+      "segment_report_id": "video-segment_454",
+      "delivery_id": "delivery_2100",
+      "playbacks_at_start": 10744,
+      "playbacks_at_end": 9897,
+      "cta_clicks": 153,
+      "cta_clicks_per_100_starts": 1.42
+     },
+     {
+      "segment": "4.8-6.059s",
+      "segment_report_id": "video-segment_476",
+      "delivery_id": "delivery_2100",
+      "playbacks_at_start": 9897,
+      "playbacks_at_end": 9180,
+      "cta_clicks": 54,
+      "cta_clicks_per_100_starts": 0.55
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.341,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_23",
+   "result": {
+    "ad_id": "ad_23",
+    "brand": "Cadbury",
+    "source": "campaign",
+    "copy": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+    "cta": "Learn More",
+    "media_path": "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+    "served_windows_s": [
+     [
+      0.0,
+      1.2
+     ],
+     [
+      1.2,
+      4.0
+     ],
+     [
+      4.0,
+      10.005
+     ]
+    ],
+    "visual": {
+     "summary": "A purple, festive Cadbury Secret Santa video ad with the headline 'Send a free gift secretly to someone special.' and a cartoon Santa that slides in from the right edge, then holds a finger to his lips in a shushing pose.",
+     "on_screen_text": [
+      "Send a free gift secretly to someone special.",
+      "Cadbury Secret Santa",
+      "Search Cadbury Secret Santa",
+      "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar p/mobile number. Visit - www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+     ],
+     "scenes": [
+      {
+       "segment": "0-1.2s",
+       "shows": "Purple background with white snowflake-like dots and a dashed gold border. The headline fades in over about 0.12s to 0.84s, reaching full opacity by 0.84s. The Cadbury Secret Santa logo and the 'Search Cadbury Secret Santa' line sit in the lower third with the legal small print beneath. At 1.08s a sliver of Santa's red hat and white beard enters from the right edge."
+      },
+      {
+       "segment": "1.2-4s",
+       "shows": "Santa's face, with a red hat, white beard and rosy cheeks, is partly visible on the right edge, with the headline and logo unchanged. The frames from 1.48s to 3.72s show him in the same position, lightly peeking in from the right with his cheek and beard visible, and his face and hat slightly shifting between frames."
+      },
+      {
+       "segment": "4-10.005s",
+       "shows": "Santa moves to the centre of the frame beneath the headline, holding one red-gloved finger to his lips in a shushing gesture. He is shown at 4.60s, 5.80s, 7.00s, 8.20s and 9.40s, with small changes in his position and scale. The logo and legal text remain in the lower third."
+      }
+     ],
+     "details": [
+      "Brand: Cadbury, campaign 'Cadbury Secret Santa'. Logo in white script with gold 'Cadbury' wordmark, placed centre lower third.",
+      "Colour palette: deep purple background, white headline text, gold dashed border, red and white Santa.",
+      "Offer: a free gift sent secretly to someone; call to action is to search Cadbury Secret Santa. Redemption is capped daily, with a maximum of 1 bar per mobile number; ends 20/12/2026; UK 18+.",
+      "Product: no chocolate bar is visible in the frames; the product is only referenced in the logo and terms.",
+      "Framing: vertical 9:16 format; headline fills the upper third; Santa occupies roughly a quarter of the frame width when peeking and a larger central figure in the later segment."
+     ]
+    },
+    "segment_engagement": [
+     {
+      "segment": "0-1.2s",
+      "segment_report_id": "video-segment_455",
+      "delivery_id": "delivery_2101",
+      "playbacks_at_start": 9186,
+      "playbacks_at_end": 7936,
+      "cta_clicks": 118,
+      "cta_clicks_per_100_starts": 1.28
+     },
+     {
+      "segment": "1.2-4s",
+      "segment_report_id": "video-segment_456",
+      "delivery_id": "delivery_2101",
+      "playbacks_at_start": 7936,
+      "playbacks_at_end": 7103,
+      "cta_clicks": 78,
+      "cta_clicks_per_100_starts": 0.98
+     },
+     {
+      "segment": "4-10.005s",
+      "segment_report_id": "video-segment_477",
+      "delivery_id": "delivery_2101",
+      "playbacks_at_start": 7103,
+      "playbacks_at_end": 4271,
+      "cta_clicks": 304,
+      "cta_clicks_per_100_starts": 4.28
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.342,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_21",
+      "scope_id": "scope_1181",
+      "reason": "Latest rule (effective 2026-12-10) allows only the silent graphic cut and excludes a live performer opening. ad_21 opens with a man walking into the window and waving (0.56s), and the first second does not show the Cadbury Secret Santa search line.",
+      "source_id": "ad-limit_677"
+     }
+    ],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "rejected_eligible_area_claim_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_23",
+      "element": "first-second on-screen wording",
+      "proposed_change": "Retain unchanged: keep the gift-promise headline and the 'Search Cadbury Secret Santa' line visible in the first second, with the silent graphic cut only.",
+      "reference": "\"Send a free gift secretly to someone special.\" (headline fades in 0.12s to 0.84s); \"Search Cadbury Secret Santa\" in the lower third at 0-1.2s",
+      "source_id": "video-segment_455"
+     }
+    ],
+    "comparison_details": {},
+    "reference_note": "The Lindt peer records are not a fair benchmark. They are a different brand and product, and they measure fulfilled paid chocolate gift orders and next-step starts, not confirmed free-gift claims. The Lindt 'Christmas gift shoppers checking how to claim a bar' audience and windows also differ from this request's goal.",
+    "notes": [
+     "ad_23 (silent 10s graphic cut) is the only bookable version in scope_1181. Its first second shows the gift promise and the Cadbury Secret Santa search line, as the 2026-12-10 rule requires.",
+     "ad_21 is excluded in scope_1181 because its first second shows a live performer, not the search line.",
+     "Historical performance: ad_23 had 108 confirmed claims on 554.64 USD spend (5.14 USD per claim) and a rejected-area rate of 4.55%, within the 8% limit. These figures are not the plan's spend.",
+     "Budget conflict: the request states 135 USD, while the campaign brief states a 640 USD total with up to 320 USD for testing. Funding is capped at the scope limit of 135 USD.",
+     "scope_1182 (West Midlands) is marked not eligible in the scope record, so it is not funded.",
+     "No outcome value or incentive cost was given, so no contribution or net value is set. The objective is cost per confirmed claim.",
+     "No completed tests exist and no test was requested, so no test is set."
+    ]
+   }
+  },
+  {
+   "t": 0.342,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_23",
+     "scope": {
+      "scope_id": "scope_1181"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_21",
+     "scope_id": "scope_1181",
+     "reasons": [
+      "excluded: Latest rule (effective 2026-12-10) allows only the silent graphic cut and excludes a live performer opening. ad_21 opens with a man walking into the window and waving (0.56s), and the first second does not show the Cadbury Secret Santa search line."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.342,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_237",
+     "campaign_id": "campaign_04",
+     "question": "We need a London Cadbury Secret Santa placement that works without sound. Check the signed production note against what is actually visible in the first seconds. Which version is bookable, and which on-screen wording must be retained? A claim counts after an eligible participant receives confirmation that their bar will be sent.",
+     "as_of": "2026-12-11",
+     "decision_deadline": "2026-12-13",
+     "budget_usd": "135",
+     "objective": "cost_per_outcome",
+     "success_event": "confirmed_eligible_gift_claim",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "rejected_eligible_area_claim_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_23",
+      "scope": {
+       "scope_id": "scope_1181"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_21",
+      "scope_id": "scope_1181",
+      "region": "Greater London",
+      "spend_usd": 554.64,
+      "outcomes": 108,
+      "cost_per_outcome_usd": 5.14,
+      "outcomes_per_100_usd": 19.47,
+      "rate_pct": 5.0,
+      "numerator": 18,
+      "denominator": 360,
+      "points_inside_limit": 3.0,
+      "max_adverse_events_within_limit": 28,
+      "rate_with_one_more_adverse_event_pct": 5.28,
+      "ad_spend_ceiling_usd": 135.0,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_23",
+      "scope_id": "scope_1181",
+      "region": "Greater London",
+      "spend_usd": 554.64,
+      "outcomes": 108,
+      "cost_per_outcome_usd": 5.14,
+      "outcomes_per_100_usd": 19.47,
+      "rate_pct": 4.55,
+      "numerator": 12,
+      "denominator": 264,
+      "points_inside_limit": 3.45,
+      "max_adverse_events_within_limit": 21,
+      "rate_with_one_more_adverse_event_pct": 4.92,
+      "ad_spend_ceiling_usd": 135.0,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 135.0,
+     "historical_spend_usd": 554.64,
+     "historical_outcomes": 108,
+     "pooled_cost_per_outcome_usd": 5.14,
+     "pooled_numerator": 12,
+     "pooled_denominator": 264,
+     "pooled_rate_pct": 4.55
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_21",
+      "scope_id": "scope_1181",
+      "reasons": [
+       "excluded: Latest rule (effective 2026-12-10) allows only the silent graphic cut and excludes a live performer opening. ad_21 opens with a man walking into the window and waving (0.56s), and the first second does not show the Cadbury Secret Santa search line."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "ad_23 (silent 10s graphic cut) is the only bookable version in scope_1181. Its first second shows the gift promise and the Cadbury Secret Santa search line, as the 2026-12-10 rule requires.",
+     "ad_21 is excluded in scope_1181 because its first second shows a live performer, not the search line.",
+     "Historical performance: ad_23 had 108 confirmed claims on 554.64 USD spend (5.14 USD per claim) and a rejected-area rate of 4.55%, within the 8% limit. These figures are not the plan's spend.",
+     "Budget conflict: the request states 135 USD, while the campaign brief states a 640 USD total with up to 320 USD for testing. Funding is capped at the scope limit of 135 USD.",
+     "scope_1182 (West Midlands) is marked not eligible in the scope record, so it is not funded.",
+     "No outcome value or incentive cost was given, so no contribution or net value is set. The objective is cost per confirmed claim.",
+     "No completed tests exist and no test was requested, so no test is set."
+    ],
+    "reference_note": "The Lindt peer records are not a fair benchmark. They are a different brand and product, and they measure fulfilled paid chocolate gift orders and next-step starts, not confirmed free-gift claims. The Lindt 'Christmas gift shoppers checking how to claim a bar' audience and windows also differ from this request's goal.",
+    "report_status": [
+     {
+      "ad_id": "ad_21",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_23",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_21",
+      "region": "Greater London",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 5.14
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_18",
+      "region": "West Midlands",
+      "spend_usd": 612.72,
+      "outcomes": 144
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.343,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.343,
+   "step": "output",
+   "row": {
+    "case_id": "case_237",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_1181\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1181\"},\"spend_usd\":554.64,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_1181\"},\"spend_usd\":554.64,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":4.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_23\",\"element\":\"first-second on-screen wording\",\"proposed_change\":\"Retain unchanged: keep the gift-promise headline and the 'Search Cadbury Secret Santa' line visible in the first second, with the silent graphic cut only.\",\"reference\":\"\\\"Send a free gift secretly to someone special.\\\" (headline fades in 0.12s to 0.84s); \\\"Search Cadbury Secret Santa\\\" in the lower third at 0-1.2s\",\"source_id\":\"video-segment_455\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_237\",\"detail\":\"Request terms: $135 budget, cutoff 2026-12-11, rejected_eligible_area_claim_rate <= 8%.\"},{\"source_id\":\"campaign_04\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1181\",\"detail\":\"Eligible placement in Greater London; cap $135.\"},{\"source_id\":\"scope_1182\",\"detail\":\"West Midlands placement is not eligible for this buy.\"},{\"source_id\":\"ad-limit_677\",\"detail\":\"ad_21: Cross-check this unit against the same placement sign-off. Use the silent graphic cut. During the first second, show the gift promise and the Cadbury Secret Santa search line. A live performer opening is outside this booking.\"},{\"source_id\":\"delivery_2100\",\"detail\":\"ad_21 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4412\",\"detail\":\"ad_21 Greater London: 108 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2149\",\"detail\":\"ad_21 Greater London: 18 of 360 over 3 days.\"},{\"source_id\":\"ad-limit_674\",\"detail\":\"ad_23: Use the silent graphic cut. During the first second, show the gift promise and the Cadbury Secret Santa search line. A live performer opening is outside this booking.\"},{\"source_id\":\"delivery_2101\",\"detail\":\"ad_23 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4414\",\"detail\":\"ad_23 Greater London: 108 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2150\",\"detail\":\"ad_23 Greater London: 12 of 264 over 3 days.\"},{\"source_id\":\"ad_21\",\"detail\":\"Creative inspected: A purple Cadbury Secret Santa Postal Service shopfront ad in which a man in a grey gilet holds up a card reading \\\"Send a free gift secretly\\\", then the window fades to a blank logo-branded blind with a UK 18+ promotional footer.\"},{\"source_id\":\"ad_23\",\"detail\":\"Creative inspected: A purple, festive Cadbury Secret Santa video ad with the headline 'Send a free gift secretly to someone special.' and a cartoon Santa that slides in from the right edge, then holds a finger to his lips in a shushing pose.\"},{\"source_id\":\"video-segment_455\",\"detail\":\"Supports the creative recommendation on first-second on-screen wording.\"},{\"source_id\":\"video-segment_452\",\"detail\":\"ad_21 0-1.5s: 13986 starts, 68 CTA clicks.\"},{\"source_id\":\"video-segment_453\",\"detail\":\"ad_21 1.5-3.3s: 11730 starts, 91 CTA clicks.\"},{\"source_id\":\"video-segment_454\",\"detail\":\"ad_21 3.3-4.8s: 10744 starts, 153 CTA clicks.\"},{\"source_id\":\"video-segment_476\",\"detail\":\"ad_21 4.8-6.059s: 9897 starts, 54 CTA clicks.\"},{\"source_id\":\"video-segment_456\",\"detail\":\"ad_23 1.2-4s: 7936 starts, 78 CTA clicks.\"},{\"source_id\":\"video-segment_477\",\"detail\":\"ad_23 4-10.005s: 7103 starts, 304 CTA clicks.\"}]",
+    "rationale": "ad_23 is the only bookable version and receives all 135 USD in Greater London (scope_1181). Its silent 10-second graphic cut shows the gift promise and the Cadbury Secret Santa search line in the first second, and that wording must be kept. ad_21 is excluded because its opening shows a man walking in and waving, which the rule effective 2026-12-10 does not allow. Its historical rejected-area rate of 4.55% sits 3.45 points inside the 8% limit, and nothing is left unallocated because the scope cap is 135 USD. The plan changes only if the rule or scope eligibility changes. A claim counts once an eligible participant receives confirmation that their bar will be sent."
+   }
+  }
+ ]
+}

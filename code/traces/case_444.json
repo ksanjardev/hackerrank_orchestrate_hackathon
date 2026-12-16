@@ -1,0 +1,381 @@
+{
+ "case_id": "case_444",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_444",
+    "campaign_id": "campaign_19",
+    "question": "The latest performance deck credits one creative for first paid delivered eligible app orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+    "as_of": "2026-11-18",
+    "decision_deadline": "2026-11-21",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_order_delivery_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "tool:get_brief",
+   "file": "flipkart.md"
+  },
+  {
+   "t": 0.005,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_925",
+    "scope_926"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_85",
+     "scope_id": "scope_925",
+     "deliveries": [
+      "delivery_1728"
+     ],
+     "spend": 562.73,
+     "outcomes": 147,
+     "rate": 7.647058823529412,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3632",
+      "secondary-report_1797"
+     ]
+    },
+    {
+     "ad_id": "ad_86",
+     "scope_id": "scope_925",
+     "deliveries": [
+      "delivery_1727"
+     ],
+     "spend": 562.73,
+     "outcomes": 105,
+     "rate": 7.142857142857143,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3630",
+      "secondary-report_1796"
+     ]
+    },
+    {
+     "ad_id": "ad_86",
+     "scope_id": "scope_926",
+     "deliveries": [
+      "delivery_1729"
+     ],
+     "spend": 597.94,
+     "outcomes": 84,
+     "rate": 7.407407407407407,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3634",
+      "secondary-report_1798"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.006,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.024,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_85",
+   "result": {
+    "ad_id": "ad_85",
+    "brand": "Flipkart",
+    "source": "campaign",
+    "copy": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+    "cta": "Shop Now",
+    "media_path": "media/flipkart/apparel-first-order-2747340085716616.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A studio product shot of a man in a black short-sleeve polo shirt with a small white Nike Swoosh logo on the left chest, against a plain white background.",
+     "on_screen_text": [
+      "NIKE (logo only, no words visible)"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A young man with short dark braided or twisted hair stands facing slightly left, wearing a black short-sleeve polo with a two-button placket and a small white Nike Swoosh on the left chest. His left hand is in his pocket and his right arm hangs at his side. He wears black pants with a dark plaid or grid pattern. The background is plain white or light grey with no props or other text."
+      }
+     ],
+     "details": [
+      "Garment: black short-sleeve polo shirt, two-button placket, ribbed collar, small white Nike Swoosh embroidered on left chest",
+      "Colour: black shirt with white logo; bottoms appear black with a subtle grid pattern",
+      "Setting: plain studio backdrop, no location, address, or offer visible",
+      "Worn as a casual fit with the shirt untucked and one hand in pocket",
+      "Model fills roughly the central two-thirds of the frame from head to mid-thigh; the shirt and logo are clearly visible at centre-left"
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.039,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_86",
+   "result": {
+    "ad_id": "ad_86",
+    "brand": "Flipkart",
+    "source": "campaign",
+    "copy": "Start with something for your home. Check delivery to your PIN code and review the first-order offer in the Flipkart app.",
+    "cta": "Shop Now",
+    "media_path": "media/flipkart/pet-accessory-first-order-4829636330599991.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A studio product photo of a red twist-board style disc with raised textured bumps, silver magnetic inserts, and a white underside rim, on a plain white background.",
+     "on_screen_text": [],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A single red circular disc viewed at an angle from above, with its white lower edge visible along the bottom-right. The surface has raised dot-like bumps arranged in swirling, wave-like patterns. About ten small silver/grey magnetic dots are set into the surface. A translucent-looking circular hub sits at the centre. No people, hands, or text appear. The plain white background is empty.",
+       "objects": [
+        "red disc",
+        "raised textured bumps",
+        "silver magnetic dots (about 10)",
+        "central hub",
+        "white base rim"
+       ]
+      }
+     ],
+     "details": [
+      "Colour: red top surface with a white underside/rim.",
+      "Form: round disc, roughly circular, with a textured, bumpy surface pattern.",
+      "Features: visible magnetic inserts arranged across the surface.",
+      "Framing: the product fills most of the frame, shown on a plain white studio background.",
+      "No people, wearing or use demonstration, location, address, price, or offer appear in the image."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.044,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "first_order_delivery_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "comparison_details": {},
+    "reference_note": "The Meesho peer records are not a fair benchmark. They are a different brand, and their goals are mixed: returning-shopper fulfilled orders (ad_88), next-step starts, and a Meesho campaign outcome in delivery_1984 with a different reporting window (2026-10-28 to 2026-11-10). Only the Meesho ad_91 first-order rows share the first-order goal, but they are from another brand, another window and other audiences, so they should not drive the Flipkart allocation.",
+    "notes": [
+     "Hyderabad (scope_925): ad_85 cost per outcome is USD 3.83 (147 outcomes on USD 562.73 spend), versus USD 5.36 for ad_86 (105 outcomes). ad_85 is the lower-cost option in this scope.",
+     "Pune (scope_926): the only evidenced option is ad_86, at USD 7.12 cost per outcome (84 outcomes on USD 597.94 spend). No delivery record shows ad_85 in Pune, so it is not allocated there.",
+     "Scope caps: scope_925 is USD 60 and scope_926 is USD 35, totalling USD 95 within the USD 120 request budget. The ad-level limits on ad_85 and ad_86 in scope_925 are USD 60 each and apply only to that scope.",
+     "Delivery failure rates are all within the 10% limit: ad_85 in scope_925 is 7.65%, ad_86 in scope_925 is 7.14%, and ad_86 in scope_926 is 7.41%.",
+     "The planning deck's credit to ad_86 (147 outcomes, shown in outcome-report_3629 as planning_deck_credited_outcomes) matches ad_85's confirmed count in scope_925, not ad_86's confirmed count of 105. The deck credit should not be used to pick the version.",
+     "Creative check: ad_85 shows a plain studio shot of a black polo with a Nike Swoosh and no location, offer or address. ad_86 shows a red disc product with no people or text. Neither image carries a written placement rule in the evidence, so neither is excluded. The ad_86 image is a home product, not apparel, against an apparel-saver audience. This is a relevance concern, not a written violation."
+    ]
+   }
+  },
+  {
+   "t": 0.044,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_85",
+     "scope": {
+      "scope_id": "scope_925"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_86",
+     "scope": {
+      "scope_id": "scope_926"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 25,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.045,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_444",
+     "campaign_id": "campaign_19",
+     "question": "The latest performance deck credits one creative for first paid delivered eligible app orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+     "as_of": "2026-11-18",
+     "decision_deadline": "2026-11-21",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "first_paid_delivered_eligible_app_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "first_order_delivery_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_85",
+      "scope": {
+       "scope_id": "scope_925"
+      },
+      "allocation_usd": 60
+     },
+     {
+      "ad_variant_id": "ad_86",
+      "scope": {
+       "scope_id": "scope_926"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated_usd": 25,
+    "placements": [
+     {
+      "ad_id": "ad_85",
+      "scope_id": "scope_925",
+      "region": "Hyderabad",
+      "spend_usd": 562.73,
+      "outcomes": 147,
+      "cost_per_outcome_usd": 3.83,
+      "outcomes_per_100_usd": 26.12,
+      "rate_pct": 7.65,
+      "numerator": 91,
+      "denominator": 1190,
+      "points_inside_limit": 2.35,
+      "max_adverse_events_within_limit": 119,
+      "rate_with_one_more_adverse_event_pct": 7.73,
+      "ad_spend_ceiling_usd": 60.0,
+      "scope_cap_usd": 60.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_86",
+      "scope_id": "scope_925",
+      "region": "Hyderabad",
+      "spend_usd": 562.73,
+      "outcomes": 105,
+      "cost_per_outcome_usd": 5.36,
+      "outcomes_per_100_usd": 18.66,
+      "rate_pct": 7.14,
+      "numerator": 54,
+      "denominator": 756,
+      "points_inside_limit": 2.86,
+      "max_adverse_events_within_limit": 75,
+      "rate_with_one_more_adverse_event_pct": 7.28,
+      "ad_spend_ceiling_usd": 60.0,
+      "scope_cap_usd": 60.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_86",
+      "scope_id": "scope_926",
+      "region": "Pune",
+      "spend_usd": 597.94,
+      "outcomes": 84,
+      "cost_per_outcome_usd": 7.12,
+      "outcomes_per_100_usd": 14.05,
+      "rate_pct": 7.41,
+      "numerator": 42,
+      "denominator": 567,
+      "points_inside_limit": 2.59,
+      "max_adverse_events_within_limit": 56,
+      "rate_with_one_more_adverse_event_pct": 7.58,
+      "scope_cap_usd": 35.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 95.0,
+     "historical_spend_usd": 1160.67,
+     "historical_outcomes": 231,
+     "pooled_cost_per_outcome_usd": 5.02,
+     "pooled_numerator": 133,
+     "pooled_denominator": 1757,
+     "pooled_rate_pct": 7.57
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Hyderabad (scope_925): ad_85 cost per outcome is USD 3.83 (147 outcomes on USD 562.73 spend), versus USD 5.36 for ad_86 (105 outcomes). ad_85 is the lower-cost option in this scope.",
+     "Pune (scope_926): the only evidenced option is ad_86, at USD 7.12 cost per outcome (84 outcomes on USD 597.94 spend). No delivery record shows ad_85 in Pune, so it is not allocated there.",
+     "Scope caps: scope_925 is USD 60 and scope_926 is USD 35, totalling USD 95 within the USD 120 request budget. The ad-level limits on ad_85 and ad_86 in scope_925 are USD 60 each and apply only to that scope.",
+     "Delivery failure rates are all within the 10% limit: ad_85 in scope_925 is 7.65%, ad_86 in scope_925 is 7.14%, and ad_86 in scope_926 is 7.41%.",
+     "The planning deck's credit to ad_86 (147 outcomes, shown in outcome-report_3629 as planning_deck_credited_outcomes) matches ad_85's confirmed count in scope_925, not ad_86's confirmed count of 105. The deck credit should not be used to pick the version.",
+     "Creative check: ad_85 shows a plain studio shot of a black polo with a Nike Swoosh and no location, offer or address. ad_86 shows a red disc product with no people or text. Neither image carries a written placement rule in the evidence, so neither is excluded. The ad_86 image is a home product, not apparel, against an apparel-saver audience. This is a relevance concern, not a written violation."
+    ],
+    "reference_note": "The Meesho peer records are not a fair benchmark. They are a different brand, and their goals are mixed: returning-shopper fulfilled orders (ad_88), next-step starts, and a Meesho campaign outcome in delivery_1984 with a different reporting window (2026-10-28 to 2026-11-10). Only the Meesho ad_91 first-order rows share the first-order goal, but they are from another brand, another window and other audiences, so they should not drive the Flipkart allocation.",
+    "report_status": [
+     {
+      "ad_id": "ad_85",
+      "region": "Hyderabad",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_86",
+      "region": "Hyderabad",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_86",
+      "region": "Pune",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_86",
+      "region": "Hyderabad",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 5.36
+     }
+    ],
+    "why_unallocated": "every eligible placement is at its cap, so even passing ads have no room",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.048,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.048,
+   "step": "output",
+   "row": {
+    "case_id": "case_444",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_925\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_926\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 25,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_925\"},\"spend_usd\":562.73,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.65,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_925\"},\"spend_usd\":562.73,\"qualifying_outcomes\":105,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.36,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_926\"},\"spend_usd\":597.94,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_444\",\"detail\":\"Request terms: $120 budget, cutoff 2026-11-18, first_order_delivery_failure_rate <= 10%.\"},{\"source_id\":\"campaign_19\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_925\",\"detail\":\"Eligible placement in Hyderabad; cap $60.\"},{\"source_id\":\"scope_926\",\"detail\":\"Eligible placement in Pune; cap $35.\"},{\"source_id\":\"ad-limit_351\",\"detail\":\"ad_85: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1728\",\"detail\":\"ad_85 in Hyderabad: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3632\",\"detail\":\"ad_85 Hyderabad: 147 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1797\",\"detail\":\"ad_85 Hyderabad: 91 of 1190 over 3 days.\"},{\"source_id\":\"ad-limit_350\",\"detail\":\"ad_86: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1727\",\"detail\":\"ad_86 in Hyderabad: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3630\",\"detail\":\"ad_86 Hyderabad: 105 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1796\",\"detail\":\"ad_86 Hyderabad: 54 of 756 over 3 days.\"},{\"source_id\":\"delivery_1729\",\"detail\":\"ad_86 in Pune: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3634\",\"detail\":\"ad_86 Pune: 84 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1798\",\"detail\":\"ad_86 Pune: 42 of 567 over 3 days.\"},{\"source_id\":\"ad_85\",\"detail\":\"Creative inspected: A studio product shot of a man in a black short-sleeve polo shirt with a small white Nike Swoosh logo on the left chest, against a plain white background.\"},{\"source_id\":\"ad_86\",\"detail\":\"Creative inspected: A studio product photo of a red twist-board style disc with raised textured bumps, silver magnetic inserts, and a white underside rim, on a plain white background.\"}]",
+    "rationale": "Fund ad_85 in Hyderabad (scope_925) at USD 60, where it costs USD 3.83 per outcome against USD 5.36 for ad_86 in the same market. Fund ad_86 in Pune (scope_926) at USD 35, its only evidenced option at USD 7.12 per outcome. Both funded placements pass the 10% delivery-failure limit, at 7.65% and 7.41%. The USD 25 left unallocated is because every eligible placement is at its cap. The deck's 147-outcome credit to ad_86 matches ad_85's confirmed count, so it should not decide the version. All reports are confirmed, so nothing waits on the 2026-11-21 deadline."
+   }
+  }
+ ]
+}

@@ -1,0 +1,444 @@
+{
+ "case_id": "case_546",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_546",
+    "campaign_id": "campaign_06",
+    "question": "The latest performance deck credits one creative for households with four active lines and completed ports. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+    "as_of": "2026-03-12",
+    "decision_deadline": "2026-03-16",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "number_transfer_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "att.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1008",
+    "scope_1009"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_28",
+     "scope_id": "scope_1008",
+     "deliveries": [
+      "delivery_1849"
+     ],
+     "spend": 362.88,
+     "outcomes": 64,
+     "rate": 8.064516129032258,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3886",
+      "secondary-report_1918"
+     ]
+    },
+    {
+     "ad_id": "ad_29",
+     "scope_id": "scope_1008",
+     "deliveries": [
+      "delivery_1850"
+     ],
+     "spend": 362.88,
+     "outcomes": 88,
+     "rate": 8.51063829787234,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3888",
+      "secondary-report_1919"
+     ]
+    },
+    {
+     "ad_id": "ad_29",
+     "scope_id": "scope_1009",
+     "deliveries": [
+      "delivery_1851"
+     ],
+     "spend": 385.6,
+     "outcomes": 52,
+     "rate": 5.882352941176471,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3890",
+      "secondary-report_1920"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.005,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_28",
+   "result": {
+    "ad_id": "ad_28",
+    "brand": "AT&T",
+    "source": "campaign",
+    "copy": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.",
+    "cta": "Shop Now",
+    "media_path": "media/att/bring-your-phone-still-1448495016928983.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A blue AT&T ad promoting AT&T unlimited plans starting at $25 per month per line for 4 lines, with multiple hands holding smartphones at the bottom.",
+     "on_screen_text": [
+      "AT&T",
+      "Learn how to get",
+      "AT&T unlimited",
+      "starting at",
+      "$25 mo",
+      "per line",
+      "for 4 lines",
+      "AT&T may temporarily slow data speeds if the network is busy.",
+      "Taxes & fees extra. Terms & rest's apply."
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Blue background with the AT&T logo at top and offer copy in the upper two-thirds. At the bottom, about a third of the frame, several hands hold phones: a yellow-green phone held by a hand at left, a white phone with a dark camera module held by a hand at upper right, a teal/green phone in the centre, and an orange phone held at lower left. A hand wearing a watch and a ring-like accessory are visible, and one hand near the bottom centre holds a small white earbud-style object. Figures are cropped at the edges, with no faces shown."
+      }
+     ],
+     "details": [
+      "Offer: AT&T unlimited starting at $25 per month per line for 4 lines; taxes and fees extra; terms apply.",
+      "Disclaimer notes AT&T may temporarily slow data speeds when the network is busy.",
+      "Phones shown in colours: yellow-green, white, teal, and orange; no carrier-specific phone model names are legible.",
+      "Phone imagery occupies roughly the bottom third of the frame; the offer copy dominates the upper two-thirds.",
+      "No location or address is shown."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.117,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_29",
+   "result": {
+    "ad_id": "ad_29",
+    "brand": "AT&T",
+    "source": "campaign",
+    "copy": "Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.",
+    "cta": "Learn More",
+    "media_path": "media/att/bring-your-phone-video-1001434886017838.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A square AT&T video ad on a solid blue background moves from the AT&T globe logo to the message 'Same phones. New plan.', then to a phone-case shot and a closing offer of AT&T unlimited starting at $25 mo per line for 4 lines.",
+     "on_screen_text": [
+      "Same phones.",
+      "New plan.",
+      "AT&T",
+      "Learn how to get",
+      "AT&T unlimited",
+      "starting at",
+      "$25",
+      "mo",
+      "per line",
+      "for 4 lines",
+      "AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra. Terms & restrictions apply."
+     ],
+     "scenes": [
+      {
+       "segment": "0.38s",
+       "shows": "Solid bright blue background with a small white striped AT&T globe logo at center, filling a small part of the frame.",
+       "details_placeholder": null
+      },
+      {
+       "segment": "1.12s",
+       "shows": "Extreme close-up of the white striped AT&T globe logo on blue, cropped so the stripes fill most of the frame.",
+       "on_screen_text": []
+      },
+      {
+       "segment": "1.88s to 3.38s",
+       "shows": "Blue background with white then navy headline 'Same phones. New plan.' centered; the 'New plan.' line transitions from white-blue to solid dark navy.",
+       "on_screen_text": [
+        "Same phones.",
+        "New plan."
+       ]
+      },
+      {
+       "segment": "4.12s to 5.62s",
+       "shows": "A hand fanning out four colored smartphone cases (orange, teal, navy, white) with the headline partly covered and a motion blur transition; the headline fades out as the phones sweep across.",
+       "on_screen_text": [
+        "Same phones.",
+        "New plan."
+       ]
+      },
+      {
+       "segment": "6.38s to 7.12s",
+       "shows": "Blank blue background with a faint AT&T logo at top, then the logo, 'Learn how to get' and faded 'AT&T unlimited starting at' text fade in.",
+       "on_screen_text": [
+        "AT&T",
+        "Learn how to get",
+        "AT&T unlimited",
+        "starting at"
+       ]
+      },
+      {
+       "segment": "7.88s to 11.62s",
+       "shows": "Closing offer card: AT&T logo at top, offer text centered, and at the bottom four hands from the lower frame edge holding phones in colored cases (checkered, teal, orange) on a blue background with a light swoosh; the hands and phones shift slightly across frames and exit by the final frame.",
+       "on_screen_text": [
+        "AT&T",
+        "Learn how to get",
+        "AT&T unlimited",
+        "starting at",
+        "$25",
+        "mo",
+        "per line",
+        "for 4 lines",
+        "AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra. Terms & restrictions apply."
+       ]
+      }
+     ],
+     "details": [
+      "Brand: AT&T, globe logo in white on blue.",
+      "Offer: AT&T unlimited starting at $25 mo per line for 4 lines.",
+      "Phone cases shown in orange, teal, navy and white, and a checkered case; hands are visible holding them.",
+      "Background is solid blue throughout, with a white or navy headline.",
+      "Offer text and disclaimer appear in the lower half of the closing frames; the logo sits at the top.",
+      "No address or location is shown."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.117,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "number_transfer_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "notes": [
+     "Primary metric is cost per confirmed household with four distinct lines active and ports complete, using the outcome snapshots dated 2025-05-23 (ad_28 DFW 64 outcomes at $5.67; ad_29 DFW 88 at $4.12; ad_29 Houston 52 at $7.42).",
+     "The planning deck credits 88 outcomes to ad_28 DFW (funnel report outcome-report_3891, 72.73% qualifying share), but the confirmed outcome snapshot (outcome-report_3886) shows 64. The policy uses 64 confirmed outcomes, so the deck figure is not used.",
+     "Transfer failure rate is within the 10% limit for all three placements: ad_28 DFW 8.06%, ad_29 DFW 8.51%, ad_29 Houston 5.88%.",
+     "Per-ad, per-scope limits apply: ad_28 in scope_1008 is capped at $72 (ad-limit_422), and ad_29 in scope_1008 at $72 (ad-limit_423). Houston ad_29 (scope_1009) has no ad-level limit, only the $35 scope cap. The DFW cap is not shared between ads.",
+     "Creative inspection found no placement rule, unapproved variant, or location shown in either ad, so no exclusions were applied.",
+     "Delivery and outcome dates are 2025-05-15 to 2025-05-23, about 10 months before the 2026-03-12 as-of date. The seven-day windows for those cohorts are closed.",
+     "The request states a $145 budget, while the brief states a $700 total with up to $350 for testing. No test was requested, so no test block is set.",
+     "No peer records, past-report references, or completed A/B tests were provided, so there are no benchmark or comparison details."
+    ]
+   }
+  },
+  {
+   "t": 0.117,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_29",
+     "scope": {
+      "scope_id": "scope_1008"
+     },
+     "allocation_usd": 72
+    },
+    {
+     "ad_variant_id": "ad_29",
+     "scope": {
+      "scope_id": "scope_1009"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 38,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.118,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_546",
+     "campaign_id": "campaign_06",
+     "question": "The latest performance deck credits one creative for households with four active lines and completed ports. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+     "as_of": "2026-03-12",
+     "decision_deadline": "2026-03-16",
+     "budget_usd": "145",
+     "objective": "cost_per_outcome",
+     "success_event": "four_distinct_lines_active_and_ports_complete",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "number_transfer_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_29",
+      "scope": {
+       "scope_id": "scope_1008"
+      },
+      "allocation_usd": 72
+     },
+     {
+      "ad_variant_id": "ad_29",
+      "scope": {
+       "scope_id": "scope_1009"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated_usd": 38,
+    "placements": [
+     {
+      "ad_id": "ad_28",
+      "scope_id": "scope_1008",
+      "region": "Dallas–Fort Worth",
+      "spend_usd": 362.88,
+      "outcomes": 64,
+      "cost_per_outcome_usd": 5.67,
+      "outcomes_per_100_usd": 17.64,
+      "rate_pct": 8.06,
+      "numerator": 40,
+      "denominator": 496,
+      "points_inside_limit": 1.94,
+      "max_adverse_events_within_limit": 49,
+      "rate_with_one_more_adverse_event_pct": 8.27,
+      "ad_spend_ceiling_usd": 72.0,
+      "scope_cap_usd": 72.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_29",
+      "scope_id": "scope_1008",
+      "region": "Dallas–Fort Worth",
+      "spend_usd": 362.88,
+      "outcomes": 88,
+      "cost_per_outcome_usd": 4.12,
+      "outcomes_per_100_usd": 24.25,
+      "rate_pct": 8.51,
+      "numerator": 16,
+      "denominator": 188,
+      "points_inside_limit": 1.49,
+      "max_adverse_events_within_limit": 18,
+      "rate_with_one_more_adverse_event_pct": 9.04,
+      "ad_spend_ceiling_usd": 72.0,
+      "scope_cap_usd": 72.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_29",
+      "scope_id": "scope_1009",
+      "region": "Houston",
+      "spend_usd": 385.6,
+      "outcomes": 52,
+      "cost_per_outcome_usd": 7.42,
+      "outcomes_per_100_usd": 13.49,
+      "rate_pct": 5.88,
+      "numerator": 12,
+      "denominator": 204,
+      "points_inside_limit": 4.12,
+      "max_adverse_events_within_limit": 20,
+      "rate_with_one_more_adverse_event_pct": 6.37,
+      "scope_cap_usd": 35.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 107.0,
+     "historical_spend_usd": 748.48,
+     "historical_outcomes": 140,
+     "pooled_cost_per_outcome_usd": 5.35,
+     "pooled_numerator": 28,
+     "pooled_denominator": 392,
+     "pooled_rate_pct": 7.14
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Primary metric is cost per confirmed household with four distinct lines active and ports complete, using the outcome snapshots dated 2025-05-23 (ad_28 DFW 64 outcomes at $5.67; ad_29 DFW 88 at $4.12; ad_29 Houston 52 at $7.42).",
+     "The planning deck credits 88 outcomes to ad_28 DFW (funnel report outcome-report_3891, 72.73% qualifying share), but the confirmed outcome snapshot (outcome-report_3886) shows 64. The policy uses 64 confirmed outcomes, so the deck figure is not used.",
+     "Transfer failure rate is within the 10% limit for all three placements: ad_28 DFW 8.06%, ad_29 DFW 8.51%, ad_29 Houston 5.88%.",
+     "Per-ad, per-scope limits apply: ad_28 in scope_1008 is capped at $72 (ad-limit_422), and ad_29 in scope_1008 at $72 (ad-limit_423). Houston ad_29 (scope_1009) has no ad-level limit, only the $35 scope cap. The DFW cap is not shared between ads.",
+     "Creative inspection found no placement rule, unapproved variant, or location shown in either ad, so no exclusions were applied.",
+     "Delivery and outcome dates are 2025-05-15 to 2025-05-23, about 10 months before the 2026-03-12 as-of date. The seven-day windows for those cohorts are closed.",
+     "The request states a $145 budget, while the brief states a $700 total with up to $350 for testing. No test was requested, so no test block is set.",
+     "No peer records, past-report references, or completed A/B tests were provided, so there are no benchmark or comparison details."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_28",
+      "region": "Dallas–Fort Worth",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_29",
+      "region": "Dallas–Fort Worth",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_29",
+      "region": "Houston",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_28",
+      "region": "Dallas–Fort Worth",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 5.67
+     }
+    ],
+    "why_unallocated": "every eligible placement is at its cap, so even passing ads have no room",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.118,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.119,
+   "step": "output",
+   "row": {
+    "case_id": "case_546",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1008\"},\"allocation_usd\":72},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1009\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 38,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_1008\"},\"spend_usd\":362.88,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1008\"},\"spend_usd\":362.88,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.51,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1009\"},\"spend_usd\":385.6,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.42,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_546\",\"detail\":\"Request terms: $145 budget, cutoff 2026-03-12, number_transfer_failure_rate <= 10%.\"},{\"source_id\":\"campaign_06\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1008\",\"detail\":\"Eligible placement in Dallas–Fort Worth; cap $72.\"},{\"source_id\":\"scope_1009\",\"detail\":\"Eligible placement in Houston; cap $35.\"},{\"source_id\":\"ad-limit_422\",\"detail\":\"ad_28: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1849\",\"detail\":\"ad_28 in Dallas–Fort Worth: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3886\",\"detail\":\"ad_28 Dallas–Fort Worth: 64 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1918\",\"detail\":\"ad_28 Dallas–Fort Worth: 40 of 496 over 3 days.\"},{\"source_id\":\"ad-limit_423\",\"detail\":\"ad_29: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1850\",\"detail\":\"ad_29 in Dallas–Fort Worth: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3888\",\"detail\":\"ad_29 Dallas–Fort Worth: 88 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1919\",\"detail\":\"ad_29 Dallas–Fort Worth: 16 of 188 over 3 days.\"},{\"source_id\":\"delivery_1851\",\"detail\":\"ad_29 in Houston: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3890\",\"detail\":\"ad_29 Houston: 52 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1920\",\"detail\":\"ad_29 Houston: 12 of 204 over 3 days.\"},{\"source_id\":\"ad_28\",\"detail\":\"Creative inspected: A blue AT&T ad promoting AT&T unlimited plans starting at $25 per month per line for 4 lines, with multiple hands holding smartphones at the bottom.\"},{\"source_id\":\"ad_29\",\"detail\":\"Creative inspected: A square AT&T video ad on a solid blue background moves from the AT&T globe logo to the message 'Same phones. New plan.', then to a phone-case shot and a closing offer of AT&T unlimited starting at $25 mo per line for 4 lines.\"}]",
+    "rationale": "We recommend funding ad_29 at $72 in Dallas–Fort Worth and $35 in Houston, $107 in total, because it had the lowest cost per confirmed outcome: $4.12 in DFW versus $5.67 for ad_28 there, and $7.42 in Houston. Both placements keep transfer failure within the 10% limit, at 8.51% and 5.88%, and DFW stays inside it even with one more adverse event, at 9.04%. Ad_28 passes the limit, but its placement cap is already used by the funded ads. The $38 left unallocated stays unspent because every eligible placement is at its cap. The deck's 88 outcomes for ad_28 are not used, since the confirmed snapshot shows 64."
+   }
+  }
+ ]
+}

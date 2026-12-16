@@ -1,0 +1,381 @@
+{
+ "case_id": "case_347",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_347",
+    "campaign_id": "campaign_08",
+    "question": "The account team credits a single creative edit for the improvement in first completed eligible trade-in estimates. What can we claim and where could we repeat it? Count the first completed trade-in estimate for a supported device and condition.",
+    "as_of": "2026-11-07",
+    "decision_deadline": "2026-11-11",
+    "budget_usd": "155",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "invalid_estimate_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "apple.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_158",
+    "scope_159"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_155",
+     "scope_id": "scope_158",
+     "deliveries": [
+      "delivery_571"
+     ],
+     "spend": 475.92,
+     "outcomes": 150,
+     "rate": 6.796116504854369,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1198",
+      "secondary-report_662"
+     ]
+    },
+    {
+     "ad_id": "ad_37",
+     "scope_id": "scope_158",
+     "deliveries": [
+      "delivery_570"
+     ],
+     "spend": 475.92,
+     "outcomes": 66,
+     "rate": 7.017543859649122,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1196",
+      "secondary-report_661"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_347"
+   ]
+  },
+  {
+   "t": 0.008,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_155",
+   "result": {
+    "ad_id": "ad_155",
+    "brand": "Apple",
+    "source": "campaign",
+    "copy": "Check whether your Android model qualifies before starting an estimate.\nSave on a new iPhone 18 Pro by trading in your Android phone.",
+    "cta": "Learn More",
+    "media_path": "media/apple/android-trade-in-1059952120380116.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "Studio product shot of a black smartphone shown in two views side by side against a plain white background: the back with a triple-lens camera array and Apple logo, and the front with a dark display showing abstract curved white light lines.",
+     "on_screen_text": [],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Two black smartphones standing upright side by side on a plain white background. The left phone shows its rear: a square-edged camera module in the upper left with three lenses, a flash and a small sensor/light, and a centered Apple logo on the lower back panel. The right phone shows its front: a dark screen with a pill-shaped Dynamic Island cutout at the top and glowing white abstract curved light streaks running down the display. No people, no other objects, no visible text other than the Apple logo."
+      }
+     ],
+     "details": [
+      "Brand: Apple; device appears to be an iPhone in a black finish (matte/titanium-style black body).",
+      "Two orientations shown: rear view (left) and front view with screen on (right).",
+      "Rear camera module: three lenses arranged in a triangle, plus flash and sensor.",
+      "Front display shows abstract glowing white curved light pattern, no app UI visible.",
+      "No location, offer, price, or call to action visible.",
+      "Product fills most of the frame vertically, centred on a plain white studio backdrop with ample white margin around it."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.013,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_37",
+   "result": {
+    "ad_id": "ad_37",
+    "brand": "Apple",
+    "source": "campaign",
+    "copy": "Save on a new iPhone 18 Pro by trading in your Android phone.",
+    "cta": "Check trade-in value",
+    "media_path": "media/apple/android-trade-in-1059952120380116.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "Studio product shot of a black smartphone shown in two views side by side against a plain white background: the back with a triple-lens camera array and Apple logo, and the front with a dark display showing abstract curved white light lines.",
+     "on_screen_text": [],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Two black smartphones standing upright side by side on a plain white background. The left phone shows its rear: a square-edged camera module in the upper left with three lenses, a flash and a small sensor/light, and a centered Apple logo on the lower back panel. The right phone shows its front: a dark screen with a pill-shaped Dynamic Island cutout at the top and glowing white abstract curved light streaks running down the display. No people, no other objects, no visible text other than the Apple logo."
+      }
+     ],
+     "details": [
+      "Brand: Apple; device appears to be an iPhone in a black finish (matte/titanium-style black body).",
+      "Two orientations shown: rear view (left) and front view with screen on (right).",
+      "Rear camera module: three lenses arranged in a triangle, plus flash and sensor.",
+      "Front display shows abstract glowing white curved light pattern, no app UI visible.",
+      "No location, offer, price, or call to action visible.",
+      "Product fills most of the frame vertically, centred on a plain white studio backdrop with ample white margin around it."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.013,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "invalid_estimate_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_155",
+      "element": "cta",
+      "proposed_change": "Build a single-change follow-up: keep the new opening line and change only the button from 'Learn More' back to 'Check trade-in value' on the same California iOS scope. Compare against ad_155 with 'Learn More' to isolate the CTA effect.",
+      "reference": "Button reads 'Learn More' (inspected ad_155 CTA); opening line 'Check whether your Android model qualifies before starting an estimate.'",
+      "source_id": "ab-test_347"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_347": {
+      "varied": [
+       "Added opening line: 'Check whether your Android model qualifies before starting an estimate.' (treatment only)",
+       "CTA changed from 'Check trade-in value' to 'Learn More' (treatment only)"
+      ],
+      "held_fixed": [
+       "audience (Phone owners checking an upgrade trade-in estimate)",
+       "platform (Google Ads) and placement (google_display)",
+       "region (California) and delivery date (2026-10-20)",
+       "media asset (android-trade-in-1059952120380116.jpg)",
+       "offer and original body copy",
+       "total arm spend (475.92 USD)"
+      ],
+      "takeaway": "Treatment (ad_155, delivery_571) produced 150 outcomes at 3.17 USD per outcome versus 66 outcomes at 7.21 USD for control (ad_37, delivery_570), with both arms within the 8% invalid-estimate limit (6.8% vs 7.02%). This supports that the two-part change to copy and CTA was associated with more completed estimates in California on the test day. It cannot isolate which change caused the lift, so it does not support crediting a single creative edit. The outcome snapshots have a null definition, so the 'first completed eligible' counting rule is not verified from the report."
+     }
+    },
+    "notes": [
+     "The request credits a single creative edit, but the test changed two elements at once (the opening line and the CTA). The result can be claimed only as a combined variant effect.",
+     "Outcomes: ad_155 150 vs ad_37 66 on the same 475.92 USD spend in California (cost per outcome 3.17 vs 7.21 USD). Both are confirmed.",
+     "Invalid-estimate rate: ad_155 6.8% and ad_37 7.02%, both within the 8% limit.",
+     "Repeat location: scope_159 (New York, Android) is marked eligible 0, so the edit cannot be repeated there. Only scope_158 (California) has evidence.",
+     "Budget: the scope_158 cap is 155 USD, and the test reported 475.92 USD spend per arm, which exceeds that cap. Forward planning should stay within the 155 USD scope cap.",
+     "Targeting mismatch to review: scope_158 is set to iOS while ad_155 and ad_37 copy says 'trading in your Android phone'. The inspected visual shows an Apple-branded black phone with no Android reference. No written placement rule was supplied, so no exclusion is made, but the mismatch should be checked before repeating.",
+     "No new test is specified. A single-element follow-up is needed before the CTA or the opening line can be credited on its own."
+    ]
+   }
+  },
+  {
+   "t": 0.014,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_155",
+     "scope": {
+      "scope_id": "scope_158"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.014,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_347",
+     "campaign_id": "campaign_08",
+     "question": "The account team credits a single creative edit for the improvement in first completed eligible trade-in estimates. What can we claim and where could we repeat it? Count the first completed trade-in estimate for a supported device and condition.",
+     "as_of": "2026-11-07",
+     "decision_deadline": "2026-11-11",
+     "budget_usd": "155",
+     "objective": "cost_per_outcome",
+     "success_event": "first_completed_eligible_trade_in_estimate",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "invalid_estimate_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_155",
+      "scope": {
+       "scope_id": "scope_158"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_155",
+      "scope_id": "scope_158",
+      "region": "California",
+      "spend_usd": 475.92,
+      "outcomes": 150,
+      "cost_per_outcome_usd": 3.17,
+      "outcomes_per_100_usd": 31.52,
+      "rate_pct": 6.8,
+      "numerator": 35,
+      "denominator": 515,
+      "points_inside_limit": 1.2,
+      "max_adverse_events_within_limit": 41,
+      "rate_with_one_more_adverse_event_pct": 6.99,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_37",
+      "scope_id": "scope_158",
+      "region": "California",
+      "spend_usd": 475.92,
+      "outcomes": 66,
+      "cost_per_outcome_usd": 7.21,
+      "outcomes_per_100_usd": 13.87,
+      "rate_pct": 7.02,
+      "numerator": 28,
+      "denominator": 399,
+      "points_inside_limit": 0.98,
+      "max_adverse_events_within_limit": 31,
+      "rate_with_one_more_adverse_event_pct": 7.27,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 155.0,
+     "historical_spend_usd": 475.92,
+     "historical_outcomes": 150,
+     "pooled_cost_per_outcome_usd": 3.17,
+     "pooled_numerator": 35,
+     "pooled_denominator": 515,
+     "pooled_rate_pct": 6.8
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_347",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "Added opening line: 'Check whether your Android model qualifies before starting an estimate.' (treatment only)",
+       "CTA changed from 'Check trade-in value' to 'Learn More' (treatment only)"
+      ],
+      "held_fixed": [
+       "audience (Phone owners checking an upgrade trade-in estimate)",
+       "platform (Google Ads) and placement (google_display)",
+       "region (California) and delivery date (2026-10-20)",
+       "media asset (android-trade-in-1059952120380116.jpg)",
+       "offer and original body copy",
+       "total arm spend (475.92 USD)"
+      ],
+      "finding": "arm_01 (ad_37; delivery_570): 66 outcomes on $475.92 ($7.21 each); invalid_estimate_rate 28/399 = 7.02% (meets the 8% limit). arm_02 (ad_155; delivery_571): 150 outcomes on $475.92 ($3.17 each); invalid_estimate_rate 35/515 = 6.80% (meets the 8% limit). Treatment (ad_155, delivery_571) produced 150 outcomes at 3.17 USD per outcome versus 66 outcomes at 7.21 USD for control (ad_37, delivery_570), with both arms within the 8% invalid-estimate limit (6.8% vs 7.02%). This supports that the two-part change to copy and CTA was associated with more completed estimates in California on the test day. It cannot isolate which change caused the lift, so it does not support crediting a single creative edit. The outcome snapshots have a null definition, so the 'first completed eligible' counting rule is not verified from the report."
+     }
+    ],
+    "notes": [
+     "The request credits a single creative edit, but the test changed two elements at once (the opening line and the CTA). The result can be claimed only as a combined variant effect.",
+     "Outcomes: ad_155 150 vs ad_37 66 on the same 475.92 USD spend in California (cost per outcome 3.17 vs 7.21 USD). Both are confirmed.",
+     "Invalid-estimate rate: ad_155 6.8% and ad_37 7.02%, both within the 8% limit.",
+     "Repeat location: scope_159 (New York, Android) is marked eligible 0, so the edit cannot be repeated there. Only scope_158 (California) has evidence.",
+     "Budget: the scope_158 cap is 155 USD, and the test reported 475.92 USD spend per arm, which exceeds that cap. Forward planning should stay within the 155 USD scope cap.",
+     "Targeting mismatch to review: scope_158 is set to iOS while ad_155 and ad_37 copy says 'trading in your Android phone'. The inspected visual shows an Apple-branded black phone with no Android reference. No written placement rule was supplied, so no exclusion is made, but the mismatch should be checked before repeating.",
+     "No new test is specified. A single-element follow-up is needed before the CTA or the opening line can be credited on its own."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_155",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_37",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_37",
+      "region": "California",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 7.21
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_38",
+      "region": "New York",
+      "spend_usd": 404.52,
+      "outcomes": 180
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.015,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.015,
+   "step": "output",
+   "row": {
+    "case_id": "case_347",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_155\",\"scope\":{\"scope_id\":\"scope_158\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_155\",\"scope\":{\"scope_id\":\"scope_158\"},\"spend_usd\":475.92,\"qualifying_outcomes\":150,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":6.8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_158\"},\"spend_usd\":475.92,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":7.02,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_155\",\"element\":\"cta\",\"proposed_change\":\"Build a single-change follow-up: keep the new opening line and change only the button from 'Learn More' back to 'Check trade-in value' on the same California iOS scope. Compare against ad_155 with 'Learn More' to isolate the CTA effect.\",\"reference\":\"Button reads 'Learn More' (inspected ad_155 CTA); opening line 'Check whether your Android model qualifies before starting an estimate.'\",\"source_id\":\"ab-test_347\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_347\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added opening line: 'Check whether your Android model qualifies before starting an estimate.' (treatment only)\",\"CTA changed from 'Check trade-in value' to 'Learn More' (treatment only)\"],\"held_fixed\":[\"audience (Phone owners checking an upgrade trade-in estimate)\",\"platform (Google Ads) and placement (google_display)\",\"region (California) and delivery date (2026-10-20)\",\"media asset (android-trade-in-1059952120380116.jpg)\",\"offer and original body copy\",\"total arm spend (475.92 USD)\"],\"finding\":\"arm_01 (ad_37; delivery_570): 66 outcomes on $475.92 ($7.21 each); invalid_estimate_rate 28/399 = 7.02% (meets the 8% limit). arm_02 (ad_155; delivery_571): 150 outcomes on $475.92 ($3.17 each); invalid_estimate_rate 35/515 = 6.80% (meets the 8% limit). Treatment (ad_155, delivery_571) produced 150 outcomes at 3.17 USD per outcome versus 66 outcomes at 7.21 USD for control (ad_37, delivery_570), with both arms within the 8% invalid-estimate limit (6.8% vs 7.02%). This supports that the two-part change to copy and CTA was associated with more completed estimates in California on the test day. It cannot isolate which change caused the lift, so it does not support crediting a single creative edit. The outcome snapshots have a null definition, so the 'first completed eligible' counting rule is not verified from the report.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_347\",\"detail\":\"Request terms: $155 budget, cutoff 2026-11-07, invalid_estimate_rate <= 8%.\"},{\"source_id\":\"campaign_08\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_158\",\"detail\":\"Eligible placement in California; cap $155.\"},{\"source_id\":\"scope_159\",\"detail\":\"New York placement is not eligible for this buy.\"},{\"source_id\":\"delivery_571\",\"detail\":\"ad_155 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1198\",\"detail\":\"ad_155 California: 150 qualifying outcomes.\"},{\"source_id\":\"secondary-report_662\",\"detail\":\"ad_155 California: 35 of 515 over 3 days.\"},{\"source_id\":\"delivery_570\",\"detail\":\"ad_37 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1196\",\"detail\":\"ad_37 California: 66 qualifying outcomes.\"},{\"source_id\":\"secondary-report_661\",\"detail\":\"ad_37 California: 28 of 399 over 3 days.\"},{\"source_id\":\"ab-test_347\",\"detail\":\"Completed comparison used to explain what changed between arms.\"},{\"source_id\":\"ad_155\",\"detail\":\"Creative inspected: Studio product shot of a black smartphone shown in two views side by side against a plain white background: the back with a triple-lens camera array and Apple logo, and the front with a dark display showing abstract curved white light lines.\"},{\"source_id\":\"ad_37\",\"detail\":\"Creative inspected: Studio product shot of a black smartphone shown in two views side by side against a plain white background: the back with a triple-lens camera array and Apple logo, and the front with a dark display showing abstract curved white light lines.\"}]",
+    "rationale": "We can claim only the combined effect of ad_155's opening line and CTA change: 150 completed eligible estimates at $3.17 each versus 66 at $7.21 for ad_37 in California, so no single edit can be credited. Repeat only in California (scope_158), since New York (scope_159) is ineligible. All $155 goes to ad_155, whose 6.8% invalid-estimate rate is inside the 8% limit; ad_37 is unfunded because its placement cap is used. Keep spend within the $155 cap, not the $475.92 test spend. A single-element test is needed before crediting either change alone."
+   }
+  }
+ ]
+}

@@ -1,0 +1,275 @@
+{
+ "case_id": "case_485",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_485",
+    "campaign_id": "campaign_10",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for unique confirmed AI factory guide downloads? Use delivery_2286 as the reference extract for this review. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+    "as_of": "2026-08-23",
+    "decision_deadline": "2026-08-26",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.008,
+   "step": "tool:get_brief",
+   "file": "nvidia.md"
+  },
+  {
+   "t": 0.008,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1314",
+    "scope_1315",
+    "scope_1316"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_46",
+     "scope_id": "scope_1315",
+     "deliveries": [
+      "delivery_2283"
+     ],
+     "spend": 383.76,
+     "outcomes": 80,
+     "rate": 4.081632653061225,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4795",
+      "secondary-report_2305"
+     ]
+    },
+    {
+     "ad_id": "ad_47",
+     "scope_id": "scope_1315",
+     "deliveries": [
+      "delivery_2284"
+     ],
+     "spend": 383.76,
+     "outcomes": 64,
+     "rate": 6.122448979591836,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4797",
+      "secondary-report_2306"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.008,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.01,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "failed_guide_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "delivery_2286 is the referenced record for ad_46 (copy matches exactly), dated 2026-07-22, with the same NVIDIA brand, campaign source, audience and Northeast region. The evidence gives no spend, outcome, cost or window figures for it, and no stated objective. It is therefore not usable as a numeric benchmark. Its claim of being stronger cannot be verified, and its date is about a month before the current window, so it is not comparable without its own metrics.",
+    "notes": [
+     "Only scope_1315 (Northeast, Facebook feed, iOS, en-US, eligible=1) is open for funding, with a scope cap of USD 120. scope_1314 and scope_1316 are not eligible (eligible=0), so no spend goes there.",
+     "ad_46 on scope_1315: spend USD 383.76, 80 confirmed outcomes, cost per outcome USD 4.80, failed-delivery rate 4.08% (6/147), inside the 8% limit with 3.92 points of headroom.",
+     "ad_47 on scope_1315: spend USD 383.76, 64 confirmed outcomes, cost per outcome USD 6.00, failed-delivery rate 6.12% (12/196), inside the 8% limit with 1.88 points of headroom.",
+     "Both ads already spent well above the USD 120 scope cap, so the cap governs the decision. Per-ad room left after the plan is USD 120 for each.",
+     "The outcome value is blank and no incentive cost is given, so no contribution per outcome is set. Ranking uses cost per outcome only.",
+     "Outcome counts come from outcome snapshots reported 2026-08-15 and are marked confirmed; guide_form_submitted counts from the funnel are not the same as confirmed downloads and are not used as the outcome count.",
+     "The request asks for a cost-per-outcome choice, not a test, so no test is set. The testing allowance of USD 400 is not used by this policy."
+    ]
+   }
+  },
+  {
+   "t": 0.01,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_46",
+     "scope": {
+      "scope_id": "scope_1315"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.011,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_485",
+     "campaign_id": "campaign_10",
+     "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for unique confirmed AI factory guide downloads? Use delivery_2286 as the reference extract for this review. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+     "as_of": "2026-08-23",
+     "decision_deadline": "2026-08-26",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "unique_confirmed_ai_factory_guide_download",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "failed_guide_delivery_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_46",
+      "scope": {
+       "scope_id": "scope_1315"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_46",
+      "scope_id": "scope_1315",
+      "region": "Northeast",
+      "spend_usd": 383.76,
+      "outcomes": 80,
+      "cost_per_outcome_usd": 4.8,
+      "outcomes_per_100_usd": 20.85,
+      "rate_pct": 4.08,
+      "numerator": 6,
+      "denominator": 147,
+      "points_inside_limit": 3.92,
+      "max_adverse_events_within_limit": 11,
+      "rate_with_one_more_adverse_event_pct": 4.76,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_47",
+      "scope_id": "scope_1315",
+      "region": "Northeast",
+      "spend_usd": 383.76,
+      "outcomes": 64,
+      "cost_per_outcome_usd": 6.0,
+      "outcomes_per_100_usd": 16.68,
+      "rate_pct": 6.12,
+      "numerator": 12,
+      "denominator": 196,
+      "points_inside_limit": 1.88,
+      "max_adverse_events_within_limit": 15,
+      "rate_with_one_more_adverse_event_pct": 6.63,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 120.0,
+     "historical_spend_usd": 383.76,
+     "historical_outcomes": 80,
+     "pooled_cost_per_outcome_usd": 4.8,
+     "pooled_numerator": 6,
+     "pooled_denominator": 147,
+     "pooled_rate_pct": 4.08
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Only scope_1315 (Northeast, Facebook feed, iOS, en-US, eligible=1) is open for funding, with a scope cap of USD 120. scope_1314 and scope_1316 are not eligible (eligible=0), so no spend goes there.",
+     "ad_46 on scope_1315: spend USD 383.76, 80 confirmed outcomes, cost per outcome USD 4.80, failed-delivery rate 4.08% (6/147), inside the 8% limit with 3.92 points of headroom.",
+     "ad_47 on scope_1315: spend USD 383.76, 64 confirmed outcomes, cost per outcome USD 6.00, failed-delivery rate 6.12% (12/196), inside the 8% limit with 1.88 points of headroom.",
+     "Both ads already spent well above the USD 120 scope cap, so the cap governs the decision. Per-ad room left after the plan is USD 120 for each.",
+     "The outcome value is blank and no incentive cost is given, so no contribution per outcome is set. Ranking uses cost per outcome only.",
+     "Outcome counts come from outcome snapshots reported 2026-08-15 and are marked confirmed; guide_form_submitted counts from the funnel are not the same as confirmed downloads and are not used as the outcome count.",
+     "The request asks for a cost-per-outcome choice, not a test, so no test is set. The testing allowance of USD 400 is not used by this policy."
+    ],
+    "reference_note": "delivery_2286 is the referenced record for ad_46 (copy matches exactly), dated 2026-07-22, with the same NVIDIA brand, campaign source, audience and Northeast region. The evidence gives no spend, outcome, cost or window figures for it, and no stated objective. It is therefore not usable as a numeric benchmark. Its claim of being stronger cannot be verified, and its date is about a month before the current window, so it is not comparable without its own metrics.",
+    "report_status": [
+     {
+      "ad_id": "ad_46",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_47",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_47",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 6.0
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_46",
+      "region": "Northeast",
+      "spend_usd": 362.44,
+      "outcomes": null
+     },
+     {
+      "ad_id": "ad_47",
+      "region": "West Coast",
+      "spend_usd": 452.0,
+      "outcomes": 120
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.013,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.013,
+   "step": "output",
+   "row": {
+    "case_id": "case_485",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1315\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1315\"},\"spend_usd\":383.76,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":4.08,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_1315\"},\"spend_usd\":383.76,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.12,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_485\",\"detail\":\"Request terms: $120 budget, cutoff 2026-08-23, failed_guide_delivery_rate <= 8%.\"},{\"source_id\":\"campaign_10\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1314\",\"detail\":\"Northeast placement is not eligible for this buy.\"},{\"source_id\":\"scope_1315\",\"detail\":\"Eligible placement in Northeast; cap $120.\"},{\"source_id\":\"scope_1316\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2283\",\"detail\":\"ad_46 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4795\",\"detail\":\"ad_46 Northeast: 80 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2305\",\"detail\":\"ad_46 Northeast: 6 of 147 over 3 days.\"},{\"source_id\":\"delivery_2284\",\"detail\":\"ad_47 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4797\",\"detail\":\"ad_47 Northeast: 64 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2306\",\"detail\":\"ad_47 Northeast: 12 of 196 over 3 days.\"},{\"source_id\":\"delivery_2286\",\"detail\":\"delivery_2286 is the referenced record for ad_46 (copy matches exactly), dated 2026-07-22, with the same NVIDIA brand, campaign source, audience and Northeast region. The evidence gives no spend, outcome, cost or window figures for it, and no stated objective. It is therefore not usable as a numeric benchmark. Its claim of being stronger cannot be verified, and its date is about a month before the current window, so it is not comparable without its own metrics.\"}]",
+    "rationale": "delivery_2286 is not a usable benchmark: the evidence gives no spend, outcome, cost or window figures for it, and it is dated 2026-07-22, so its claim of being stronger cannot be verified. Spend all USD 120 on ad_46 in scope_1315 (Northeast), which has 80 confirmed outcomes at USD 4.80 each and a failed-delivery rate of 4.08%, inside the 8% limit with 3.92 points of headroom. ad_47 is not funded because its placement cap is zero or already used by the funded ads, even though it passes the limit at a higher cost of USD 6.00 per outcome. No money is left unallocated. Both ads' figures are confirmed, so the plan would only change if those confirmed figures changed."
+   }
+  }
+ ]
+}

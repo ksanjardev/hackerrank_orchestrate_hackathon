@@ -1,0 +1,270 @@
+{
+ "case_id": "case_398",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_398",
+    "campaign_id": "campaign_29",
+    "question": "Which additional spend can we actually use for first submitted reviews of passing agent changes before the next operating cutoff? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+    "as_of": "2026-10-07",
+    "decision_deadline": "2026-10-10",
+    "budget_usd": "125",
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_exercise_test_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "cursor.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_900",
+    "scope_901"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_135",
+     "scope_id": "scope_900",
+     "deliveries": [
+      "delivery_1696"
+     ],
+     "spend": 446.95,
+     "outcomes": 110,
+     "rate": 9.722222222222221,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3565",
+      "secondary-report_1765"
+     ]
+    },
+    {
+     "ad_id": "ad_136",
+     "scope_id": "scope_901",
+     "deliveries": [
+      "delivery_1697"
+     ],
+     "spend": 446.95,
+     "outcomes": 80,
+     "rate": 10.344827586206897,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3567",
+      "secondary-report_1766"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.004,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "first_exercise_test_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "No peer or past-report benchmark was cited in the request, so no benchmark comparison applies.",
+    "notes": [
+     "Request asks for spend usable before the next operating cutoff (as_of 2026-10-07; decision deadline 2026-10-10); total request budget is USD 125.",
+     "ad_135 in scope_900: the latest limit in effect at the cutoff is ad-limit_321 (effective 2026-10-06), capping ad_135 at USD 125. ad-limit_322 (USD 125, effective 2026-10-11) is not yet in effect at the cutoff and is not applied.",
+     "ad_136 in scope_901: ad-limit_323 (effective 2026-10-06) caps ad_136 at USD 62, below the scope max of USD 75.",
+     "Observed cost per confirmed outcome: ad_135 USD 4.06 (110 outcomes on USD 446.95) versus ad_136 USD 5.59 (80 outcomes on USD 446.95).",
+     "Secondary gate: first_exercise_test_failure_rate must stay at or below 12%. ad_135 is at 9.72% (60 adverse events within limit, 2.28 points of headroom); ad_136 is at 10.34% (45 adverse events within limit, 1.66 points of headroom).",
+     "No outcome value or incentive cost was provided, so no contribution values are set; ranking uses cost per outcome only.",
+     "No creative placement rule, location, or product-variant issue was stated for either ad, so no exclusions apply."
+    ]
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_135",
+     "scope": {
+      "scope_id": "scope_900"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.004,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_398",
+     "campaign_id": "campaign_29",
+     "question": "Which additional spend can we actually use for first submitted reviews of passing agent changes before the next operating cutoff? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+     "as_of": "2026-10-07",
+     "decision_deadline": "2026-10-10",
+     "budget_usd": "125",
+     "objective": "cost_per_outcome",
+     "success_event": "first_submitted_review_of_passing_agent_change",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "first_exercise_test_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_135",
+      "scope": {
+       "scope_id": "scope_900"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_135",
+      "scope_id": "scope_900",
+      "region": "Northeast",
+      "spend_usd": 446.95,
+      "outcomes": 110,
+      "cost_per_outcome_usd": 4.06,
+      "outcomes_per_100_usd": 24.61,
+      "rate_pct": 9.72,
+      "numerator": 49,
+      "denominator": 504,
+      "points_inside_limit": 2.28,
+      "max_adverse_events_within_limit": 60,
+      "rate_with_one_more_adverse_event_pct": 9.92,
+      "ad_spend_ceiling_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_136",
+      "scope_id": "scope_901",
+      "region": "West Coast",
+      "spend_usd": 446.95,
+      "outcomes": 80,
+      "cost_per_outcome_usd": 5.59,
+      "outcomes_per_100_usd": 17.9,
+      "rate_pct": 10.34,
+      "numerator": 39,
+      "denominator": 377,
+      "points_inside_limit": 1.66,
+      "max_adverse_events_within_limit": 45,
+      "rate_with_one_more_adverse_event_pct": 10.61,
+      "ad_spend_ceiling_usd": 62.0,
+      "scope_cap_usd": 75.0,
+      "room_left_after_plan_usd": 62.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 125.0,
+     "historical_spend_usd": 446.95,
+     "historical_outcomes": 110,
+     "pooled_cost_per_outcome_usd": 4.06,
+     "pooled_numerator": 49,
+     "pooled_denominator": 504,
+     "pooled_rate_pct": 9.72
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Request asks for spend usable before the next operating cutoff (as_of 2026-10-07; decision deadline 2026-10-10); total request budget is USD 125.",
+     "ad_135 in scope_900: the latest limit in effect at the cutoff is ad-limit_321 (effective 2026-10-06), capping ad_135 at USD 125. ad-limit_322 (USD 125, effective 2026-10-11) is not yet in effect at the cutoff and is not applied.",
+     "ad_136 in scope_901: ad-limit_323 (effective 2026-10-06) caps ad_136 at USD 62, below the scope max of USD 75.",
+     "Observed cost per confirmed outcome: ad_135 USD 4.06 (110 outcomes on USD 446.95) versus ad_136 USD 5.59 (80 outcomes on USD 446.95).",
+     "Secondary gate: first_exercise_test_failure_rate must stay at or below 12%. ad_135 is at 9.72% (60 adverse events within limit, 2.28 points of headroom); ad_136 is at 10.34% (45 adverse events within limit, 1.66 points of headroom).",
+     "No outcome value or incentive cost was provided, so no contribution values are set; ranking uses cost per outcome only.",
+     "No creative placement rule, location, or product-variant issue was stated for either ad, so no exclusions apply."
+    ],
+    "reference_note": "No peer or past-report benchmark was cited in the request, so no benchmark comparison applies.",
+    "report_status": [
+     {
+      "ad_id": "ad_135",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_136",
+      "region": "West Coast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_136",
+      "region": "West Coast",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 5.59
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": [
+    100.0
+   ]
+  },
+  {
+   "t": 0.005,
+   "step": "rationale_check",
+   "attempt": 1,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.006,
+   "step": "output",
+   "row": {
+    "case_id": "case_398",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_900\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_900\"},\"spend_usd\":446.95,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.06,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":9.72,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_901\"},\"spend_usd\":446.95,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.59,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.34,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_398\",\"detail\":\"Request terms: $125 budget, cutoff 2026-10-07, first_exercise_test_failure_rate <= 12%.\"},{\"source_id\":\"campaign_29\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_900\",\"detail\":\"Eligible placement in Northeast; cap none.\"},{\"source_id\":\"scope_901\",\"detail\":\"Eligible placement in West Coast; cap $75.\"},{\"source_id\":\"ad-limit_321\",\"detail\":\"ad_135: Updated operations approval for worker slots for the assigned tests and review exercise. Availability is local and cannot be transferred.\"},{\"source_id\":\"delivery_1696\",\"detail\":\"ad_135 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3565\",\"detail\":\"ad_135 Northeast: 110 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1765\",\"detail\":\"ad_135 Northeast: 49 of 504 over 3 days.\"},{\"source_id\":\"ad-limit_323\",\"detail\":\"ad_136: Approved local backup capacity.\"},{\"source_id\":\"delivery_1697\",\"detail\":\"ad_136 in West Coast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3567\",\"detail\":\"ad_136 West Coast: 80 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1766\",\"detail\":\"ad_136 West Coast: 39 of 377 over 3 days.\"}]",
+    "rationale": "All USD 125 goes to ad_135 in the Northeast (scope_900), which has the lowest confirmed cost per outcome at USD 4.06 and a 9.72% failure rate, 2.28 points inside the 12% limit. ad_136 was not funded because it ranked below the funded ad at USD 5.59 per outcome and is also capped at USD 62 by ad-limit_323. Nothing is left unallocated. Even one more adverse event would keep ad_135 under the limit at 9.92%. The plan would change only if a later confirmed result shifts the cost ranking or pushes the failure rate near 12%. ad-limit_322 takes effect on 2026-10-11, after the 2026-10-10 deadline, so it cannot change this plan. The usable spend before the cutoff is the full USD 125 on ad_135."
+   }
+  }
+ ]
+}

@@ -1,0 +1,273 @@
+{
+ "case_id": "case_68",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_68",
+    "campaign_id": "campaign_20",
+    "question": "Can we use New Balance to set an engagement target for the next creative test? Which client spend still makes sense for retained eligible Air Monarch IV orders? Use delivery_1977 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+    "as_of": "2026-09-27",
+    "decision_deadline": "2026-09-30",
+    "budget_usd": "125",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_air_monarch_iv_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.012,
+   "step": "tool:get_brief",
+   "file": "nike.md"
+  },
+  {
+   "t": 0.012,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1092",
+    "scope_1093"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_92",
+     "scope_id": "scope_1092",
+     "deliveries": [
+      "delivery_1974"
+     ],
+     "spend": 885.82,
+     "outcomes": 195,
+     "rate": 6.25,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4148",
+      "secondary-report_2041"
+     ]
+    },
+    {
+     "ad_id": "ad_93",
+     "scope_id": "scope_1092",
+     "deliveries": [
+      "delivery_1975"
+     ],
+     "spend": 885.82,
+     "outcomes": 143,
+     "rate": 7.352941176470588,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4150",
+      "secondary-report_2042"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.012,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.014,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_93",
+      "scope_id": "scope_1093",
+      "reason": "scope_1093 is not eligible (eligible=0) and has no max_spend_usd, so no funding can be placed there",
+      "source_id": "campaign_20"
+     }
+    ],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "eligible_air_monarch_iv_return_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "contribution_by_ad": {},
+    "creative_recommendations": [
+     {
+      "ad_id": null,
+      "element": "headline",
+      "proposed_change": "Add a dated validity line to the Air Monarch IV copy, for example: \"Shop the Air Monarch IV, available now through December 28, 2026.\" Use only if the client confirms a real offer or window; the peer's 40% discount itself must not be copied.",
+      "reference": "Take up to 40% off select styles. Valid in participating stores now through December 28, 2026.",
+      "source_id": "delivery_1977"
+     }
+    ],
+    "notes": [
+     "New Balance (delivery_1977) is not a fair benchmark for an engagement target: it is a different brand, its success event is verified in-store footwear sales (72 in the reported run), not retained eligible Air Monarch IV orders, and its window is 2026-09-03 through 2026-09-16 with engagement_interaction counted as all clicks and reactions (1,269). No engagement target can be set from it.",
+     "Our own evidence supports cost-per-outcome comparison only: ad_92 in scope_1092 shows 195 outcomes at 885.82 USD spend (4.54 USD per outcome); ad_93 shows 143 outcomes at the same spend (6.19 USD per outcome).",
+     "Both ads ran in scope_1092 (California, eligible, cap 125 USD) with room left of 125 USD after the plan. Allocation of the 125 USD must be done by code, and ad_92 has the lower cost per outcome.",
+     "The return-rate gate is the secondary limit of 10%. ad_92 is at 6.25% (26/416) with 3.75 points inside the limit; ad_93 is at 7.35% (60/816) with 2.65 points inside the limit. Both meet the gate today.",
+     "The outcome snapshot definitions are null in the performance records, so confirmation that they match retained eligible orders rests on the confirmed primary_status; the client should verify that definition before the 2026-09-30 decision."
+    ]
+   }
+  },
+  {
+   "t": 0.014,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_92",
+     "scope": {
+      "scope_id": "scope_1092"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.014,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_68",
+     "campaign_id": "campaign_20",
+     "question": "Can we use New Balance to set an engagement target for the next creative test? Which client spend still makes sense for retained eligible Air Monarch IV orders? Use delivery_1977 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+     "as_of": "2026-09-27",
+     "decision_deadline": "2026-09-30",
+     "budget_usd": "125",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_eligible_air_monarch_iv_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "eligible_air_monarch_iv_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_92",
+      "scope": {
+       "scope_id": "scope_1092"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_92",
+      "scope_id": "scope_1092",
+      "region": "California",
+      "spend_usd": 885.82,
+      "outcomes": 195,
+      "cost_per_outcome_usd": 4.54,
+      "outcomes_per_100_usd": 22.01,
+      "rate_pct": 6.25,
+      "numerator": 26,
+      "denominator": 416,
+      "points_inside_limit": 3.75,
+      "max_adverse_events_within_limit": 41,
+      "rate_with_one_more_adverse_event_pct": 6.49,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_93",
+      "scope_id": "scope_1092",
+      "region": "California",
+      "spend_usd": 885.82,
+      "outcomes": 143,
+      "cost_per_outcome_usd": 6.19,
+      "outcomes_per_100_usd": 16.14,
+      "rate_pct": 7.35,
+      "numerator": 60,
+      "denominator": 816,
+      "points_inside_limit": 2.65,
+      "max_adverse_events_within_limit": 81,
+      "rate_with_one_more_adverse_event_pct": 7.48,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 125.0,
+     "historical_spend_usd": 885.82,
+     "historical_outcomes": 195,
+     "pooled_cost_per_outcome_usd": 4.54,
+     "pooled_numerator": 26,
+     "pooled_denominator": 416,
+     "pooled_rate_pct": 6.25
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "New Balance (delivery_1977) is not a fair benchmark for an engagement target: it is a different brand, its success event is verified in-store footwear sales (72 in the reported run), not retained eligible Air Monarch IV orders, and its window is 2026-09-03 through 2026-09-16 with engagement_interaction counted as all clicks and reactions (1,269). No engagement target can be set from it.",
+     "Our own evidence supports cost-per-outcome comparison only: ad_92 in scope_1092 shows 195 outcomes at 885.82 USD spend (4.54 USD per outcome); ad_93 shows 143 outcomes at the same spend (6.19 USD per outcome).",
+     "Both ads ran in scope_1092 (California, eligible, cap 125 USD) with room left of 125 USD after the plan. Allocation of the 125 USD must be done by code, and ad_92 has the lower cost per outcome.",
+     "The return-rate gate is the secondary limit of 10%. ad_92 is at 6.25% (26/416) with 3.75 points inside the limit; ad_93 is at 7.35% (60/816) with 2.65 points inside the limit. Both meet the gate today.",
+     "The outcome snapshot definitions are null in the performance records, so confirmation that they match retained eligible orders rests on the confirmed primary_status; the client should verify that definition before the 2026-09-30 decision."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_92",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_93",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_93",
+      "region": "California",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 6.19
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_93",
+      "region": "New York",
+      "spend_usd": 1043.38,
+      "outcomes": 325
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.016,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.016,
+   "step": "output",
+   "row": {
+    "case_id": "case_68",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1092\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1092\"},\"spend_usd\":885.82,\"qualifying_outcomes\":195,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_1092\"},\"spend_usd\":885.82,\"qualifying_outcomes\":143,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"headline\",\"proposed_change\":\"Add a dated validity line to the Air Monarch IV copy, for example: \\\"Shop the Air Monarch IV, available now through December 28, 2026.\\\" Use only if the client confirms a real offer or window; the peer's 40% discount itself must not be copied.\",\"reference\":\"Take up to 40% off select styles. Valid in participating stores now through December 28, 2026.\",\"source_id\":\"delivery_1977\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_68\",\"detail\":\"Request terms: $125 budget, cutoff 2026-09-27, eligible_air_monarch_iv_return_rate <= 10%.\"},{\"source_id\":\"campaign_20\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1092\",\"detail\":\"Eligible placement in California; cap $125.\"},{\"source_id\":\"scope_1093\",\"detail\":\"New York placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1974\",\"detail\":\"ad_92 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4148\",\"detail\":\"ad_92 California: 195 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2041\",\"detail\":\"ad_92 California: 26 of 416 over 7 days.\"},{\"source_id\":\"delivery_1975\",\"detail\":\"ad_93 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4150\",\"detail\":\"ad_93 California: 143 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2042\",\"detail\":\"ad_93 California: 60 of 816 over 7 days.\"},{\"source_id\":\"delivery_1977\",\"detail\":\"Supports the creative recommendation on headline.\"}]",
+    "rationale": "New Balance cannot set an engagement target: it is a different brand, its success event is in-store footwear sales, and its window and engagement count differ. Fund ad_92 in California with the full 125 USD, since it delivers 195 outcomes at 4.54 USD each and a 6.25% return rate, 3.75 points inside the 10% limit. Nothing is left unallocated. ad_93 is not funded because its placement cap is already used by the funded ad, and it costs more at 6.19 USD per outcome. The facts contain no peer creative details, so no creative idea can be cited. The plan would change if the outcome definition is not confirmed to match retained eligible orders before the 2026-09-30 decision."
+   }
+  }
+ ]
+}

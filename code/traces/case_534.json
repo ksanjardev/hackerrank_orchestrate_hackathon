@@ -1,0 +1,266 @@
+{
+ "case_id": "case_534",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_534",
+    "campaign_id": "campaign_28",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified first sandbox campaigns published? Use delivery_2308 as the reference extract for this review. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+    "as_of": "2026-08-29",
+    "decision_deadline": "2026-09-01",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_sandbox_publish_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "linkedin.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1330",
+    "scope_1331",
+    "scope_1332"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_131",
+     "scope_id": "scope_1331",
+     "deliveries": [
+      "delivery_2305"
+     ],
+     "spend": 678.9,
+     "outcomes": 90,
+     "rate": 8.333333333333334,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4842",
+      "secondary-report_2323"
+     ]
+    },
+    {
+     "ad_id": "ad_132",
+     "scope_id": "scope_1331",
+     "deliveries": [
+      "delivery_2306"
+     ],
+     "spend": 678.9,
+     "outcomes": 70,
+     "rate": 7.6923076923076925,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4844",
+      "secondary-report_2324"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "selection_mode": "fill",
+    "min_outcomes": null,
+    "extra_limits": [
+     {
+      "metric": "first_sandbox_publish_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "reference_note": "delivery_2308 is not a usable benchmark for the numbers in this review. It is a Texas-only report for ad_131 dated 2026-07-28, about three weeks before the delivery_2305 result (2026-08-18). The extract carries no spend, outcome count, or outcome definition, so it cannot be compared on cost per outcome. The audience matches, but the window and the missing metrics do not.",
+    "notes": [
+     "delivery_2308 shows no spend or outcome figures, so it cannot support a cost-per-outcome comparison.",
+     "Current evidence: ad_131 in scope_1331 has 90 confirmed outcomes on USD 678.9 spend, or USD 7.54 per outcome. ad_132 has 70 confirmed outcomes on the same spend, or USD 9.70 per outcome.",
+     "Both ads pass the failure-rate limit: ad_131 at 8.33% and ad_132 at 7.69%, against a 10% maximum.",
+     "Only scope_1331 (Texas, eligible=1) is eligible; scope_1330 and scope_1332 are marked ineligible.",
+     "scope_1331 has a max spend of USD 120. The brief states a USD 510 total budget, but the request states USD 120 for this review. The USD 120 request figure is used here.",
+     "Each eligible organization must be counted once at its first verified published campaign. The performance data does not show organization IDs, so this cannot be checked from the evidence provided."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_1331"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_534",
+     "campaign_id": "campaign_28",
+     "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified first sandbox campaigns published? Use delivery_2308 as the reference extract for this review. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+     "as_of": "2026-08-29",
+     "decision_deadline": "2026-09-01",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "verified_first_sandbox_campaign_published",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "first_sandbox_publish_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_131",
+      "scope": {
+       "scope_id": "scope_1331"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_131",
+      "scope_id": "scope_1331",
+      "region": "Texas",
+      "spend_usd": 678.9,
+      "outcomes": 90,
+      "cost_per_outcome_usd": 7.54,
+      "outcomes_per_100_usd": 13.26,
+      "rate_pct": 8.33,
+      "numerator": 20,
+      "denominator": 240,
+      "points_inside_limit": 1.67,
+      "max_adverse_events_within_limit": 24,
+      "rate_with_one_more_adverse_event_pct": 8.75,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_132",
+      "scope_id": "scope_1331",
+      "region": "Texas",
+      "spend_usd": 678.9,
+      "outcomes": 70,
+      "cost_per_outcome_usd": 9.7,
+      "outcomes_per_100_usd": 10.31,
+      "rate_pct": 7.69,
+      "numerator": 20,
+      "denominator": 260,
+      "points_inside_limit": 2.31,
+      "max_adverse_events_within_limit": 26,
+      "rate_with_one_more_adverse_event_pct": 8.08,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 120.0,
+     "historical_spend_usd": 678.9,
+     "historical_outcomes": 90,
+     "pooled_cost_per_outcome_usd": 7.54,
+     "pooled_numerator": 20,
+     "pooled_denominator": 240,
+     "pooled_rate_pct": 8.33
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "delivery_2308 shows no spend or outcome figures, so it cannot support a cost-per-outcome comparison.",
+     "Current evidence: ad_131 in scope_1331 has 90 confirmed outcomes on USD 678.9 spend, or USD 7.54 per outcome. ad_132 has 70 confirmed outcomes on the same spend, or USD 9.70 per outcome.",
+     "Both ads pass the failure-rate limit: ad_131 at 8.33% and ad_132 at 7.69%, against a 10% maximum.",
+     "Only scope_1331 (Texas, eligible=1) is eligible; scope_1330 and scope_1332 are marked ineligible.",
+     "scope_1331 has a max spend of USD 120. The brief states a USD 510 total budget, but the request states USD 120 for this review. The USD 120 request figure is used here.",
+     "Each eligible organization must be counted once at its first verified published campaign. The performance data does not show organization IDs, so this cannot be checked from the evidence provided."
+    ],
+    "reference_note": "delivery_2308 is not a usable benchmark for the numbers in this review. It is a Texas-only report for ad_131 dated 2026-07-28, about three weeks before the delivery_2305 result (2026-08-18). The extract carries no spend, outcome count, or outcome definition, so it cannot be compared on cost per outcome. The audience matches, but the window and the missing metrics do not.",
+    "report_status": [
+     {
+      "ad_id": "ad_131",
+      "region": "Texas",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_132",
+      "region": "Texas",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_132",
+      "region": "Texas",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 9.7
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_131",
+      "region": "Texas",
+      "spend_usd": 641.2,
+      "outcomes": null
+     },
+     {
+      "ad_id": "ad_132",
+      "region": "New York",
+      "spend_usd": 799.6,
+      "outcomes": 140
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_534",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1331\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1331\"},\"spend_usd\":678.9,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1331\"},\"spend_usd\":678.9,\"qualifying_outcomes\":70,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.7,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_534\",\"detail\":\"Request terms: $120 budget, cutoff 2026-08-29, first_sandbox_publish_failure_rate <= 10%.\"},{\"source_id\":\"campaign_28\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1330\",\"detail\":\"Texas placement is not eligible for this buy.\"},{\"source_id\":\"scope_1331\",\"detail\":\"Eligible placement in Texas; cap $120.\"},{\"source_id\":\"scope_1332\",\"detail\":\"New York placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2305\",\"detail\":\"ad_131 in Texas: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4842\",\"detail\":\"ad_131 Texas: 90 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2323\",\"detail\":\"ad_131 Texas: 20 of 240 over 3 days.\"},{\"source_id\":\"delivery_2306\",\"detail\":\"ad_132 in Texas: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4844\",\"detail\":\"ad_132 Texas: 70 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2324\",\"detail\":\"ad_132 Texas: 20 of 260 over 3 days.\"},{\"source_id\":\"delivery_2308\",\"detail\":\"delivery_2308 is not a usable benchmark for the numbers in this review. It is a Texas-only report for ad_131 dated 2026-07-28, about three weeks before the delivery_2305 result (2026-08-18). The extract carries no spend, outcome count, or outcome definition, so it cannot be compared on cost per outcome. The audience matches, but the window and the missing metrics do not.\"}]",
+    "rationale": "delivery_2308 is not a usable benchmark: it is a Texas-only ad_131 report dated 2026-07-28, three weeks before the 2026-08-18 delivery_2305 result, and it has no spend or outcome figures to compare cost per outcome. The full USD 120 goes to ad_131 in scope_1331 (Texas), which has a lower cost per outcome, USD 7.54 against USD 9.70 for ad_132 in the same market, and an 8.33% failure rate under the 10% limit. ad_132 is unfunded because its placement cap is used by ad_131, and nothing is left unallocated. The plan would change only if the scope_1331 cap rose enough to fund ad_132."
+   }
+  }
+ ]
+}

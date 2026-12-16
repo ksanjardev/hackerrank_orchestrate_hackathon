@@ -1,0 +1,394 @@
+{
+ "case_id": "case_89",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_89",
+    "campaign_id": "campaign_07",
+    "question": "Review the A/B report for retained eligible case orders. Can the team apply the proposed creative edit in Mumbai before the next flight? Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+    "as_of": "2026-05-16",
+    "decision_deadline": "2026-05-18",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_stack_case_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_case_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.006,
+   "step": "tool:get_brief",
+   "file": "dailyobjects.md"
+  },
+  {
+   "t": 0.006,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_154",
+    "scope_155"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_153",
+     "scope_id": "scope_154",
+     "deliveries": [
+      "delivery_565"
+     ],
+     "spend": 686.16,
+     "outcomes": 138,
+     "rate": null,
+     "meets_limit": null,
+     "sources": [
+      "outcome-report_1186",
+      "secondary-report_655"
+     ]
+    },
+    {
+     "ad_id": "ad_33",
+     "scope_id": "scope_154",
+     "deliveries": [
+      "delivery_564"
+     ],
+     "spend": 686.16,
+     "outcomes": 84,
+     "rate": 8.737864077669903,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1184",
+      "secondary-report_654"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.006,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_89"
+   ]
+  },
+  {
+   "t": 0.009,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "extra_limits": [
+     {
+      "metric": "eligible_case_return_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_33",
+      "element": "opening line of caption in scope_154 (Mumbai, Instagram feed)",
+      "proposed_change": "Replace the opening line with \"Check your iPhone model before choosing a Stack Leatherette color.\" and keep the original body copy, CTA state, media and spend unchanged.",
+      "reference": "Check your iPhone model before choosing a Stack Leatherette color.",
+      "source_id": "ab-test_89"
+     }
+    ],
+    "test": {
+     "arms": [
+      "arm_01: ad_33 control, caption opens \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\"",
+      "arm_02: ad_153 treatment, caption opens \"Check your iPhone model before choosing a Stack Leatherette color.\""
+     ],
+     "base_ad_id": "ad_33",
+     "varied": [
+      "opening caption line"
+     ],
+     "held_fixed": [
+      "audience",
+      "platform and placement (Instagram feed, Mumbai, iOS, en-IN)",
+      "delivery dates (2026-05-04)",
+      "media asset",
+      "offer",
+      "original body copy",
+      "CTA label (none)",
+      "total arm spend (686.16 USD)"
+     ],
+     "decision_rule": "Apply the Check-your-model opener in Mumbai only if retained eligible orders are confirmed under the campaign definition (paid, fulfilled, kept after return window) and cost per retained eligible order and the return-rate limit still hold.",
+     "arm_media_usd": 686.16,
+     "setup_fee_usd": 0,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": "2026-05-04",
+     "result_needed_by": "2026-05-18"
+    },
+    "comparison_details": {
+     "ab-test_89": {
+      "varied": [
+       "opening caption line: \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\" (control) vs \"Check your iPhone model before choosing a Stack Leatherette color.\" (treatment)"
+      ],
+      "held_fixed": [
+       "audience (iPhone owners browsing Stack Leatherette colors)",
+       "platform and placement (Instagram feed, Mumbai, iOS, en-IN)",
+       "delivery dates (2026-05-04)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label (none)",
+       "total arm spend (686.16 USD each)"
+      ],
+      "takeaway": "Supports that the Check-your-model opener produced 138 reported outcomes versus 84 for the control at equal spend (cost per outcome 4.97 vs 8.17 USD), reported 2026-05-12. It cannot confirm retained eligible orders because the outcome definition is null and the return window is not stated. It also cannot separate copy wording from delivery-level effects in a single day and region, and arms ran as separate deliveries."
+     }
+    },
+    "notes": [
+     "Reported outcome snapshots are 138 (ad_153, delivery_565) and 84 (ad_33, delivery_564), both reported 2026-05-12. Their definition is null, so they cannot be counted as paid, fulfilled and kept-after-return-window orders without confirmation.",
+     "Funnel case_order_placed counts were 814 (ad_153) and 839 (ad_33) with qualifying shares of 16.95% and 10.01%. These are placed orders, not retained eligible orders.",
+     "Cost per reported outcome is 4.97 USD (ad_153) vs 8.17 USD (ad_33), each on 686.16 USD spend, in scope_154 with a 150 USD scope cap.",
+     "ad_33 eligible_case_return_rate is 54/618 = 8.74%, within the 10% limit. ad_153 has no return-rate numerator or denominator, so its limit status is unverified.",
+     "scope_155 (Delhi NCR) is not eligible, so the creative edit applies only to Mumbai.",
+     "Budget conflict: the request states 150 USD, while the campaign brief states 460 USD total with up to 230 USD for testing. The 150 USD scope cap is used here.",
+     "No outcome value or incentive cost was given, so no contribution per order is set.",
+     "The proposed creative edit is copy-only. The media is the same in both ads, so no visual inspection was needed."
+    ]
+   }
+  },
+  {
+   "t": 0.01,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_33",
+     "scope": {
+      "scope_id": "scope_154"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_153",
+     "scope_id": "scope_154",
+     "reasons": [
+      "secondary pending",
+      "extra limit on eligible_case_return_rate not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.011,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_89",
+     "campaign_id": "campaign_07",
+     "question": "Review the A/B report for retained eligible case orders. Can the team apply the proposed creative edit in Mumbai before the next flight? Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+     "as_of": "2026-05-16",
+     "decision_deadline": "2026-05-18",
+     "budget_usd": "150",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_eligible_stack_case_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "eligible_case_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_33",
+      "scope": {
+       "scope_id": "scope_154"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_153",
+      "scope_id": "scope_154",
+      "region": "Mumbai",
+      "spend_usd": 686.16,
+      "outcomes": 138,
+      "cost_per_outcome_usd": 4.97,
+      "outcomes_per_100_usd": 20.11,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_33",
+      "scope_id": "scope_154",
+      "region": "Mumbai",
+      "spend_usd": 686.16,
+      "outcomes": 84,
+      "cost_per_outcome_usd": 8.17,
+      "outcomes_per_100_usd": 12.24,
+      "rate_pct": 8.74,
+      "numerator": 54,
+      "denominator": 618,
+      "points_inside_limit": 1.26,
+      "max_adverse_events_within_limit": 61,
+      "rate_with_one_more_adverse_event_pct": 8.9,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 150.0,
+     "historical_spend_usd": 686.16,
+     "historical_outcomes": 84,
+     "pooled_cost_per_outcome_usd": 8.17,
+     "pooled_numerator": 54,
+     "pooled_denominator": 618,
+     "pooled_rate_pct": 8.74
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_153",
+      "scope_id": "scope_154",
+      "reasons": [
+       "secondary pending",
+       "extra limit on eligible_case_return_rate not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_89",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening caption line: \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\" (control) vs \"Check your iPhone model before choosing a Stack Leatherette color.\" (treatment)"
+      ],
+      "held_fixed": [
+       "audience (iPhone owners browsing Stack Leatherette colors)",
+       "platform and placement (Instagram feed, Mumbai, iOS, en-IN)",
+       "delivery dates (2026-05-04)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label (none)",
+       "total arm spend (686.16 USD each)"
+      ],
+      "finding": "arm_01 (ad_33; delivery_564): 84 outcomes on $686.16 ($8.17 each); eligible_case_return_rate 54/618 = 8.74% (meets the 10% limit). arm_02 (ad_153; delivery_565): 138 outcomes on $686.16 ($4.97 each); eligible_case_return_rate pending. Supports that the Check-your-model opener produced 138 reported outcomes versus 84 for the control at equal spend (cost per outcome 4.97 vs 8.17 USD), reported 2026-05-12. It cannot confirm retained eligible orders because the outcome definition is null and the return window is not stated. It also cannot separate copy wording from delivery-level effects in a single day and region, and arms ran as separate deliveries."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "arm_01: ad_33 control, caption opens \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\"",
+       "arm_02: ad_153 treatment, caption opens \"Check your iPhone model before choosing a Stack Leatherette color.\""
+      ],
+      "varied": [
+       "opening caption line"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform and placement (Instagram feed, Mumbai, iOS, en-IN)",
+       "delivery dates (2026-05-04)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label (none)",
+       "total arm spend (686.16 USD)"
+      ],
+      "decision_rule": "Apply the Check-your-model opener in Mumbai only if retained eligible orders are confirmed under the campaign definition (paid, fulfilled, kept after return window) and cost per retained eligible order and the return-rate limit still hold.",
+      "estimated_cost_usd": 1372.32,
+      "available_for_test_usd": 0,
+      "fits_budget": false
+     }
+    ],
+    "notes": [
+     "Reported outcome snapshots are 138 (ad_153, delivery_565) and 84 (ad_33, delivery_564), both reported 2026-05-12. Their definition is null, so they cannot be counted as paid, fulfilled and kept-after-return-window orders without confirmation.",
+     "Funnel case_order_placed counts were 814 (ad_153) and 839 (ad_33) with qualifying shares of 16.95% and 10.01%. These are placed orders, not retained eligible orders.",
+     "Cost per reported outcome is 4.97 USD (ad_153) vs 8.17 USD (ad_33), each on 686.16 USD spend, in scope_154 with a 150 USD scope cap.",
+     "ad_33 eligible_case_return_rate is 54/618 = 8.74%, within the 10% limit. ad_153 has no return-rate numerator or denominator, so its limit status is unverified.",
+     "scope_155 (Delhi NCR) is not eligible, so the creative edit applies only to Mumbai.",
+     "Budget conflict: the request states 150 USD, while the campaign brief states 460 USD total with up to 230 USD for testing. The 150 USD scope cap is used here.",
+     "No outcome value or incentive cost was given, so no contribution per order is set.",
+     "The proposed creative edit is copy-only. The media is the same in both ads, so no visual inspection was needed."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_153",
+      "region": "Mumbai",
+      "outcome_count": "confirmed",
+      "secondary_metric": "pending",
+      "unsettled_reports": [
+       {
+        "report_id": "secondary-report_655",
+        "kind": "secondary",
+        "settles_on": "2026-05-19"
+       }
+      ]
+     },
+     {
+      "ad_id": "ad_33",
+      "region": "Mumbai",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_153",
+      "region": "Mumbai",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": 4.97
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_34",
+      "region": "Delhi NCR",
+      "spend_usd": 583.26,
+      "outcomes": 168
+     }
+    ],
+    "test_room": [
+     {
+      "cost_usd": 1372.32,
+      "available_usd": 0.0,
+      "arms": 2,
+      "cost_per_arm_usd": 686.16,
+      "available_per_arm_usd": 0.0,
+      "spare_usd": 0.0,
+      "shortfall_usd": 1372.32,
+      "shortfall_per_arm_usd": 686.16
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.018,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.019,
+   "step": "output",
+   "row": {
+    "case_id": "case_89",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_154\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_153\",\"scope\":{\"scope_id\":\"scope_154\"},\"spend_usd\":686.16,\"qualifying_outcomes\":138,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_154\"},\"spend_usd\":686.16,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":8.74,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_33\",\"element\":\"opening line of caption in scope_154 (Mumbai, Instagram feed)\",\"proposed_change\":\"Replace the opening line with \\\"Check your iPhone model before choosing a Stack Leatherette color.\\\" and keep the original body copy, CTA state, media and spend unchanged.\",\"reference\":\"Check your iPhone model before choosing a Stack Leatherette color.\",\"source_id\":\"ab-test_89\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_89\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening caption line: \\\"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\\\" (control) vs \\\"Check your iPhone model before choosing a Stack Leatherette color.\\\" (treatment)\"],\"held_fixed\":[\"audience (iPhone owners browsing Stack Leatherette colors)\",\"platform and placement (Instagram feed, Mumbai, iOS, en-IN)\",\"delivery dates (2026-05-04)\",\"media asset\",\"offer\",\"original body copy\",\"CTA label (none)\",\"total arm spend (686.16 USD each)\"],\"finding\":\"arm_01 (ad_33; delivery_564): 84 outcomes on $686.16 ($8.17 each); eligible_case_return_rate 54/618 = 8.74% (meets the 10% limit). arm_02 (ad_153; delivery_565): 138 outcomes on $686.16 ($4.97 each); eligible_case_return_rate pending. Supports that the Check-your-model opener produced 138 reported outcomes versus 84 for the control at equal spend (cost per outcome 4.97 vs 8.17 USD), reported 2026-05-12. It cannot confirm retained eligible orders because the outcome definition is null and the return window is not stated. It also cannot separate copy wording from delivery-level effects in a single day and region, and arms ran as separate deliveries.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"arm_01: ad_33 control, caption opens \\\"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\\\"\",\"arm_02: ad_153 treatment, caption opens \\\"Check your iPhone model before choosing a Stack Leatherette color.\\\"\"],\"varied\":[\"opening caption line\"],\"held_fixed\":[\"audience\",\"platform and placement (Instagram feed, Mumbai, iOS, en-IN)\",\"delivery dates (2026-05-04)\",\"media asset\",\"offer\",\"original body copy\",\"CTA label (none)\",\"total arm spend (686.16 USD)\"],\"decision_rule\":\"Apply the Check-your-model opener in Mumbai only if retained eligible orders are confirmed under the campaign definition (paid, fulfilled, kept after return window) and cost per retained eligible order and the return-rate limit still hold.\",\"estimated_cost_usd\":1372.32,\"available_for_test_usd\":0,\"fits_budget\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_89\",\"detail\":\"Request terms: $150 budget, cutoff 2026-05-16, eligible_case_return_rate <= 10%.\"},{\"source_id\":\"campaign_07\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_154\",\"detail\":\"Eligible placement in Mumbai; cap $150.\"},{\"source_id\":\"scope_155\",\"detail\":\"Delhi NCR placement is not eligible for this buy.\"},{\"source_id\":\"delivery_565\",\"detail\":\"ad_153 in Mumbai: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1186\",\"detail\":\"ad_153 Mumbai: 138 qualifying outcomes.\"},{\"source_id\":\"secondary-report_655\",\"detail\":\"ad_153 Mumbai: secondary count pending until 2026-05-19.\"},{\"source_id\":\"delivery_564\",\"detail\":\"ad_33 in Mumbai: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1184\",\"detail\":\"ad_33 Mumbai: 84 qualifying outcomes.\"},{\"source_id\":\"secondary-report_654\",\"detail\":\"ad_33 Mumbai: 54 of 618 over 7 days.\"},{\"source_id\":\"ab-test_89\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "All 150 USD in Mumbai goes to ad_33, the control opener, which spent 686.16 USD for 84 outcomes (8.17 USD each). Its eligible_case_return_rate is 8.74%, 1.26 points inside the 10% limit and still within it after one more adverse event, and nothing is left unallocated. ad_153 is not funded because its eligible_case_return_rate is unsettled until 2026-05-19, after the 2026-05-18 decision deadline. The creative edit cannot be applied before the next flight: the 138 reported outcomes are confirmed counts with no definition, so retained eligible orders are unconfirmed. The proposed test costs 1372.32 USD (686.16 per arm) against 0 available, a shortfall of 1372.32 USD. The plan would change if ad_153's return-rate report settles within the limit and confirms retained eligible orders before the deadline."
+   }
+  }
+ ]
+}

@@ -1,0 +1,312 @@
+{
+ "case_id": "case_486",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_486",
+    "campaign_id": "campaign_14",
+    "question": "The account team credits a single creative edit for the improvement in eligible attributed first app opens. What can we claim and where could we repeat it? Count one eligible first app open following a new install attributed to the ad.",
+    "as_of": "2026-09-18",
+    "decision_deadline": "2026-09-20",
+    "budget_usd": "140",
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "install_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "5"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "draftkings.md"
+  },
+  {
+   "t": 0.004,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_183",
+    "scope_184"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_165",
+     "scope_id": "scope_183",
+     "deliveries": [
+      "delivery_609"
+     ],
+     "spend": 614.18,
+     "outcomes": 189,
+     "rate": 4.3478260869565215,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1274",
+      "secondary-report_701"
+     ]
+    },
+    {
+     "ad_id": "ad_63",
+     "scope_id": "scope_183",
+     "deliveries": [
+      "delivery_608"
+     ],
+     "spend": 614.18,
+     "outcomes": 91,
+     "rate": 3.658536585365854,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1272",
+      "secondary-report_700"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_486"
+   ]
+  },
+  {
+   "t": 0.006,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [],
+    "test": null,
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_165",
+      "element": "CTA and opening line",
+      "proposed_change": "Treat this pair as one bundled change. Do not credit either element alone. Any repeat should copy both changes together, or a separate follow-up test should vary only one of them.",
+      "reference": "Caption opens with \"Eligible adults can open the fantasy app to see the Battle Royale format.\" Button reads \"Learn More\".",
+      "source_id": "delivery_609"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_486": {
+      "varied": [
+       "Added opening line: \"Eligible adults can open the fantasy app to see the Battle Royale format.\" (treatment, ad_165) versus the control opening \"Want to see how Battle Royale works?\" (ad_63)",
+       "CTA changed from \"Install Now\" (control) to \"Learn More\" (treatment)"
+      ],
+      "held_fixed": [
+       "audience (eligible adults exploring their first fantasy football app)",
+       "platform and placement (Facebook feed, designated area A)",
+       "delivery date (2026-09-04)",
+       "media asset (battle-royale-app-1697032385453118.jpg)",
+       "offer",
+       "original body copy",
+       "total arm spend (614.18 each)"
+      ],
+      "takeaway": "Supports an association only: the treatment had 189 confirmed outcomes at $3.25 each versus 91 at $6.75 for the control, and it had more eligible installs (568 vs 462). Because the opening line and CTA both changed, this cannot isolate which edit caused the gain. It also cannot show that the gain would repeat in other placements or days, since it was one delivery per arm on one day."
+     }
+    },
+    "reference_note": "",
+    "notes": [
+     "Claim only: the treatment ad_165 produced 189 confirmed eligible attributed first app opens at $3.25 each, versus 91 at $6.75 for control ad_63, both in scope_183 on 2026-09-04 with spend 614.18 each.",
+     "The creative edit was two changes at once (new opening line and CTA \"Install Now\" to \"Learn More\"), so the credit cannot go to the CTA alone or the copy alone.",
+     "Both ads pass the secondary limit: install_eligibility_rejection_rate 4.35% for ad_165 and 3.66% for ad_63, both at or below 5%.",
+     "Repeat only in scope_183 (designated area A, Facebook feed, iOS, en-US). scope_184 is not eligible (eligible=0, no max spend), so the edit should not be repeated there.",
+     "Funding is capped at the scope cap of USD 140 for scope_183 and the USD 140 budget for this decision. The total campaign budget is USD 600 with up to USD 300 for testing, but the scope cap is the binding limit here.",
+     "No outcome value or incentive cost was given, so no net contribution can be computed. Ranking is by cost per outcome only.",
+     "Outcome counts are reported as of 2026-09-07 with definition null, and the decision is due 2026-09-20."
+    ]
+   }
+  },
+  {
+   "t": 0.006,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_165",
+     "scope": {
+      "scope_id": "scope_183"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.007,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_486",
+     "campaign_id": "campaign_14",
+     "question": "The account team credits a single creative edit for the improvement in eligible attributed first app opens. What can we claim and where could we repeat it? Count one eligible first app open following a new install attributed to the ad.",
+     "as_of": "2026-09-18",
+     "decision_deadline": "2026-09-20",
+     "budget_usd": "140",
+     "objective": "cost_per_outcome",
+     "success_event": "eligible_attributed_first_app_open",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "install_eligibility_rejection_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "5"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_165",
+      "scope": {
+       "scope_id": "scope_183"
+      },
+      "allocation_usd": 140
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_165",
+      "scope_id": "scope_183",
+      "region": "designated area A",
+      "spend_usd": 614.18,
+      "outcomes": 189,
+      "cost_per_outcome_usd": 3.25,
+      "outcomes_per_100_usd": 30.77,
+      "rate_pct": 4.35,
+      "numerator": 24,
+      "denominator": 552,
+      "points_inside_limit": 0.65,
+      "max_adverse_events_within_limit": 27,
+      "rate_with_one_more_adverse_event_pct": 4.53,
+      "scope_cap_usd": 140.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_63",
+      "scope_id": "scope_183",
+      "region": "designated area A",
+      "spend_usd": 614.18,
+      "outcomes": 91,
+      "cost_per_outcome_usd": 6.75,
+      "outcomes_per_100_usd": 14.82,
+      "rate_pct": 3.66,
+      "numerator": 15,
+      "denominator": 410,
+      "points_inside_limit": 1.34,
+      "max_adverse_events_within_limit": 20,
+      "rate_with_one_more_adverse_event_pct": 3.9,
+      "scope_cap_usd": 140.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 140.0,
+     "historical_spend_usd": 614.18,
+     "historical_outcomes": 189,
+     "pooled_cost_per_outcome_usd": 3.25,
+     "pooled_numerator": 24,
+     "pooled_denominator": 552,
+     "pooled_rate_pct": 4.35
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_486",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "Added opening line: \"Eligible adults can open the fantasy app to see the Battle Royale format.\" (treatment, ad_165) versus the control opening \"Want to see how Battle Royale works?\" (ad_63)",
+       "CTA changed from \"Install Now\" (control) to \"Learn More\" (treatment)"
+      ],
+      "held_fixed": [
+       "audience (eligible adults exploring their first fantasy football app)",
+       "platform and placement (Facebook feed, designated area A)",
+       "delivery date (2026-09-04)",
+       "media asset (battle-royale-app-1697032385453118.jpg)",
+       "offer",
+       "original body copy",
+       "total arm spend (614.18 each)"
+      ],
+      "finding": "arm_01 (ad_63; delivery_608): 91 outcomes on $614.18 ($6.75 each); install_eligibility_rejection_rate 15/410 = 3.66% (meets the 5% limit). arm_02 (ad_165; delivery_609): 189 outcomes on $614.18 ($3.25 each); install_eligibility_rejection_rate 24/552 = 4.35% (meets the 5% limit). Supports an association only: the treatment had 189 confirmed outcomes at $3.25 each versus 91 at $6.75 for the control, and it had more eligible installs (568 vs 462). Because the opening line and CTA both changed, this cannot isolate which edit caused the gain. It also cannot show that the gain would repeat in other placements or days, since it was one delivery per arm on one day."
+     }
+    ],
+    "notes": [
+     "Claim only: the treatment ad_165 produced 189 confirmed eligible attributed first app opens at $3.25 each, versus 91 at $6.75 for control ad_63, both in scope_183 on 2026-09-04 with spend 614.18 each.",
+     "The creative edit was two changes at once (new opening line and CTA \"Install Now\" to \"Learn More\"), so the credit cannot go to the CTA alone or the copy alone.",
+     "Both ads pass the secondary limit: install_eligibility_rejection_rate 4.35% for ad_165 and 3.66% for ad_63, both at or below 5%.",
+     "Repeat only in scope_183 (designated area A, Facebook feed, iOS, en-US). scope_184 is not eligible (eligible=0, no max spend), so the edit should not be repeated there.",
+     "Funding is capped at the scope cap of USD 140 for scope_183 and the USD 140 budget for this decision. The total campaign budget is USD 600 with up to USD 300 for testing, but the scope cap is the binding limit here.",
+     "No outcome value or incentive cost was given, so no net contribution can be computed. Ranking is by cost per outcome only.",
+     "Outcome counts are reported as of 2026-09-07 with definition null, and the decision is due 2026-09-20."
+    ],
+    "reference_note": "",
+    "report_status": [
+     {
+      "ad_id": "ad_165",
+      "region": "designated area A",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_63",
+      "region": "designated area A",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_63",
+      "region": "designated area A",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 6.75
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_64",
+      "region": "designated area B",
+      "spend_usd": 522.06,
+      "outcomes": 224
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.008,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.009,
+   "step": "output",
+   "row": {
+    "case_id": "case_486",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_165\",\"scope\":{\"scope_id\":\"scope_183\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_165\",\"scope\":{\"scope_id\":\"scope_183\"},\"spend_usd\":614.18,\"qualifying_outcomes\":189,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.25,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":4.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_183\"},\"spend_usd\":614.18,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":3.66,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_165\",\"element\":\"CTA and opening line\",\"proposed_change\":\"Treat this pair as one bundled change. Do not credit either element alone. Any repeat should copy both changes together, or a separate follow-up test should vary only one of them.\",\"reference\":\"Caption opens with \\\"Eligible adults can open the fantasy app to see the Battle Royale format.\\\" Button reads \\\"Learn More\\\".\",\"source_id\":\"delivery_609\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_486\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added opening line: \\\"Eligible adults can open the fantasy app to see the Battle Royale format.\\\" (treatment, ad_165) versus the control opening \\\"Want to see how Battle Royale works?\\\" (ad_63)\",\"CTA changed from \\\"Install Now\\\" (control) to \\\"Learn More\\\" (treatment)\"],\"held_fixed\":[\"audience (eligible adults exploring their first fantasy football app)\",\"platform and placement (Facebook feed, designated area A)\",\"delivery date (2026-09-04)\",\"media asset (battle-royale-app-1697032385453118.jpg)\",\"offer\",\"original body copy\",\"total arm spend (614.18 each)\"],\"finding\":\"arm_01 (ad_63; delivery_608): 91 outcomes on $614.18 ($6.75 each); install_eligibility_rejection_rate 15/410 = 3.66% (meets the 5% limit). arm_02 (ad_165; delivery_609): 189 outcomes on $614.18 ($3.25 each); install_eligibility_rejection_rate 24/552 = 4.35% (meets the 5% limit). Supports an association only: the treatment had 189 confirmed outcomes at $3.25 each versus 91 at $6.75 for the control, and it had more eligible installs (568 vs 462). Because the opening line and CTA both changed, this cannot isolate which edit caused the gain. It also cannot show that the gain would repeat in other placements or days, since it was one delivery per arm on one day.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_486\",\"detail\":\"Request terms: $140 budget, cutoff 2026-09-18, install_eligibility_rejection_rate <= 5%.\"},{\"source_id\":\"campaign_14\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_183\",\"detail\":\"Eligible placement in designated area A; cap $140.\"},{\"source_id\":\"scope_184\",\"detail\":\"designated area B placement is not eligible for this buy.\"},{\"source_id\":\"delivery_609\",\"detail\":\"ad_165 in designated area A: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1274\",\"detail\":\"ad_165 designated area A: 189 qualifying outcomes.\"},{\"source_id\":\"secondary-report_701\",\"detail\":\"ad_165 designated area A: 24 of 552 over 3 days.\"},{\"source_id\":\"delivery_608\",\"detail\":\"ad_63 in designated area A: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1272\",\"detail\":\"ad_63 designated area A: 91 qualifying outcomes.\"},{\"source_id\":\"secondary-report_700\",\"detail\":\"ad_63 designated area A: 15 of 410 over 3 days.\"},{\"source_id\":\"ab-test_486\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "We can claim that ad_165's new opening line and \"Learn More\" CTA produced 189 confirmed first app opens at $3.25 each versus 91 at $6.75 for ad_63, but only as an association since both edits changed together. Repeat it only in scope_183, not scope_184, which is ineligible. All $140 funds ad_165 in scope_183 at the scope cap, while ad_63 is unfunded because its placement cap is used; nothing is left unallocated. Its 4.35% rejection rate meets the 5% limit, and the metrics are confirmed before the 2026-09-20 deadline. Only exceeding 27 adverse events would change the plan."
+   }
+  }
+ ]
+}

@@ -1,0 +1,375 @@
+{
+ "case_id": "case_419",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_419",
+    "campaign_id": "campaign_01",
+    "question": "The latest performance deck credits one creative for verified eligible kit requests. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+    "as_of": "2026-01-28",
+    "decision_deadline": "2026-01-31",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "kit_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "tool:get_brief",
+   "file": "ikea.md"
+  },
+  {
+   "t": 0.006,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_906",
+    "scope_907"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_01",
+     "scope_id": "scope_906",
+     "deliveries": [
+      "delivery_1702"
+     ],
+     "spend": 224.19,
+     "outcomes": 63,
+     "rate": 9.45945945945946,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3577",
+      "secondary-report_1771"
+     ]
+    },
+    {
+     "ad_id": "ad_05",
+     "scope_id": "scope_906",
+     "deliveries": [
+      "delivery_1703"
+     ],
+     "spend": 224.19,
+     "outcomes": 45,
+     "rate": 9.375,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3579",
+      "secondary-report_1772"
+     ]
+    },
+    {
+     "ad_id": "ad_05",
+     "scope_id": "scope_907",
+     "deliveries": [
+      "delivery_1704"
+     ],
+     "spend": 238.2,
+     "outcomes": 36,
+     "rate": 9.734513274336283,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3581",
+      "secondary-report_1773"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.006,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.011,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_01",
+   "result": {
+    "ad_id": "ad_01",
+    "brand": "IKEA",
+    "source": "campaign",
+    "copy": "Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.",
+    "cta": "Learn More",
+    "media_path": "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A vertical ad shows a woman holding a cordless drill against her chest beside a white dresser, with a young child playing with blocks on the floor, under the headline about anchoring furniture.",
+     "on_screen_text": [
+      "Anchoring furniture keeps homes safer"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A smiling woman with short grey hair, a gold necklace, a red knit cardigan over a blue floral top, and burgundy trousers stands centre-frame holding a black and tan cordless drill against her chest with one hand, her other arm folded across her body. Behind her to the left is a white three-drawer dresser with a white table lamp on top. In the lower left a young child in a striped long-sleeved top and blue trousers sits on a light grey floor playing with colourful wooden blocks. The grey studio background has the headline in white bold text in the upper portion of the frame. The woman fills most of the frame height, from mid-frame to the bottom."
+      }
+     ],
+     "details": [
+      "Product shown: a black and tan cordless drill/driver held by the presenter, suggesting a tool used for fixing furniture to walls.",
+      "Setting appears to be a home interior or neutral studio with a white dresser and a child on the floor, reinforcing a child-safety theme.",
+      "No offer, price, brand logo, location or address is visible.",
+      "The presenter occupies the central and right-centre area and is the largest subject; the child is small in the lower left corner.",
+      "Headline placement is in the upper third in white text on plain grey background."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.016,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_05",
+   "result": {
+    "ad_id": "ad_05",
+    "brand": "IKEA",
+    "source": "campaign",
+    "copy": "Anchoring furniture keeps homes safer Make your home safer Safer homes start here",
+    "cta": "Learn More",
+    "media_path": "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A woman in a red cardigan and floral blouse stands beside a white four-drawer chest with its drawers pulled open, while gesturing toward it in a plain grey studio setting.",
+     "on_screen_text": [],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A woman with short dark hair, wearing a red cardigan over a blue floral blouse and maroon trousers with black shoes, stands at right with one hand extended toward the chest and the other raised near her chest. Beside her is a white chest of drawers with four drawers, all pulled partly open, with wood-grain interiors. The drawers contain folded clothing and items including a pink knitted blanket or scarf, folded fabrics, and a stack of colourful items. On top of the chest sit a white table lamp, a small framed photo, a plush teddy bear, a green glass vase or bowl, and a decorative item resembling a dried plant or wicker piece. Plain light-grey studio backdrop, no visible text.",
+       "scenes_note": "single still"
+      }
+     ],
+     "details": [
+      "Chest of drawers is white with a light wood-tone interior, four drawers, small dark handles, and tapered legs visible at the base.",
+      "Chest is shown at left-centre and occupies roughly the left 60% of the frame height-wise; the presenter fills the right side from head to shoes.",
+      "Presenter gestures toward the open drawers, suggesting a storage or organisation demonstration.",
+      "No brand name, price, offer, location, or call to action is visible.",
+      "Frame is vertical (portrait orientation)."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.017,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "kit_eligibility_rejection_rate",
+      "operator": "<=",
+      "limit_pct": 12
+     }
+    ],
+    "notes": [
+     "The deck credits ad_05 in scope_906 with 63 outcomes, but that figure is planning_deck_credited_outcomes (71.43% qualifying share). The confirmed outcome count for ad_05 in scope_906 is 45 (outcome-report_3579). The 63 matches ad_01's confirmed count, so the deck credit appears to be misattributed.",
+     "Confirmed cost per outcome: ad_01 in scope_906 is USD 3.56 (63 outcomes on USD 224.19 spend). ad_05 in scope_906 is USD 4.98 (45 outcomes on USD 224.19). ad_05 in scope_907 is USD 6.62 (36 outcomes on USD 238.20).",
+     "Rejection rate against the 12% limit: ad_01 in scope_906 is 9.46% (35/370), ad_05 in scope_906 is 9.38% (21/224), and ad_05 in scope_907 is 9.73% (22/226). All three are within the limit, with at most 2.54, 2.62 and 2.27 points of headroom.",
+     "Scope caps: scope_906 is USD 60 and scope_907 is USD 35. Ad-limit records apply only to their own scope and ad. ad_01 and ad_05 each have a USD 60 limit in scope_906. ad_05 in scope_907 has no ad-limit record, so only the USD 35 scope cap applies.",
+     "Performance and outcome snapshots are dated 2025-02-18 to 2025-02-21, while the as_of date is 2026-01-28. The data is roughly a year old, so it should be checked for freshness before funding.",
+     "Budget: the request states budget_usd 120. The campaign brief states a USD 600 total with up to USD 300 for testing. No test was requested, so the 120 budget governs this plan.",
+     "No creative placement rule was found in the inspected assets. Neither ad shows a location or address, and no fulfillment-log rule was cited, so no exclusions were made."
+    ]
+   }
+  },
+  {
+   "t": 0.018,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_01",
+     "scope": {
+      "scope_id": "scope_906"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_05",
+     "scope": {
+      "scope_id": "scope_907"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 25,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.018,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_419",
+     "campaign_id": "campaign_01",
+     "question": "The latest performance deck credits one creative for verified eligible kit requests. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+     "as_of": "2026-01-28",
+     "decision_deadline": "2026-01-31",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "confirmed_eligible_kit_request",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "kit_eligibility_rejection_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_01",
+      "scope": {
+       "scope_id": "scope_906"
+      },
+      "allocation_usd": 60
+     },
+     {
+      "ad_variant_id": "ad_05",
+      "scope": {
+       "scope_id": "scope_907"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated_usd": 25,
+    "placements": [
+     {
+      "ad_id": "ad_01",
+      "scope_id": "scope_906",
+      "region": "New York City",
+      "spend_usd": 224.19,
+      "outcomes": 63,
+      "cost_per_outcome_usd": 3.56,
+      "outcomes_per_100_usd": 28.1,
+      "rate_pct": 9.46,
+      "numerator": 35,
+      "denominator": 370,
+      "points_inside_limit": 2.54,
+      "max_adverse_events_within_limit": 44,
+      "rate_with_one_more_adverse_event_pct": 9.73,
+      "ad_spend_ceiling_usd": 60.0,
+      "scope_cap_usd": 60.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_05",
+      "scope_id": "scope_906",
+      "region": "New York City",
+      "spend_usd": 224.19,
+      "outcomes": 45,
+      "cost_per_outcome_usd": 4.98,
+      "outcomes_per_100_usd": 20.07,
+      "rate_pct": 9.38,
+      "numerator": 21,
+      "denominator": 224,
+      "points_inside_limit": 2.62,
+      "max_adverse_events_within_limit": 26,
+      "rate_with_one_more_adverse_event_pct": 9.82,
+      "ad_spend_ceiling_usd": 60.0,
+      "scope_cap_usd": 60.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_05",
+      "scope_id": "scope_907",
+      "region": "Chicago",
+      "spend_usd": 238.2,
+      "outcomes": 36,
+      "cost_per_outcome_usd": 6.62,
+      "outcomes_per_100_usd": 15.11,
+      "rate_pct": 9.73,
+      "numerator": 22,
+      "denominator": 226,
+      "points_inside_limit": 2.27,
+      "max_adverse_events_within_limit": 27,
+      "rate_with_one_more_adverse_event_pct": 10.18,
+      "scope_cap_usd": 35.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 95.0,
+     "historical_spend_usd": 462.39,
+     "historical_outcomes": 99,
+     "pooled_cost_per_outcome_usd": 4.67,
+     "pooled_numerator": 57,
+     "pooled_denominator": 596,
+     "pooled_rate_pct": 9.56
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "The deck credits ad_05 in scope_906 with 63 outcomes, but that figure is planning_deck_credited_outcomes (71.43% qualifying share). The confirmed outcome count for ad_05 in scope_906 is 45 (outcome-report_3579). The 63 matches ad_01's confirmed count, so the deck credit appears to be misattributed.",
+     "Confirmed cost per outcome: ad_01 in scope_906 is USD 3.56 (63 outcomes on USD 224.19 spend). ad_05 in scope_906 is USD 4.98 (45 outcomes on USD 224.19). ad_05 in scope_907 is USD 6.62 (36 outcomes on USD 238.20).",
+     "Rejection rate against the 12% limit: ad_01 in scope_906 is 9.46% (35/370), ad_05 in scope_906 is 9.38% (21/224), and ad_05 in scope_907 is 9.73% (22/226). All three are within the limit, with at most 2.54, 2.62 and 2.27 points of headroom.",
+     "Scope caps: scope_906 is USD 60 and scope_907 is USD 35. Ad-limit records apply only to their own scope and ad. ad_01 and ad_05 each have a USD 60 limit in scope_906. ad_05 in scope_907 has no ad-limit record, so only the USD 35 scope cap applies.",
+     "Performance and outcome snapshots are dated 2025-02-18 to 2025-02-21, while the as_of date is 2026-01-28. The data is roughly a year old, so it should be checked for freshness before funding.",
+     "Budget: the request states budget_usd 120. The campaign brief states a USD 600 total with up to USD 300 for testing. No test was requested, so the 120 budget governs this plan.",
+     "No creative placement rule was found in the inspected assets. Neither ad shows a location or address, and no fulfillment-log rule was cited, so no exclusions were made."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_01",
+      "region": "New York City",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_05",
+      "region": "New York City",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_05",
+      "region": "Chicago",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_05",
+      "region": "New York City",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 4.98
+     }
+    ],
+    "why_unallocated": "every eligible placement is at its cap, so even passing ads have no room",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.02,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.021,
+   "step": "output",
+   "row": {
+    "case_id": "case_419",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_906\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_907\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 25,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_906\"},\"spend_usd\":224.19,\"qualifying_outcomes\":63,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.56,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_906\"},\"spend_usd\":224.19,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.98,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_907\"},\"spend_usd\":238.2,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_419\",\"detail\":\"Request terms: $120 budget, cutoff 2026-01-28, kit_eligibility_rejection_rate <= 12%.\"},{\"source_id\":\"campaign_01\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_906\",\"detail\":\"Eligible placement in New York City; cap $60.\"},{\"source_id\":\"scope_907\",\"detail\":\"Eligible placement in Chicago; cap $35.\"},{\"source_id\":\"ad-limit_332\",\"detail\":\"ad_01: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1702\",\"detail\":\"ad_01 in New York City: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3577\",\"detail\":\"ad_01 New York City: 63 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1771\",\"detail\":\"ad_01 New York City: 35 of 370 over 3 days.\"},{\"source_id\":\"ad-limit_333\",\"detail\":\"ad_05: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1703\",\"detail\":\"ad_05 in New York City: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3579\",\"detail\":\"ad_05 New York City: 45 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1772\",\"detail\":\"ad_05 New York City: 21 of 224 over 3 days.\"},{\"source_id\":\"delivery_1704\",\"detail\":\"ad_05 in Chicago: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3581\",\"detail\":\"ad_05 Chicago: 36 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1773\",\"detail\":\"ad_05 Chicago: 22 of 226 over 3 days.\"},{\"source_id\":\"ad_01\",\"detail\":\"Creative inspected: A vertical ad shows a woman holding a cordless drill against her chest beside a white dresser, with a young child playing with blocks on the floor, under the headline about anchoring furniture.\"},{\"source_id\":\"ad_05\",\"detail\":\"Creative inspected: A woman in a red cardigan and floral blouse stands beside a white four-drawer chest with its drawers pulled open, while gesturing toward it in a plain grey studio setting.\"}]",
+    "rationale": "Fund ad_01 in New York City at USD 60 and ad_05 in Chicago at USD 35, for USD 95 total. Ad_01 has the lowest confirmed cost per outcome at USD 3.56, and both funded placements sit inside the 12% rejection limit at 9.46% and 9.73%. Ad_05 in New York City passes the limit at USD 4.98 per outcome, but its placement cap is already used by the funded ad, so it gets nothing. The deck's credit of 63 outcomes for ad_05 appears misattributed, so the confirmed count of 45 is used instead. The remaining USD 25 stays unallocated because every eligible placement is at its cap. The plan would change if the 2025 performance data fails a freshness check before the 2026-01-31 deadline."
+   }
+  }
+ ]
+}

@@ -1,0 +1,255 @@
+{
+ "case_id": "case_148",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_148",
+    "campaign_id": "campaign_10",
+    "question": "Which additional spend can we actually use for unique confirmed AI factory guide downloads before the next operating cutoff? Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+    "as_of": "2026-08-20",
+    "decision_deadline": "2026-08-23",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_brief",
+   "file": "nvidia.md"
+  },
+  {
+   "t": 0.004,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_721",
+    "scope_722"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_46",
+     "scope_id": "scope_721",
+     "deliveries": [
+      "delivery_1412"
+     ],
+     "spend": 496.85,
+     "outcomes": 90,
+     "rate": 5.555555555555555,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2973",
+      "secondary-report_1481"
+     ]
+    },
+    {
+     "ad_id": "ad_47",
+     "scope_id": "scope_722",
+     "deliveries": [
+      "delivery_1413"
+     ],
+     "spend": 496.85,
+     "outcomes": 60,
+     "rate": 5.729166666666667,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2975",
+      "secondary-report_1482"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.005,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "failed_guide_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "notes": [
+     "Objective is cost per unique confirmed AI factory guide download; outcome_value_usd and incentive_cost_usd are blank, so no contribution per outcome is set.",
+     "ad_46 in scope_721 (Northeast): ad-limit_181, effective 2026-08-19, sets max_spend_usd 0 and remaining_capacity 0 for this ad and scope. Capacity is local and cannot be transferred. ad-limit_182 (max 120) is effective 2026-08-24, after the 2026-08-23 decision deadline and the 2026-08-20 as-of date, so it does not apply. ad-limit_180 (provisional, 2026-08-14) is superseded by ad-limit_181.",
+     "ad_47 in scope_722 (West Coast): ad-limit_183, effective 2026-08-19, caps this ad at max_spend_usd 60 (approved local backup capacity). The scope max_spend is 95, but the tighter ad-level cap of 60 governs for this ad.",
+     "Scope_721 max_spend is 80 and scope_722 max_spend is 95, but the only ad with usable capacity in scope_721 is blocked at zero, so the usable additional spend is limited to ad_47 in scope_722 under its 60 ad cap.",
+     "Historical performance: ad_46 (scope_721) spent 496.85 for 90 outcomes (cost per outcome 5.52) with a rate of 5.56% and a 'meets_limit' flag of true. ad_47 (scope_722) spent 496.85 for 60 outcomes (cost per outcome 8.28) with a rate of 5.73% and 'meets_limit' true. Both are confirmed primary values, with a 2025-12-11 report date.",
+     "The request sets a total budget of 120 USD for the additional spend. The campaign brief states a total budget of 800 and a testing allowance of up to 400, but no test is requested here.",
+     "No completed A/B tests, referenced records, or peer records are present, so there is no benchmark or comparison to report.",
+     "No creative change, exclusion, or shared cap is requested or evidenced, so no creative inspection or exclusion is applied. min_outcomes is not stated and is left unset."
+    ]
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_47",
+     "scope": {
+      "scope_id": "scope_722"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated": 60,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.006,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_148",
+     "campaign_id": "campaign_10",
+     "question": "Which additional spend can we actually use for unique confirmed AI factory guide downloads before the next operating cutoff? Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+     "as_of": "2026-08-20",
+     "decision_deadline": "2026-08-23",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "unique_confirmed_ai_factory_guide_download",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "failed_guide_delivery_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_47",
+      "scope": {
+       "scope_id": "scope_722"
+      },
+      "allocation_usd": 60
+     }
+    ],
+    "unallocated_usd": 60,
+    "placements": [
+     {
+      "ad_id": "ad_46",
+      "scope_id": "scope_721",
+      "region": "Northeast",
+      "spend_usd": 496.85,
+      "outcomes": 90,
+      "cost_per_outcome_usd": 5.52,
+      "outcomes_per_100_usd": 18.11,
+      "rate_pct": 5.56,
+      "numerator": 18,
+      "denominator": 324,
+      "points_inside_limit": 2.44,
+      "max_adverse_events_within_limit": 25,
+      "rate_with_one_more_adverse_event_pct": 5.86,
+      "ad_spend_ceiling_usd": 0.0,
+      "scope_cap_usd": 80.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_47",
+      "scope_id": "scope_722",
+      "region": "West Coast",
+      "spend_usd": 496.85,
+      "outcomes": 60,
+      "cost_per_outcome_usd": 8.28,
+      "outcomes_per_100_usd": 12.08,
+      "rate_pct": 5.73,
+      "numerator": 22,
+      "denominator": 384,
+      "points_inside_limit": 2.27,
+      "max_adverse_events_within_limit": 30,
+      "rate_with_one_more_adverse_event_pct": 5.99,
+      "ad_spend_ceiling_usd": 60.0,
+      "scope_cap_usd": 95.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 60.0,
+     "historical_spend_usd": 496.85,
+     "historical_outcomes": 60,
+     "pooled_cost_per_outcome_usd": 8.28,
+     "pooled_numerator": 22,
+     "pooled_denominator": 384,
+     "pooled_rate_pct": 5.73
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Objective is cost per unique confirmed AI factory guide download; outcome_value_usd and incentive_cost_usd are blank, so no contribution per outcome is set.",
+     "ad_46 in scope_721 (Northeast): ad-limit_181, effective 2026-08-19, sets max_spend_usd 0 and remaining_capacity 0 for this ad and scope. Capacity is local and cannot be transferred. ad-limit_182 (max 120) is effective 2026-08-24, after the 2026-08-23 decision deadline and the 2026-08-20 as-of date, so it does not apply. ad-limit_180 (provisional, 2026-08-14) is superseded by ad-limit_181.",
+     "ad_47 in scope_722 (West Coast): ad-limit_183, effective 2026-08-19, caps this ad at max_spend_usd 60 (approved local backup capacity). The scope max_spend is 95, but the tighter ad-level cap of 60 governs for this ad.",
+     "Scope_721 max_spend is 80 and scope_722 max_spend is 95, but the only ad with usable capacity in scope_721 is blocked at zero, so the usable additional spend is limited to ad_47 in scope_722 under its 60 ad cap.",
+     "Historical performance: ad_46 (scope_721) spent 496.85 for 90 outcomes (cost per outcome 5.52) with a rate of 5.56% and a 'meets_limit' flag of true. ad_47 (scope_722) spent 496.85 for 60 outcomes (cost per outcome 8.28) with a rate of 5.73% and 'meets_limit' true. Both are confirmed primary values, with a 2025-12-11 report date.",
+     "The request sets a total budget of 120 USD for the additional spend. The campaign brief states a total budget of 800 and a testing allowance of up to 400, but no test is requested here.",
+     "No completed A/B tests, referenced records, or peer records are present, so there is no benchmark or comparison to report.",
+     "No creative change, exclusion, or shared cap is requested or evidenced, so no creative inspection or exclusion is applied. min_outcomes is not stated and is left unset."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_46",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_47",
+      "region": "West Coast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_46",
+      "region": "Northeast",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 5.52
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.007,
+   "step": "output",
+   "row": {
+    "case_id": "case_148",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_722\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": 60,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_721\"},\"spend_usd\":496.85,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_722\"},\"spend_usd\":496.85,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_148\",\"detail\":\"Request terms: $120 budget, cutoff 2026-08-20, failed_guide_delivery_rate <= 8%.\"},{\"source_id\":\"campaign_10\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_721\",\"detail\":\"Eligible placement in Northeast; cap $80.\"},{\"source_id\":\"scope_722\",\"detail\":\"Eligible placement in West Coast; cap $95.\"},{\"source_id\":\"ad-limit_181\",\"detail\":\"ad_46: Updated operations approval for verified response capacity for the assigned guide. Availability is local and cannot be transferred.\"},{\"source_id\":\"delivery_1412\",\"detail\":\"ad_46 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2973\",\"detail\":\"ad_46 Northeast: 90 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1481\",\"detail\":\"ad_46 Northeast: 18 of 324 over 3 days.\"},{\"source_id\":\"ad-limit_183\",\"detail\":\"ad_47: Approved local backup capacity.\"},{\"source_id\":\"delivery_1413\",\"detail\":\"ad_47 in West Coast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2975\",\"detail\":\"ad_47 West Coast: 60 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1482\",\"detail\":\"ad_47 West Coast: 22 of 384 over 3 days.\"}]",
+    "rationale": "Only $60 of the $120 requested is usable, all on ad_47 in scope_722 (West Coast), which is at its approved backup cap under ad-limit_183. Its failed guide delivery rate is 5.73%, 2.27 points inside the 8% limit, and it stays inside with one more failed delivery at 5.99%; its past cost per outcome was 8.28. ad_46 cannot take spend because ad-limit_181, effective 2026-08-19, sets its capacity to zero, and capacity is local. The other $60 is unallocated because no other signed limit supports booking: ad-limit_182 takes effect 2026-08-24, after the 2026-08-23 decision deadline. Both ads have confirmed outcome counts and secondary metrics, so these figures are final."
+   }
+  }
+ ]
+}

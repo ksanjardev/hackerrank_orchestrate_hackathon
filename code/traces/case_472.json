@@ -1,0 +1,334 @@
+{
+ "case_id": "case_472",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_472",
+    "campaign_id": "campaign_11",
+    "question": "The latest performance deck credits one creative for net contribution from retained eligible playsets. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+    "as_of": "2026-12-17",
+    "decision_deadline": "2026-12-20",
+    "budget_usd": "125",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "outcome_value_usd": "26.0",
+    "incentive_cost_usd": "",
+    "secondary_metric": "late_gift_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "barnes-and-noble.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_949",
+    "scope_950"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_50",
+     "scope_id": "scope_949",
+     "deliveries": [
+      "delivery_1766"
+     ],
+     "spend": 553.6,
+     "outcomes": 136,
+     "rate": 5.882352941176471,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3711",
+      "secondary-report_1835"
+     ]
+    },
+    {
+     "ad_id": "ad_51",
+     "scope_id": "scope_949",
+     "deliveries": [
+      "delivery_1767"
+     ],
+     "spend": 553.6,
+     "outcomes": 184,
+     "rate": 5.454545454545454,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3713",
+      "secondary-report_1836"
+     ]
+    },
+    {
+     "ad_id": "ad_51",
+     "scope_id": "scope_950",
+     "deliveries": [
+      "delivery_1768"
+     ],
+     "spend": 588.16,
+     "outcomes": 112,
+     "rate": 5.426356589147287,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3715",
+      "secondary-report_1837"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {
+     "ad_50": 26.0,
+     "ad_51": 26.0
+    },
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "late_gift_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "No peer or past-report benchmark was cited in the request, so none is used.",
+    "notes": [
+     "Net value per the request is counted as 26.0 USD per confirmed, retained eligible playset order, and the reported primary_value figures already net out spend (for example, ad_50 in scope_949: 136 × 26 − 553.6 = 2,982.4 USD).",
+     "Use confirmed outcome snapshots (ad_50 scope_949: 136; ad_51 scope_949: 184; ad_51 scope_950: 112), not the deck's credited count. The deck credits 184 for ad_50, which is 48 above its 136 confirmed outcomes.",
+     "Net value per USD: ad_51 scope_949 is 7.64, ad_50 scope_949 is 5.39, and ad_51 scope_950 is 3.95. Ad_51 in scope_949 is the strongest placement.",
+     "Both ad_50 and ad_51 in scope_949 have placement approval limits of 62 USD (effective 2026-12-16), and scope_950 has a 35 USD scope cap. No exclusion rule applies to any ad.",
+     "Late gift delivery rates are 5.88% (ad_50, scope_949), 5.45% (ad_51, scope_949), and 5.43% (ad_51, scope_950), all within the 8% limit.",
+     "The request states a 125 USD budget, but the campaign brief says 440 USD total with up to 220 USD for testing. This plan uses the 125 USD request budget; the brief total is not used.",
+     "No completed A/B tests are in the evidence, and the request does not ask for a new test."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_51",
+     "scope": {
+      "scope_id": "scope_949"
+     },
+     "allocation_usd": 62
+    },
+    {
+     "ad_variant_id": "ad_51",
+     "scope": {
+      "scope_id": "scope_950"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 28,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_472",
+     "campaign_id": "campaign_11",
+     "question": "The latest performance deck credits one creative for net contribution from retained eligible playsets. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+     "as_of": "2026-12-17",
+     "decision_deadline": "2026-12-20",
+     "budget_usd": "125",
+     "objective": "net_value",
+     "success_event": "retained_eligible_playset_order",
+     "outcome_value_usd": "26.0",
+     "incentive_cost_usd": "",
+     "secondary_metric": "late_gift_delivery_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_51",
+      "scope": {
+       "scope_id": "scope_949"
+      },
+      "allocation_usd": 62
+     },
+     {
+      "ad_variant_id": "ad_51",
+      "scope": {
+       "scope_id": "scope_950"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated_usd": 28,
+    "placements": [
+     {
+      "ad_id": "ad_50",
+      "scope_id": "scope_949",
+      "region": "Northeast",
+      "spend_usd": 553.6,
+      "outcomes": 136,
+      "cost_per_outcome_usd": 4.07,
+      "outcomes_per_100_usd": 24.57,
+      "rate_pct": 5.88,
+      "numerator": 30,
+      "denominator": 510,
+      "points_inside_limit": 2.12,
+      "max_adverse_events_within_limit": 40,
+      "rate_with_one_more_adverse_event_pct": 6.08,
+      "net_value_usd": 2982.4,
+      "unit_value_usd": 26.0,
+      "gross_contribution_usd": 3536.0,
+      "net_value_per_usd": 5.39,
+      "net_value_with_one_outcome_reversed_usd": 2956.4,
+      "ad_spend_ceiling_usd": 62.0,
+      "scope_cap_usd": 62.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_51",
+      "scope_id": "scope_949",
+      "region": "Northeast",
+      "spend_usd": 553.6,
+      "outcomes": 184,
+      "cost_per_outcome_usd": 3.01,
+      "outcomes_per_100_usd": 33.24,
+      "rate_pct": 5.45,
+      "numerator": 36,
+      "denominator": 660,
+      "points_inside_limit": 2.55,
+      "max_adverse_events_within_limit": 52,
+      "rate_with_one_more_adverse_event_pct": 5.61,
+      "net_value_usd": 4230.4,
+      "unit_value_usd": 26.0,
+      "gross_contribution_usd": 4784.0,
+      "net_value_per_usd": 7.64,
+      "net_value_with_one_outcome_reversed_usd": 4204.4,
+      "ad_spend_ceiling_usd": 62.0,
+      "scope_cap_usd": 62.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_51",
+      "scope_id": "scope_950",
+      "region": "Midwest",
+      "spend_usd": 588.16,
+      "outcomes": 112,
+      "cost_per_outcome_usd": 5.25,
+      "outcomes_per_100_usd": 19.04,
+      "rate_pct": 5.43,
+      "numerator": 49,
+      "denominator": 903,
+      "points_inside_limit": 2.57,
+      "max_adverse_events_within_limit": 72,
+      "rate_with_one_more_adverse_event_pct": 5.54,
+      "net_value_usd": 2323.84,
+      "unit_value_usd": 26.0,
+      "gross_contribution_usd": 2912.0,
+      "net_value_per_usd": 3.95,
+      "net_value_with_one_outcome_reversed_usd": 2297.84,
+      "scope_cap_usd": 35.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 97.0,
+     "historical_spend_usd": 1141.76,
+     "historical_outcomes": 296,
+     "pooled_cost_per_outcome_usd": 3.86,
+     "pooled_numerator": 85,
+     "pooled_denominator": 1563,
+     "pooled_rate_pct": 5.44
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Net value per the request is counted as 26.0 USD per confirmed, retained eligible playset order, and the reported primary_value figures already net out spend (for example, ad_50 in scope_949: 136 × 26 − 553.6 = 2,982.4 USD).",
+     "Use confirmed outcome snapshots (ad_50 scope_949: 136; ad_51 scope_949: 184; ad_51 scope_950: 112), not the deck's credited count. The deck credits 184 for ad_50, which is 48 above its 136 confirmed outcomes.",
+     "Net value per USD: ad_51 scope_949 is 7.64, ad_50 scope_949 is 5.39, and ad_51 scope_950 is 3.95. Ad_51 in scope_949 is the strongest placement.",
+     "Both ad_50 and ad_51 in scope_949 have placement approval limits of 62 USD (effective 2026-12-16), and scope_950 has a 35 USD scope cap. No exclusion rule applies to any ad.",
+     "Late gift delivery rates are 5.88% (ad_50, scope_949), 5.45% (ad_51, scope_949), and 5.43% (ad_51, scope_950), all within the 8% limit.",
+     "The request states a 125 USD budget, but the campaign brief says 440 USD total with up to 220 USD for testing. This plan uses the 125 USD request budget; the brief total is not used.",
+     "No completed A/B tests are in the evidence, and the request does not ask for a new test."
+    ],
+    "reference_note": "No peer or past-report benchmark was cited in the request, so none is used.",
+    "report_status": [
+     {
+      "ad_id": "ad_50",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_51",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_51",
+      "region": "Midwest",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_50",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 4.07
+     }
+    ],
+    "why_unallocated": "every eligible placement is at its cap, so even passing ads have no room",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.005,
+   "step": "output",
+   "row": {
+    "case_id": "case_472",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_949\"},\"allocation_usd\":62},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_950\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 28,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_949\"},\"spend_usd\":553.6,\"qualifying_outcomes\":136,\"primary\":{\"name\":\"net_value\",\"value\":2982.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_949\"},\"spend_usd\":553.6,\"qualifying_outcomes\":184,\"primary\":{\"name\":\"net_value\",\"value\":4230.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_950\"},\"spend_usd\":588.16,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"net_value\",\"value\":2323.84,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.43,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_472\",\"detail\":\"Request terms: $125 budget, cutoff 2026-12-17, late_gift_delivery_rate <= 8%.\"},{\"source_id\":\"campaign_11\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_949\",\"detail\":\"Eligible placement in Northeast; cap $62.\"},{\"source_id\":\"scope_950\",\"detail\":\"Eligible placement in Midwest; cap $35.\"},{\"source_id\":\"ad-limit_368\",\"detail\":\"ad_50: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1766\",\"detail\":\"ad_50 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3711\",\"detail\":\"ad_50 Northeast: 136 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1835\",\"detail\":\"ad_50 Northeast: 30 of 510 over 3 days.\"},{\"source_id\":\"ad-limit_369\",\"detail\":\"ad_51: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1767\",\"detail\":\"ad_51 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3713\",\"detail\":\"ad_51 Northeast: 184 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1836\",\"detail\":\"ad_51 Northeast: 36 of 660 over 3 days.\"},{\"source_id\":\"delivery_1768\",\"detail\":\"ad_51 in Midwest: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3715\",\"detail\":\"ad_51 Midwest: 112 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1837\",\"detail\":\"ad_51 Midwest: 49 of 903 over 3 days.\"}]",
+    "rationale": "Fund ad_51 at $62 in scope_949 (Northeast) and $35 in scope_950 (Midwest), $97 in total, because confirmed retained-order results give it the highest net value per dollar: 7.64 in Northeast and 3.95 in Midwest, with late gift delivery at 5.45% and 5.43%, both inside the 8% limit. Ad_50 in Northeast passes the limit, but its placement cap is already used by the funded ads, so it is not funded. The remaining $28 stays unallocated because every eligible placement is at its cap. Raising a cap or opening new room would change this plan. Ad_50 has 136 confirmed retained orders, not the deck's 184."
+   }
+  }
+ ]
+}

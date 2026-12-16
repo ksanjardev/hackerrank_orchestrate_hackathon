@@ -1,0 +1,410 @@
+{
+ "case_id": "case_234",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_234",
+    "campaign_id": "campaign_24",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for verified first published working projects? Explain which breakdown matters. Count one first published project per builder after its URL and prescribed workflow are verified.",
+    "as_of": "2026-02-07",
+    "decision_deadline": "2026-02-10",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "post_publish_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "lovable.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_787",
+    "scope_788",
+    "scope_789"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_113",
+     "scope_id": "scope_787",
+     "deliveries": [
+      "delivery_1522"
+     ],
+     "spend": 1207.7,
+     "outcomes": 190,
+     "rate": 6.451612903225806,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3201",
+      "secondary-report_1591"
+     ]
+    },
+    {
+     "ad_id": "ad_114",
+     "scope_id": "scope_787",
+     "deliveries": [
+      "delivery_1523"
+     ],
+     "spend": 1207.7,
+     "outcomes": 110,
+     "rate": 7.619047619047619,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3203",
+      "secondary-report_1592"
+     ]
+    },
+    {
+     "ad_id": "ad_113",
+     "scope_id": "scope_788",
+     "deliveries": [
+      "delivery_1524"
+     ],
+     "spend": 1207.7,
+     "outcomes": 100,
+     "rate": 7.865168539325842,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3205",
+      "secondary-report_1593"
+     ]
+    },
+    {
+     "ad_id": "ad_114",
+     "scope_id": "scope_788",
+     "deliveries": [
+      "delivery_1525"
+     ],
+     "spend": 1207.7,
+     "outcomes": 230,
+     "rate": 6.666666666666667,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3207",
+      "secondary-report_1594"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_113",
+      "scope_id": "scope_787",
+      "reason": "scope_787 has a USD 0 max spend, so no budget can be funded there",
+      "source_id": "scope_787"
+     },
+     {
+      "ad_id": "ad_114",
+      "scope_id": "scope_787",
+      "reason": "scope_787 has a USD 0 max spend, so no budget can be funded there",
+      "source_id": "scope_787"
+     }
+    ],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "post_publish_verification_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "No peer or past report was cited, so no external benchmark applies.",
+    "notes": [
+     "The efficient breakdown is by scope and ad: scope_788 (Northeast, Facebook feed, web) is the only scope with budget room, at USD 145.",
+     "In scope_788, ad_114 has a confirmed cost per outcome of USD 5.25 (230 outcomes) versus USD 12.08 for ad_113 (100 outcomes).",
+     "In scope_788, ad_114 has a verification failure rate of 6.67% (30 of 450) and ad_113 has 7.87% (70 of 890), both within the 10% limit.",
+     "scope_787 (Northeast iOS) has a USD 0 cap, and scope_789 (West Coast Android) is ineligible, so neither can receive spend.",
+     "Caveat: the performance records show spend of USD 1,207.7 per delivery, which exceeds the USD 145 scope cap. Cost-per-outcome figures should be checked against the scope-level spend before the final allocation.",
+     "Caveat: the outcome snapshot definitions are null, so the outcome counts should be confirmed as verified first published projects after URL and workflow checks settle.",
+     "No contribution value is given, so the policy does not rank options by margin.",
+     "No test was requested, and no creative change or exclusion is required by the evidence."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_114",
+     "scope": {
+      "scope_id": "scope_788"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_113",
+     "scope_id": "scope_787",
+     "reasons": [
+      "excluded: scope_787 has a USD 0 max spend, so no budget can be funded there"
+     ]
+    },
+    {
+     "ad_id": "ad_114",
+     "scope_id": "scope_787",
+     "reasons": [
+      "excluded: scope_787 has a USD 0 max spend, so no budget can be funded there"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_234",
+     "campaign_id": "campaign_24",
+     "question": "Where would the next spend be backed by the most efficient qualified delivery for verified first published working projects? Explain which breakdown matters. Count one first published project per builder after its URL and prescribed workflow are verified.",
+     "as_of": "2026-02-07",
+     "decision_deadline": "2026-02-10",
+     "budget_usd": "145",
+     "objective": "cost_per_outcome",
+     "success_event": "verified_first_published_working_project",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "post_publish_verification_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_114",
+      "scope": {
+       "scope_id": "scope_788"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_113",
+      "scope_id": "scope_787",
+      "region": "Northeast",
+      "spend_usd": 1207.7,
+      "outcomes": 190,
+      "cost_per_outcome_usd": 6.36,
+      "outcomes_per_100_usd": 15.73,
+      "rate_pct": 6.45,
+      "numerator": 40,
+      "denominator": 620,
+      "points_inside_limit": 3.55,
+      "max_adverse_events_within_limit": 62,
+      "rate_with_one_more_adverse_event_pct": 6.61,
+      "scope_cap_usd": 0.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_114",
+      "scope_id": "scope_787",
+      "region": "Northeast",
+      "spend_usd": 1207.7,
+      "outcomes": 110,
+      "cost_per_outcome_usd": 10.98,
+      "outcomes_per_100_usd": 9.11,
+      "rate_pct": 7.62,
+      "numerator": 72,
+      "denominator": 945,
+      "points_inside_limit": 2.38,
+      "max_adverse_events_within_limit": 94,
+      "rate_with_one_more_adverse_event_pct": 7.72,
+      "scope_cap_usd": 0.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_113",
+      "scope_id": "scope_788",
+      "region": "Northeast",
+      "spend_usd": 1207.7,
+      "outcomes": 100,
+      "cost_per_outcome_usd": 12.08,
+      "outcomes_per_100_usd": 8.28,
+      "rate_pct": 7.87,
+      "numerator": 70,
+      "denominator": 890,
+      "points_inside_limit": 2.13,
+      "max_adverse_events_within_limit": 89,
+      "rate_with_one_more_adverse_event_pct": 7.98,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_114",
+      "scope_id": "scope_788",
+      "region": "Northeast",
+      "spend_usd": 1207.7,
+      "outcomes": 230,
+      "cost_per_outcome_usd": 5.25,
+      "outcomes_per_100_usd": 19.04,
+      "rate_pct": 6.67,
+      "numerator": 30,
+      "denominator": 450,
+      "points_inside_limit": 3.33,
+      "max_adverse_events_within_limit": 45,
+      "rate_with_one_more_adverse_event_pct": 6.89,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 145.0,
+     "historical_spend_usd": 1207.7,
+     "historical_outcomes": 230,
+     "pooled_cost_per_outcome_usd": 5.25,
+     "pooled_numerator": 30,
+     "pooled_denominator": 450,
+     "pooled_rate_pct": 6.67
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_113",
+      "scope_id": "scope_787",
+      "reasons": [
+       "excluded: scope_787 has a USD 0 max spend, so no budget can be funded there"
+      ]
+     },
+     {
+      "ad_id": "ad_114",
+      "scope_id": "scope_787",
+      "reasons": [
+       "excluded: scope_787 has a USD 0 max spend, so no budget can be funded there"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "The efficient breakdown is by scope and ad: scope_788 (Northeast, Facebook feed, web) is the only scope with budget room, at USD 145.",
+     "In scope_788, ad_114 has a confirmed cost per outcome of USD 5.25 (230 outcomes) versus USD 12.08 for ad_113 (100 outcomes).",
+     "In scope_788, ad_114 has a verification failure rate of 6.67% (30 of 450) and ad_113 has 7.87% (70 of 890), both within the 10% limit.",
+     "scope_787 (Northeast iOS) has a USD 0 cap, and scope_789 (West Coast Android) is ineligible, so neither can receive spend.",
+     "Caveat: the performance records show spend of USD 1,207.7 per delivery, which exceeds the USD 145 scope cap. Cost-per-outcome figures should be checked against the scope-level spend before the final allocation.",
+     "Caveat: the outcome snapshot definitions are null, so the outcome counts should be confirmed as verified first published projects after URL and workflow checks settle.",
+     "No contribution value is given, so the policy does not rank options by margin.",
+     "No test was requested, and no creative change or exclusion is required by the evidence."
+    ],
+    "reference_note": "No peer or past report was cited, so no external benchmark applies.",
+    "report_status": [
+     {
+      "ad_id": "ad_113",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_114",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_113",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_114",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_113",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 6.36
+     },
+     {
+      "ad_id": "ad_114",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 10.98
+     },
+     {
+      "ad_id": "ad_113",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 12.08
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_113",
+      "region": "West Coast",
+      "spend_usd": 3220.4,
+      "outcomes": 220
+     },
+     {
+      "ad_id": "ad_114",
+      "region": "West Coast",
+      "spend_usd": 2281.1,
+      "outcomes": 310
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_234",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_788\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_787\"},\"spend_usd\":1207.7,\"qualifying_outcomes\":190,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.36,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":6.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_787\"},\"spend_usd\":1207.7,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.98,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.62,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_788\"},\"spend_usd\":1207.7,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.08,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.87,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_788\"},\"spend_usd\":1207.7,\"qualifying_outcomes\":230,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.25,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_234\",\"detail\":\"Request terms: $145 budget, cutoff 2026-02-07, post_publish_verification_failure_rate <= 10%.\"},{\"source_id\":\"campaign_24\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_787\",\"detail\":\"Eligible placement in Northeast; cap $0.\"},{\"source_id\":\"scope_788\",\"detail\":\"Eligible placement in Northeast; cap $145.\"},{\"source_id\":\"scope_789\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1522\",\"detail\":\"ad_113 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3201\",\"detail\":\"ad_113 Northeast: 190 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1591\",\"detail\":\"ad_113 Northeast: 40 of 620 over 3 days.\"},{\"source_id\":\"delivery_1523\",\"detail\":\"ad_114 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3203\",\"detail\":\"ad_114 Northeast: 110 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1592\",\"detail\":\"ad_114 Northeast: 72 of 945 over 3 days.\"},{\"source_id\":\"delivery_1524\",\"detail\":\"ad_113 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3205\",\"detail\":\"ad_113 Northeast: 100 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1593\",\"detail\":\"ad_113 Northeast: 70 of 890 over 3 days.\"},{\"source_id\":\"delivery_1525\",\"detail\":\"ad_114 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3207\",\"detail\":\"ad_114 Northeast: 230 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1594\",\"detail\":\"ad_114 Northeast: 30 of 450 over 3 days.\"}]",
+    "rationale": "All USD 145 goes to ad_114 in scope_788 (Northeast, Facebook feed, web), the only scope with budget room. Its cost per outcome is USD 5.25, against USD 12.08 for ad_113 in the same scope, and its 6.67% verification failure rate sits 3.33 points inside the 10% limit. Nothing is left unallocated. ad_113 and ad_114 in scope_787 are not funded because their placement cap is zero or already used by the funded ads. The breakdown that matters is scope and ad, not region alone. The plan would change if scope_787 gained a non-zero cap or if the scope-level spend check changes the cost figures before final allocation."
+   }
+  }
+ ]
+}

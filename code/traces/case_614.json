@@ -1,0 +1,483 @@
+{
+ "case_id": "case_614",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_614",
+    "campaign_id": "campaign_04",
+    "question": "A Secret Santa placement has opened in Greater London. Use the live production sign-off and the actual footage to decide which current cut can run. Explain what you would keep in a shorter version. Count only eligible gift claims confirmed for dispatch.",
+    "as_of": "2026-12-11",
+    "decision_deadline": "2026-12-13",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "rejected_eligible_area_claim_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "cadbury.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1373",
+    "scope_1374"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_21",
+     "scope_id": "scope_1373",
+     "deliveries": [
+      "delivery_2363"
+     ],
+     "spend": 770.24,
+     "outcomes": 144,
+     "rate": 5.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4962",
+      "secondary-report_2374"
+     ]
+    },
+    {
+     "ad_id": "ad_23",
+     "scope_id": "scope_1373",
+     "deliveries": [
+      "delivery_2364"
+     ],
+     "spend": 770.24,
+     "outcomes": 144,
+     "rate": 4.545454545454546,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4964",
+      "secondary-report_2375"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.212,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_21",
+   "result": {
+    "ad_id": "ad_21",
+    "brand": "Cadbury",
+    "source": "campaign",
+    "copy": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+    "cta": "Learn More",
+    "media_path": "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+    "served_windows_s": [
+     [
+      0.0,
+      1.5
+     ],
+     [
+      1.5,
+      3.3
+     ],
+     [
+      3.3,
+      4.8
+     ],
+     [
+      4.8,
+      6.059
+     ]
+    ],
+    "visual": {
+     "summary": "A purple Cadbury Secret Santa Postal Service shopfront ad in which a man in a grey gilet holds up a card reading \"Send a free gift secretly\", then the window fades to a blank logo-branded blind with a UK 18+ promotional footer.",
+     "on_screen_text": [
+      "Cadbury",
+      "Secret Santa",
+      "Postal Service",
+      "Send a free gift secretly",
+      "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar p/mobile number. Visit - www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+     ],
+     "scenes": [
+      {
+       "segment": "0-1.5s",
+       "shows": "Frames at 0.19s, 0.56s, 0.94s and 1.31s. At 0.19s the empty shopfront window shows a blurred Secret Santa logo projected on a purple blind, with Christmas lights along the frame. At 0.56s a man in a grey gilet over a purple shirt walks into the window, waving. At 0.94s he raises one hand and holds a purple parcel with partly visible text. At 1.31s he stands in the window holding a purple card reading \"Send a free gift secretly\". Shelves of purple parcels and a decorated Christmas tree are in the background."
+      },
+      {
+       "segment": "1.5-3.3s",
+       "shows": "Frames at 1.73s, 2.17s, 2.62s and 3.07s. The same man stands centred in the window holding the purple \"Send a free gift secretly\" card with both hands at different positions and slight gestures. Shelves of purple parcels, filing drawers and the Christmas tree stay in the background. The on-screen text and footer remain unchanged."
+      },
+      {
+       "segment": "3.3-4.8s",
+       "shows": "Frames at 3.49s, 3.86s, 4.24s and 4.61s. The man continues holding the \"Send a free gift secretly\" card in the window, with gestures and slight movement. At 4.61s he leans forward, partly obscured by the card. The setting, Christmas tree and shelves stay constant."
+      },
+      {
+       "segment": "4.8-6.059s",
+       "shows": "Frames at 4.96s, 5.26s, 5.58s and 5.88s. The man is no longer visible. The window shows a purple blind with the large Secret Santa logo centred and Christmas lights along the edges. The Postal Service sign and footer remain. The final frames hold on the logo."
+      }
+     ],
+     "details": [
+      "Branding is Cadbury Secret Santa Postal Service, with the Santa logo (finger to lips) on the purple fascia sign.",
+      "Product: purple Cadbury-style parcels/packaging are visible on shelves and in the man's hands; no specific bar variant or colour is named beyond the purple branding.",
+      "Offer: 'Send a free gift secretly' is the main call to action. The footer states UK 18+, ends 20/12/2026, daily redemption cap applies, scan QR code, max 1 bar per mobile number.",
+      "Location: a shopfront-style window set in a purple wall; no street address is visible.",
+      "Presenter wears a grey gilet with a small Cadbury logo over a purple shirt and tie. He holds the card at chest height, filling roughly the central third of the frame.",
+      "The Secret Santa logo fills the top of the frame throughout, and the final segment fills the frame with the logo projected on the blind."
+     ]
+    },
+    "segment_engagement": [
+     {
+      "segment": "0-1.5s",
+      "segment_report_id": "video-segment_463",
+      "delivery_id": "delivery_2363",
+      "playbacks_at_start": 18648,
+      "playbacks_at_end": 16305,
+      "cta_clicks": 91,
+      "cta_clicks_per_100_starts": 0.49
+     },
+     {
+      "segment": "1.5-3.3s",
+      "segment_report_id": "video-segment_464",
+      "delivery_id": "delivery_2363",
+      "playbacks_at_start": 16305,
+      "playbacks_at_end": 14948,
+      "cta_clicks": 69,
+      "cta_clicks_per_100_starts": 0.42
+     },
+     {
+      "segment": "3.3-4.8s",
+      "segment_report_id": "video-segment_465",
+      "delivery_id": "delivery_2363",
+      "playbacks_at_start": 14948,
+      "playbacks_at_end": 13698,
+      "cta_clicks": 220,
+      "cta_clicks_per_100_starts": 1.47
+     },
+     {
+      "segment": "4.8-6.059s",
+      "segment_report_id": "video-segment_500",
+      "delivery_id": "delivery_2363",
+      "playbacks_at_start": 13698,
+      "playbacks_at_end": 12508,
+      "cta_clicks": 121,
+      "cta_clicks_per_100_starts": 0.88
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.382,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_23",
+   "result": {
+    "ad_id": "ad_23",
+    "brand": "Cadbury",
+    "source": "campaign",
+    "copy": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+    "cta": "Learn More",
+    "media_path": "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+    "served_windows_s": [
+     [
+      0.0,
+      1.2
+     ],
+     [
+      1.2,
+      4.0
+     ],
+     [
+      4.0,
+      10.005
+     ]
+    ],
+    "visual": {
+     "summary": "A purple, festive Cadbury Secret Santa video ad with the headline 'Send a free gift secretly to someone special.' and a cartoon Santa that slides in from the right edge, then holds a finger to his lips in a shushing pose.",
+     "on_screen_text": [
+      "Send a free gift secretly to someone special.",
+      "Cadbury Secret Santa",
+      "Search Cadbury Secret Santa",
+      "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar p/mobile number. Visit - www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+     ],
+     "scenes": [
+      {
+       "segment": "0-1.2s",
+       "shows": "Purple background with white snowflake-like dots and a dashed gold border. The headline fades in over about 0.12s to 0.84s, reaching full opacity by 0.84s. The Cadbury Secret Santa logo and the 'Search Cadbury Secret Santa' line sit in the lower third with the legal small print beneath. At 1.08s a sliver of Santa's red hat and white beard enters from the right edge."
+      },
+      {
+       "segment": "1.2-4s",
+       "shows": "Santa's face, with a red hat, white beard and rosy cheeks, is partly visible on the right edge, with the headline and logo unchanged. The frames from 1.48s to 3.72s show him in the same position, lightly peeking in from the right with his cheek and beard visible, and his face and hat slightly shifting between frames."
+      },
+      {
+       "segment": "4-10.005s",
+       "shows": "Santa moves to the centre of the frame beneath the headline, holding one red-gloved finger to his lips in a shushing gesture. He is shown at 4.60s, 5.80s, 7.00s, 8.20s and 9.40s, with small changes in his position and scale. The logo and legal text remain in the lower third."
+      }
+     ],
+     "details": [
+      "Brand: Cadbury, campaign 'Cadbury Secret Santa'. Logo in white script with gold 'Cadbury' wordmark, placed centre lower third.",
+      "Colour palette: deep purple background, white headline text, gold dashed border, red and white Santa.",
+      "Offer: a free gift sent secretly to someone; call to action is to search Cadbury Secret Santa. Redemption is capped daily, with a maximum of 1 bar per mobile number; ends 20/12/2026; UK 18+.",
+      "Product: no chocolate bar is visible in the frames; the product is only referenced in the logo and terms.",
+      "Framing: vertical 9:16 format; headline fills the upper third; Santa occupies roughly a quarter of the frame width when peeking and a larger central figure in the later segment."
+     ]
+    },
+    "segment_engagement": [
+     {
+      "segment": "0-1.2s",
+      "segment_report_id": "video-segment_466",
+      "delivery_id": "delivery_2364",
+      "playbacks_at_start": 12248,
+      "playbacks_at_end": 10404,
+      "cta_clicks": 128,
+      "cta_clicks_per_100_starts": 1.05
+     },
+     {
+      "segment": "1.2-4s",
+      "segment_report_id": "video-segment_467",
+      "delivery_id": "delivery_2364",
+      "playbacks_at_start": 10404,
+      "playbacks_at_end": 8477,
+      "cta_clicks": 152,
+      "cta_clicks_per_100_starts": 1.46
+     },
+     {
+      "segment": "4-10.005s",
+      "segment_report_id": "video-segment_501",
+      "delivery_id": "delivery_2364",
+      "playbacks_at_start": 8477,
+      "playbacks_at_end": 5341,
+      "cta_clicks": 288,
+      "cta_clicks_per_100_starts": 3.4
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.382,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_23",
+      "scope_id": "scope_1373",
+      "reason": "Animated-only card with no live presenter or physical Postal Service sign. The 2026-12-10 talent-window clearance says the animated-only card is not in this booking and both the physical sign and the presenter's purple message board must stay visible.",
+      "source_id": "ad-limit_683"
+     }
+    ],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "rejected_eligible_area_claim_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_21",
+      "element": "cut length",
+      "proposed_change": "Run a shorter cut of 0-4.8s that ends on the presenter holding the 'Send a free gift secretly' card. Keep the purple Postal Service fascia sign and the footer in frame. Drop the 4.8-6.059s logo-only tail, which has a lower CTA rate (0.88 per 100 starts vs 1.47 for 3.3-4.8s).",
+      "reference": "3.3-4.8s: man continues holding the 'Send a free gift secretly' card; at 4.61s he leans forward, partly obscured by the card. Fascia: 'Cadbury Secret Santa Postal Service'.",
+      "source_id": "video-segment_465"
+     }
+    ],
+    "notes": [
+     "ad_21 (scope_1373, Greater London) is the only eligible cut: the presenter with the purple card and the Postal Service sign are visible in the inspected frames.",
+     "The latest ad_21 limit (2026-12-10) is 116 USD and supersedes the 135 USD limit from 2026-12-07, so ad_21 is capped at 116 USD.",
+     "ad_21 has 144 confirmed outcomes on 770.24 USD spend, about 5.35 USD per outcome, with a 5.0% rejected-area rate against the 8% limit.",
+     "No outcome value or incentive cost was given, so no contribution is set; the objective is cost per confirmed eligible gift claim.",
+     "The Lindt peer records are not a fair benchmark: different brand, product and claim mechanics, and their outcomes are paid chocolate orders or generic clicks/engagements rather than confirmed eligible gift claims.",
+     "ad_23 (animated Santa cut) is excluded in scope_1373 under the 2026-12-10 talent-window rule, so no spend is planned for it."
+    ]
+   }
+  },
+  {
+   "t": 0.382,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_21",
+     "scope": {
+      "scope_id": "scope_1373"
+     },
+     "allocation_usd": 116
+    }
+   ],
+   "unallocated": 19,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_23",
+     "scope_id": "scope_1373",
+     "reasons": [
+      "excluded: Animated-only card with no live presenter or physical Postal Service sign. The 2026-12-10 talent-window clearance says the animated-only card is not in this booking and both the physical sign and the presenter's purple message board must stay visible."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.383,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_614",
+     "campaign_id": "campaign_04",
+     "question": "A Secret Santa placement has opened in Greater London. Use the live production sign-off and the actual footage to decide which current cut can run. Explain what you would keep in a shorter version. Count only eligible gift claims confirmed for dispatch.",
+     "as_of": "2026-12-11",
+     "decision_deadline": "2026-12-13",
+     "budget_usd": "135",
+     "objective": "cost_per_outcome",
+     "success_event": "confirmed_eligible_gift_claim",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "rejected_eligible_area_claim_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_21",
+      "scope": {
+       "scope_id": "scope_1373"
+      },
+      "allocation_usd": 116
+     }
+    ],
+    "unallocated_usd": 19,
+    "placements": [
+     {
+      "ad_id": "ad_21",
+      "scope_id": "scope_1373",
+      "region": "Greater London",
+      "spend_usd": 770.24,
+      "outcomes": 144,
+      "cost_per_outcome_usd": 5.35,
+      "outcomes_per_100_usd": 18.7,
+      "rate_pct": 5.0,
+      "numerator": 24,
+      "denominator": 480,
+      "points_inside_limit": 3.0,
+      "max_adverse_events_within_limit": 38,
+      "rate_with_one_more_adverse_event_pct": 5.21,
+      "ad_spend_ceiling_usd": 116.0,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_23",
+      "scope_id": "scope_1373",
+      "region": "Greater London",
+      "spend_usd": 770.24,
+      "outcomes": 144,
+      "cost_per_outcome_usd": 5.35,
+      "outcomes_per_100_usd": 18.7,
+      "rate_pct": 4.55,
+      "numerator": 16,
+      "denominator": 352,
+      "points_inside_limit": 3.45,
+      "max_adverse_events_within_limit": 28,
+      "rate_with_one_more_adverse_event_pct": 4.83,
+      "ad_spend_ceiling_usd": 135.0,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 19.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 116.0,
+     "historical_spend_usd": 770.24,
+     "historical_outcomes": 144,
+     "pooled_cost_per_outcome_usd": 5.35,
+     "pooled_numerator": 24,
+     "pooled_denominator": 480,
+     "pooled_rate_pct": 5.0
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_23",
+      "scope_id": "scope_1373",
+      "reasons": [
+       "excluded: Animated-only card with no live presenter or physical Postal Service sign. The 2026-12-10 talent-window clearance says the animated-only card is not in this booking and both the physical sign and the presenter's purple message board must stay visible."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "ad_21 (scope_1373, Greater London) is the only eligible cut: the presenter with the purple card and the Postal Service sign are visible in the inspected frames.",
+     "The latest ad_21 limit (2026-12-10) is 116 USD and supersedes the 135 USD limit from 2026-12-07, so ad_21 is capped at 116 USD.",
+     "ad_21 has 144 confirmed outcomes on 770.24 USD spend, about 5.35 USD per outcome, with a 5.0% rejected-area rate against the 8% limit.",
+     "No outcome value or incentive cost was given, so no contribution is set; the objective is cost per confirmed eligible gift claim.",
+     "The Lindt peer records are not a fair benchmark: different brand, product and claim mechanics, and their outcomes are paid chocolate orders or generic clicks/engagements rather than confirmed eligible gift claims.",
+     "ad_23 (animated Santa cut) is excluded in scope_1373 under the 2026-12-10 talent-window rule, so no spend is planned for it."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_21",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_23",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_23",
+      "region": "Greater London",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 5.35
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_18",
+      "region": "West Midlands",
+      "spend_usd": 850.88,
+      "outcomes": 192
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.383,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.383,
+   "step": "output",
+   "row": {
+    "case_id": "case_614",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1373\"},\"allocation_usd\":116}]",
+    "unallocated_budget_usd": 19,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1373\"},\"spend_usd\":770.24,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.35,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_1373\"},\"spend_usd\":770.24,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.35,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":4.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_21\",\"element\":\"cut length\",\"proposed_change\":\"Run a shorter cut of 0-4.8s that ends on the presenter holding the 'Send a free gift secretly' card. Keep the purple Postal Service fascia sign and the footer in frame. Drop the 4.8-6.059s logo-only tail, which has a lower CTA rate (0.88 per 100 starts vs 1.47 for 3.3-4.8s).\",\"reference\":\"3.3-4.8s: man continues holding the 'Send a free gift secretly' card; at 4.61s he leans forward, partly obscured by the card. Fascia: 'Cadbury Secret Santa Postal Service'.\",\"source_id\":\"video-segment_465\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_614\",\"detail\":\"Request terms: $135 budget, cutoff 2026-12-11, rejected_eligible_area_claim_rate <= 8%.\"},{\"source_id\":\"campaign_04\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1373\",\"detail\":\"Eligible placement in Greater London; cap $135.\"},{\"source_id\":\"scope_1374\",\"detail\":\"West Midlands placement is not eligible for this buy.\"},{\"source_id\":\"ad-limit_680\",\"detail\":\"ad_21: Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut. The animated-only card is not in this booking.\"},{\"source_id\":\"delivery_2363\",\"detail\":\"ad_21 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4962\",\"detail\":\"ad_21 Greater London: 144 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2374\",\"detail\":\"ad_21 Greater London: 24 of 480 over 3 days.\"},{\"source_id\":\"ad-limit_683\",\"detail\":\"ad_23: Cross-check this unit against the same placement sign-off. Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut. The animated-only card is not in this booking.\"},{\"source_id\":\"delivery_2364\",\"detail\":\"ad_23 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4964\",\"detail\":\"ad_23 Greater London: 144 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2375\",\"detail\":\"ad_23 Greater London: 16 of 352 over 3 days.\"},{\"source_id\":\"ad_21\",\"detail\":\"Creative inspected: A purple Cadbury Secret Santa Postal Service shopfront ad in which a man in a grey gilet holds up a card reading \\\"Send a free gift secretly\\\", then the window fades to a blank logo-branded blind with a UK 18+ promotional footer.\"},{\"source_id\":\"ad_23\",\"detail\":\"Creative inspected: A purple, festive Cadbury Secret Santa video ad with the headline 'Send a free gift secretly to someone special.' and a cartoon Santa that slides in from the right edge, then holds a finger to his lips in a shushing pose.\"},{\"source_id\":\"video-segment_465\",\"detail\":\"Supports the creative recommendation on cut length.\"},{\"source_id\":\"video-segment_463\",\"detail\":\"ad_21 0-1.5s: 18648 starts, 91 CTA clicks.\"},{\"source_id\":\"video-segment_464\",\"detail\":\"ad_21 1.5-3.3s: 16305 starts, 69 CTA clicks.\"},{\"source_id\":\"video-segment_500\",\"detail\":\"ad_21 4.8-6.059s: 13698 starts, 121 CTA clicks.\"},{\"source_id\":\"video-segment_466\",\"detail\":\"ad_23 0-1.2s: 12248 starts, 128 CTA clicks.\"},{\"source_id\":\"video-segment_467\",\"detail\":\"ad_23 1.2-4s: 10404 starts, 152 CTA clicks.\"},{\"source_id\":\"video-segment_501\",\"detail\":\"ad_23 4-10.005s: 8477 starts, 288 CTA clicks.\"}]",
+    "rationale": "Ad_21 is the only eligible cut and gets 116 USD, the latest signed limit, because its 144 confirmed outcomes on 770.24 USD of past spend cost about 5.35 USD each. Its 5.0% rejected eligible-area rate sits 3.0 points inside the 8% limit and stays inside with one more adverse event. Ad_23 cannot run because the 2026-12-10 talent-window clearance excludes it, so a shorter version must keep the presenter's purple card and Postal Service sign visible. The remaining 19 USD stays unallocated because signed limits and results at cutoff leave no other supported booking, and a new clearance or limit would change that."
+   }
+  }
+ ]
+}

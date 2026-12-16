@@ -1,0 +1,284 @@
+{
+ "case_id": "case_273",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_273",
+    "campaign_id": "campaign_11",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for net contribution from retained eligible playsets? Use delivery_2128 as the reference extract for this review. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+    "as_of": "2026-12-20",
+    "decision_deadline": "2026-12-23",
+    "budget_usd": "125",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "outcome_value_usd": "26.0",
+    "incentive_cost_usd": "",
+    "secondary_metric": "late_gift_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "barnes-and-noble.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1198",
+    "scope_1199",
+    "scope_1200"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_50",
+     "scope_id": "scope_1199",
+     "deliveries": [
+      "delivery_2125"
+     ],
+     "spend": 2037.12,
+     "outcomes": 288,
+     "rate": 4.444444444444445,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4463",
+      "secondary-report_2173"
+     ]
+    },
+    {
+     "ad_id": "ad_51",
+     "scope_id": "scope_1199",
+     "deliveries": [
+      "delivery_2126"
+     ],
+     "spend": 2037.12,
+     "outcomes": 224,
+     "rate": 6.521739130434782,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4465",
+      "secondary-report_2174"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "contribution_by_ad": {
+     "ad_50": 26.0,
+     "ad_51": 26.0
+    },
+    "extra_limits": [
+     {
+      "metric": "late_gift_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "reference_note": "delivery_2128 is not a fair benchmark for this review. It is dated 2026-11-18, before the 2026-12-09 deliveries in the current performance data. It gives ad_50's copy, audience and Northeast region, but no spend, outcome, retention or net-value figures, and its goal and window are not stated, so it cannot be compared on net contribution.",
+    "notes": [
+     "Only scope_1199 (Northeast, eligible=1, max_spend_usd 125) is eligible for funding; scope_1198 and scope_1200 are not eligible.",
+     "Current results for scope_1199: ad_50 has 288 outcomes, $7.07 cost per outcome and $5,450.88 net value; ad_51 has 224 outcomes, $9.09 cost per outcome and $3,786.88 net value.",
+     "ad_50 has the better net value per USD (2.68 vs 1.86) and cost per outcome ($7.07 vs $9.09).",
+     "Both ads' outcome snapshots have a null definition, so retention through the return window is not confirmed by the reports; the contribution assumes each qualifying outcome is worth $26.0.",
+     "incentive_cost_usd is blank, so no incentive cost is deducted from contribution.",
+     "The brief states a total budget of USD 440, while the request states 125; the per-scope cap of 125 is used for scope_1199.",
+     "The late_gift_delivery_rate metric is not present in the performance records; it must be checked against the limit of 8% before funding.",
+     "No completed tests exist and no test was requested, so no test block is included."
+    ]
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_1199"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_273",
+     "campaign_id": "campaign_11",
+     "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for net contribution from retained eligible playsets? Use delivery_2128 as the reference extract for this review. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+     "as_of": "2026-12-20",
+     "decision_deadline": "2026-12-23",
+     "budget_usd": "125",
+     "objective": "net_value",
+     "success_event": "retained_eligible_playset_order",
+     "outcome_value_usd": "26.0",
+     "incentive_cost_usd": "",
+     "secondary_metric": "late_gift_delivery_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_50",
+      "scope": {
+       "scope_id": "scope_1199"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_50",
+      "scope_id": "scope_1199",
+      "region": "Northeast",
+      "spend_usd": 2037.12,
+      "outcomes": 288,
+      "cost_per_outcome_usd": 7.07,
+      "outcomes_per_100_usd": 14.14,
+      "rate_pct": 4.44,
+      "numerator": 32,
+      "denominator": 720,
+      "points_inside_limit": 3.56,
+      "max_adverse_events_within_limit": 57,
+      "rate_with_one_more_adverse_event_pct": 4.58,
+      "net_value_usd": 5450.88,
+      "unit_value_usd": 26.0,
+      "gross_contribution_usd": 7488.0,
+      "net_value_per_usd": 2.68,
+      "net_value_with_one_outcome_reversed_usd": 5424.88,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_51",
+      "scope_id": "scope_1199",
+      "region": "Northeast",
+      "spend_usd": 2037.12,
+      "outcomes": 224,
+      "cost_per_outcome_usd": 9.09,
+      "outcomes_per_100_usd": 11.0,
+      "rate_pct": 6.52,
+      "numerator": 48,
+      "denominator": 736,
+      "points_inside_limit": 1.48,
+      "max_adverse_events_within_limit": 58,
+      "rate_with_one_more_adverse_event_pct": 6.66,
+      "net_value_usd": 3786.88,
+      "unit_value_usd": 26.0,
+      "gross_contribution_usd": 5824.0,
+      "net_value_per_usd": 1.86,
+      "net_value_with_one_outcome_reversed_usd": 3760.88,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 125.0,
+     "historical_spend_usd": 2037.12,
+     "historical_outcomes": 288,
+     "pooled_cost_per_outcome_usd": 7.07,
+     "pooled_numerator": 32,
+     "pooled_denominator": 720,
+     "pooled_rate_pct": 4.44
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Only scope_1199 (Northeast, eligible=1, max_spend_usd 125) is eligible for funding; scope_1198 and scope_1200 are not eligible.",
+     "Current results for scope_1199: ad_50 has 288 outcomes, $7.07 cost per outcome and $5,450.88 net value; ad_51 has 224 outcomes, $9.09 cost per outcome and $3,786.88 net value.",
+     "ad_50 has the better net value per USD (2.68 vs 1.86) and cost per outcome ($7.07 vs $9.09).",
+     "Both ads' outcome snapshots have a null definition, so retention through the return window is not confirmed by the reports; the contribution assumes each qualifying outcome is worth $26.0.",
+     "incentive_cost_usd is blank, so no incentive cost is deducted from contribution.",
+     "The brief states a total budget of USD 440, while the request states 125; the per-scope cap of 125 is used for scope_1199.",
+     "The late_gift_delivery_rate metric is not present in the performance records; it must be checked against the limit of 8% before funding.",
+     "No completed tests exist and no test was requested, so no test block is included."
+    ],
+    "reference_note": "delivery_2128 is not a fair benchmark for this review. It is dated 2026-11-18, before the 2026-12-09 deliveries in the current performance data. It gives ad_50's copy, audience and Northeast region, but no spend, outcome, retention or net-value figures, and its goal and window are not stated, so it cannot be compared on net contribution.",
+    "report_status": [
+     {
+      "ad_id": "ad_50",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_51",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_51",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 9.09
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_50",
+      "region": "Northeast",
+      "spend_usd": 1924.0,
+      "outcomes": null
+     },
+     {
+      "ad_id": "ad_51",
+      "region": "Midwest",
+      "spend_usd": 2399.2,
+      "outcomes": 448
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_273",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1199\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1199\"},\"spend_usd\":2037.12,\"qualifying_outcomes\":288,\"primary\":{\"name\":\"net_value\",\"value\":5450.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":4.44,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1199\"},\"spend_usd\":2037.12,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"net_value\",\"value\":3786.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":6.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_273\",\"detail\":\"Request terms: $125 budget, cutoff 2026-12-20, late_gift_delivery_rate <= 8%.\"},{\"source_id\":\"campaign_11\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1198\",\"detail\":\"Northeast placement is not eligible for this buy.\"},{\"source_id\":\"scope_1199\",\"detail\":\"Eligible placement in Northeast; cap $125.\"},{\"source_id\":\"scope_1200\",\"detail\":\"Midwest placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2125\",\"detail\":\"ad_50 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4463\",\"detail\":\"ad_50 Northeast: 288 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2173\",\"detail\":\"ad_50 Northeast: 32 of 720 over 3 days.\"},{\"source_id\":\"delivery_2126\",\"detail\":\"ad_51 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4465\",\"detail\":\"ad_51 Northeast: 224 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2174\",\"detail\":\"ad_51 Northeast: 48 of 736 over 3 days.\"},{\"source_id\":\"delivery_2128\",\"detail\":\"delivery_2128 is not a fair benchmark for this review. It is dated 2026-11-18, before the 2026-12-09 deliveries in the current performance data. It gives ad_50's copy, audience and Northeast region, but no spend, outcome, retention or net-value figures, and its goal and window are not stated, so it cannot be compared on net contribution.\"}]",
+    "rationale": "delivery_2128 is not a usable benchmark: it predates the 2026-12-09 deliveries and lacks spend, outcome, retention and net-value figures. The full $125 goes to ad_50 in scope_1199 (Northeast): 288 outcomes at $7.07 each, $5,450.88 net value, and a 4.44% late-gift rate inside the 8% limit. Ad_51 is not funded because its placement cap is already used by the funded ad, and it costs $9.09 per outcome; nothing is left unallocated. Net value assumes each outcome is worth $26.0 because retention is unconfirmed, and one reversed outcome would lower it to $5,424.88."
+   }
+  }
+ ]
+}

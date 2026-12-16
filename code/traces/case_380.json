@@ -1,0 +1,277 @@
+{
+ "case_id": "case_380",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_380",
+    "campaign_id": "campaign_04",
+    "question": "One London Secret Santa cut brings in more confirmed gifts, but the retailer contract protects traffic from approved posters. Use the current source audit and pick the lowest-cost eligible cut, or leave the budget open if neither qualifies. Count an eligible gift claim once it is confirmed for dispatch. The audited rate must be at least 85%. Divide audited QR sessions initiated at signed Greater London campaign posters by all audited QR sessions attributed to the ad, including sessions that never submitted a claim.",
+    "as_of": "2026-12-11",
+    "decision_deadline": "2026-12-13",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "approved_poster_share_of_qr_entries",
+    "secondary_operator": ">=",
+    "secondary_limit_pct": "85"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "cadbury.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_521",
+    "scope_522"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_21",
+     "scope_id": "scope_521",
+     "deliveries": [
+      "delivery_1107"
+     ],
+     "spend": 538.79,
+     "outcomes": 56,
+     "rate": 88.33333333333333,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2306",
+      "secondary-report_2513"
+     ]
+    },
+    {
+     "ad_id": "ad_23",
+     "scope_id": "scope_521",
+     "deliveries": [
+      "delivery_1108"
+     ],
+     "spend": 538.79,
+     "outcomes": 84,
+     "rate": 81.66666666666667,
+     "meets_limit": false,
+     "sources": [
+      "outcome-report_2305",
+      "secondary-report_2514"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "approved_poster_share_of_qr_entries",
+      "operator": ">=",
+      "limit_pct": 85
+     }
+    ],
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "The Lindt peer is not a fair benchmark. Its brand, goal and outcome differ (paid chocolate gift orders fulfilled within a deadline, not confirmed eligible gift claims), and its windows and audiences do not match this campaign. It is not used for the decision.",
+    "notes": [
+     "Eligible cut: ad_21 in scope_521 (Greater London, audited rate 88.33%, 106/120) passes the 85% floor with 3.33 points of headroom. ad_23 in scope_521 fails at 81.67% (98/120), so it is not eligible despite its lower cost.",
+     "Cost per confirmed outcome for ad_21 is 9.62 USD (538.79 spend / 56 confirmed claims). ad_23 is 6.41 USD (538.79 / 84), but it does not qualify.",
+     "The 56 confirmed claims for ad_21 come from the latest signed review (outcome-report_2306, 2026-12-05), which replaces the cumulative snapshot of 126 (outcome-report_2303). Only the signed review counts.",
+     "Scope_521 cap is 135 USD, and the request budget is 135 USD, so funding ad_21 in scope_521 stays within both limits. Scope_522 is marked not eligible and is not funded.",
+     "The brief's total budget of 640 USD conflicts with the request budget of 135 USD. This policy uses the request's 135 USD figure."
+    ]
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_21",
+     "scope": {
+      "scope_id": "scope_521"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_23",
+     "scope_id": "scope_521",
+     "reasons": [
+      "secondary limit failed",
+      "extra limit on approved_poster_share_of_qr_entries not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_380",
+     "campaign_id": "campaign_04",
+     "question": "One London Secret Santa cut brings in more confirmed gifts, but the retailer contract protects traffic from approved posters. Use the current source audit and pick the lowest-cost eligible cut, or leave the budget open if neither qualifies. Count an eligible gift claim once it is confirmed for dispatch. The audited rate must be at least 85%. Divide audited QR sessions initiated at signed Greater London campaign posters by all audited QR sessions attributed to the ad, including sessions that never submitted a claim.",
+     "as_of": "2026-12-11",
+     "decision_deadline": "2026-12-13",
+     "budget_usd": "135",
+     "objective": "cost_per_outcome",
+     "success_event": "confirmed_eligible_gift_claim",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "approved_poster_share_of_qr_entries",
+     "secondary_operator": ">=",
+     "secondary_limit_pct": "85"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_21",
+      "scope": {
+       "scope_id": "scope_521"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_21",
+      "scope_id": "scope_521",
+      "region": "Greater London",
+      "spend_usd": 538.79,
+      "outcomes": 56,
+      "cost_per_outcome_usd": 9.62,
+      "outcomes_per_100_usd": 10.39,
+      "rate_pct": 88.33,
+      "numerator": 106,
+      "denominator": 120,
+      "points_inside_limit": 3.33,
+      "min_successes_to_meet_floor": 102,
+      "rate_with_one_fewer_success_pct": 87.5,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_23",
+      "scope_id": "scope_521",
+      "region": "Greater London",
+      "spend_usd": 538.79,
+      "outcomes": 84,
+      "cost_per_outcome_usd": 6.41,
+      "outcomes_per_100_usd": 15.59,
+      "rate_pct": 81.67,
+      "numerator": 98,
+      "denominator": 120,
+      "points_inside_limit": -3.33,
+      "min_successes_to_meet_floor": 102,
+      "rate_with_one_fewer_success_pct": 80.83,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 135.0,
+     "historical_spend_usd": 538.79,
+     "historical_outcomes": 56,
+     "pooled_cost_per_outcome_usd": 9.62,
+     "pooled_numerator": 106,
+     "pooled_denominator": 120,
+     "pooled_rate_pct": 88.33
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_23",
+      "scope_id": "scope_521",
+      "reasons": [
+       "secondary limit failed",
+       "extra limit on approved_poster_share_of_qr_entries not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Eligible cut: ad_21 in scope_521 (Greater London, audited rate 88.33%, 106/120) passes the 85% floor with 3.33 points of headroom. ad_23 in scope_521 fails at 81.67% (98/120), so it is not eligible despite its lower cost.",
+     "Cost per confirmed outcome for ad_21 is 9.62 USD (538.79 spend / 56 confirmed claims). ad_23 is 6.41 USD (538.79 / 84), but it does not qualify.",
+     "The 56 confirmed claims for ad_21 come from the latest signed review (outcome-report_2306, 2026-12-05), which replaces the cumulative snapshot of 126 (outcome-report_2303). Only the signed review counts.",
+     "Scope_521 cap is 135 USD, and the request budget is 135 USD, so funding ad_21 in scope_521 stays within both limits. Scope_522 is marked not eligible and is not funded.",
+     "The brief's total budget of 640 USD conflicts with the request budget of 135 USD. This policy uses the request's 135 USD figure."
+    ],
+    "reference_note": "The Lindt peer is not a fair benchmark. Its brand, goal and outcome differ (paid chocolate gift orders fulfilled within a deadline, not confirmed eligible gift claims), and its windows and audiences do not match this campaign. It is not used for the decision.",
+    "report_status": [
+     {
+      "ad_id": "ad_21",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_23",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_23",
+      "region": "Greater London",
+      "reason": "fails the limit",
+      "cost_per_outcome_usd": 6.41
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_21",
+      "region": "Dublin",
+      "spend_usd": 538.79,
+      "outcomes": 161
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.003,
+   "step": "output",
+   "row": {
+    "case_id": "case_380",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_521\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_521\"},\"spend_usd\":538.79,\"qualifying_outcomes\":56,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"approved_poster_share_of_qr_entries\",\"value\":88.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":85,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_521\"},\"spend_usd\":538.79,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.41,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"approved_poster_share_of_qr_entries\",\"value\":81.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":85,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_380\",\"detail\":\"Request terms: $135 budget, cutoff 2026-12-11, approved_poster_share_of_qr_entries >= 85%.\"},{\"source_id\":\"campaign_04\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_521\",\"detail\":\"Eligible placement in Greater London; cap $135.\"},{\"source_id\":\"scope_522\",\"detail\":\"Dublin placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1107\",\"detail\":\"ad_21 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2306\",\"detail\":\"ad_21 Greater London: 56 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2513\",\"detail\":\"ad_21 Greater London: 106 of 120 over 7 days.\"},{\"source_id\":\"delivery_1108\",\"detail\":\"ad_23 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2305\",\"detail\":\"ad_23 Greater London: 84 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2514\",\"detail\":\"ad_23 Greater London: 98 of 120 over 7 days.\"}]",
+    "rationale": "Ad_21 in Greater London receives the full 135 USD because it is the only eligible cut, so no budget is left unallocated. Its audited approved-poster share is 88.33% (106 of 120), 3.33 points above the 85% floor, and its 56 confirmed claims cost 9.62 USD each. Ad_23 is not funded because its approved-poster share of 81.67% (98 of 120) fails the limit, even though its 6.41 USD cost per outcome is lower. The plan would change if ad_21's audited rate fell below 85%, which would mean fewer than 102 of 120 approved-poster sessions."
+   }
+  }
+ ]
+}

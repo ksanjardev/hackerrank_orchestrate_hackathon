@@ -1,0 +1,371 @@
+{
+ "case_id": "case_492",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_492",
+    "campaign_id": "campaign_26",
+    "question": "Which additional spend can we actually use for net contribution from retained Coastal Collection orders before the next operating cutoff? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+    "as_of": "2026-06-18",
+    "decision_deadline": "2026-06-21",
+    "budget_usd": "155",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "outcome_value_usd": "42.0",
+    "incentive_cost_usd": "",
+    "secondary_metric": "coastal_collection_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "bose.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_966",
+    "scope_967"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_123",
+     "scope_id": "scope_966",
+     "deliveries": [
+      "delivery_1787"
+     ],
+     "spend": 943.32,
+     "outcomes": 276,
+     "rate": 4.761904761904762,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3754",
+      "secondary-report_1856"
+     ]
+    },
+    {
+     "ad_id": "ad_124",
+     "scope_id": "scope_967",
+     "deliveries": [
+      "delivery_1788"
+     ],
+     "spend": 943.32,
+     "outcomes": 204,
+     "rate": 4.3478260869565215,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3756",
+      "secondary-report_1857"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.288,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_124",
+   "result": {
+    "ad_id": "ad_124",
+    "brand": "Bose",
+    "source": "campaign",
+    "copy": "QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection",
+    "cta": "Check availability",
+    "media_path": "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A Bose 'Coastal' limited-edition ad, shown as a 13-second video, moves from a product still life of pale blue headphones and earbuds to a model in a denim jacket wearing the light-blue QuietComfort headphones, closing with a split-frame shot of the model in profile.",
+     "on_screen_text": [
+      "BOSE",
+      "COASTAL",
+      "LIMITED-EDITION COLLECTION",
+      "Soak up",
+      "Soak up epic sound",
+      "QuietComfort",
+      "QuietComfort Headphones (2nd Gen)",
+      "BOSE"
+     ],
+     "scenes": [
+      {
+       "segment": "0-13.066s (frame at 0.41s to 1.22s)",
+       "shows": "Product still life on a blue gradient background with a reflective floor: pale blue over-ear headphones with white headband and orange-accented ear cushions, a stacked pale blue open charging case with orange interior, a navy charging case with BOSE logo, and a pale blue earbud with orange tip. Text 'COASTAL' and 'LIMITED-EDITION COLLECTION' centred near the bottom, BOSE logo at top.",
+       "on_screen_text": [
+        "BOSE",
+        "COASTAL",
+        "LIMITED-EDITION COLLECTION"
+       ]
+      },
+      {
+       "segment": "0-13.066s (frame at 2.04s to 2.86s)",
+       "shows": "Model with long light-brown hair in a denim jacket against a blue backdrop, wearing the pale blue headphones over her ears, hands near her collar. Second frame adds the caption 'Soak up' at lower left.",
+       "on_screen_text": [
+        "BOSE",
+        "Soak up"
+       ]
+      },
+      {
+       "segment": "0-13.066s (frame at 3.67s to 5.31s)",
+       "shows": "Model in an oversized denim jacket and denim shirt, arms raised above her head, wearing pale blue headphones, then moving with arms overhead and the jacket flared. Caption 'Soak up epic sound' sits at lower left in the later frames.",
+       "on_screen_text": [
+        "BOSE",
+        "Soak up",
+        "epic sound"
+       ]
+      },
+      {
+       "segment": "0-13.066s (frame at 6.12s to 6.94s)",
+       "shows": "Close-up of the model in a denim jacket with high collar, pale blue headphones on her head, hand at collar. Captions appear: 'QuietComfort' at lower left, then 'QuietComfort Headphones (2nd Gen)' in two lines.",
+       "on_screen_text": [
+        "BOSE",
+        "QuietComfort",
+        "QuietComfort Headphones (2nd Gen)"
+       ]
+      },
+      {
+       "segment": "0-13.066s (frame at 7.76s to 9.39s)",
+       "shows": "Product shot: pale blue QuietComfort headphones with white headband hung over a folded blue denim jacket on a grey floor. Headphones fill roughly the centre third of the frame; the change between frames is a slight camera push-in.",
+       "on_screen_text": [
+        "BOSE"
+       ]
+      },
+      {
+       "segment": "0-13.066s (frame at 10.21s to 11.02s)",
+       "shows": "Model in profile facing left, wind blowing her hair, wearing pale blue headphones, shown above a horizontal white line with BOSE wordmark, with denim collar visible in the lower half.",
+       "on_screen_text": [
+        "BOSE"
+       ]
+      },
+      {
+       "segment": "0-13.066s (frame at 11.84s to 12.66s)",
+       "shows": "Split-frame profile of the model with hair blowing and eyes closed in the upper half, the BOSE wordmark on a white line dividing the frame, and a denim jacket collar in the lower half. The headphones are visible on her right ear.",
+       "on_screen_text": [
+        "BOSE"
+       ]
+      }
+     ],
+     "details": [
+      "Product variant is the pale blue QuietComfort Headphones (2nd Gen) with white headband and orange accents on the ear cushions and earbud tips, plus navy charging case; the collection is named 'Coastal' and labelled limited edition.",
+      "No location, address, price, or offer is shown in the frames.",
+      "The headphones are worn over both ears in the model shots and fill a small portion of the frame; in the product shots they fill roughly a third to half of the frame.",
+      "The model wears denim (jacket and shirt) throughout, matching the blue palette of the ad.",
+      "Captions progress across segments: 'Soak up', then 'Soak up epic sound', then 'QuietComfort' and 'QuietComfort Headphones (2nd Gen)'."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.289,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {
+     "ad_123": 42,
+     "ad_124": 42
+    },
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "coastal_collection_return_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": null,
+    "notes": [
+     "Decision cutoff is 2026-06-18. The latest limit in effect is ad-limit_387 (effective 2026-06-17), which sets ad_123 in scope_966 (New York) to max spend USD 0 and remaining capacity 0. Local availability cannot be transferred.",
+     "ad-limit_388 (USD 155 for ad_123 in scope_966) takes effect 2026-06-22, after the cutoff, so it is not applied.",
+     "ad-limit_389 (effective 2026-06-17) caps ad_124 in scope_967 (Massachusetts) at USD 77. The scope maximum is USD 125 and the total budget is USD 155.",
+     "Contribution is USD 42 per qualifying order (outcome_value_usd 42.0). No incentive cost is stated.",
+     "Observed ad_124 return-rate metric is 4.35% (12 of 276) against the 8% limit, leaving 3.65 points of headroom. Observed ad_123 return-rate metric is 4.76% (24 of 504).",
+     "Observed net value after spend: ad_123 USD 10,648.68 on USD 943.32 spend; ad_124 USD 7,624.68 on USD 943.32 spend. Both figures are from the 2026-06-14 outcome snapshots, which are historical and are not the funding plan.",
+     "ad_124 creative shows a pale blue QuietComfort Headphones (2nd Gen) with the 'Coastal' and 'LIMITED-EDITION COLLECTION' text. No location, address, price or offer is shown, so no creative exclusion applies.",
+     "ad_123 was not inspected. Its scope has a zero ceiling, so the creative cannot change what is funded there."
+    ]
+   }
+  },
+  {
+   "t": 0.289,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_967"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated": 78,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.29,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_492",
+     "campaign_id": "campaign_26",
+     "question": "Which additional spend can we actually use for net contribution from retained Coastal Collection orders before the next operating cutoff? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+     "as_of": "2026-06-18",
+     "decision_deadline": "2026-06-21",
+     "budget_usd": "155",
+     "objective": "net_value",
+     "success_event": "retained_eligible_coastal_collection_order",
+     "outcome_value_usd": "42.0",
+     "incentive_cost_usd": "",
+     "secondary_metric": "coastal_collection_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_124",
+      "scope": {
+       "scope_id": "scope_967"
+      },
+      "allocation_usd": 77
+     }
+    ],
+    "unallocated_usd": 78,
+    "placements": [
+     {
+      "ad_id": "ad_123",
+      "scope_id": "scope_966",
+      "region": "New York",
+      "spend_usd": 943.32,
+      "outcomes": 276,
+      "cost_per_outcome_usd": 3.42,
+      "outcomes_per_100_usd": 29.26,
+      "rate_pct": 4.76,
+      "numerator": 24,
+      "denominator": 504,
+      "points_inside_limit": 3.24,
+      "max_adverse_events_within_limit": 40,
+      "rate_with_one_more_adverse_event_pct": 4.96,
+      "net_value_usd": 10648.68,
+      "unit_value_usd": 42.0,
+      "gross_contribution_usd": 11592.0,
+      "net_value_per_usd": 11.29,
+      "net_value_with_one_outcome_reversed_usd": 10606.68,
+      "ad_spend_ceiling_usd": 0.0,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_124",
+      "scope_id": "scope_967",
+      "region": "Massachusetts",
+      "spend_usd": 943.32,
+      "outcomes": 204,
+      "cost_per_outcome_usd": 4.62,
+      "outcomes_per_100_usd": 21.63,
+      "rate_pct": 4.35,
+      "numerator": 12,
+      "denominator": 276,
+      "points_inside_limit": 3.65,
+      "max_adverse_events_within_limit": 22,
+      "rate_with_one_more_adverse_event_pct": 4.71,
+      "net_value_usd": 7624.68,
+      "unit_value_usd": 42.0,
+      "gross_contribution_usd": 8568.0,
+      "net_value_per_usd": 8.08,
+      "net_value_with_one_outcome_reversed_usd": 7582.68,
+      "ad_spend_ceiling_usd": 77.0,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 77.0,
+     "historical_spend_usd": 943.32,
+     "historical_outcomes": 204,
+     "pooled_cost_per_outcome_usd": 4.62,
+     "pooled_numerator": 12,
+     "pooled_denominator": 276,
+     "pooled_rate_pct": 4.35
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Decision cutoff is 2026-06-18. The latest limit in effect is ad-limit_387 (effective 2026-06-17), which sets ad_123 in scope_966 (New York) to max spend USD 0 and remaining capacity 0. Local availability cannot be transferred.",
+     "ad-limit_388 (USD 155 for ad_123 in scope_966) takes effect 2026-06-22, after the cutoff, so it is not applied.",
+     "ad-limit_389 (effective 2026-06-17) caps ad_124 in scope_967 (Massachusetts) at USD 77. The scope maximum is USD 125 and the total budget is USD 155.",
+     "Contribution is USD 42 per qualifying order (outcome_value_usd 42.0). No incentive cost is stated.",
+     "Observed ad_124 return-rate metric is 4.35% (12 of 276) against the 8% limit, leaving 3.65 points of headroom. Observed ad_123 return-rate metric is 4.76% (24 of 504).",
+     "Observed net value after spend: ad_123 USD 10,648.68 on USD 943.32 spend; ad_124 USD 7,624.68 on USD 943.32 spend. Both figures are from the 2026-06-14 outcome snapshots, which are historical and are not the funding plan.",
+     "ad_124 creative shows a pale blue QuietComfort Headphones (2nd Gen) with the 'Coastal' and 'LIMITED-EDITION COLLECTION' text. No location, address, price or offer is shown, so no creative exclusion applies.",
+     "ad_123 was not inspected. Its scope has a zero ceiling, so the creative cannot change what is funded there."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_123",
+      "region": "New York",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_124",
+      "region": "Massachusetts",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_123",
+      "region": "New York",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 3.42
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.291,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.291,
+   "step": "output",
+   "row": {
+    "case_id": "case_492",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_967\"},\"allocation_usd\":77}]",
+    "unallocated_budget_usd": 78,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_966\"},\"spend_usd\":943.32,\"qualifying_outcomes\":276,\"primary\":{\"name\":\"net_value\",\"value\":10648.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_967\"},\"spend_usd\":943.32,\"qualifying_outcomes\":204,\"primary\":{\"name\":\"net_value\",\"value\":7624.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_492\",\"detail\":\"Request terms: $155 budget, cutoff 2026-06-18, coastal_collection_return_rate <= 8%.\"},{\"source_id\":\"campaign_26\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_966\",\"detail\":\"Eligible placement in New York; cap $155.\"},{\"source_id\":\"scope_967\",\"detail\":\"Eligible placement in Massachusetts; cap $125.\"},{\"source_id\":\"ad-limit_387\",\"detail\":\"ad_123: Updated operations approval for stock and contribution by Coastal Collection SKU. Availability is local and cannot be transferred.\"},{\"source_id\":\"delivery_1787\",\"detail\":\"ad_123 in New York: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3754\",\"detail\":\"ad_123 New York: 276 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1856\",\"detail\":\"ad_123 New York: 24 of 504 over 7 days.\"},{\"source_id\":\"ad-limit_389\",\"detail\":\"ad_124: Approved local backup capacity.\"},{\"source_id\":\"delivery_1788\",\"detail\":\"ad_124 in Massachusetts: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3756\",\"detail\":\"ad_124 Massachusetts: 204 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1857\",\"detail\":\"ad_124 Massachusetts: 12 of 276 over 7 days.\"},{\"source_id\":\"ad_124\",\"detail\":\"Creative inspected: A Bose 'Coastal' limited-edition ad, shown as a 13-second video, moves from a product still life of pale blue headphones and earbuds to a model in a denim jacket wearing the light-blue QuietComfort headphones, closing with a split-frame shot of the model in profile.\"}]",
+    "rationale": "We fund $77 on ad_124 in Massachusetts, its full ceiling under ad-limit_389, because its return rate of 4.35% sits well inside the 8% limit with 3.65 points to spare. One more adverse event would still keep it at 4.71%. The other $78 stays unallocated because signed limits and results at cutoff leave no other supported booking: ad_123 in New York is capped at zero by ad-limit_387, and ad-limit_388 only takes effect on 2026-06-22, after the 2026-06-21 decision deadline. Both return-rate figures are confirmed, so nothing is unsettled. Only $77 is usable for net contribution before the cutoff."
+   }
+  }
+ ]
+}

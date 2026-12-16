@@ -1,0 +1,314 @@
+{
+ "case_id": "case_526",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_526",
+    "campaign_id": "campaign_21",
+    "question": "The latest performance deck credits one creative for fulfilled first app orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+    "as_of": "2026-10-15",
+    "decision_deadline": "2026-10-19",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "puma.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_990",
+    "scope_991"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_97",
+     "scope_id": "scope_990",
+     "deliveries": [
+      "delivery_1822"
+     ],
+     "spend": 903.87,
+     "outcomes": 154,
+     "rate": 5.882352941176471,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3828",
+      "secondary-report_1891"
+     ]
+    },
+    {
+     "ad_id": "ad_98",
+     "scope_id": "scope_990",
+     "deliveries": [
+      "delivery_1821"
+     ],
+     "spend": 903.87,
+     "outcomes": 88,
+     "rate": 7.913669064748201,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3826",
+      "secondary-report_1890"
+     ]
+    },
+    {
+     "ad_id": "ad_98",
+     "scope_id": "scope_991",
+     "deliveries": [
+      "delivery_1823"
+     ],
+     "spend": 960.41,
+     "outcomes": 55,
+     "rate": 6.25,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3830",
+      "secondary-report_1892"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "seven_day_uninstall_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "The performance deck is the source of the credit claim. It is not a peer benchmark. Its 154 credited outcomes for ad_98 match ad_97's confirmed 154 in scope_990, not ad_98's confirmed 88. Use the confirmed outcome snapshots instead.",
+    "notes": [
+     "Colorado (scope_990, iOS, cap USD 65): ad_97 confirmed 154 fulfilled first app orders on USD 903.87 spend, cost per outcome USD 5.87, 5.88% seven-day uninstall rate (limit 10%).",
+     "Colorado (scope_990): ad_98 confirmed 88 outcomes on USD 903.87 spend, cost per outcome USD 10.27, 7.91% uninstall rate (passes limit). It costs about 75% more per outcome than ad_97 in the same scope.",
+     "Texas (scope_991, Android, cap USD 35): ad_98 is the only evaluated version. It has 55 confirmed outcomes on USD 960.41 spend, cost per outcome USD 17.46, and a 6.25% uninstall rate (passes limit).",
+     "Ad-level limits ad-limit_406 (ad_98) and ad-limit_407 (ad_97) on scope_990 are each USD 65, equal to the scope cap. They do not cap ad_98 in Texas.",
+     "Planned scope caps total USD 100 (65 + 35), within the USD 130 request budget. No outcome value or incentive cost was given, so no contribution-based ranking is applied; ranking uses cost per confirmed outcome.",
+     "No completed A/B tests and no test was requested, so no test block is set. Creative inspection was not needed because the request raises no visual placement or location question."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_97",
+     "scope": {
+      "scope_id": "scope_990"
+     },
+     "allocation_usd": 65
+    },
+    {
+     "ad_variant_id": "ad_98",
+     "scope": {
+      "scope_id": "scope_991"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 30,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_526",
+     "campaign_id": "campaign_21",
+     "question": "The latest performance deck credits one creative for fulfilled first app orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+     "as_of": "2026-10-15",
+     "decision_deadline": "2026-10-19",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "fulfilled_first_app_order_from_new_install",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "seven_day_uninstall_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_97",
+      "scope": {
+       "scope_id": "scope_990"
+      },
+      "allocation_usd": 65
+     },
+     {
+      "ad_variant_id": "ad_98",
+      "scope": {
+       "scope_id": "scope_991"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated_usd": 30,
+    "placements": [
+     {
+      "ad_id": "ad_97",
+      "scope_id": "scope_990",
+      "region": "Colorado",
+      "spend_usd": 903.87,
+      "outcomes": 154,
+      "cost_per_outcome_usd": 5.87,
+      "outcomes_per_100_usd": 17.04,
+      "rate_pct": 5.88,
+      "numerator": 33,
+      "denominator": 561,
+      "points_inside_limit": 4.12,
+      "max_adverse_events_within_limit": 56,
+      "rate_with_one_more_adverse_event_pct": 6.06,
+      "ad_spend_ceiling_usd": 65.0,
+      "scope_cap_usd": 65.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_98",
+      "scope_id": "scope_990",
+      "region": "Colorado",
+      "spend_usd": 903.87,
+      "outcomes": 88,
+      "cost_per_outcome_usd": 10.27,
+      "outcomes_per_100_usd": 9.74,
+      "rate_pct": 7.91,
+      "numerator": 66,
+      "denominator": 834,
+      "points_inside_limit": 2.09,
+      "max_adverse_events_within_limit": 83,
+      "rate_with_one_more_adverse_event_pct": 8.03,
+      "ad_spend_ceiling_usd": 65.0,
+      "scope_cap_usd": 65.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_98",
+      "scope_id": "scope_991",
+      "region": "Texas",
+      "spend_usd": 960.41,
+      "outcomes": 55,
+      "cost_per_outcome_usd": 17.46,
+      "outcomes_per_100_usd": 5.73,
+      "rate_pct": 6.25,
+      "numerator": 22,
+      "denominator": 352,
+      "points_inside_limit": 3.75,
+      "max_adverse_events_within_limit": 35,
+      "rate_with_one_more_adverse_event_pct": 6.53,
+      "scope_cap_usd": 35.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 100.0,
+     "historical_spend_usd": 1864.28,
+     "historical_outcomes": 209,
+     "pooled_cost_per_outcome_usd": 8.92,
+     "pooled_numerator": 55,
+     "pooled_denominator": 913,
+     "pooled_rate_pct": 6.02
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Colorado (scope_990, iOS, cap USD 65): ad_97 confirmed 154 fulfilled first app orders on USD 903.87 spend, cost per outcome USD 5.87, 5.88% seven-day uninstall rate (limit 10%).",
+     "Colorado (scope_990): ad_98 confirmed 88 outcomes on USD 903.87 spend, cost per outcome USD 10.27, 7.91% uninstall rate (passes limit). It costs about 75% more per outcome than ad_97 in the same scope.",
+     "Texas (scope_991, Android, cap USD 35): ad_98 is the only evaluated version. It has 55 confirmed outcomes on USD 960.41 spend, cost per outcome USD 17.46, and a 6.25% uninstall rate (passes limit).",
+     "Ad-level limits ad-limit_406 (ad_98) and ad-limit_407 (ad_97) on scope_990 are each USD 65, equal to the scope cap. They do not cap ad_98 in Texas.",
+     "Planned scope caps total USD 100 (65 + 35), within the USD 130 request budget. No outcome value or incentive cost was given, so no contribution-based ranking is applied; ranking uses cost per confirmed outcome.",
+     "No completed A/B tests and no test was requested, so no test block is set. Creative inspection was not needed because the request raises no visual placement or location question."
+    ],
+    "reference_note": "The performance deck is the source of the credit claim. It is not a peer benchmark. Its 154 credited outcomes for ad_98 match ad_97's confirmed 154 in scope_990, not ad_98's confirmed 88. Use the confirmed outcome snapshots instead.",
+    "report_status": [
+     {
+      "ad_id": "ad_97",
+      "region": "Colorado",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_98",
+      "region": "Colorado",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_98",
+      "region": "Texas",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_98",
+      "region": "Colorado",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 10.27
+     }
+    ],
+    "why_unallocated": "every eligible placement is at its cap, so even passing ads have no room",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_526",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_990\"},\"allocation_usd\":65},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_991\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 30,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_990\"},\"spend_usd\":903.87,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.87,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_990\"},\"spend_usd\":903.87,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.91,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_991\"},\"spend_usd\":960.41,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":17.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_526\",\"detail\":\"Request terms: $130 budget, cutoff 2026-10-15, seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"campaign_21\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_990\",\"detail\":\"Eligible placement in Colorado; cap $65.\"},{\"source_id\":\"scope_991\",\"detail\":\"Eligible placement in Texas; cap $35.\"},{\"source_id\":\"ad-limit_407\",\"detail\":\"ad_97: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1822\",\"detail\":\"ad_97 in Colorado: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3828\",\"detail\":\"ad_97 Colorado: 154 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1891\",\"detail\":\"ad_97 Colorado: 33 of 561 over 7 days.\"},{\"source_id\":\"ad-limit_406\",\"detail\":\"ad_98: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1821\",\"detail\":\"ad_98 in Colorado: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3826\",\"detail\":\"ad_98 Colorado: 88 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1890\",\"detail\":\"ad_98 Colorado: 66 of 834 over 7 days.\"},{\"source_id\":\"delivery_1823\",\"detail\":\"ad_98 in Texas: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3830\",\"detail\":\"ad_98 Texas: 55 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1892\",\"detail\":\"ad_98 Texas: 22 of 352 over 7 days.\"}]",
+    "rationale": "Fund ad_97 in Colorado (scope_990) at USD 65: its 154 confirmed fulfilled first app orders cost USD 5.87 each, with a 5.88% seven-day uninstall rate inside the 10% limit. Fund ad_98 in Texas (scope_991) at USD 35, at USD 17.46 per outcome with a 6.25% uninstall rate. The deck's 154 credit for ad_98 matches ad_97's count; confirmed data shows ad_98 at 88 in Colorado, costing USD 10.27 each, so it is not funded there because its placement cap is used. USD 30 stays unallocated because every eligible placement is at its cap. Only a cap increase or an uninstall rate above 10% would change this plan."
+   }
+  }
+ ]
+}

@@ -1,0 +1,281 @@
+{
+ "case_id": "case_232",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_232",
+    "campaign_id": "campaign_22",
+    "question": "The client asks whether to revise the next creative after a disappointing launch for fulfilled paid featured-drink orders. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_102 only if the current cohort has a settled count of zero. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+    "as_of": "2026-07-22",
+    "decision_deadline": "2026-07-24",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "paid_pickup_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "chagee.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_440",
+    "scope_441"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_101",
+     "scope_id": "scope_440",
+     "deliveries": [
+      "delivery_984"
+     ],
+     "spend": 480.52,
+     "outcomes": 48,
+     "rate": 5.9405940594059405,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2017",
+      "secondary-report_1053"
+     ]
+    },
+    {
+     "ad_id": "ad_102",
+     "scope_id": "scope_440",
+     "deliveries": [
+      "delivery_983"
+     ],
+     "spend": 404.64,
+     "outcomes": null,
+     "rate": 5.555555555555555,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2018",
+      "secondary-report_1052"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "paid_pickup_cancellation_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "notes": [
+     "Commit now: ad_101 in scope_440 (Los Angeles) is the only ad with a confirmed result: 48 confirmed fulfilled featured-drink orders on USD 480.52 spend, about USD 10.01 per outcome. Its ad-level ceiling is USD 67.00 (ad-limit_93, effective and reported 2026-07-21, before the 2026-07-22 cutoff), so the plan for ad_101 should stay within that USD 67.00 ceiling, not the USD 135 scope cap.",
+     "ad_101 cancellation rate is 12/202 = 5.94%, inside the 8% limit, with about 2.06 points of headroom (about 16 adverse events before breaching).",
+     "ad_102 is not settled: its outcome snapshot (outcome-report_2018, 2026-07-19) has a null count and is still under qualification review. Its dashboard_display_count of 0 (outcome-report_2022) is not the settled qualifying count, so the account condition for a follow-up creative test is not met.",
+     "Therefore no follow-up creative test for ad_102 is recommended now. Re-check ad_102 once its qualification review settles and the count is known; recommend a test only if that settled count is zero.",
+     "ad_102 has 198 featured-drink orders placed and a 5.56% cancellation rate, but no confirmed outcomes, so it cannot be ranked against ad_101 on cost per outcome.",
+     "scope_441 (Orange County) is not eligible, so no spend is planned there.",
+     "No completed A/B tests exist in the evidence, so there are no comparison details to report.",
+     "The Gong cha Vietnam peer (ad_105) is not a fair benchmark: different brand, market (Ho Chi Minh City and Hanoi), product (mint series), and a different outcome definition, so it is not used for planning."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_440"
+     },
+     "allocation_usd": 67
+    }
+   ],
+   "unallocated": 68,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_102",
+     "scope_id": "scope_440",
+     "reasons": [
+      "primary metric pending"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_232",
+     "campaign_id": "campaign_22",
+     "question": "The client asks whether to revise the next creative after a disappointing launch for fulfilled paid featured-drink orders. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_102 only if the current cohort has a settled count of zero. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+     "as_of": "2026-07-22",
+     "decision_deadline": "2026-07-24",
+     "budget_usd": "135",
+     "objective": "cost_per_outcome",
+     "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "paid_pickup_cancellation_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_101",
+      "scope": {
+       "scope_id": "scope_440"
+      },
+      "allocation_usd": 67
+     }
+    ],
+    "unallocated_usd": 68,
+    "placements": [
+     {
+      "ad_id": "ad_101",
+      "scope_id": "scope_440",
+      "region": "Los Angeles",
+      "spend_usd": 480.52,
+      "outcomes": 48,
+      "cost_per_outcome_usd": 10.01,
+      "outcomes_per_100_usd": 9.99,
+      "rate_pct": 5.94,
+      "numerator": 12,
+      "denominator": 202,
+      "points_inside_limit": 2.06,
+      "max_adverse_events_within_limit": 16,
+      "rate_with_one_more_adverse_event_pct": 6.44,
+      "ad_spend_ceiling_usd": 67.0,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_102",
+      "scope_id": "scope_440",
+      "region": "Los Angeles",
+      "spend_usd": 404.64,
+      "outcomes": null,
+      "rate_pct": 5.56,
+      "numerator": 11,
+      "denominator": 198,
+      "points_inside_limit": 2.44,
+      "max_adverse_events_within_limit": 15,
+      "rate_with_one_more_adverse_event_pct": 6.06,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 68.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 67.0,
+     "historical_spend_usd": 480.52,
+     "historical_outcomes": 48,
+     "pooled_cost_per_outcome_usd": 10.01,
+     "pooled_numerator": 12,
+     "pooled_denominator": 202,
+     "pooled_rate_pct": 5.94
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_102",
+      "scope_id": "scope_440",
+      "reasons": [
+       "primary metric pending"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Commit now: ad_101 in scope_440 (Los Angeles) is the only ad with a confirmed result: 48 confirmed fulfilled featured-drink orders on USD 480.52 spend, about USD 10.01 per outcome. Its ad-level ceiling is USD 67.00 (ad-limit_93, effective and reported 2026-07-21, before the 2026-07-22 cutoff), so the plan for ad_101 should stay within that USD 67.00 ceiling, not the USD 135 scope cap.",
+     "ad_101 cancellation rate is 12/202 = 5.94%, inside the 8% limit, with about 2.06 points of headroom (about 16 adverse events before breaching).",
+     "ad_102 is not settled: its outcome snapshot (outcome-report_2018, 2026-07-19) has a null count and is still under qualification review. Its dashboard_display_count of 0 (outcome-report_2022) is not the settled qualifying count, so the account condition for a follow-up creative test is not met.",
+     "Therefore no follow-up creative test for ad_102 is recommended now. Re-check ad_102 once its qualification review settles and the count is known; recommend a test only if that settled count is zero.",
+     "ad_102 has 198 featured-drink orders placed and a 5.56% cancellation rate, but no confirmed outcomes, so it cannot be ranked against ad_101 on cost per outcome.",
+     "scope_441 (Orange County) is not eligible, so no spend is planned there.",
+     "No completed A/B tests exist in the evidence, so there are no comparison details to report.",
+     "The Gong cha Vietnam peer (ad_105) is not a fair benchmark: different brand, market (Ho Chi Minh City and Hanoi), product (mint series), and a different outcome definition, so it is not used for planning."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_101",
+      "region": "Los Angeles",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_102",
+      "region": "Los Angeles",
+      "outcome_count": "pending",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": [
+       {
+        "report_id": "outcome-report_2018",
+        "kind": "outcome",
+        "settles_on": "2026-07-25"
+       }
+      ]
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_102",
+      "region": "Los Angeles",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": null
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_102",
+      "region": "Orange County",
+      "spend_usd": 202.32,
+      "outcomes": 8
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_232",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_440\"},\"allocation_usd\":67}]",
+    "unallocated_budget_usd": 68,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_440\"},\"spend_usd\":480.52,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.01,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_440\"},\"spend_usd\":404.64,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_232\",\"detail\":\"Request terms: $135 budget, cutoff 2026-07-22, paid_pickup_cancellation_rate <= 8%.\"},{\"source_id\":\"campaign_22\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_440\",\"detail\":\"Eligible placement in Los Angeles; cap $135.\"},{\"source_id\":\"scope_441\",\"detail\":\"Orange County placement is not eligible for this buy.\"},{\"source_id\":\"ad-limit_93\",\"detail\":\"ad_101: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_984\",\"detail\":\"ad_101 in Los Angeles: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2017\",\"detail\":\"ad_101 Los Angeles: 48 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1053\",\"detail\":\"ad_101 Los Angeles: 12 of 202 over 3 days.\"},{\"source_id\":\"delivery_983\",\"detail\":\"ad_102 in Los Angeles: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2018\",\"detail\":\"ad_102 Los Angeles: outcome not settled.\"},{\"source_id\":\"secondary-report_1052\",\"detail\":\"ad_102 Los Angeles: 11 of 198 over 3 days.\"}]",
+    "rationale": "We can commit USD 67 now to ad_101 in scope_440 (Los Angeles), its ad-level ceiling, because it has 48 confirmed fulfilled featured-drink orders on USD 480.52 spend, about USD 10.01 per outcome, and a 5.94% cancellation rate within the 8% limit. The remaining USD 68 stays unallocated because signed limits and results at cutoff leave no other supported booking. No follow-up creative test for ad_102 is recommended now, since its outcome count is pending and settles on 2026-07-25, after the 2026-07-24 decision deadline. Re-check ad_102 once it settles and recommend a test only if the settled count is zero."
+   }
+  }
+ ]
+}

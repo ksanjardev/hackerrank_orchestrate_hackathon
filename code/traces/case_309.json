@@ -1,0 +1,273 @@
+{
+ "case_id": "case_309",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_309",
+    "campaign_id": "campaign_08",
+    "question": "Which creative earns the next $155 when the client is optimizing for first completed eligible trade-in estimates and caps the invalid estimate rate at 8%? Count the first completed trade-in estimate for a supported device and condition.",
+    "as_of": "2026-11-08",
+    "decision_deadline": "2026-11-12",
+    "budget_usd": "155",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "invalid_estimate_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "apple.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_484",
+    "scope_485"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_37",
+     "scope_id": "scope_484",
+     "deliveries": [
+      "delivery_1051"
+     ],
+     "spend": 1450.96,
+     "outcomes": 266,
+     "rate": 9.0,
+     "meets_limit": false,
+     "sources": [
+      "outcome-report_2175",
+      "secondary-report_1120"
+     ]
+    },
+    {
+     "ad_id": "ad_38",
+     "scope_id": "scope_484",
+     "deliveries": [
+      "delivery_1052"
+     ],
+     "spend": 1450.96,
+     "outcomes": 196,
+     "rate": 6.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2177",
+      "secondary-report_1121"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "extra_limits": [
+     {
+      "metric": "invalid_estimate_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "notes": [
+     "Only scope_484 (California, iOS) is eligible; scope_485 is marked eligible 0 and has no spend cap.",
+     "ad_37 has the lowest cost per outcome at $5.45 but a 9.0% invalid estimate rate, which fails the 8% cap; it is 1.0 point over the limit and cannot be funded under the stated constraint.",
+     "ad_38 meets the cap at 6.0% invalid estimate rate, with 196 confirmed outcomes and $7.40 cost per outcome on $1,450.96 spend.",
+     "The $155 budget fits within scope_484's $155 max spend, so the full amount is available for the compliant option.",
+     "ad_37 copy is about trading in an Android phone while scope_484 targets iOS owners; the request does not set a rule for this, so it is noted but not used as an exclusion.",
+     "No outcome value or incentive cost was provided, so no contribution figures are applied; the decision uses cost per completed eligible estimate and the invalid rate gate only."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_38",
+     "scope": {
+      "scope_id": "scope_484"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_37",
+     "scope_id": "scope_484",
+     "reasons": [
+      "secondary limit failed",
+      "extra limit on invalid_estimate_rate not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_309",
+     "campaign_id": "campaign_08",
+     "question": "Which creative earns the next $155 when the client is optimizing for first completed eligible trade-in estimates and caps the invalid estimate rate at 8%? Count the first completed trade-in estimate for a supported device and condition.",
+     "as_of": "2026-11-08",
+     "decision_deadline": "2026-11-12",
+     "budget_usd": "155",
+     "objective": "cost_per_outcome",
+     "success_event": "first_completed_eligible_trade_in_estimate",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "invalid_estimate_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_38",
+      "scope": {
+       "scope_id": "scope_484"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_37",
+      "scope_id": "scope_484",
+      "region": "California",
+      "spend_usd": 1450.96,
+      "outcomes": 266,
+      "cost_per_outcome_usd": 5.45,
+      "outcomes_per_100_usd": 18.33,
+      "rate_pct": 9.0,
+      "numerator": 126,
+      "denominator": 1400,
+      "points_inside_limit": -1.0,
+      "max_adverse_events_within_limit": 112,
+      "rate_with_one_more_adverse_event_pct": 9.07,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_38",
+      "scope_id": "scope_484",
+      "region": "California",
+      "spend_usd": 1450.96,
+      "outcomes": 196,
+      "cost_per_outcome_usd": 7.4,
+      "outcomes_per_100_usd": 13.51,
+      "rate_pct": 6.0,
+      "numerator": 84,
+      "denominator": 1400,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 112,
+      "rate_with_one_more_adverse_event_pct": 6.07,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 155.0,
+     "historical_spend_usd": 1450.96,
+     "historical_outcomes": 196,
+     "pooled_cost_per_outcome_usd": 7.4,
+     "pooled_numerator": 84,
+     "pooled_denominator": 1400,
+     "pooled_rate_pct": 6.0
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_37",
+      "scope_id": "scope_484",
+      "reasons": [
+       "secondary limit failed",
+       "extra limit on invalid_estimate_rate not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Only scope_484 (California, iOS) is eligible; scope_485 is marked eligible 0 and has no spend cap.",
+     "ad_37 has the lowest cost per outcome at $5.45 but a 9.0% invalid estimate rate, which fails the 8% cap; it is 1.0 point over the limit and cannot be funded under the stated constraint.",
+     "ad_38 meets the cap at 6.0% invalid estimate rate, with 196 confirmed outcomes and $7.40 cost per outcome on $1,450.96 spend.",
+     "The $155 budget fits within scope_484's $155 max spend, so the full amount is available for the compliant option.",
+     "ad_37 copy is about trading in an Android phone while scope_484 targets iOS owners; the request does not set a rule for this, so it is noted but not used as an exclusion.",
+     "No outcome value or incentive cost was provided, so no contribution figures are applied; the decision uses cost per completed eligible estimate and the invalid rate gate only."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_37",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_38",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_37",
+      "region": "California",
+      "reason": "fails the limit",
+      "cost_per_outcome_usd": 5.45
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_37",
+      "region": "New York",
+      "spend_usd": 1813.7,
+      "outcomes": 350
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.005,
+   "step": "output",
+   "row": {
+    "case_id": "case_309",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_484\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_484\"},\"spend_usd\":1450.96,\"qualifying_outcomes\":266,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":9,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_484\"},\"spend_usd\":1450.96,\"qualifying_outcomes\":196,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_309\",\"detail\":\"Request terms: $155 budget, cutoff 2026-11-08, invalid_estimate_rate <= 8%.\"},{\"source_id\":\"campaign_08\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_484\",\"detail\":\"Eligible placement in California; cap $155.\"},{\"source_id\":\"scope_485\",\"detail\":\"New York placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1051\",\"detail\":\"ad_37 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2175\",\"detail\":\"ad_37 California: 266 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1120\",\"detail\":\"ad_37 California: 126 of 1400 over 3 days.\"},{\"source_id\":\"delivery_1052\",\"detail\":\"ad_38 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2177\",\"detail\":\"ad_38 California: 196 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1121\",\"detail\":\"ad_38 California: 84 of 1400 over 3 days.\"}]",
+    "rationale": "ad_38 earns the next $155 as the only ad in scope_484 within the 8% invalid estimate cap, at 6.0% with 196 confirmed outcomes and $7.40 per outcome. ad_37 is cheaper at $5.45, but its 9.0% invalid rate is 1.0 point over the limit, so it cannot be funded. All $155 goes to ad_38, leaving nothing unallocated because the budget fits scope_484's cap. The plan would change only if ad_38 produced more than 112 adverse estimates, and its figures are confirmed ahead of the 2026-11-12 deadline."
+   }
+  }
+ ]
+}

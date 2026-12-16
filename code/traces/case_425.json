@@ -1,0 +1,273 @@
+{
+ "case_id": "case_425",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_425",
+    "campaign_id": "campaign_21",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled first app orders? Use delivery_2248 as the reference extract for this review. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+    "as_of": "2026-10-18",
+    "decision_deadline": "2026-10-22",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.009,
+   "step": "tool:get_brief",
+   "file": "puma.md"
+  },
+  {
+   "t": 0.009,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1286",
+    "scope_1287",
+    "scope_1288"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_97",
+     "scope_id": "scope_1287",
+     "deliveries": [
+      "delivery_2245"
+     ],
+     "spend": 951.36,
+     "outcomes": 168,
+     "rate": 8.51063829787234,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4718",
+      "secondary-report_2272"
+     ]
+    },
+    {
+     "ad_id": "ad_98",
+     "scope_id": "scope_1287",
+     "deliveries": [
+      "delivery_2246"
+     ],
+     "spend": 951.36,
+     "outcomes": 120,
+     "rate": 7.8431372549019605,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4720",
+      "secondary-report_2273"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.009,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.011,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "seven_day_uninstall_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "delivery_2248 (ad_97 copy, Colorado, same audience, dated 2026-09-16) matches this campaign's audience and region, but the record has no spend, outcome, goal or window figures, and it predates the current deliveries (2026-10-07). It is not usable as a numeric benchmark. It only confirms that the ad_97 copy ran earlier.",
+    "notes": [
+     "Only scope_1287 (Colorado, Facebook feed, iOS) is eligible, with a max spend of USD 130 for this review.",
+     "ad_97 cost per fulfilled first app order is USD 5.66 (168 outcomes on USD 951.36 spend), versus USD 7.93 for ad_98 (120 outcomes on the same spend).",
+     "Both ads are inside the 10% seven-day uninstall limit: ad_97 at 8.51% (48/564) and ad_98 at 7.84% (48/612).",
+     "The outcome snapshots have a null definition, so the confirmed counts cannot be verified as fulfilled, paid first app orders from new installs. The funded spend should be checked against that definition before the decision.",
+     "No peer records were provided, and the outcome_value_usd and incentive_cost_usd fields are blank, so no contribution or profit figures are set.",
+     "The campaign brief lists a USD 740 total budget, but the scope cap and this request both limit the decision to USD 130."
+    ]
+   }
+  },
+  {
+   "t": 0.011,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_97",
+     "scope": {
+      "scope_id": "scope_1287"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.011,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_425",
+     "campaign_id": "campaign_21",
+     "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled first app orders? Use delivery_2248 as the reference extract for this review. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+     "as_of": "2026-10-18",
+     "decision_deadline": "2026-10-22",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "fulfilled_first_app_order_from_new_install",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "seven_day_uninstall_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_97",
+      "scope": {
+       "scope_id": "scope_1287"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_97",
+      "scope_id": "scope_1287",
+      "region": "Colorado",
+      "spend_usd": 951.36,
+      "outcomes": 168,
+      "cost_per_outcome_usd": 5.66,
+      "outcomes_per_100_usd": 17.66,
+      "rate_pct": 8.51,
+      "numerator": 48,
+      "denominator": 564,
+      "points_inside_limit": 1.49,
+      "max_adverse_events_within_limit": 56,
+      "rate_with_one_more_adverse_event_pct": 8.69,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_98",
+      "scope_id": "scope_1287",
+      "region": "Colorado",
+      "spend_usd": 951.36,
+      "outcomes": 120,
+      "cost_per_outcome_usd": 7.93,
+      "outcomes_per_100_usd": 12.61,
+      "rate_pct": 7.84,
+      "numerator": 48,
+      "denominator": 612,
+      "points_inside_limit": 2.16,
+      "max_adverse_events_within_limit": 61,
+      "rate_with_one_more_adverse_event_pct": 8.01,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 130.0,
+     "historical_spend_usd": 951.36,
+     "historical_outcomes": 168,
+     "pooled_cost_per_outcome_usd": 5.66,
+     "pooled_numerator": 48,
+     "pooled_denominator": 564,
+     "pooled_rate_pct": 8.51
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Only scope_1287 (Colorado, Facebook feed, iOS) is eligible, with a max spend of USD 130 for this review.",
+     "ad_97 cost per fulfilled first app order is USD 5.66 (168 outcomes on USD 951.36 spend), versus USD 7.93 for ad_98 (120 outcomes on the same spend).",
+     "Both ads are inside the 10% seven-day uninstall limit: ad_97 at 8.51% (48/564) and ad_98 at 7.84% (48/612).",
+     "The outcome snapshots have a null definition, so the confirmed counts cannot be verified as fulfilled, paid first app orders from new installs. The funded spend should be checked against that definition before the decision.",
+     "No peer records were provided, and the outcome_value_usd and incentive_cost_usd fields are blank, so no contribution or profit figures are set.",
+     "The campaign brief lists a USD 740 total budget, but the scope cap and this request both limit the decision to USD 130."
+    ],
+    "reference_note": "delivery_2248 (ad_97 copy, Colorado, same audience, dated 2026-09-16) matches this campaign's audience and region, but the record has no spend, outcome, goal or window figures, and it predates the current deliveries (2026-10-07). It is not usable as a numeric benchmark. It only confirms that the ad_97 copy ran earlier.",
+    "report_status": [
+     {
+      "ad_id": "ad_97",
+      "region": "Colorado",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_98",
+      "region": "Colorado",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_98",
+      "region": "Colorado",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 7.93
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_97",
+      "region": "Colorado",
+      "spend_usd": 898.44,
+      "outcomes": null
+     },
+     {
+      "ad_id": "ad_98",
+      "region": "Texas",
+      "spend_usd": 1120.32,
+      "outcomes": 288
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.013,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.013,
+   "step": "output",
+   "row": {
+    "case_id": "case_425",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1287\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1287\"},\"spend_usd\":951.36,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.66,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.51,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_1287\"},\"spend_usd\":951.36,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_425\",\"detail\":\"Request terms: $130 budget, cutoff 2026-10-18, seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"campaign_21\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1286\",\"detail\":\"Colorado placement is not eligible for this buy.\"},{\"source_id\":\"scope_1287\",\"detail\":\"Eligible placement in Colorado; cap $130.\"},{\"source_id\":\"scope_1288\",\"detail\":\"Texas placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2245\",\"detail\":\"ad_97 in Colorado: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4718\",\"detail\":\"ad_97 Colorado: 168 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2272\",\"detail\":\"ad_97 Colorado: 48 of 564 over 7 days.\"},{\"source_id\":\"delivery_2246\",\"detail\":\"ad_98 in Colorado: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4720\",\"detail\":\"ad_98 Colorado: 120 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2273\",\"detail\":\"ad_98 Colorado: 48 of 612 over 7 days.\"},{\"source_id\":\"delivery_2248\",\"detail\":\"delivery_2248 (ad_97 copy, Colorado, same audience, dated 2026-09-16) matches this campaign's audience and region, but the record has no spend, outcome, goal or window figures, and it predates the current deliveries (2026-10-07). It is not usable as a numeric benchmark. It only confirms that the ad_97 copy ran earlier.\"}]",
+    "rationale": "delivery_2248 is not a usable numeric benchmark: it has no spend, outcome, goal or window figures and predates the current deliveries. Spend USD 130 on ad_97 in Colorado (scope_1287), at USD 5.66 per fulfilled first app order (168 outcomes on USD 951.36), with seven-day uninstalls at 8.51%, 1.49 points inside the 10% limit. ad_98 is not funded because its placement cap is zero or already used by the funded ads, despite costing USD 7.93 per outcome in the same market. Nothing is left unallocated. Check the counts against the fulfilled, paid first-order definition, which is null, before the 2026-10-22 deadline."
+   }
+  }
+ ]
+}

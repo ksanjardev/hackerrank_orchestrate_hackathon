@@ -1,0 +1,257 @@
+{
+ "case_id": "case_202",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_202",
+    "campaign_id": "campaign_02",
+    "question": "The client asks why checkout starts and gross orders and the final result disagree. Where should the next $125 go? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+    "as_of": "2026-12-18",
+    "decision_deadline": "2026-12-21",
+    "budget_usd": "125",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "late_gift_fulfillment_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "6"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "target.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_421",
+    "scope_422"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_09",
+     "scope_id": "scope_421",
+     "deliveries": [
+      "delivery_955"
+     ],
+     "spend": 590.05,
+     "outcomes": 105,
+     "rate": 3.8461538461538463,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1952",
+      "secondary-report_1024"
+     ]
+    },
+    {
+     "ad_id": "ad_11",
+     "scope_id": "scope_421",
+     "deliveries": [
+      "delivery_956"
+     ],
+     "spend": 590.05,
+     "outcomes": 75,
+     "rate": 4.166666666666667,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1954",
+      "secondary-report_1025"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "late_gift_fulfillment_rate",
+      "operator": "<=",
+      "limit_pct": 6
+     }
+    ],
+    "reference_note": "The Best Buy Garmin peer (ad_10) is not a fair benchmark. It promotes a different brand and product, its success event is fulfilled Garmin units rather than featured Apple units, and two of its deliveries target Apple-product shoppers with different outcome definitions. Its counts should not be compared with campaign_02 results.",
+    "notes": [
+     "Only scope_421 (Twin Cities, eligible=1, max_spend_usd 125) can receive the next $125. scope_422 is ineligible.",
+     "ad_09 (Apple Watch Series 12) has 105 confirmed outcomes on $590.05 spend, or $5.62 per outcome and 17.8 outcomes per $100. Its ordered-to-outcome share is 20.19% (105 of 520 featured units ordered).",
+     "ad_11 (AirPods Max 2) has 75 confirmed outcomes on $590.05 spend, or $7.87 per outcome and 12.71 outcomes per $100. Its ordered-to-outcome share is 20.83% (75 of 360 featured units ordered).",
+     "Both ads pass the late-fulfillment-style gate in the performance data (meets_limit true). ad_09 has 2.15 points of headroom and ad_11 has 1.83 points.",
+     "The gap the client asks about is visible in the funnel: featured_units_ordered (520 and 360) is gross orders, while the outcome counts (105 and 75) are the confirmed fulfilled-unit figures. The outcome snapshots have definition null, so the fulfillment definition is unverified.",
+     "No outcome value or incentive cost is given, so no contribution_by_ad is set. The objective is max confirmed outcomes, and the decision needs no test or creative change."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_09",
+     "scope": {
+      "scope_id": "scope_421"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.004,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_202",
+     "campaign_id": "campaign_02",
+     "question": "The client asks why checkout starts and gross orders and the final result disagree. Where should the next $125 go? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+     "as_of": "2026-12-18",
+     "decision_deadline": "2026-12-21",
+     "budget_usd": "125",
+     "objective": "max_confirmed_outcomes",
+     "success_event": "net_fulfilled_featured_apple_unit",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "late_gift_fulfillment_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "6"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_09",
+      "scope": {
+       "scope_id": "scope_421"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_09",
+      "scope_id": "scope_421",
+      "region": "Twin Cities",
+      "spend_usd": 590.05,
+      "outcomes": 105,
+      "cost_per_outcome_usd": 5.62,
+      "outcomes_per_100_usd": 17.8,
+      "rate_pct": 3.85,
+      "numerator": 20,
+      "denominator": 520,
+      "points_inside_limit": 2.15,
+      "max_adverse_events_within_limit": 31,
+      "rate_with_one_more_adverse_event_pct": 4.04,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_11",
+      "scope_id": "scope_421",
+      "region": "Twin Cities",
+      "spend_usd": 590.05,
+      "outcomes": 75,
+      "cost_per_outcome_usd": 7.87,
+      "outcomes_per_100_usd": 12.71,
+      "rate_pct": 4.17,
+      "numerator": 15,
+      "denominator": 360,
+      "points_inside_limit": 1.83,
+      "max_adverse_events_within_limit": 21,
+      "rate_with_one_more_adverse_event_pct": 4.44,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 125.0,
+     "historical_spend_usd": 590.05,
+     "historical_outcomes": 105,
+     "pooled_cost_per_outcome_usd": 5.62,
+     "pooled_numerator": 20,
+     "pooled_denominator": 520,
+     "pooled_rate_pct": 3.85
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Only scope_421 (Twin Cities, eligible=1, max_spend_usd 125) can receive the next $125. scope_422 is ineligible.",
+     "ad_09 (Apple Watch Series 12) has 105 confirmed outcomes on $590.05 spend, or $5.62 per outcome and 17.8 outcomes per $100. Its ordered-to-outcome share is 20.19% (105 of 520 featured units ordered).",
+     "ad_11 (AirPods Max 2) has 75 confirmed outcomes on $590.05 spend, or $7.87 per outcome and 12.71 outcomes per $100. Its ordered-to-outcome share is 20.83% (75 of 360 featured units ordered).",
+     "Both ads pass the late-fulfillment-style gate in the performance data (meets_limit true). ad_09 has 2.15 points of headroom and ad_11 has 1.83 points.",
+     "The gap the client asks about is visible in the funnel: featured_units_ordered (520 and 360) is gross orders, while the outcome counts (105 and 75) are the confirmed fulfilled-unit figures. The outcome snapshots have definition null, so the fulfillment definition is unverified.",
+     "No outcome value or incentive cost is given, so no contribution_by_ad is set. The objective is max confirmed outcomes, and the decision needs no test or creative change."
+    ],
+    "reference_note": "The Best Buy Garmin peer (ad_10) is not a fair benchmark. It promotes a different brand and product, its success event is fulfilled Garmin units rather than featured Apple units, and two of its deliveries target Apple-product shoppers with different outcome definitions. Its counts should not be compared with campaign_02 results.",
+    "report_status": [
+     {
+      "ad_id": "ad_09",
+      "region": "Twin Cities",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_11",
+      "region": "Twin Cities",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_11",
+      "region": "Twin Cities",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 7.87
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_09",
+      "region": "Monterrey",
+      "spend_usd": 590.05,
+      "outcomes": 130
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_202",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_421\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_421\"},\"spend_usd\":590.05,\"qualifying_outcomes\":105,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":105,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.85,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_421\"},\"spend_usd\":590.05,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":75,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":4.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_202\",\"detail\":\"Request terms: $125 budget, cutoff 2026-12-18, late_gift_fulfillment_rate <= 6%.\"},{\"source_id\":\"campaign_02\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_421\",\"detail\":\"Eligible placement in Twin Cities; cap $125.\"},{\"source_id\":\"scope_422\",\"detail\":\"Monterrey placement is not eligible for this buy.\"},{\"source_id\":\"delivery_955\",\"detail\":\"ad_09 in Twin Cities: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1952\",\"detail\":\"ad_09 Twin Cities: 105 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1024\",\"detail\":\"ad_09 Twin Cities: 20 of 520 over 3 days.\"},{\"source_id\":\"delivery_956\",\"detail\":\"ad_11 in Twin Cities: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1954\",\"detail\":\"ad_11 Twin Cities: 75 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1025\",\"detail\":\"ad_11 Twin Cities: 15 of 360 over 3 days.\"}]",
+    "rationale": "ad_09 (Apple Watch Series 12) in Twin Cities, scope_421, gets the full $125: 105 confirmed outcomes on $590.05, or $5.62 each, with a 3.85% late-gift rate 2.15 points inside the 6% limit. ad_11 (AirPods Max 2) is not funded: its placement cap is used up by the funded ad, and at $7.87 per outcome it costs more than ad_09 in the same market. None is left unallocated. The gap is that 520 featured units were ordered for ad_09, but only 105 are confirmed as paid, fulfilled and net of cancellations and returns; that fulfillment definition is unverified, so the plan would change if it differs."
+   }
+  }
+ ]
+}

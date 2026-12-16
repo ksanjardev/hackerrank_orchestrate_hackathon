@@ -1,0 +1,558 @@
+{
+ "case_id": "case_192",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_192",
+    "campaign_id": "campaign_25",
+    "question": "JBL has one California open-ear placement. Look at the framing of the actual clips against the latest inventory note. Which version can we buy, what did the completed trial establish, and how would you test a single creative edit next? Count an eligible Soundgear Clips order once it is paid, fulfilled, and kept through the return window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-07-16",
+    "decision_deadline": "2026-07-19",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_soundgear_clips_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "jbl.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1161",
+    "scope_1162"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_200",
+     "scope_id": "scope_1161",
+     "deliveries": [
+      "delivery_2072"
+     ],
+     "spend": 685.71,
+     "outcomes": 51,
+     "rate": 6.666666666666667,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5236",
+      "secondary-report_2125"
+     ]
+    },
+    {
+     "ad_id": "ad_201",
+     "scope_id": "scope_1161",
+     "deliveries": [
+      "delivery_2073"
+     ],
+     "spend": 685.71,
+     "outcomes": 69,
+     "rate": 6.349206349206349,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5237",
+      "secondary-report_2126"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_192"
+   ]
+  },
+  {
+   "t": 0.306,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_200",
+   "result": {
+    "ad_id": "ad_200",
+    "brand": "JBL",
+    "source": "campaign",
+    "copy": "See how JBL Soundgear Clips sit on the ear during an everyday workout.",
+    "cta": "Shop now",
+    "media_path": "media/jbl/soundgear-sisters-training-1022795287549995.mp4",
+    "served_windows_s": [
+     [
+      0.4,
+      1.679
+     ],
+     [
+      1.679,
+      3.239
+     ],
+     [
+      3.239,
+      4.4
+     ]
+    ],
+    "visual": {
+     "summary": "A woman in a pink sleeveless top and mauve leggings, wearing a black running vest and earbuds, walks and jogs along a suburban street while holding a phone and speaking to camera, with the caption 'Signed up for a 5K with my runner sister... accidentally joined training camp' overlaid throughout.",
+     "on_screen_text": [
+      "Signed up for a 5K with my runner sister... accidentally joined training camp"
+     ],
+     "scenes": [
+      {
+       "segment": "0.4-1.679s",
+       "shows": "A woman with hair in a top bun, black earbud in her ear, pink sleeveless top and mauve leggings, wearing a black hydration/running vest, holds a phone and what appears to be sunglasses in hand while talking to camera on a paved residential street with houses, trees and parked cars. Caption 'Signed up for a 5K with my runner sister... accidentally joined training camp' is overlaid on the lower-middle of the frame in every frame of this segment. Movement is handheld, with the subject walking and jogging, and a stone wall or landscaped bed with red mulch visible in some frames."
+      },
+      {
+       "segment": "1.679-3.239s",
+       "shows": "The same woman in the pink top, black running vest and earbud, holding a phone, speaking to camera while walking and jogging on a street lined with trees, red-mulch landscaping, and single-storey brick houses; autumn-coloured yellow trees appear in some frames. The same caption overlays the middle of the frame throughout the segment."
+      },
+      {
+       "segment": "3.239-4.4s",
+       "shows": "The same woman in the pink top and black running vest, holding a phone and sunglasses, talking to camera while moving along a residential street with brick houses, trees and red-mulch beds. The identical caption is overlaid across the centre of the frame in each frame."
+      }
+     ],
+     "details": [
+      "Subject wears a mauve/dusty-pink sleeveless top and matching high-waisted leggings",
+      "Black running vest with a front pocket and water bottle visible in some frames",
+      "Black wireless earbud worn in the ear",
+      "Hair in a high top bun",
+      "Holds a smartphone with a tan/rose case and sunglasses in hand",
+      "Outdoor suburban residential street setting with brick houses, lawns, red mulch and sunny blue sky",
+      "Subject fills most of the vertical frame from waist up in most frames",
+      "Persistent white caption text in the centre-lower area of every frame"
+     ]
+    },
+    "segment_engagement": [
+     {
+      "segment": "0.4-1.679s",
+      "segment_report_id": "video-segment_564",
+      "delivery_id": "delivery_2072",
+      "playbacks_at_start": 13555,
+      "playbacks_at_end": 10708,
+      "cta_clicks": 49,
+      "cta_clicks_per_100_starts": 0.36
+     },
+     {
+      "segment": "1.679-3.239s",
+      "segment_report_id": "video-segment_565",
+      "delivery_id": "delivery_2072",
+      "playbacks_at_start": 10708,
+      "playbacks_at_end": 8404,
+      "cta_clicks": 82,
+      "cta_clicks_per_100_starts": 0.77
+     },
+     {
+      "segment": "3.239-4.4s",
+      "segment_report_id": "video-segment_566",
+      "delivery_id": "delivery_2072",
+      "playbacks_at_start": 8404,
+      "playbacks_at_end": 7455,
+      "cta_clicks": 66,
+      "cta_clicks_per_100_starts": 0.79
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.633,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_201",
+   "result": {
+    "ad_id": "ad_201",
+    "brand": "JBL",
+    "source": "campaign",
+    "copy": "See how JBL Soundgear Clips sit on the ear during an everyday workout.",
+    "cta": "Shop now",
+    "media_path": "media/jbl/soundgear-sisters-training-1022795287549995.mp4",
+    "served_windows_s": [
+     [
+      31.7,
+      33.011
+     ],
+     [
+      33.011,
+      34.61
+     ],
+     [
+      34.61,
+      35.8
+     ]
+    ],
+    "visual": {
+     "summary": "A vertical video in which a woman in athletic wear runs and walks through a sunny street, with a dog on a leash, then a woman in a black top and blue earbuds gestures and talks on a phone, and a woman in a dark top looks up under a blue sky near a green street sign.",
+     "on_screen_text": [
+      "Green street sign partially legible as \"...South\"; no other readable on-screen text"
+     ],
+     "scenes": [
+      {
+       "segment": "31.7-33.011s",
+       "shows": "Frames at 31.83s, 32.09s, 32.36s, 32.62s, 32.88s. At 31.83s a smiling woman in a black fitted short-sleeve top and black bike shorts, white sneakers, holding a green-and-white water bottle, runs on a road with a white lane line; pedestrians and a police-style vehicle with a light bar are in the background. At 32.09s and 32.36s a tan dog on a leash trots across the road while a woman in a pink top and black shorts jogs beside it; crowds and parked cars are behind. At 32.62s and 32.88s a woman with a hair bun in a black long-sleeve top and a wrist watch films herself walking on a paved sidewalk under bright sun, with trees and a white building behind; at 32.88s she holds a small black bag or fanny pack."
+      },
+      {
+       "segment": "33.011-34.61s",
+       "shows": "Frames at 33.17s, 33.49s, 33.81s, 34.13s, 34.45s. At 33.17s the same woman in black long sleeves with a black bag walks on a sidewalk with a white building and trees behind. At 33.49s and 33.81s a woman with a hair bun and blue earbuds, wearing a pink-and-black sleeveless top with a black vest, raises a hand with fingers in a V shape near a road and a gas-station-style building. At 34.13s and 34.45s she holds a phone near her face, with a street lamp, mountains, a parked car and a building in the background."
+      },
+      {
+       "segment": "34.61-35.8s",
+       "shows": "Frames at 34.73s, 34.97s, 35.20s, 35.44s, 35.68s. At 34.73s the woman with blue earbuds in a pink top and black vest looks up at the sky beside a building and road. At 34.97s, 35.20s, 35.44s and 35.68s a woman with a hair bun in a dark top smiles upward in bright sunlight under a blue sky with a contrail; a green street sign and a curved street lamp are visible, and at 35.44s and 35.68s people are partly visible in the background."
+      }
+     ],
+     "details": [
+      "Vertical 9:16 handheld/selfie-style footage",
+      "Setting is an outdoor urban street with white lane lines, mountains in the distance, and a race or event crowd of pedestrians at 31.7-33.0s",
+      "Products or branding are not clearly visible; the water bottle is green and white and unbranded in view",
+      "Woman in black athletic top and shorts with a green-and-white water bottle at 31.83s; woman in pink top with blue earbuds and black vest at 33-34.7s",
+      "Dog is tan/golden, on a leash, at 32.09-32.36s",
+      "Subject fills most of the frame in close-ups at 33.49s-35.68s; wide street views at 31.7-32.9s"
+     ]
+    },
+    "segment_engagement": [
+     {
+      "segment": "31.7-33.011s",
+      "segment_report_id": "video-segment_561",
+      "delivery_id": "delivery_2073",
+      "playbacks_at_start": 14913,
+      "playbacks_at_end": 11781,
+      "cta_clicks": 47,
+      "cta_clicks_per_100_starts": 0.32
+     },
+     {
+      "segment": "33.011-34.61s",
+      "segment_report_id": "video-segment_562",
+      "delivery_id": "delivery_2073",
+      "playbacks_at_start": 11781,
+      "playbacks_at_end": 9246,
+      "cta_clicks": 78,
+      "cta_clicks_per_100_starts": 0.66
+     },
+     {
+      "segment": "34.61-35.8s",
+      "segment_report_id": "video-segment_563",
+      "delivery_id": "delivery_2073",
+      "playbacks_at_start": 9246,
+      "playbacks_at_end": 8202,
+      "cta_clicks": 63,
+      "cta_clicks_per_100_starts": 0.68
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.634,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_200",
+      "scope_id": "scope_1161",
+      "reason": "Fails the current fit-placement rule (ad-limit_825, effective 2026-07-15). The footage that played (video-segment_564/565/566, 0.4-4.4s) is a frontal, handheld shot of a woman talking to camera with a black earbud in her ear. No side-on view shows the blue open-ear clip position while moving.",
+      "source_id": "ad-limit_825"
+     },
+     {
+      "ad_id": "ad_201",
+      "scope_id": "scope_1161",
+      "reason": "Fails the current fit-placement rule (ad-limit_826, effective 2026-07-15). The footage that played (video-segment_561/562/563, 31.7-35.8s) is a street montage with a dog, a water bottle and close-ups of a woman raising her hand or holding a phone. The blue clip position is not shown in a side-on view while the wearer moves, and the product is not clearly visible.",
+      "source_id": "ad-limit_826"
+     }
+    ],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "extra_limits": [],
+    "test": {
+     "arms": [
+      "Current ad_200 footage with the 0.4-1.679s frontal shot replaced by a side-on, moving view that shows the blue clip; copy, CTA, audience and placement unchanged",
+      "Current ad_201 street-montage footage with a side-on, moving view of the blue clip added; copy, CTA, audience and placement unchanged"
+     ],
+     "base_ad_id": null,
+     "varied": [
+      "Shot angle: frontal earbud shot replaced by a side-on view with the blue clip visible while moving"
+     ],
+     "held_fixed": [
+      "audience",
+      "placement scope_1161",
+      "copy 'See how JBL Soundgear Clips sit on the ear during an everyday workout.'",
+      "CTA 'Shop now'",
+      "offer",
+      "destination",
+      "delivery dates"
+     ],
+     "decision_rule": "Do not run until a compliant base ad exists. Compare retained eligible Soundgear Clips orders per dollar and the eligible return rate (<=10%) across arms.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-07-19"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_200",
+      "element": "Shot angle in the 0.4-1.679s segment",
+      "proposed_change": "Replace the frontal, talking-to-camera shot with a side-on, moving shot in which the blue open-ear clip is clearly visible on the ear. Keep the same copy, CTA and caption.",
+      "reference": "0.4-1.679s: woman with black earbud, talking to camera, caption 'Signed up for a 5K with my runner sister... accidentally joined training camp' overlaid",
+      "source_id": "video-segment_564"
+     },
+     {
+      "ad_id": "ad_201",
+      "element": "Product visibility at 33-34.7s",
+      "proposed_change": "Add a side-on, moving shot of the blue open-ear clip on the ear, replacing the hand-raise and phone close-up at 33.49-33.81s.",
+      "reference": "33.49-33.81s: woman with blue earbuds raises a hand in a V near a road; 34.13-34.45s holds a phone near her face",
+      "source_id": "video-segment_562"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_192": {
+      "varied": [
+       "Footage that played: ad_200 arm shows a frontal training-story clip with black earbud and caption overlay; ad_201 arm shows a street montage with a dog, a water bottle and blue earbuds, with no caption",
+       "Ad ID and delivery_id differ between arms (ad_201 delivery_2073, ad_200 delivery_2072)"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "qualifying cohort",
+       "offer",
+       "destination",
+       "copy line 'See how JBL Soundgear Clips sit on the ear during an everyday workout.'",
+       "CTA 'Shop now'"
+      ],
+      "takeaway": "On final attributed outcomes (2026-07-16), arm_01 (ad_201) returned 69 outcomes at 9.94 USD per outcome against 51 outcomes at 13.45 USD for arm_02 (ad_200), on identical spend of 685.71 USD each. The test supports that the footage that played in ad_201 performed better. It cannot isolate a single element: caption, shot angle, clip visibility, setting and subject all differ, and the video content does not match the shared media path. Neither arm qualifies for the fit placement under the current limits, so the result is directional only."
+     }
+    },
+    "reference_note": "The peer records are for Anker soundcore AeroClip, a different product and brand, in different windows and with different outcome definitions. They are not a fair benchmark for JBL Soundgear Clips cost per retained order. Peer ad_122 (delivery_2014 and delivery_2203) is shown with a different goal and reporting windows, so it is not comparable.",
+    "notes": [
+     "Decision: nothing can go live today in scope_1161 (California, Instagram feed). Both ad_200 and ad_201 fail the signed fit-placement rule for the footage that actually played (ad-limit_825 and ad-limit_826, effective 2026-07-15).",
+     "Completed trial outcomes (final, 2026-07-16): ad_201 arm 69 retained outcomes, 685.71 USD spend, 9.94 USD per outcome; ad_200 arm 51 outcomes, 685.71 USD spend, 13.45 USD per outcome.",
+     "Scope scope_1162 (Florida) is not eligible, so there is no Florida option.",
+     "The eligible return rate (secondary metric) is not reported in the evidence, so it cannot be checked against the 10% limit.",
+     "A ready-to-run follow-up test needs a compliant base ad. None is available today, so the test is held until a side-on, blue-clip creative is approved."
+    ]
+   }
+  },
+  {
+   "t": 0.635,
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 150,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_200",
+     "scope_id": "scope_1161",
+     "reasons": [
+      "excluded: Fails the current fit-placement rule (ad-limit_825, effective 2026-07-15). The footage that played (video-segment_564/565/566, 0.4-4.4s) is a frontal, handheld shot of a woman talking to camera with a black earbud in her ear. No side-on view shows the blue open-ear clip position while moving."
+     ]
+    },
+    {
+     "ad_id": "ad_201",
+     "scope_id": "scope_1161",
+     "reasons": [
+      "excluded: Fails the current fit-placement rule (ad-limit_826, effective 2026-07-15). The footage that played (video-segment_561/562/563, 31.7-35.8s) is a street montage with a dog, a water bottle and close-ups of a woman raising her hand or holding a phone. The blue clip position is not shown in a side-on view while the wearer moves, and the product is not clearly visible."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.635,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_192",
+     "campaign_id": "campaign_25",
+     "question": "JBL has one California open-ear placement. Look at the framing of the actual clips against the latest inventory note. Which version can we buy, what did the completed trial establish, and how would you test a single creative edit next? Count an eligible Soundgear Clips order once it is paid, fulfilled, and kept through the return window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+     "as_of": "2026-07-16",
+     "decision_deadline": "2026-07-19",
+     "budget_usd": "150",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_eligible_soundgear_clips_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "eligible_soundgear_clips_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [],
+    "unallocated_usd": 150,
+    "placements": [
+     {
+      "ad_id": "ad_200",
+      "scope_id": "scope_1161",
+      "region": "California",
+      "spend_usd": 685.71,
+      "outcomes": 51,
+      "cost_per_outcome_usd": 13.45,
+      "outcomes_per_100_usd": 7.44,
+      "rate_pct": 6.67,
+      "numerator": 20,
+      "denominator": 300,
+      "points_inside_limit": 3.33,
+      "max_adverse_events_within_limit": 30,
+      "rate_with_one_more_adverse_event_pct": 7.0,
+      "ad_spend_ceiling_usd": 150.0,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 150.0
+     },
+     {
+      "ad_id": "ad_201",
+      "scope_id": "scope_1161",
+      "region": "California",
+      "spend_usd": 685.71,
+      "outcomes": 69,
+      "cost_per_outcome_usd": 9.94,
+      "outcomes_per_100_usd": 10.06,
+      "rate_pct": 6.35,
+      "numerator": 20,
+      "denominator": 315,
+      "points_inside_limit": 3.65,
+      "max_adverse_events_within_limit": 31,
+      "rate_with_one_more_adverse_event_pct": 6.67,
+      "ad_spend_ceiling_usd": 150.0,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 150.0
+     }
+    ],
+    "funded_totals": null,
+    "not_fundable": [
+     {
+      "ad_id": "ad_200",
+      "scope_id": "scope_1161",
+      "reasons": [
+       "excluded: Fails the current fit-placement rule (ad-limit_825, effective 2026-07-15). The footage that played (video-segment_564/565/566, 0.4-4.4s) is a frontal, handheld shot of a woman talking to camera with a black earbud in her ear. No side-on view shows the blue open-ear clip position while moving."
+      ]
+     },
+     {
+      "ad_id": "ad_201",
+      "scope_id": "scope_1161",
+      "reasons": [
+       "excluded: Fails the current fit-placement rule (ad-limit_826, effective 2026-07-15). The footage that played (video-segment_561/562/563, 31.7-35.8s) is a street montage with a dog, a water bottle and close-ups of a woman raising her hand or holding a phone. The blue clip position is not shown in a side-on view while the wearer moves, and the product is not clearly visible."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_192",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "Footage that played: ad_200 arm shows a frontal training-story clip with black earbud and caption overlay; ad_201 arm shows a street montage with a dog, a water bottle and blue earbuds, with no caption",
+       "Ad ID and delivery_id differ between arms (ad_201 delivery_2073, ad_200 delivery_2072)"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "qualifying cohort",
+       "offer",
+       "destination",
+       "copy line 'See how JBL Soundgear Clips sit on the ear during an everyday workout.'",
+       "CTA 'Shop now'"
+      ],
+      "finding": "arm_01 (ad_201; delivery_2073): 69 outcomes on $685.71 ($9.94 each); eligible_soundgear_clips_return_rate 20/315 = 6.35% (meets the 10% limit). arm_02 (ad_200; delivery_2072): 51 outcomes on $685.71 ($13.45 each); eligible_soundgear_clips_return_rate 20/300 = 6.67% (meets the 10% limit). On final attributed outcomes (2026-07-16), arm_01 (ad_201) returned 69 outcomes at 9.94 USD per outcome against 51 outcomes at 13.45 USD for arm_02 (ad_200), on identical spend of 685.71 USD each. The test supports that the footage that played in ad_201 performed better. It cannot isolate a single element: caption, shot angle, clip visibility, setting and subject all differ, and the video content does not match the shared media path. Neither arm qualifies for the fit placement under the current limits, so the result is directional only."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "Current ad_200 footage with the 0.4-1.679s frontal shot replaced by a side-on, moving view that shows the blue clip; copy, CTA, audience and placement unchanged",
+       "Current ad_201 street-montage footage with a side-on, moving view of the blue clip added; copy, CTA, audience and placement unchanged"
+      ],
+      "varied": [
+       "Shot angle: frontal earbud shot replaced by a side-on view with the blue clip visible while moving"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement scope_1161",
+       "copy 'See how JBL Soundgear Clips sit on the ear during an everyday workout.'",
+       "CTA 'Shop now'",
+       "offer",
+       "destination",
+       "delivery dates"
+      ],
+      "decision_rule": "Do not run until a compliant base ad exists. Compare retained eligible Soundgear Clips orders per dollar and the eligible return rate (<=10%) across arms."
+     }
+    ],
+    "notes": [
+     "Decision: nothing can go live today in scope_1161 (California, Instagram feed). Both ad_200 and ad_201 fail the signed fit-placement rule for the footage that actually played (ad-limit_825 and ad-limit_826, effective 2026-07-15).",
+     "Completed trial outcomes (final, 2026-07-16): ad_201 arm 69 retained outcomes, 685.71 USD spend, 9.94 USD per outcome; ad_200 arm 51 outcomes, 685.71 USD spend, 13.45 USD per outcome.",
+     "Scope scope_1162 (Florida) is not eligible, so there is no Florida option.",
+     "The eligible return rate (secondary metric) is not reported in the evidence, so it cannot be checked against the 10% limit.",
+     "A ready-to-run follow-up test needs a compliant base ad. None is available today, so the test is held until a side-on, blue-clip creative is approved."
+    ],
+    "reference_note": "The peer records are for Anker soundcore AeroClip, a different product and brand, in different windows and with different outcome definitions. They are not a fair benchmark for JBL Soundgear Clips cost per retained order. Peer ad_122 (delivery_2014 and delivery_2203) is shown with a different goal and reporting windows, so it is not comparable.",
+    "report_status": [
+     {
+      "ad_id": "ad_200",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_201",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_200",
+      "region": "California",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 13.45
+     },
+     {
+      "ad_id": "ad_201",
+      "region": "California",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 9.94
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_181",
+      "region": "Florida",
+      "spend_usd": 512.52,
+      "outcomes": 108
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.636,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.636,
+   "step": "output",
+   "row": {
+    "case_id": "case_192",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 150,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_200\",\"scope\":{\"scope_id\":\"scope_1161\"},\"spend_usd\":685.71,\"qualifying_outcomes\":51,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_1161\"},\"spend_usd\":685.71,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.94,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_200\",\"element\":\"Shot angle in the 0.4-1.679s segment\",\"proposed_change\":\"Replace the frontal, talking-to-camera shot with a side-on, moving shot in which the blue open-ear clip is clearly visible on the ear. Keep the same copy, CTA and caption.\",\"reference\":\"0.4-1.679s: woman with black earbud, talking to camera, caption 'Signed up for a 5K with my runner sister... accidentally joined training camp' overlaid\",\"source_id\":\"video-segment_564\"},{\"ad_variant_id\":\"ad_201\",\"element\":\"Product visibility at 33-34.7s\",\"proposed_change\":\"Add a side-on, moving shot of the blue open-ear clip on the ear, replacing the hand-raise and phone close-up at 33.49-33.81s.\",\"reference\":\"33.49-33.81s: woman with blue earbuds raises a hand in a V near a road; 34.13-34.45s holds a phone near her face\",\"source_id\":\"video-segment_562\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_192\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Footage that played: ad_200 arm shows a frontal training-story clip with black earbud and caption overlay; ad_201 arm shows a street montage with a dog, a water bottle and blue earbuds, with no caption\",\"Ad ID and delivery_id differ between arms (ad_201 delivery_2073, ad_200 delivery_2072)\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\",\"copy line 'See how JBL Soundgear Clips sit on the ear during an everyday workout.'\",\"CTA 'Shop now'\"],\"finding\":\"arm_01 (ad_201; delivery_2073): 69 outcomes on $685.71 ($9.94 each); eligible_soundgear_clips_return_rate 20/315 = 6.35% (meets the 10% limit). arm_02 (ad_200; delivery_2072): 51 outcomes on $685.71 ($13.45 each); eligible_soundgear_clips_return_rate 20/300 = 6.67% (meets the 10% limit). On final attributed outcomes (2026-07-16), arm_01 (ad_201) returned 69 outcomes at 9.94 USD per outcome against 51 outcomes at 13.45 USD for arm_02 (ad_200), on identical spend of 685.71 USD each. The test supports that the footage that played in ad_201 performed better. It cannot isolate a single element: caption, shot angle, clip visibility, setting and subject all differ, and the video content does not match the shared media path. Neither arm qualifies for the fit placement under the current limits, so the result is directional only.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Current ad_200 footage with the 0.4-1.679s frontal shot replaced by a side-on, moving view that shows the blue clip; copy, CTA, audience and placement unchanged\",\"Current ad_201 street-montage footage with a side-on, moving view of the blue clip added; copy, CTA, audience and placement unchanged\"],\"varied\":[\"Shot angle: frontal earbud shot replaced by a side-on view with the blue clip visible while moving\"],\"held_fixed\":[\"audience\",\"placement scope_1161\",\"copy 'See how JBL Soundgear Clips sit on the ear during an everyday workout.'\",\"CTA 'Shop now'\",\"offer\",\"destination\",\"delivery dates\"],\"decision_rule\":\"Do not run until a compliant base ad exists. Compare retained eligible Soundgear Clips orders per dollar and the eligible return rate (<=10%) across arms.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_192\",\"detail\":\"Request terms: $150 budget, cutoff 2026-07-16, eligible_soundgear_clips_return_rate <= 10%.\"},{\"source_id\":\"campaign_25\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1161\",\"detail\":\"Eligible placement in California; cap $150.\"},{\"source_id\":\"scope_1162\",\"detail\":\"Florida placement is not eligible for this buy.\"},{\"source_id\":\"ad-limit_825\",\"detail\":\"ad_200: Signed trafficking handoff for both trial variants in this placement. The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"delivery_2072\",\"detail\":\"ad_200 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5236\",\"detail\":\"ad_200 California: 51 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2125\",\"detail\":\"ad_200 California: 20 of 300 over 7 days.\"},{\"source_id\":\"ad-limit_826\",\"detail\":\"ad_201: Signed trafficking handoff for both trial variants in this placement. The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"delivery_2073\",\"detail\":\"ad_201 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5237\",\"detail\":\"ad_201 California: 69 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2126\",\"detail\":\"ad_201 California: 20 of 315 over 7 days.\"},{\"source_id\":\"ab-test_192\",\"detail\":\"Completed comparison used to explain what changed between arms.\"},{\"source_id\":\"ad_200\",\"detail\":\"Creative inspected: A woman in a pink sleeveless top and mauve leggings, wearing a black running vest and earbuds, walks and jogs along a suburban street while holding a phone and speaking to camera, with the caption 'Signed up for a 5K with my runner sister... accidentally joined training camp' overlaid throughout.\"},{\"source_id\":\"ad_201\",\"detail\":\"Creative inspected: A vertical video in which a woman in athletic wear runs and walks through a sunny street, with a dog on a leash, then a woman in a black top and blue earbuds gestures and talks on a phone, and a woman in a dark top looks up under a blue sky near a green street sign.\"},{\"source_id\":\"video-segment_564\",\"detail\":\"Supports the creative recommendation on Shot angle in the 0.4-1.679s segment.\"},{\"source_id\":\"video-segment_562\",\"detail\":\"Supports the creative recommendation on Product visibility at 33-34.7s.\"},{\"source_id\":\"video-segment_565\",\"detail\":\"ad_200 1.679-3.239s: 10708 starts, 82 CTA clicks.\"},{\"source_id\":\"video-segment_566\",\"detail\":\"ad_200 3.239-4.4s: 8404 starts, 66 CTA clicks.\"},{\"source_id\":\"video-segment_561\",\"detail\":\"ad_201 31.7-33.011s: 14913 starts, 47 CTA clicks.\"},{\"source_id\":\"video-segment_563\",\"detail\":\"ad_201 34.61-35.8s: 9246 starts, 63 CTA clicks.\"}]",
+    "rationale": "Nothing can go live today: ad_200 (0.4-4.4s frontal earbud shot) and ad_201 (31.7-35.8s street montage) both fail the fit-placement rule effective 2026-07-15, which needs a side-on view of the blue clip while moving. The completed trial gave ad_201 69 retained orders at $9.94 each against 51 at $13.45 for ad_200 on $685.71 each, but several elements differed, so it is directional only. The follow-up swaps ad_200's 0.4-1.679s frontal shot for a side-on moving blue-clip view, but it waits for a compliant base before 2026-07-19. The $150 stays unallocated because no signed limit or result supports a booking."
+   }
+  }
+ ]
+}

@@ -1,0 +1,337 @@
+{
+ "case_id": "case_119",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_119",
+    "campaign_id": "campaign_12",
+    "question": "The client asks whether to revise the next creative after a disappointing launch for attended qualified demos. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_54 only if the current cohort has a settled count of zero. Count one attended Token Spend Management demo per qualifying company.",
+    "as_of": "2026-01-13",
+    "decision_deadline": "2026-01-17",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "qualified_demo_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "20"
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "tool:get_brief",
+   "file": "ramp.md"
+  },
+  {
+   "t": 0.008,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_377",
+    "scope_378"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_54",
+     "scope_id": "scope_377",
+     "deliveries": [
+      "delivery_887"
+     ],
+     "spend": 268.44,
+     "outcomes": 0,
+     "rate": 17.647058823529413,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1799",
+      "secondary-report_956"
+     ]
+    },
+    {
+     "ad_id": "ad_55",
+     "scope_id": "scope_377",
+     "deliveries": [
+      "delivery_888"
+     ],
+     "spend": 318.78,
+     "outcomes": 30,
+     "rate": 18.055555555555557,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1797",
+      "secondary-report_957"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.008,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.013,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "qualified_demo_no_show_rate",
+      "operator": "<=",
+      "limit_pct": 20
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_54 current copy with CTA 'Learn More'",
+      "ad_54 variant with CTA 'Request a demo'"
+     ],
+     "base_ad_id": "ad_54",
+     "varied": [
+      "call to action: 'Learn More' changed to 'Request a demo'"
+     ],
+     "held_fixed": [
+      "audience",
+      "placement scope_377",
+      "region Northeast",
+      "headline and body copy",
+      "media file",
+      "budget"
+     ],
+     "decision_rule": "Compare attended qualified Token Spend Management demos per arm after attendance settles, with the no-show rate limit applied. Do not call a winner unless the sample supports it.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-01-17"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_54",
+      "element": "call to action",
+      "proposed_change": "Change the CTA from 'Learn More' to 'Request a demo' and keep the rest of the copy and media unchanged, as a single-element test against the current ad.",
+      "reference": "cta: 'Learn More' on ad_54 (copy opens 'Need to know which teams own your AI spend?')",
+      "source_id": "outcome-report_1799"
+     }
+    ],
+    "comparison_details": {},
+    "reference_note": "No peer records or past reports were cited in the request. The account note is the only reference.",
+    "notes": [
+     "Account condition is met: ad_54 in scope_377 has a settled final count of 0 qualifying outcomes after reconciliation (outcome-report_1799, reported 2026-01-12). An earlier snapshot (outcome-report_1798, 2026-01-10) was still open, so the zero is the settled figure.",
+     "ad_54 in scope_377 spent 268.44 USD over 153 demos booked with 0 attended qualified demos. Its secondary no-show rate is 17.65%, which is inside the 20% limit.",
+     "ad_55 in scope_377 has 30 confirmed outcomes from 318.78 USD spend, a cost per outcome of 10.63 USD. Its no-show rate is 18.06%, inside the 20% limit.",
+     "The ad-limit_82 ceiling of 65 USD applies only to ad_55 in scope_377, effective 2026-01-12. It does not limit ad_54 or other scopes, and the policy schema has no field for it.",
+     "scope_378 (West Coast) is marked eligible 0, so it is not funded.",
+     "The request states a budget of 130 USD. The campaign brief states a total of 770 USD with up to 380 USD for testing. The 130 figure is not reconciled to either and needs confirming before allocation.",
+     "No outcome value or incentive cost was given, so contribution per outcome is not set. The primary metric is cost per attended qualified demo.",
+     "No test arm media price or setup fee was given, so arm_media_usd and setup_fee_usd are left null."
+    ]
+   }
+  },
+  {
+   "t": 0.013,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_55",
+     "scope": {
+      "scope_id": "scope_377"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 65,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_54",
+     "scope_id": "scope_377",
+     "reasons": [
+      "primary metric unavailable"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.014,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_119",
+     "campaign_id": "campaign_12",
+     "question": "The client asks whether to revise the next creative after a disappointing launch for attended qualified demos. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_54 only if the current cohort has a settled count of zero. Count one attended Token Spend Management demo per qualifying company.",
+     "as_of": "2026-01-13",
+     "decision_deadline": "2026-01-17",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "attended_qualified_token_spend_demo",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "qualified_demo_no_show_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "20"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_55",
+      "scope": {
+       "scope_id": "scope_377"
+      },
+      "allocation_usd": 65
+     }
+    ],
+    "unallocated_usd": 65,
+    "placements": [
+     {
+      "ad_id": "ad_54",
+      "scope_id": "scope_377",
+      "region": "Northeast",
+      "spend_usd": 268.44,
+      "outcomes": 0,
+      "rate_pct": 17.65,
+      "numerator": 27,
+      "denominator": 153,
+      "points_inside_limit": 2.35,
+      "max_adverse_events_within_limit": 30,
+      "rate_with_one_more_adverse_event_pct": 18.3
+     },
+     {
+      "ad_id": "ad_55",
+      "scope_id": "scope_377",
+      "region": "Northeast",
+      "spend_usd": 318.78,
+      "outcomes": 30,
+      "cost_per_outcome_usd": 10.63,
+      "outcomes_per_100_usd": 9.41,
+      "rate_pct": 18.06,
+      "numerator": 39,
+      "denominator": 216,
+      "points_inside_limit": 1.94,
+      "max_adverse_events_within_limit": 43,
+      "rate_with_one_more_adverse_event_pct": 18.52,
+      "ad_spend_ceiling_usd": 65.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 65.0,
+     "historical_spend_usd": 318.78,
+     "historical_outcomes": 30,
+     "pooled_cost_per_outcome_usd": 10.63,
+     "pooled_numerator": 39,
+     "pooled_denominator": 216,
+     "pooled_rate_pct": 18.06
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_54",
+      "scope_id": "scope_377",
+      "reasons": [
+       "primary metric unavailable"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_54 current copy with CTA 'Learn More'",
+       "ad_54 variant with CTA 'Request a demo'"
+      ],
+      "varied": [
+       "call to action: 'Learn More' changed to 'Request a demo'"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement scope_377",
+       "region Northeast",
+       "headline and body copy",
+       "media file",
+       "budget"
+      ],
+      "decision_rule": "Compare attended qualified Token Spend Management demos per arm after attendance settles, with the no-show rate limit applied. Do not call a winner unless the sample supports it."
+     }
+    ],
+    "notes": [
+     "Account condition is met: ad_54 in scope_377 has a settled final count of 0 qualifying outcomes after reconciliation (outcome-report_1799, reported 2026-01-12). An earlier snapshot (outcome-report_1798, 2026-01-10) was still open, so the zero is the settled figure.",
+     "ad_54 in scope_377 spent 268.44 USD over 153 demos booked with 0 attended qualified demos. Its secondary no-show rate is 17.65%, which is inside the 20% limit.",
+     "ad_55 in scope_377 has 30 confirmed outcomes from 318.78 USD spend, a cost per outcome of 10.63 USD. Its no-show rate is 18.06%, inside the 20% limit.",
+     "The ad-limit_82 ceiling of 65 USD applies only to ad_55 in scope_377, effective 2026-01-12. It does not limit ad_54 or other scopes, and the policy schema has no field for it.",
+     "scope_378 (West Coast) is marked eligible 0, so it is not funded.",
+     "The request states a budget of 130 USD. The campaign brief states a total of 770 USD with up to 380 USD for testing. The 130 figure is not reconciled to either and needs confirming before allocation.",
+     "No outcome value or incentive cost was given, so contribution per outcome is not set. The primary metric is cost per attended qualified demo.",
+     "No test arm media price or setup fee was given, so arm_media_usd and setup_fee_usd are left null."
+    ],
+    "reference_note": "No peer records or past reports were cited in the request. The account note is the only reference.",
+    "report_status": [
+     {
+      "ad_id": "ad_54",
+      "region": "Northeast",
+      "outcome_count": "unavailable",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_55",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_54",
+      "region": "Northeast",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": null
+     }
+    ],
+    "why_unallocated": "every eligible placement is at its cap, so even passing ads have no room",
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_54",
+      "region": "West Coast",
+      "spend_usd": 134.22,
+      "outcomes": 6
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.017,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.017,
+   "step": "output",
+   "row": {
+    "case_id": "case_119",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_377\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_377\"},\"spend_usd\":268.44,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.65,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_377\"},\"spend_usd\":318.78,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.63,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":18.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_54\",\"element\":\"call to action\",\"proposed_change\":\"Change the CTA from 'Learn More' to 'Request a demo' and keep the rest of the copy and media unchanged, as a single-element test against the current ad.\",\"reference\":\"cta: 'Learn More' on ad_54 (copy opens 'Need to know which teams own your AI spend?')\",\"source_id\":\"outcome-report_1799\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_54 current copy with CTA 'Learn More'\",\"ad_54 variant with CTA 'Request a demo'\"],\"varied\":[\"call to action: 'Learn More' changed to 'Request a demo'\"],\"held_fixed\":[\"audience\",\"placement scope_377\",\"region Northeast\",\"headline and body copy\",\"media file\",\"budget\"],\"decision_rule\":\"Compare attended qualified Token Spend Management demos per arm after attendance settles, with the no-show rate limit applied. Do not call a winner unless the sample supports it.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_119\",\"detail\":\"Request terms: $130 budget, cutoff 2026-01-13, qualified_demo_no_show_rate <= 20%.\"},{\"source_id\":\"campaign_12\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_377\",\"detail\":\"Eligible placement in Northeast; cap none.\"},{\"source_id\":\"scope_378\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_887\",\"detail\":\"ad_54 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1799\",\"detail\":\"ad_54 Northeast: 0 qualifying outcomes.\"},{\"source_id\":\"secondary-report_956\",\"detail\":\"ad_54 Northeast: 27 of 153 over 3 days.\"},{\"source_id\":\"ad-limit_82\",\"detail\":\"ad_55: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_888\",\"detail\":\"ad_55 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1797\",\"detail\":\"ad_55 Northeast: 30 qualifying outcomes.\"},{\"source_id\":\"secondary-report_957\",\"detail\":\"ad_55 Northeast: 39 of 216 over 3 days.\"}]",
+    "rationale": "We can commit 65 USD now to ad_55 in scope_377, which has 30 confirmed outcomes at 10.63 USD each and an 18.06% no-show rate inside the 20% limit. The other 65 USD stays unallocated because every eligible placement is at its cap, so even passing ads have no room. ad_54 cannot be funded or tested yet because its outcome count is unavailable in the report status, and no settles_on date is given to compare with the 2026-01-17 decision deadline. The proposed Learn More versus Request a demo test has no test room, so the creative should not be revised on the current zero."
+   }
+  }
+ ]
+}

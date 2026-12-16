@@ -1,0 +1,264 @@
+{
+ "case_id": "case_377",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_377",
+    "campaign_id": "campaign_03",
+    "question": "Can we use Dunkin’ to set an engagement target for the next creative test? Which client spend still makes sense for first fulfilled orders? Use delivery_2218 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+    "as_of": "2026-06-06",
+    "decision_deadline": "2026-06-08",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_brief",
+   "file": "starbucks.md"
+  },
+  {
+   "t": 0.004,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1266",
+    "scope_1267"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_12",
+     "scope_id": "scope_1266",
+     "deliveries": [
+      "delivery_2216"
+     ],
+     "spend": 1414.72,
+     "outcomes": 256,
+     "rate": 7.6923076923076925,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4657",
+      "secondary-report_2246"
+     ]
+    },
+    {
+     "ad_id": "ad_13",
+     "scope_id": "scope_1266",
+     "deliveries": [
+      "delivery_2215"
+     ],
+     "spend": 1414.72,
+     "outcomes": 320,
+     "rate": 6.521739130434782,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4655",
+      "secondary-report_2245"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.004,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "seven_day_uninstall_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_13",
+      "element": "ad copy headline",
+      "proposed_change": "Replace the opener with a specific breakfast-order line, e.g. \"Your breakfast order, ready when you are: order in the Starbucks app and choose a pickup time at a participating store.\" Name a specific item or bundle only if Starbucks has a real offer to back it.",
+      "reference": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+      "source_id": "delivery_2218"
+     }
+    ],
+    "notes": [
+     "Primary benchmark: Dunkin' delivery_2218 had 80 first fulfilled attributed app orders on USD 555.20 spend, about USD 6.94 per order. It matches this campaign's audience, Seattle region, date (2026-05-26) and success event, so it is a fair cost-per-order benchmark, though it is a different brand and offer.",
+     "Do not set an engagement target from delivery_2218: its engagement_interaction count (1296) uses a 2026-05-13 to 2026-05-26 window and is not the primary success event. Set the target on first fulfilled attributed app orders per USD instead.",
+     "Current campaign results: ad_13 has 320 outcomes on USD 1,414.72 (USD 4.42 per outcome, 7-day uninstall 6.52%); ad_12 has 256 outcomes on the same spend (USD 5.53 per outcome, 7.69%). Both are inside the 10% uninstall limit.",
+     "Scope scope_1266 (Seattle) is the only eligible scope with a USD 130 cap. scope_1267 (Boston) is ineligible. The USD 130 cap is within both the USD 580 total budget and the USD 280 testing allowance.",
+     "No outcome value or incentive cost was provided, so break-even spend per order cannot be computed. The spend recommendation rests on cost per outcome and the uninstall limit alone."
+    ]
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_13",
+     "scope": {
+      "scope_id": "scope_1266"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.005,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_377",
+     "campaign_id": "campaign_03",
+     "question": "Can we use Dunkin’ to set an engagement target for the next creative test? Which client spend still makes sense for first fulfilled orders? Use delivery_2218 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+     "as_of": "2026-06-06",
+     "decision_deadline": "2026-06-08",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "first_fulfilled_attributed_app_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "seven_day_uninstall_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_13",
+      "scope": {
+       "scope_id": "scope_1266"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_12",
+      "scope_id": "scope_1266",
+      "region": "Seattle",
+      "spend_usd": 1414.72,
+      "outcomes": 256,
+      "cost_per_outcome_usd": 5.53,
+      "outcomes_per_100_usd": 18.1,
+      "rate_pct": 7.69,
+      "numerator": 60,
+      "denominator": 780,
+      "points_inside_limit": 2.31,
+      "max_adverse_events_within_limit": 78,
+      "rate_with_one_more_adverse_event_pct": 7.82,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_13",
+      "scope_id": "scope_1266",
+      "region": "Seattle",
+      "spend_usd": 1414.72,
+      "outcomes": 320,
+      "cost_per_outcome_usd": 4.42,
+      "outcomes_per_100_usd": 22.62,
+      "rate_pct": 6.52,
+      "numerator": 39,
+      "denominator": 598,
+      "points_inside_limit": 3.48,
+      "max_adverse_events_within_limit": 59,
+      "rate_with_one_more_adverse_event_pct": 6.69,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 130.0,
+     "historical_spend_usd": 1414.72,
+     "historical_outcomes": 320,
+     "pooled_cost_per_outcome_usd": 4.42,
+     "pooled_numerator": 39,
+     "pooled_denominator": 598,
+     "pooled_rate_pct": 6.52
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Primary benchmark: Dunkin' delivery_2218 had 80 first fulfilled attributed app orders on USD 555.20 spend, about USD 6.94 per order. It matches this campaign's audience, Seattle region, date (2026-05-26) and success event, so it is a fair cost-per-order benchmark, though it is a different brand and offer.",
+     "Do not set an engagement target from delivery_2218: its engagement_interaction count (1296) uses a 2026-05-13 to 2026-05-26 window and is not the primary success event. Set the target on first fulfilled attributed app orders per USD instead.",
+     "Current campaign results: ad_13 has 320 outcomes on USD 1,414.72 (USD 4.42 per outcome, 7-day uninstall 6.52%); ad_12 has 256 outcomes on the same spend (USD 5.53 per outcome, 7.69%). Both are inside the 10% uninstall limit.",
+     "Scope scope_1266 (Seattle) is the only eligible scope with a USD 130 cap. scope_1267 (Boston) is ineligible. The USD 130 cap is within both the USD 580 total budget and the USD 280 testing allowance.",
+     "No outcome value or incentive cost was provided, so break-even spend per order cannot be computed. The spend recommendation rests on cost per outcome and the uninstall limit alone."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_12",
+      "region": "Seattle",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_13",
+      "region": "Seattle",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_12",
+      "region": "Seattle",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 5.53
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_12",
+      "region": "Boston",
+      "spend_usd": 1666.08,
+      "outcomes": 480
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.005,
+   "step": "output",
+   "row": {
+    "case_id": "case_377",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1266\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_1266\"},\"spend_usd\":1414.72,\"qualifying_outcomes\":256,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.53,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1266\"},\"spend_usd\":1414.72,\"qualifying_outcomes\":320,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.42,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_13\",\"element\":\"ad copy headline\",\"proposed_change\":\"Replace the opener with a specific breakfast-order line, e.g. \\\"Your breakfast order, ready when you are: order in the Starbucks app and choose a pickup time at a participating store.\\\" Name a specific item or bundle only if Starbucks has a real offer to back it.\",\"reference\":\"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\",\"source_id\":\"delivery_2218\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_377\",\"detail\":\"Request terms: $130 budget, cutoff 2026-06-06, seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"campaign_03\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1266\",\"detail\":\"Eligible placement in Seattle; cap $130.\"},{\"source_id\":\"scope_1267\",\"detail\":\"Boston placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2216\",\"detail\":\"ad_12 in Seattle: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4657\",\"detail\":\"ad_12 Seattle: 256 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2246\",\"detail\":\"ad_12 Seattle: 60 of 780 over 7 days.\"},{\"source_id\":\"delivery_2215\",\"detail\":\"ad_13 in Seattle: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4655\",\"detail\":\"ad_13 Seattle: 320 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2245\",\"detail\":\"ad_13 Seattle: 39 of 598 over 7 days.\"},{\"source_id\":\"delivery_2218\",\"detail\":\"Supports the creative recommendation on ad copy headline.\"}]",
+    "rationale": "Fund ad_13 in Seattle (scope_1266) with the full USD 130, since its historical spend produced 320 first fulfilled attributed app orders at USD 4.42 each and a 6.52% seven-day uninstall rate, 3.48 points inside the 10% limit. ad_12 is not funded because its Seattle placement cap is already used by the funded ads, and nothing is left unallocated. Do not set an engagement target from delivery_2218, since its engagement count uses a different window and event; set the target on first fulfilled attributed app orders per USD instead, using delivery_2218's about USD 6.94 per order as a benchmark. One more adverse event would move ad_13 to 6.69%, still inside the limit, so the plan holds."
+   }
+  }
+ ]
+}

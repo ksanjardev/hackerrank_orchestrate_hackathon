@@ -1,0 +1,274 @@
+{
+ "case_id": "case_498",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_498",
+    "campaign_id": "campaign_15",
+    "question": "Can we commit the last $145 today? The client needs fulfilled featured multipack orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count each paid order for the featured multipack once it is fulfilled.",
+    "as_of": "2026-12-16",
+    "decision_deadline": "2026-12-19",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "stock_related_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_brief",
+   "file": "red-bull.md"
+  },
+  {
+   "t": 0.004,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_583"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_67",
+     "scope_id": "scope_583",
+     "deliveries": [
+      "delivery_1201"
+     ],
+     "spend": 111.76,
+     "outcomes": null,
+     "rate": 6.25,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2514",
+      "secondary-report_1270"
+     ]
+    },
+    {
+     "ad_id": "ad_68",
+     "scope_id": "scope_583",
+     "deliveries": [
+      "delivery_1202"
+     ],
+     "spend": 111.76,
+     "outcomes": 13,
+     "rate": 5.405405405405405,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2513",
+      "secondary-report_1271"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.005,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "min_outcomes": 11,
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "stock_related_cancellation_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "notes": [
+     "ad_68 in scope_583 has 13 confirmed fulfilled-multipack outcomes at $111.76 spend, so it clears the 11-outcome requirement.",
+     "ad_67 in scope_583 has no confirmed outcomes yet (primary_status pending, qualification review open until 2026-12-13 snapshot), so it is unproven and cannot be funded before it reaches 11 confirmed outcomes.",
+     "ad_68 has an active ad-level spend ceiling of $72 on scope_583 (ad-limit_115, effective 2026-12-15), so only $72 of the $145 scope cap can go to ad_68.",
+     "The scope cap of $145 is the total available for scope_583; the remaining $73 after the ad_68 ceiling could only go to ad_67, which is unproven.",
+     "Secondary metric check: ad_68 stock_related_cancellation_rate is 5.41% (4 of 74), within the 8% limit with 2.59 points of headroom; ad_67 is 6.25% (5 of 80), within the limit with 1.75 points of headroom.",
+     "No outcome value or incentive cost was given, so no contribution per outcome is set and cost per outcome is reported only as spend divided by confirmed outcomes.",
+     "The request asks about committing the last $145 today; the decision deadline is 2026-12-19 and the reporting cutoff is 2026-12-16."
+    ]
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_68",
+     "scope": {
+      "scope_id": "scope_583"
+     },
+     "allocation_usd": 72
+    }
+   ],
+   "unallocated": 73,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_67",
+     "scope_id": "scope_583",
+     "reasons": [
+      "primary metric pending",
+      "fewer than 11 confirmed outcomes"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.005,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_498",
+     "campaign_id": "campaign_15",
+     "question": "Can we commit the last $145 today? The client needs fulfilled featured multipack orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count each paid order for the featured multipack once it is fulfilled.",
+     "as_of": "2026-12-16",
+     "decision_deadline": "2026-12-19",
+     "budget_usd": "145",
+     "objective": "cost_per_outcome",
+     "success_event": "fulfilled_featured_multipack_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "stock_related_cancellation_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_68",
+      "scope": {
+       "scope_id": "scope_583"
+      },
+      "allocation_usd": 72
+     }
+    ],
+    "unallocated_usd": 73,
+    "placements": [
+     {
+      "ad_id": "ad_67",
+      "scope_id": "scope_583",
+      "region": "Greater London",
+      "spend_usd": 111.76,
+      "outcomes": null,
+      "rate_pct": 6.25,
+      "numerator": 5,
+      "denominator": 80,
+      "points_inside_limit": 1.75,
+      "max_adverse_events_within_limit": 6,
+      "rate_with_one_more_adverse_event_pct": 7.5,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 73.0
+     },
+     {
+      "ad_id": "ad_68",
+      "scope_id": "scope_583",
+      "region": "Greater London",
+      "spend_usd": 111.76,
+      "outcomes": 13,
+      "cost_per_outcome_usd": 8.6,
+      "outcomes_per_100_usd": 11.63,
+      "rate_pct": 5.41,
+      "numerator": 4,
+      "denominator": 74,
+      "points_inside_limit": 2.59,
+      "max_adverse_events_within_limit": 5,
+      "rate_with_one_more_adverse_event_pct": 6.76,
+      "ad_spend_ceiling_usd": 72.0,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 72.0,
+     "historical_spend_usd": 111.76,
+     "historical_outcomes": 13,
+     "pooled_cost_per_outcome_usd": 8.6,
+     "pooled_numerator": 4,
+     "pooled_denominator": 74,
+     "pooled_rate_pct": 5.41
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_67",
+      "scope_id": "scope_583",
+      "reasons": [
+       "primary metric pending",
+       "fewer than 11 confirmed outcomes"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "ad_68 in scope_583 has 13 confirmed fulfilled-multipack outcomes at $111.76 spend, so it clears the 11-outcome requirement.",
+     "ad_67 in scope_583 has no confirmed outcomes yet (primary_status pending, qualification review open until 2026-12-13 snapshot), so it is unproven and cannot be funded before it reaches 11 confirmed outcomes.",
+     "ad_68 has an active ad-level spend ceiling of $72 on scope_583 (ad-limit_115, effective 2026-12-15), so only $72 of the $145 scope cap can go to ad_68.",
+     "The scope cap of $145 is the total available for scope_583; the remaining $73 after the ad_68 ceiling could only go to ad_67, which is unproven.",
+     "Secondary metric check: ad_68 stock_related_cancellation_rate is 5.41% (4 of 74), within the 8% limit with 2.59 points of headroom; ad_67 is 6.25% (5 of 80), within the limit with 1.75 points of headroom.",
+     "No outcome value or incentive cost was given, so no contribution per outcome is set and cost per outcome is reported only as spend divided by confirmed outcomes.",
+     "The request asks about committing the last $145 today; the decision deadline is 2026-12-19 and the reporting cutoff is 2026-12-16."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_67",
+      "region": "Greater London",
+      "outcome_count": "pending",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": [
+       {
+        "report_id": "outcome-report_2514",
+        "kind": "outcome",
+        "settles_on": "2026-12-20"
+       }
+      ]
+     },
+     {
+      "ad_id": "ad_68",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_67",
+      "region": "Greater London",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": null
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.006,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.007,
+   "step": "output",
+   "row": {
+    "case_id": "case_498",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_583\"},\"allocation_usd\":72}]",
+    "unallocated_budget_usd": 73,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_583\"},\"spend_usd\":111.76,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_583\"},\"spend_usd\":111.76,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_498\",\"detail\":\"Request terms: $145 budget, cutoff 2026-12-16, stock_related_cancellation_rate <= 8%.\"},{\"source_id\":\"campaign_15\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_583\",\"detail\":\"Eligible placement in Greater London; cap $145.\"},{\"source_id\":\"delivery_1201\",\"detail\":\"ad_67 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2514\",\"detail\":\"ad_67 Greater London: outcome not settled.\"},{\"source_id\":\"secondary-report_1270\",\"detail\":\"ad_67 Greater London: 5 of 80 over 3 days.\"},{\"source_id\":\"ad-limit_115\",\"detail\":\"ad_68: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1202\",\"detail\":\"ad_68 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2513\",\"detail\":\"ad_68 Greater London: 13 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1271\",\"detail\":\"ad_68 Greater London: 4 of 74 over 3 days.\"}]",
+    "rationale": "Only $72 can be committed today, not the full $145. That goes to ad_68 in scope_583, which has 13 confirmed fulfilled multipack orders at $8.60 each and a stock-related cancellation rate of 5.41%, inside the 8% limit with 2.59 points of headroom. The $72 is its active spend ceiling. The remaining $73 stays unallocated because the only other option, ad_67, has its outcome count pending and no confirmed outcomes, and its outcome report does not settle until 2026-12-20, after the 2026-12-19 decision deadline. Committing that $73 would become reasonable if ad_67 reaches 11 confirmed outcomes while its cancellation rate stays within the limit."
+   }
+  }
+ ]
+}

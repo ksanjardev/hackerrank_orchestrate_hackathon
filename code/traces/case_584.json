@@ -1,0 +1,311 @@
+{
+ "case_id": "case_584",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_584",
+    "campaign_id": "campaign_09",
+    "question": "The latest performance deck credits one creative for retained Fold8 switcher orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+    "as_of": "2026-03-25",
+    "decision_deadline": "2026-03-28",
+    "budget_usd": "160",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_fold8_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "samsung.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1033",
+    "scope_1034"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_41",
+     "scope_id": "scope_1033",
+     "deliveries": [
+      "delivery_1882"
+     ],
+     "spend": 948.09,
+     "outcomes": 88,
+     "rate": 7.0588235294117645,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3957",
+      "secondary-report_1951"
+     ]
+    },
+    {
+     "ad_id": "ad_42",
+     "scope_id": "scope_1033",
+     "deliveries": [
+      "delivery_1883"
+     ],
+     "spend": 948.09,
+     "outcomes": 154,
+     "rate": 6.25,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3959",
+      "secondary-report_1952"
+     ]
+    },
+    {
+     "ad_id": "ad_42",
+     "scope_id": "scope_1034",
+     "deliveries": [
+      "delivery_1884"
+     ],
+     "spend": 1007.38,
+     "outcomes": 55,
+     "rate": 7.246376811594203,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3961",
+      "secondary-report_1953"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "eligible_fold8_return_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "reference_note": "The Google Pixel peer record is not a fair benchmark. It is a different brand, its outcome is a completed messaging demo rather than a retained Fold8 switcher order, and its audience and window differ. It is not used for this decision.",
+    "notes": [
+     "Use confirmed outcomes only. The planning deck's 154 credited outcomes for ad_41 (delivery_1882) are a deck credit, not a confirmed count. The confirmed outcome snapshot for ad_41 is 88 (outcome-report_3957).",
+     "Confirmed cost per outcome: ad_42 in California (scope_1033) USD 6.16 on 154 outcomes; ad_41 in California USD 10.77 on 88 outcomes; ad_42 in Texas (scope_1034) USD 18.32 on 55 outcomes.",
+     "Return-rate limit of 10% is met by every option: ad_41 7.06%, ad_42 California 6.25%, ad_42 Texas 7.25%.",
+     "Scope caps are USD 80 for scope_1033 and USD 35 for scope_1034, both per the limit records. Their sum is USD 115, which is below the USD 160 in the request.",
+     "Budget conflict: the request states USD 160, but the campaign brief states a total of USD 620 with up to USD 310 for testing. The request figure is used here; the brief figure should be confirmed before spending beyond USD 160.",
+     "No outcome value or incentive cost is given, so no contribution is set. The objective is cost per outcome, so ranking uses cost per confirmed outcome.",
+     "The limit records for ad_41 and ad_42 apply only to scope_1033. Placement approval for ad_41 and ad_42 is recorded, so no exclusion is applied.",
+     "No test was requested and no completed A/B test exists, so no test block or comparison details are included."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_42",
+     "scope": {
+      "scope_id": "scope_1033"
+     },
+     "allocation_usd": 80
+    },
+    {
+     "ad_variant_id": "ad_42",
+     "scope": {
+      "scope_id": "scope_1034"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 45,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_584",
+     "campaign_id": "campaign_09",
+     "question": "The latest performance deck credits one creative for retained Fold8 switcher orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+     "as_of": "2026-03-25",
+     "decision_deadline": "2026-03-28",
+     "budget_usd": "160",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_eligible_fold8_switcher_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "eligible_fold8_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_42",
+      "scope": {
+       "scope_id": "scope_1033"
+      },
+      "allocation_usd": 80
+     },
+     {
+      "ad_variant_id": "ad_42",
+      "scope": {
+       "scope_id": "scope_1034"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated_usd": 45,
+    "placements": [
+     {
+      "ad_id": "ad_41",
+      "scope_id": "scope_1033",
+      "region": "California",
+      "spend_usd": 948.09,
+      "outcomes": 88,
+      "cost_per_outcome_usd": 10.77,
+      "outcomes_per_100_usd": 9.28,
+      "rate_pct": 7.06,
+      "numerator": 42,
+      "denominator": 595,
+      "points_inside_limit": 2.94,
+      "max_adverse_events_within_limit": 59,
+      "rate_with_one_more_adverse_event_pct": 7.23,
+      "ad_spend_ceiling_usd": 80.0,
+      "scope_cap_usd": 80.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_42",
+      "scope_id": "scope_1033",
+      "region": "California",
+      "spend_usd": 948.09,
+      "outcomes": 154,
+      "cost_per_outcome_usd": 6.16,
+      "outcomes_per_100_usd": 16.24,
+      "rate_pct": 6.25,
+      "numerator": 43,
+      "denominator": 688,
+      "points_inside_limit": 3.75,
+      "max_adverse_events_within_limit": 68,
+      "rate_with_one_more_adverse_event_pct": 6.4,
+      "ad_spend_ceiling_usd": 80.0,
+      "scope_cap_usd": 80.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_42",
+      "scope_id": "scope_1034",
+      "region": "Texas",
+      "spend_usd": 1007.38,
+      "outcomes": 55,
+      "cost_per_outcome_usd": 18.32,
+      "outcomes_per_100_usd": 5.46,
+      "rate_pct": 7.25,
+      "numerator": 35,
+      "denominator": 483,
+      "points_inside_limit": 2.75,
+      "max_adverse_events_within_limit": 48,
+      "rate_with_one_more_adverse_event_pct": 7.45,
+      "scope_cap_usd": 35.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 115.0,
+     "historical_spend_usd": 1955.47,
+     "historical_outcomes": 209,
+     "pooled_cost_per_outcome_usd": 9.36,
+     "pooled_numerator": 78,
+     "pooled_denominator": 1171,
+     "pooled_rate_pct": 6.66
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Use confirmed outcomes only. The planning deck's 154 credited outcomes for ad_41 (delivery_1882) are a deck credit, not a confirmed count. The confirmed outcome snapshot for ad_41 is 88 (outcome-report_3957).",
+     "Confirmed cost per outcome: ad_42 in California (scope_1033) USD 6.16 on 154 outcomes; ad_41 in California USD 10.77 on 88 outcomes; ad_42 in Texas (scope_1034) USD 18.32 on 55 outcomes.",
+     "Return-rate limit of 10% is met by every option: ad_41 7.06%, ad_42 California 6.25%, ad_42 Texas 7.25%.",
+     "Scope caps are USD 80 for scope_1033 and USD 35 for scope_1034, both per the limit records. Their sum is USD 115, which is below the USD 160 in the request.",
+     "Budget conflict: the request states USD 160, but the campaign brief states a total of USD 620 with up to USD 310 for testing. The request figure is used here; the brief figure should be confirmed before spending beyond USD 160.",
+     "No outcome value or incentive cost is given, so no contribution is set. The objective is cost per outcome, so ranking uses cost per confirmed outcome.",
+     "The limit records for ad_41 and ad_42 apply only to scope_1033. Placement approval for ad_41 and ad_42 is recorded, so no exclusion is applied.",
+     "No test was requested and no completed A/B test exists, so no test block or comparison details are included."
+    ],
+    "reference_note": "The Google Pixel peer record is not a fair benchmark. It is a different brand, its outcome is a completed messaging demo rather than a retained Fold8 switcher order, and its audience and window differ. It is not used for this decision.",
+    "report_status": [
+     {
+      "ad_id": "ad_41",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_42",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_42",
+      "region": "Texas",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_41",
+      "region": "California",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 10.77
+     }
+    ],
+    "why_unallocated": "every eligible placement is at its cap, so even passing ads have no room",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_584",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1033\"},\"allocation_usd\":80},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1034\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 45,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1033\"},\"spend_usd\":948.09,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.77,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1033\"},\"spend_usd\":948.09,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.16,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1034\"},\"spend_usd\":1007.38,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":18.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_584\",\"detail\":\"Request terms: $160 budget, cutoff 2026-03-25, eligible_fold8_return_rate <= 10%.\"},{\"source_id\":\"campaign_09\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1033\",\"detail\":\"Eligible placement in California; cap $80.\"},{\"source_id\":\"scope_1034\",\"detail\":\"Eligible placement in Texas; cap $35.\"},{\"source_id\":\"ad-limit_456\",\"detail\":\"ad_41: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1882\",\"detail\":\"ad_41 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3957\",\"detail\":\"ad_41 California: 88 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1951\",\"detail\":\"ad_41 California: 42 of 595 over 7 days.\"},{\"source_id\":\"ad-limit_457\",\"detail\":\"ad_42: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1883\",\"detail\":\"ad_42 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3959\",\"detail\":\"ad_42 California: 154 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1952\",\"detail\":\"ad_42 California: 43 of 688 over 7 days.\"},{\"source_id\":\"delivery_1884\",\"detail\":\"ad_42 in Texas: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3961\",\"detail\":\"ad_42 Texas: 55 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1953\",\"detail\":\"ad_42 Texas: 35 of 483 over 7 days.\"}]",
+    "rationale": "Fund ad_42: $80 in California (scope_1033) and $35 in Texas (scope_1034). California's confirmed cost is $6.16 per retained order at a 6.25% return rate, and Texas's is $18.32 at 7.25%, both within the 10% limit. Ad_41 is not funded because its placement cap is zero or used by the funded ads, and at $10.77 it costs more than ad_42 in California. The $45 stays unallocated because every eligible placement is at its cap. Confirm the brief's $620 budget before spending beyond the stated $160."
+   }
+  }
+ ]
+}

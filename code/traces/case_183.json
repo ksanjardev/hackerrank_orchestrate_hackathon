@@ -1,0 +1,384 @@
+{
+ "case_id": "case_183",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_183",
+    "campaign_id": "campaign_11",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for net contribution from retained eligible playsets? Explain which breakdown matters. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+    "as_of": "2026-12-19",
+    "decision_deadline": "2026-12-22",
+    "budget_usd": "125",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "outcome_value_usd": "26.0",
+    "incentive_cost_usd": "",
+    "secondary_metric": "late_gift_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "barnes-and-noble.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_749",
+    "scope_750",
+    "scope_751"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_50",
+     "scope_id": "scope_749",
+     "deliveries": [
+      "delivery_1461"
+     ],
+     "spend": 606.42,
+     "outcomes": 132,
+     "rate": 3.5714285714285716,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3074",
+      "secondary-report_1530"
+     ]
+    },
+    {
+     "ad_id": "ad_51",
+     "scope_id": "scope_749",
+     "deliveries": [
+      "delivery_1462"
+     ],
+     "spend": 606.42,
+     "outcomes": 84,
+     "rate": 5.882352941176471,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3076",
+      "secondary-report_1531"
+     ]
+    },
+    {
+     "ad_id": "ad_50",
+     "scope_id": "scope_750",
+     "deliveries": [
+      "delivery_1463"
+     ],
+     "spend": 606.42,
+     "outcomes": 78,
+     "rate": 6.024096385542169,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3078",
+      "secondary-report_1532"
+     ]
+    },
+    {
+     "ad_id": "ad_51",
+     "scope_id": "scope_750",
+     "deliveries": [
+      "delivery_1464"
+     ],
+     "spend": 606.42,
+     "outcomes": 156,
+     "rate": 4.545454545454546,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3080",
+      "secondary-report_1533"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": 1,
+    "selection_mode": "fill",
+    "contribution_by_ad": {
+     "ad_50": 26,
+     "ad_51": 26
+    },
+    "extra_limits": [
+     {
+      "metric": "late_gift_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "notes": [
+     "The decision uses the request's budget of USD 125. The campaign brief states a total budget of USD 440 with up to USD 220 for testing; the request's figure is used here and the scope caps are applied by code.",
+     "The qualifying outcome is a paid, fulfilled playset order kept through the return window. The evidence counts outcomes at the 2026-12-07 snapshot, and each row's status is confirmed. The return-window completion is not separately shown in the evidence, so the snapshot counts are used as reported.",
+     "Unit value is USD 26.00 from outcome_value_usd, with no incentive cost stated, so contribution per qualifying unit is 26. Ad spend is deducted by code.",
+     "Confirmed net value per USD of spend, from the derived records: ad_51 in scope_750 is 5.69, ad_50 in scope_749 is 4.66, ad_50 in scope_750 is 2.34, and ad_51 in scope_749 is 2.60. ad_51 in scope_750 has the highest net value per USD.",
+     "Scope_750 has a max_spend of 0, so it cannot be funded. Scope_751 is not eligible and has no performance rows. Both are left to code.",
+     "The late_gift_delivery_rate limit (<= 8%) is not present in the performance records, so it is recorded as an extra gate for code to check. Each ad's outcome-to-order and adverse-event figures were reported without a delivery-rate field.",
+     "Creative inspection was not needed. The question is about where spend goes, not about creative content, and no placement rule or location claim was requested.",
+     "No completed tests or peer records were provided, so no comparison or benchmark applies."
+    ]
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_749"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.002,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_183",
+     "campaign_id": "campaign_11",
+     "question": "Where would the next spend be backed by the most efficient qualified delivery for net contribution from retained eligible playsets? Explain which breakdown matters. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+     "as_of": "2026-12-19",
+     "decision_deadline": "2026-12-22",
+     "budget_usd": "125",
+     "objective": "net_value",
+     "success_event": "retained_eligible_playset_order",
+     "outcome_value_usd": "26.0",
+     "incentive_cost_usd": "",
+     "secondary_metric": "late_gift_delivery_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_50",
+      "scope": {
+       "scope_id": "scope_749"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_50",
+      "scope_id": "scope_749",
+      "region": "Northeast",
+      "spend_usd": 606.42,
+      "outcomes": 132,
+      "cost_per_outcome_usd": 4.59,
+      "outcomes_per_100_usd": 21.77,
+      "rate_pct": 3.57,
+      "numerator": 12,
+      "denominator": 336,
+      "points_inside_limit": 4.43,
+      "max_adverse_events_within_limit": 26,
+      "rate_with_one_more_adverse_event_pct": 3.87,
+      "net_value_usd": 2825.58,
+      "unit_value_usd": 26.0,
+      "gross_contribution_usd": 3432.0,
+      "net_value_per_usd": 4.66,
+      "net_value_with_one_outcome_reversed_usd": 2799.58,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_51",
+      "scope_id": "scope_749",
+      "region": "Northeast",
+      "spend_usd": 606.42,
+      "outcomes": 84,
+      "cost_per_outcome_usd": 7.22,
+      "outcomes_per_100_usd": 13.85,
+      "rate_pct": 5.88,
+      "numerator": 18,
+      "denominator": 306,
+      "points_inside_limit": 2.12,
+      "max_adverse_events_within_limit": 24,
+      "rate_with_one_more_adverse_event_pct": 6.21,
+      "net_value_usd": 1577.58,
+      "unit_value_usd": 26.0,
+      "gross_contribution_usd": 2184.0,
+      "net_value_per_usd": 2.6,
+      "net_value_with_one_outcome_reversed_usd": 1551.58,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_50",
+      "scope_id": "scope_750",
+      "region": "Northeast",
+      "spend_usd": 606.42,
+      "outcomes": 78,
+      "cost_per_outcome_usd": 7.77,
+      "outcomes_per_100_usd": 12.86,
+      "rate_pct": 6.02,
+      "numerator": 60,
+      "denominator": 996,
+      "points_inside_limit": 1.98,
+      "max_adverse_events_within_limit": 79,
+      "rate_with_one_more_adverse_event_pct": 6.12,
+      "net_value_usd": 1421.58,
+      "unit_value_usd": 26.0,
+      "gross_contribution_usd": 2028.0,
+      "net_value_per_usd": 2.34,
+      "net_value_with_one_outcome_reversed_usd": 1395.58,
+      "scope_cap_usd": 0.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_51",
+      "scope_id": "scope_750",
+      "region": "Northeast",
+      "spend_usd": 606.42,
+      "outcomes": 156,
+      "cost_per_outcome_usd": 3.89,
+      "outcomes_per_100_usd": 25.72,
+      "rate_pct": 4.55,
+      "numerator": 18,
+      "denominator": 396,
+      "points_inside_limit": 3.45,
+      "max_adverse_events_within_limit": 31,
+      "rate_with_one_more_adverse_event_pct": 4.8,
+      "net_value_usd": 3449.58,
+      "unit_value_usd": 26.0,
+      "gross_contribution_usd": 4056.0,
+      "net_value_per_usd": 5.69,
+      "net_value_with_one_outcome_reversed_usd": 3423.58,
+      "scope_cap_usd": 0.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 125.0,
+     "historical_spend_usd": 606.42,
+     "historical_outcomes": 132,
+     "pooled_cost_per_outcome_usd": 4.59,
+     "pooled_numerator": 12,
+     "pooled_denominator": 336,
+     "pooled_rate_pct": 3.57
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "The decision uses the request's budget of USD 125. The campaign brief states a total budget of USD 440 with up to USD 220 for testing; the request's figure is used here and the scope caps are applied by code.",
+     "The qualifying outcome is a paid, fulfilled playset order kept through the return window. The evidence counts outcomes at the 2026-12-07 snapshot, and each row's status is confirmed. The return-window completion is not separately shown in the evidence, so the snapshot counts are used as reported.",
+     "Unit value is USD 26.00 from outcome_value_usd, with no incentive cost stated, so contribution per qualifying unit is 26. Ad spend is deducted by code.",
+     "Confirmed net value per USD of spend, from the derived records: ad_51 in scope_750 is 5.69, ad_50 in scope_749 is 4.66, ad_50 in scope_750 is 2.34, and ad_51 in scope_749 is 2.60. ad_51 in scope_750 has the highest net value per USD.",
+     "Scope_750 has a max_spend of 0, so it cannot be funded. Scope_751 is not eligible and has no performance rows. Both are left to code.",
+     "The late_gift_delivery_rate limit (<= 8%) is not present in the performance records, so it is recorded as an extra gate for code to check. Each ad's outcome-to-order and adverse-event figures were reported without a delivery-rate field.",
+     "Creative inspection was not needed. The question is about where spend goes, not about creative content, and no placement rule or location claim was requested.",
+     "No completed tests or peer records were provided, so no comparison or benchmark applies."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_50",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_51",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_50",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_51",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_51",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 7.22
+     },
+     {
+      "ad_id": "ad_50",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 7.77
+     },
+     {
+      "ad_id": "ad_51",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 3.89
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_50",
+      "region": "Midwest",
+      "spend_usd": 1617.0,
+      "outcomes": 150
+     },
+     {
+      "ad_id": "ad_51",
+      "region": "Midwest",
+      "spend_usd": 1145.4,
+      "outcomes": 204
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.003,
+   "step": "output",
+   "row": {
+    "case_id": "case_183",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_749\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_749\"},\"spend_usd\":606.42,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"net_value\",\"value\":2825.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":3.57,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_749\"},\"spend_usd\":606.42,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"net_value\",\"value\":1577.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_750\"},\"spend_usd\":606.42,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"net_value\",\"value\":1421.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":6.02,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_750\"},\"spend_usd\":606.42,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"net_value\",\"value\":3449.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":4.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_183\",\"detail\":\"Request terms: $125 budget, cutoff 2026-12-19, late_gift_delivery_rate <= 8%.\"},{\"source_id\":\"campaign_11\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_749\",\"detail\":\"Eligible placement in Northeast; cap $125.\"},{\"source_id\":\"scope_750\",\"detail\":\"Eligible placement in Northeast; cap $0.\"},{\"source_id\":\"scope_751\",\"detail\":\"Midwest placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1461\",\"detail\":\"ad_50 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3074\",\"detail\":\"ad_50 Northeast: 132 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1530\",\"detail\":\"ad_50 Northeast: 12 of 336 over 3 days.\"},{\"source_id\":\"delivery_1462\",\"detail\":\"ad_51 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3076\",\"detail\":\"ad_51 Northeast: 84 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1531\",\"detail\":\"ad_51 Northeast: 18 of 306 over 3 days.\"},{\"source_id\":\"delivery_1463\",\"detail\":\"ad_50 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3078\",\"detail\":\"ad_50 Northeast: 78 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1532\",\"detail\":\"ad_50 Northeast: 60 of 996 over 3 days.\"},{\"source_id\":\"delivery_1464\",\"detail\":\"ad_51 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3080\",\"detail\":\"ad_51 Northeast: 156 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1533\",\"detail\":\"ad_51 Northeast: 18 of 396 over 3 days.\"}]",
+    "rationale": "All $125 goes to ad_50 in scope_749, the Northeast placement with the highest net value per USD among those that can take money (4.66), at $4.59 per outcome. Its reported rate of 3.57% sits 4.43 points inside the 8% late-delivery limit, and it could take one more adverse event (3.87%) before breaching. The highest ratio, ad_51 in scope_750 (5.69 per USD), cannot receive money because its scope cap is zero. Nothing is left unallocated. The ad and scope pair is the breakdown that matters, because scope caps decide which placement can take spend."
+   }
+  }
+ ]
+}

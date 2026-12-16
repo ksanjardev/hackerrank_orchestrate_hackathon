@@ -1,0 +1,353 @@
+{
+ "case_id": "case_267",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_267",
+    "campaign_id": "campaign_10",
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the sizing guide show its audience more explicitly? Placement approval requires the shipped creative to use cost and capacity sizing guide message. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+    "as_of": "2026-08-21",
+    "decision_deadline": "2026-08-24",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "nvidia.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1194",
+    "scope_1195"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_46",
+     "scope_id": "scope_1194",
+     "deliveries": [
+      "delivery_2119"
+     ],
+     "spend": 174.39,
+     "outcomes": 45,
+     "rate": 5.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4451",
+      "secondary-report_2167"
+     ]
+    },
+    {
+     "ad_id": "ad_47",
+     "scope_id": "scope_1194",
+     "deliveries": [
+      "delivery_2120"
+     ],
+     "spend": 174.39,
+     "outcomes": 45,
+     "rate": 6.122448979591836,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4453",
+      "secondary-report_2168"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.015,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_46",
+   "result": {
+    "ad_id": "ad_46",
+    "brand": "NVIDIA",
+    "source": "campaign",
+    "copy": "Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.",
+    "cta": "Learn more",
+    "media_path": "media/nvidia/ai-factory-build-1713723466935127.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A woman with long auburn braids in a black long-sleeve top touches the beige textured front panel of a server unit in a dark equipment rack.",
+     "on_screen_text": [],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A woman in profile, facing left, with long auburn braids, a black headband, a green earring and a hoop earring, wearing a black long-sleeve top. Her left hand rests near the edge of an upper beige server unit and her right hand grips the front of a lower beige unit. Behind her are dark grey perforated server racks. Small partial labels on the beige units are not legible. No overlaid text is visible."
+      }
+     ],
+     "details": [
+      "Setting appears to be a server or data-centre rack with beige-textured hardware units and dark grey perforated racks.",
+      "The woman occupies the left and centre of the frame and is the main subject; the server hardware fills the right side and bottom.",
+      "No brand name, product variant, offer, address or call to action is legible in the frame.",
+      "The hardware's colour is a beige or tan textured finish; the racks are dark grey with ventilated panels."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.028,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_47",
+   "result": {
+    "ad_id": "ad_47",
+    "brand": "NVIDIA",
+    "source": "campaign",
+    "copy": "Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.",
+    "cta": "Download",
+    "media_path": "media/nvidia/ai-factory-roi-1124811817134233.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A long server-room aisle lined with black racks holding tan rectangular units and dense rows of cabling and networking gear, shot from a low angle along a grated white floor under overhead lighting.",
+     "on_screen_text": [],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A data center aisle receding into the distance. Black server racks line both sides, with tan/beige rectangular modules stacked vertically on several racks in the foreground, and rows of gray cable-managed networking panels and switches on upper sections. Overhead, fluorescent light panels and a ceiling with ducting run the length of the aisle. The floor is a light gray open-grid raised floor. Red indicator lights are visible near the ceiling in the middle distance. No people are visible.",
+       "on_screen_text": []
+      }
+     ],
+     "details": [
+      "No on-screen text, logos, or branding are legible in the frame.",
+      "Setting is an indoor data center or server room, not a consumer product scene.",
+      "Racks and aisle fill nearly the full frame; the racks occupy the left and foreground, with the aisle vanishing point at center-right.",
+      "Tan rectangular modules are the most prominent colored elements against the black racks; no product variant or colour name is visible."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.028,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_46",
+      "scope_id": "scope_1194",
+      "reason": "Copy says 'Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices'. It does not use the required cost and capacity sizing guide message, so it fails the placement approval rule.",
+      "source_id": "request"
+     }
+    ],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "failed_guide_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_47",
+      "element": "audience cue in copy",
+      "proposed_change": "Keep the copy unchanged. The audience is already named in 'for your infrastructure team', so no edit is needed to show the audience more explicitly.",
+      "reference": "Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.",
+      "source_id": "inspected_creative_ad_47"
+     }
+    ],
+    "notes": [
+     "ad_47 is the only eligible ad for the placement: its copy uses the required cost and capacity sizing guide message. Fund ad_47 at scope_1194 (Northeast, Facebook feed, iOS) only.",
+     "ad_46 at scope_1194 is excluded because its copy lacks the cost and capacity sizing message required by the placement review.",
+     "scope_1195 (West Coast, Android) is not eligible (eligible=0), so no spend goes there.",
+     "ad_47 at scope_1194 has 45 outcomes on USD 174.39 spend, about USD 3.88 per outcome, and a failed-delivery rate of 6.12% (9/147), which is 1.88 points inside the 8% limit.",
+     "Visible creative to keep for ad_47: a data-centre aisle with black racks, tan rectangular modules and cabling. No people, logo or legible text is shown, and the copy carries the sizing and cost message.",
+     "No outcome value or incentive cost was given, so no contribution margin is applied. Ranking uses cost per outcome and the failed-delivery gate only."
+    ]
+   }
+  },
+  {
+   "t": 0.028,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_47",
+     "scope": {
+      "scope_id": "scope_1194"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_46",
+     "scope_id": "scope_1194",
+     "reasons": [
+      "excluded: Copy says 'Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices'. It does not use the required cost and capacity sizing guide message, so it fails the placement approval rule."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.029,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_267",
+     "campaign_id": "campaign_10",
+     "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the sizing guide show its audience more explicitly? Placement approval requires the shipped creative to use cost and capacity sizing guide message. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+     "as_of": "2026-08-21",
+     "decision_deadline": "2026-08-24",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "unique_confirmed_ai_factory_guide_download",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "failed_guide_delivery_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_47",
+      "scope": {
+       "scope_id": "scope_1194"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_46",
+      "scope_id": "scope_1194",
+      "region": "Northeast",
+      "spend_usd": 174.39,
+      "outcomes": 45,
+      "cost_per_outcome_usd": 3.88,
+      "outcomes_per_100_usd": 25.8,
+      "rate_pct": 5.0,
+      "numerator": 9,
+      "denominator": 180,
+      "points_inside_limit": 3.0,
+      "max_adverse_events_within_limit": 14,
+      "rate_with_one_more_adverse_event_pct": 5.56,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_47",
+      "scope_id": "scope_1194",
+      "region": "Northeast",
+      "spend_usd": 174.39,
+      "outcomes": 45,
+      "cost_per_outcome_usd": 3.88,
+      "outcomes_per_100_usd": 25.8,
+      "rate_pct": 6.12,
+      "numerator": 9,
+      "denominator": 147,
+      "points_inside_limit": 1.88,
+      "max_adverse_events_within_limit": 11,
+      "rate_with_one_more_adverse_event_pct": 6.8,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 120.0,
+     "historical_spend_usd": 174.39,
+     "historical_outcomes": 45,
+     "pooled_cost_per_outcome_usd": 3.88,
+     "pooled_numerator": 9,
+     "pooled_denominator": 147,
+     "pooled_rate_pct": 6.12
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_46",
+      "scope_id": "scope_1194",
+      "reasons": [
+       "excluded: Copy says 'Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices'. It does not use the required cost and capacity sizing guide message, so it fails the placement approval rule."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "ad_47 is the only eligible ad for the placement: its copy uses the required cost and capacity sizing guide message. Fund ad_47 at scope_1194 (Northeast, Facebook feed, iOS) only.",
+     "ad_46 at scope_1194 is excluded because its copy lacks the cost and capacity sizing message required by the placement review.",
+     "scope_1195 (West Coast, Android) is not eligible (eligible=0), so no spend goes there.",
+     "ad_47 at scope_1194 has 45 outcomes on USD 174.39 spend, about USD 3.88 per outcome, and a failed-delivery rate of 6.12% (9/147), which is 1.88 points inside the 8% limit.",
+     "Visible creative to keep for ad_47: a data-centre aisle with black racks, tan rectangular modules and cabling. No people, logo or legible text is shown, and the copy carries the sizing and cost message.",
+     "No outcome value or incentive cost was given, so no contribution margin is applied. Ranking uses cost per outcome and the failed-delivery gate only."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_46",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_47",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_46",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 3.88
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_49",
+      "region": "West Coast",
+      "spend_usd": 197.22,
+      "outcomes": 63
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.03,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.031,
+   "step": "output",
+   "row": {
+    "case_id": "case_267",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_1194\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1194\"},\"spend_usd\":174.39,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_1194\"},\"spend_usd\":174.39,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.12,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_47\",\"element\":\"audience cue in copy\",\"proposed_change\":\"Keep the copy unchanged. The audience is already named in 'for your infrastructure team', so no edit is needed to show the audience more explicitly.\",\"reference\":\"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\",\"source_id\":\"ad_47\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_267\",\"detail\":\"Request terms: $120 budget, cutoff 2026-08-21, failed_guide_delivery_rate <= 8%.\"},{\"source_id\":\"campaign_10\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1194\",\"detail\":\"Eligible placement in Northeast; cap $120.\"},{\"source_id\":\"scope_1195\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2119\",\"detail\":\"ad_46 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4451\",\"detail\":\"ad_46 Northeast: 45 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2167\",\"detail\":\"ad_46 Northeast: 9 of 180 over 3 days.\"},{\"source_id\":\"delivery_2120\",\"detail\":\"ad_47 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4453\",\"detail\":\"ad_47 Northeast: 45 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2168\",\"detail\":\"ad_47 Northeast: 9 of 147 over 3 days.\"},{\"source_id\":\"ad_46\",\"detail\":\"Creative inspected: A woman with long auburn braids in a black long-sleeve top touches the beige textured front panel of a server unit in a dark equipment rack.\"},{\"source_id\":\"ad_47\",\"detail\":\"Creative inspected: A long server-room aisle lined with black racks holding tan rectangular units and dense rows of cabling and networking gear, shot from a low angle along a grated white floor under overhead lighting.\"}]",
+    "rationale": "Fund ad_47 with the full USD 120 at scope_1194 (Northeast, Facebook feed, iOS), the only ad whose copy carries the required cost and capacity sizing message. Its 45 outcomes on USD 174.39 give USD 3.88 per outcome, and its 6.12% failed-delivery rate (9/147) sits 1.88 points inside the 8% limit. Keep visible the data-centre aisle with black racks, tan modules and cabling, with no people, logo or legible text. ad_46 is excluded because its copy lacks the sizing message and its placement cap is used up. The required message is already in the copy, so the sizing guide need not show its audience more explicitly."
+   }
+  }
+ ]
+}

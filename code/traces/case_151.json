@@ -1,0 +1,292 @@
+{
+ "case_id": "case_151",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_151",
+    "campaign_id": "campaign_26",
+    "question": "Which creative earns the next $155 when the client is optimizing for net contribution from retained Coastal Collection orders and caps the Coastal Collection return rate at 8%? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+    "as_of": "2026-06-21",
+    "decision_deadline": "2026-06-24",
+    "budget_usd": "155",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "outcome_value_usd": "42.0",
+    "incentive_cost_usd": "",
+    "secondary_metric": "coastal_collection_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "bose.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_394",
+    "scope_395"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_123",
+     "scope_id": "scope_394",
+     "deliveries": [
+      "delivery_914"
+     ],
+     "spend": 541.24,
+     "outcomes": 112,
+     "rate": 9.0,
+     "meets_limit": false,
+     "sources": [
+      "outcome-report_1859",
+      "secondary-report_983"
+     ]
+    },
+    {
+     "ad_id": "ad_124",
+     "scope_id": "scope_394",
+     "deliveries": [
+      "delivery_915"
+     ],
+     "spend": 541.24,
+     "outcomes": 77,
+     "rate": 6.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1861",
+      "secondary-report_984"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "contribution_by_ad": {
+     "ad_123": 42,
+     "ad_124": 42
+    },
+    "extra_limits": [
+     {
+      "metric": "coastal_collection_return_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "notes": [
+     "Unit value is $42.00 per confirmed outcome; incentive cost is blank, so it is treated as $0.",
+     "ad_123 (Sport Open Earbuds, scope_394) has a 9.0% return rate (36/400), which exceeds the 8% cap; it fails the limit with 1 point over.",
+     "ad_124 (QuietComfort Headphones, scope_394) has a 6.0% return rate (18/300), which is inside the 8% cap with 2.0 points of room.",
+     "ad_123 has higher net value per dollar (7.69 vs 4.98) but fails the return-rate cap, so it cannot be funded under the client's rule.",
+     "ad_124 net value is $2,692.76 on $541.24 spend, with 77 confirmed outcomes.",
+     "Only scope_394 (New York, Instagram feed) is eligible, with a $155 max spend; scope_395 is not eligible.",
+     "No completed A/B tests or peer records were provided, so no test is recommended."
+    ]
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_394"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_123",
+     "scope_id": "scope_394",
+     "reasons": [
+      "secondary limit failed",
+      "extra limit on coastal_collection_return_rate not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_151",
+     "campaign_id": "campaign_26",
+     "question": "Which creative earns the next $155 when the client is optimizing for net contribution from retained Coastal Collection orders and caps the Coastal Collection return rate at 8%? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+     "as_of": "2026-06-21",
+     "decision_deadline": "2026-06-24",
+     "budget_usd": "155",
+     "objective": "net_value",
+     "success_event": "retained_eligible_coastal_collection_order",
+     "outcome_value_usd": "42.0",
+     "incentive_cost_usd": "",
+     "secondary_metric": "coastal_collection_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_124",
+      "scope": {
+       "scope_id": "scope_394"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_123",
+      "scope_id": "scope_394",
+      "region": "New York",
+      "spend_usd": 541.24,
+      "outcomes": 112,
+      "cost_per_outcome_usd": 4.83,
+      "outcomes_per_100_usd": 20.69,
+      "rate_pct": 9.0,
+      "numerator": 36,
+      "denominator": 400,
+      "points_inside_limit": -1.0,
+      "max_adverse_events_within_limit": 32,
+      "rate_with_one_more_adverse_event_pct": 9.25,
+      "net_value_usd": 4162.76,
+      "unit_value_usd": 42.0,
+      "gross_contribution_usd": 4704.0,
+      "net_value_per_usd": 7.69,
+      "net_value_with_one_outcome_reversed_usd": 4120.76,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_124",
+      "scope_id": "scope_394",
+      "region": "New York",
+      "spend_usd": 541.24,
+      "outcomes": 77,
+      "cost_per_outcome_usd": 7.03,
+      "outcomes_per_100_usd": 14.23,
+      "rate_pct": 6.0,
+      "numerator": 18,
+      "denominator": 300,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 24,
+      "rate_with_one_more_adverse_event_pct": 6.33,
+      "net_value_usd": 2692.76,
+      "unit_value_usd": 42.0,
+      "gross_contribution_usd": 3234.0,
+      "net_value_per_usd": 4.98,
+      "net_value_with_one_outcome_reversed_usd": 2650.76,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 155.0,
+     "historical_spend_usd": 541.24,
+     "historical_outcomes": 77,
+     "pooled_cost_per_outcome_usd": 7.03,
+     "pooled_numerator": 18,
+     "pooled_denominator": 300,
+     "pooled_rate_pct": 6.0
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_123",
+      "scope_id": "scope_394",
+      "reasons": [
+       "secondary limit failed",
+       "extra limit on coastal_collection_return_rate not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Unit value is $42.00 per confirmed outcome; incentive cost is blank, so it is treated as $0.",
+     "ad_123 (Sport Open Earbuds, scope_394) has a 9.0% return rate (36/400), which exceeds the 8% cap; it fails the limit with 1 point over.",
+     "ad_124 (QuietComfort Headphones, scope_394) has a 6.0% return rate (18/300), which is inside the 8% cap with 2.0 points of room.",
+     "ad_123 has higher net value per dollar (7.69 vs 4.98) but fails the return-rate cap, so it cannot be funded under the client's rule.",
+     "ad_124 net value is $2,692.76 on $541.24 spend, with 77 confirmed outcomes.",
+     "Only scope_394 (New York, Instagram feed) is eligible, with a $155 max spend; scope_395 is not eligible.",
+     "No completed A/B tests or peer records were provided, so no test is recommended."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_123",
+      "region": "New York",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_124",
+      "region": "New York",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_123",
+      "region": "New York",
+      "reason": "fails the limit",
+      "cost_per_outcome_usd": 4.83
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_123",
+      "region": "Massachusetts",
+      "spend_usd": 676.55,
+      "outcomes": 154
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_151",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_394\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_394\"},\"spend_usd\":541.24,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"net_value\",\"value\":4162.76,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":9,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_394\"},\"spend_usd\":541.24,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"net_value\",\"value\":2692.76,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_151\",\"detail\":\"Request terms: $155 budget, cutoff 2026-06-21, coastal_collection_return_rate <= 8%.\"},{\"source_id\":\"campaign_26\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_394\",\"detail\":\"Eligible placement in New York; cap $155.\"},{\"source_id\":\"scope_395\",\"detail\":\"Massachusetts placement is not eligible for this buy.\"},{\"source_id\":\"delivery_914\",\"detail\":\"ad_123 in New York: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1859\",\"detail\":\"ad_123 New York: 112 qualifying outcomes.\"},{\"source_id\":\"secondary-report_983\",\"detail\":\"ad_123 New York: 36 of 400 over 7 days.\"},{\"source_id\":\"delivery_915\",\"detail\":\"ad_124 in New York: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1861\",\"detail\":\"ad_124 New York: 77 qualifying outcomes.\"},{\"source_id\":\"secondary-report_984\",\"detail\":\"ad_124 New York: 18 of 300 over 7 days.\"}]",
+    "rationale": "ad_124 (QuietComfort Headphones, scope_394) receives the full $155, with nothing left unallocated. Its Coastal Collection return rate is 6.0% (18 of 300), inside the 8% cap with 2.0 points of room, and it yields $4.98 net value per dollar across 77 confirmed outcomes. ad_123 yields more per dollar at $7.69, but its 9.0% return rate breaks the cap by 1 point, so it cannot be funded. Both ads' figures are confirmed, so nothing pending affects the June 24 deadline. The plan would change only if ad_123's return rate fell to 8% or below."
+   }
+  }
+ ]
+}

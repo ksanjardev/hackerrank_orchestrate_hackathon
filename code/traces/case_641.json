@@ -1,0 +1,374 @@
+{
+ "case_id": "case_641",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_641",
+    "campaign_id": "campaign_19",
+    "question": "Flipkart wants to know whether the Telugu version earned better first-order results in Hyderabad. Where should the next budget go, and what can the team credit to the translation? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+    "as_of": "2026-11-20",
+    "decision_deadline": "2026-11-23",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_order_delivery_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "flipkart.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1460",
+    "scope_1461"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_190",
+     "scope_id": "scope_1460",
+     "deliveries": [
+      "delivery_2480"
+     ],
+     "spend": 723.84,
+     "outcomes": 224,
+     "rate": 8.849557522123893,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5196",
+      "secondary-report_2491"
+     ]
+    },
+    {
+     "ad_id": "ad_85",
+     "scope_id": "scope_1460",
+     "deliveries": [
+      "delivery_2479"
+     ],
+     "spend": 723.84,
+     "outcomes": 112,
+     "rate": 9.090909090909092,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5194",
+      "secondary-report_2490"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_641"
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "first_order_delivery_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_85",
+      "new_telugu_copy_shop_now"
+     ],
+     "base_ad_id": "ad_85",
+     "varied": [
+      "primary ad copy language (English to Telugu, using the ad_190 Telugu caption)"
+     ],
+     "held_fixed": [
+      "audience (New Flipkart app shoppers checking PIN-code delivery, Telugu preferred)",
+      "Hyderabad region",
+      "Instagram feed placement",
+      "iOS",
+      "media asset apparel-first-order-2747340085716616.jpg",
+      "CTA Shop Now",
+      "offer",
+      "destination",
+      "delivery dates",
+      "total arm spend"
+     ],
+     "decision_rule": "Credit the translation only if the Telugu-copy arm with Shop Now has a lower cost per confirmed first_paid_delivered_eligible_app_order than the English Shop Now control, with first_order_delivery_failure_rate <= 10%, and the difference is not explained by the CTA.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": null
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_85",
+      "element": "primary ad copy language",
+      "proposed_change": "Create a new variant of ad_85 that keeps the Shop Now CTA and the same media, and replaces the English caption with the Telugu caption used in ad_190: \"ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.\"",
+      "reference": "ad_85 caption: \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\" with CTA \"Shop Now\"",
+      "source_id": "ab-test_641"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_641": {
+      "varied": [
+       "primary ad copy language changed from English to Telugu (arm_02 / ad_190)",
+       "CTA changed from Shop Now to Learn More (arm_02 / ad_190)"
+      ],
+      "held_fixed": [
+       "audience (New Flipkart app shoppers checking PIN-code delivery, Telugu preferred)",
+       "Hyderabad region",
+       "Instagram feed placement",
+       "platform",
+       "delivery date 2026-10-26",
+       "media asset",
+       "offer",
+       "destination",
+       "total arm spend 723.84"
+      ],
+      "takeaway": "ad_190 (Telugu, Learn More) had 224 outcomes at USD 3.23 per outcome versus 112 outcomes at USD 6.46 for ad_85 (English, Shop Now) at the same 723.84 spend. Because language and CTA changed together, the result cannot be credited to the translation alone. The test supports funding ad_190 on cost per outcome, but it does not isolate the translation effect. Both arms targeted the Telugu-preferred audience, so the audience language setting was constant across arms."
+     }
+    },
+    "notes": [
+     "ad_190 cost per outcome is USD 3.23 versus USD 6.46 for ad_85, on identical spend of USD 723.84 each.",
+     "ad_190 outcomes are 224 versus 112 for ad_85; first-order-started counts are 1333 versus 793.",
+     "Delivery failure rate is 8.85% for ad_190 and 9.09% for ad_85, both within the 10% limit; ad_190 has 1.15 points of room and ad_85 has 0.91.",
+     "Both outcome snapshots have a null definition, so confirmation that counts meet the paid, delivered, eligible first-order rule cannot be verified from the evidence. primary_status is confirmed for both.",
+     "scope_1460 (Hyderabad, Instagram feed, iOS, te-IN) has a USD 120 cap and is the only eligible scope; scope_1461 (Pune) is not eligible.",
+     "The request budget is USD 120, while the brief cites a USD 670 total with a USD 330 testing allowance; the request budget governs this decision.",
+     "No outcome value or incentive cost was given, so no contribution per outcome is set and the decision rests on cost per outcome.",
+     "Meesho peer records are not fair benchmarks: ad_88 targets returning shoppers, and ad_91 uses a different brand, offer, and reporting windows (for example, delivery_1984 covers 2026-10-28 to 2026-11-10 and counts engagement, not the same window as this campaign), so they are not used for allocation."
+    ],
+    "reference_note": "The Meesho records (ad_88, ad_91) are not comparable: different brand, different audiences (returning shoppers and clothing welcome-offer shoppers), different offers, and different reporting windows. They are not used as a benchmark."
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_190",
+     "scope": {
+      "scope_id": "scope_1460"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_641",
+     "campaign_id": "campaign_19",
+     "question": "Flipkart wants to know whether the Telugu version earned better first-order results in Hyderabad. Where should the next budget go, and what can the team credit to the translation? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+     "as_of": "2026-11-20",
+     "decision_deadline": "2026-11-23",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "first_paid_delivered_eligible_app_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "first_order_delivery_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_190",
+      "scope": {
+       "scope_id": "scope_1460"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_190",
+      "scope_id": "scope_1460",
+      "region": "Hyderabad",
+      "spend_usd": 723.84,
+      "outcomes": 224,
+      "cost_per_outcome_usd": 3.23,
+      "outcomes_per_100_usd": 30.95,
+      "rate_pct": 8.85,
+      "numerator": 80,
+      "denominator": 904,
+      "points_inside_limit": 1.15,
+      "max_adverse_events_within_limit": 90,
+      "rate_with_one_more_adverse_event_pct": 8.96,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_85",
+      "scope_id": "scope_1460",
+      "region": "Hyderabad",
+      "spend_usd": 723.84,
+      "outcomes": 112,
+      "cost_per_outcome_usd": 6.46,
+      "outcomes_per_100_usd": 15.47,
+      "rate_pct": 9.09,
+      "numerator": 72,
+      "denominator": 792,
+      "points_inside_limit": 0.91,
+      "max_adverse_events_within_limit": 79,
+      "rate_with_one_more_adverse_event_pct": 9.22,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 120.0,
+     "historical_spend_usd": 723.84,
+     "historical_outcomes": 224,
+     "pooled_cost_per_outcome_usd": 3.23,
+     "pooled_numerator": 80,
+     "pooled_denominator": 904,
+     "pooled_rate_pct": 8.85
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_641",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "primary ad copy language changed from English to Telugu (arm_02 / ad_190)",
+       "CTA changed from Shop Now to Learn More (arm_02 / ad_190)"
+      ],
+      "held_fixed": [
+       "audience (New Flipkart app shoppers checking PIN-code delivery, Telugu preferred)",
+       "Hyderabad region",
+       "Instagram feed placement",
+       "platform",
+       "delivery date 2026-10-26",
+       "media asset",
+       "offer",
+       "destination",
+       "total arm spend 723.84"
+      ],
+      "finding": "arm_01 (ad_85; delivery_2479): 112 outcomes on $723.84 ($6.46 each); first_order_delivery_failure_rate 72/792 = 9.09% (meets the 10% limit). arm_02 (ad_190; delivery_2480): 224 outcomes on $723.84 ($3.23 each); first_order_delivery_failure_rate 80/904 = 8.85% (meets the 10% limit). ad_190 (Telugu, Learn More) had 224 outcomes at USD 3.23 per outcome versus 112 outcomes at USD 6.46 for ad_85 (English, Shop Now) at the same 723.84 spend. Because language and CTA changed together, the result cannot be credited to the translation alone. The test supports funding ad_190 on cost per outcome, but it does not isolate the translation effect. Both arms targeted the Telugu-preferred audience, so the audience language setting was constant across arms."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_85",
+       "new_telugu_copy_shop_now"
+      ],
+      "varied": [
+       "primary ad copy language (English to Telugu, using the ad_190 Telugu caption)"
+      ],
+      "held_fixed": [
+       "audience (New Flipkart app shoppers checking PIN-code delivery, Telugu preferred)",
+       "Hyderabad region",
+       "Instagram feed placement",
+       "iOS",
+       "media asset apparel-first-order-2747340085716616.jpg",
+       "CTA Shop Now",
+       "offer",
+       "destination",
+       "delivery dates",
+       "total arm spend"
+      ],
+      "decision_rule": "Credit the translation only if the Telugu-copy arm with Shop Now has a lower cost per confirmed first_paid_delivered_eligible_app_order than the English Shop Now control, with first_order_delivery_failure_rate <= 10%, and the difference is not explained by the CTA."
+     }
+    ],
+    "notes": [
+     "ad_190 cost per outcome is USD 3.23 versus USD 6.46 for ad_85, on identical spend of USD 723.84 each.",
+     "ad_190 outcomes are 224 versus 112 for ad_85; first-order-started counts are 1333 versus 793.",
+     "Delivery failure rate is 8.85% for ad_190 and 9.09% for ad_85, both within the 10% limit; ad_190 has 1.15 points of room and ad_85 has 0.91.",
+     "Both outcome snapshots have a null definition, so confirmation that counts meet the paid, delivered, eligible first-order rule cannot be verified from the evidence. primary_status is confirmed for both.",
+     "scope_1460 (Hyderabad, Instagram feed, iOS, te-IN) has a USD 120 cap and is the only eligible scope; scope_1461 (Pune) is not eligible.",
+     "The request budget is USD 120, while the brief cites a USD 670 total with a USD 330 testing allowance; the request budget governs this decision.",
+     "No outcome value or incentive cost was given, so no contribution per outcome is set and the decision rests on cost per outcome.",
+     "Meesho peer records are not fair benchmarks: ad_88 targets returning shoppers, and ad_91 uses a different brand, offer, and reporting windows (for example, delivery_1984 covers 2026-10-28 to 2026-11-10 and counts engagement, not the same window as this campaign), so they are not used for allocation."
+    ],
+    "reference_note": "The Meesho records (ad_88, ad_91) are not comparable: different brand, different audiences (returning shoppers and clothing welcome-offer shoppers), different offers, and different reporting windows. They are not used as a benchmark.",
+    "report_status": [
+     {
+      "ad_id": "ad_190",
+      "region": "Hyderabad",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_85",
+      "region": "Hyderabad",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_85",
+      "region": "Hyderabad",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 6.46
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_86",
+      "region": "Pune",
+      "spend_usd": 615.2,
+      "outcomes": 264
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.003,
+   "step": "output",
+   "row": {
+    "case_id": "case_641",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_190\",\"scope\":{\"scope_id\":\"scope_1460\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_190\",\"scope\":{\"scope_id\":\"scope_1460\"},\"spend_usd\":723.84,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":8.85,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1460\"},\"spend_usd\":723.84,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_85\",\"element\":\"primary ad copy language\",\"proposed_change\":\"Create a new variant of ad_85 that keeps the Shop Now CTA and the same media, and replaces the English caption with the Telugu caption used in ad_190: \\\"ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.\\\"\",\"reference\":\"ad_85 caption: \\\"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\\\" with CTA \\\"Shop Now\\\"\",\"source_id\":\"ab-test_641\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_641\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary ad copy language changed from English to Telugu (arm_02 / ad_190)\",\"CTA changed from Shop Now to Learn More (arm_02 / ad_190)\"],\"held_fixed\":[\"audience (New Flipkart app shoppers checking PIN-code delivery, Telugu preferred)\",\"Hyderabad region\",\"Instagram feed placement\",\"platform\",\"delivery date 2026-10-26\",\"media asset\",\"offer\",\"destination\",\"total arm spend 723.84\"],\"finding\":\"arm_01 (ad_85; delivery_2479): 112 outcomes on $723.84 ($6.46 each); first_order_delivery_failure_rate 72/792 = 9.09% (meets the 10% limit). arm_02 (ad_190; delivery_2480): 224 outcomes on $723.84 ($3.23 each); first_order_delivery_failure_rate 80/904 = 8.85% (meets the 10% limit). ad_190 (Telugu, Learn More) had 224 outcomes at USD 3.23 per outcome versus 112 outcomes at USD 6.46 for ad_85 (English, Shop Now) at the same 723.84 spend. Because language and CTA changed together, the result cannot be credited to the translation alone. The test supports funding ad_190 on cost per outcome, but it does not isolate the translation effect. Both arms targeted the Telugu-preferred audience, so the audience language setting was constant across arms.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_85\",\"new_telugu_copy_shop_now\"],\"varied\":[\"primary ad copy language (English to Telugu, using the ad_190 Telugu caption)\"],\"held_fixed\":[\"audience (New Flipkart app shoppers checking PIN-code delivery, Telugu preferred)\",\"Hyderabad region\",\"Instagram feed placement\",\"iOS\",\"media asset apparel-first-order-2747340085716616.jpg\",\"CTA Shop Now\",\"offer\",\"destination\",\"delivery dates\",\"total arm spend\"],\"decision_rule\":\"Credit the translation only if the Telugu-copy arm with Shop Now has a lower cost per confirmed first_paid_delivered_eligible_app_order than the English Shop Now control, with first_order_delivery_failure_rate <= 10%, and the difference is not explained by the CTA.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_641\",\"detail\":\"Request terms: $120 budget, cutoff 2026-11-20, first_order_delivery_failure_rate <= 10%.\"},{\"source_id\":\"campaign_19\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1460\",\"detail\":\"Eligible placement in Hyderabad; cap $120.\"},{\"source_id\":\"scope_1461\",\"detail\":\"Pune placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2480\",\"detail\":\"ad_190 in Hyderabad: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5196\",\"detail\":\"ad_190 Hyderabad: 224 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2491\",\"detail\":\"ad_190 Hyderabad: 80 of 904 over 3 days.\"},{\"source_id\":\"delivery_2479\",\"detail\":\"ad_85 in Hyderabad: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5194\",\"detail\":\"ad_85 Hyderabad: 112 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2490\",\"detail\":\"ad_85 Hyderabad: 72 of 792 over 3 days.\"},{\"source_id\":\"ab-test_641\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "The Telugu ad_190 earned better first-order results in Hyderabad, with 224 outcomes at $3.23 each against 112 at $6.46 for English ad_85 on the same $723.84 spend. All $120 goes to ad_190 in scope_1460, so nothing is left unallocated. ad_85 is not funded because its placement cap is already used by the funded ad. The delivery failure rate of 8.85% is within the 10% limit, with 1.15 points of room. The result cannot be credited to the translation alone, because the CTA also changed from Shop Now to Learn More. The proposed Telugu-copy test with Shop Now is not booked and has no test room, so that question remains open."
+   }
+  }
+ ]
+}

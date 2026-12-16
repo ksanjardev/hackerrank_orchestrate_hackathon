@@ -1,0 +1,338 @@
+{
+ "case_id": "case_124",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_124",
+    "campaign_id": "campaign_24",
+    "question": "The client asks whether to revise the next creative after a disappointing launch for verified first published working projects. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_113 only if the current cohort has a settled count of zero. Count one first published project per builder after its URL and prescribed workflow are verified.",
+    "as_of": "2026-02-04",
+    "decision_deadline": "2026-02-07",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "post_publish_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.006,
+   "step": "tool:get_brief",
+   "file": "lovable.md"
+  },
+  {
+   "t": 0.006,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_381",
+    "scope_382"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_113",
+     "scope_id": "scope_381",
+     "deliveries": [
+      "delivery_893"
+     ],
+     "spend": 383.05,
+     "outcomes": 0,
+     "rate": 7.407407407407407,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1813",
+      "secondary-report_962"
+     ]
+    },
+    {
+     "ad_id": "ad_114",
+     "scope_id": "scope_381",
+     "deliveries": [
+      "delivery_894"
+     ],
+     "spend": 454.85,
+     "outcomes": 50,
+     "rate": 7.4766355140186915,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1811",
+      "secondary-report_963"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.006,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.012,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "post_publish_verification_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_113",
+      "ad_113_copy_variant"
+     ],
+     "base_ad_id": "ad_113",
+     "varied": [
+      "headline copy: the opening question and the verification-first wording"
+     ],
+     "held_fixed": [
+      "audience: new builders who opened the starter project",
+      "placement: scope_381 LinkedIn feed, iOS, en-US",
+      "media: media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+      "call to action: none",
+      "primary metric: verified first published project",
+      "budget"
+     ],
+     "decision_rule": "Keep the variant only if it records at least one verified first published project and post_publish_verification_failure_rate stays at or below 10%; otherwise do not extend ad_113 spend.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": "2026-02-04",
+     "result_needed_by": "2026-02-07"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_113",
+      "element": "headline copy",
+      "proposed_change": "Replace the current line with: \"Build your first Lovable project from the starter brief, check that the starter workflow works, then publish it and copy the live URL.\" Keep the same video and audience.",
+      "reference": "Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.",
+      "source_id": "outcome-report_1813"
+     }
+    ],
+    "comparison_details": {},
+    "reference_note": "No peer or past-report benchmark was cited in the request.",
+    "notes": [
+     "ad_113 has 0 confirmed outcomes on $383.05 spend in scope_381; the final reconciled count (outcome-report_1813, reported 2026-02-04) is settled at zero, which meets the account condition for a follow-up test.",
+     "ad_114 has 50 confirmed outcomes on $454.85 spend, or $9.10 per outcome, in scope_381.",
+     "ad_114 carries a $72.00 spend ceiling in scope_381, effective 2026-02-03 (ad-limit_83), against a $145.00 scope cap.",
+     "scope_382 (West Coast, Android) is not eligible, so no spend is planned there.",
+     "The post-publish verification failure rate is 7.41% for ad_113 and 7.48% for ad_114, both within the 10% limit.",
+     "The outcome value is blank, so no contribution per outcome is set.",
+     "The test arm's media price, sample size and daily pacing were not given in the request, so those fields are left null."
+    ]
+   }
+  },
+  {
+   "t": 0.012,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_114",
+     "scope": {
+      "scope_id": "scope_381"
+     },
+     "allocation_usd": 72
+    }
+   ],
+   "unallocated": 73,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_113",
+     "scope_id": "scope_381",
+     "reasons": [
+      "primary metric unavailable"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.012,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_124",
+     "campaign_id": "campaign_24",
+     "question": "The client asks whether to revise the next creative after a disappointing launch for verified first published working projects. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_113 only if the current cohort has a settled count of zero. Count one first published project per builder after its URL and prescribed workflow are verified.",
+     "as_of": "2026-02-04",
+     "decision_deadline": "2026-02-07",
+     "budget_usd": "145",
+     "objective": "cost_per_outcome",
+     "success_event": "verified_first_published_working_project",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "post_publish_verification_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_114",
+      "scope": {
+       "scope_id": "scope_381"
+      },
+      "allocation_usd": 72
+     }
+    ],
+    "unallocated_usd": 73,
+    "placements": [
+     {
+      "ad_id": "ad_113",
+      "scope_id": "scope_381",
+      "region": "Northeast",
+      "spend_usd": 383.05,
+      "outcomes": 0,
+      "rate_pct": 7.41,
+      "numerator": 48,
+      "denominator": 648,
+      "points_inside_limit": 2.59,
+      "max_adverse_events_within_limit": 64,
+      "rate_with_one_more_adverse_event_pct": 7.56,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 73.0
+     },
+     {
+      "ad_id": "ad_114",
+      "scope_id": "scope_381",
+      "region": "Northeast",
+      "spend_usd": 454.85,
+      "outcomes": 50,
+      "cost_per_outcome_usd": 9.1,
+      "outcomes_per_100_usd": 10.99,
+      "rate_pct": 7.48,
+      "numerator": 40,
+      "denominator": 535,
+      "points_inside_limit": 2.52,
+      "max_adverse_events_within_limit": 53,
+      "rate_with_one_more_adverse_event_pct": 7.66,
+      "ad_spend_ceiling_usd": 72.0,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 72.0,
+     "historical_spend_usd": 454.85,
+     "historical_outcomes": 50,
+     "pooled_cost_per_outcome_usd": 9.1,
+     "pooled_numerator": 40,
+     "pooled_denominator": 535,
+     "pooled_rate_pct": 7.48
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_113",
+      "scope_id": "scope_381",
+      "reasons": [
+       "primary metric unavailable"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_113",
+       "ad_113_copy_variant"
+      ],
+      "varied": [
+       "headline copy: the opening question and the verification-first wording"
+      ],
+      "held_fixed": [
+       "audience: new builders who opened the starter project",
+       "placement: scope_381 LinkedIn feed, iOS, en-US",
+       "media: media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+       "call to action: none",
+       "primary metric: verified first published project",
+       "budget"
+      ],
+      "decision_rule": "Keep the variant only if it records at least one verified first published project and post_publish_verification_failure_rate stays at or below 10%; otherwise do not extend ad_113 spend."
+     }
+    ],
+    "notes": [
+     "ad_113 has 0 confirmed outcomes on $383.05 spend in scope_381; the final reconciled count (outcome-report_1813, reported 2026-02-04) is settled at zero, which meets the account condition for a follow-up test.",
+     "ad_114 has 50 confirmed outcomes on $454.85 spend, or $9.10 per outcome, in scope_381.",
+     "ad_114 carries a $72.00 spend ceiling in scope_381, effective 2026-02-03 (ad-limit_83), against a $145.00 scope cap.",
+     "scope_382 (West Coast, Android) is not eligible, so no spend is planned there.",
+     "The post-publish verification failure rate is 7.41% for ad_113 and 7.48% for ad_114, both within the 10% limit.",
+     "The outcome value is blank, so no contribution per outcome is set.",
+     "The test arm's media price, sample size and daily pacing were not given in the request, so those fields are left null."
+    ],
+    "reference_note": "No peer or past-report benchmark was cited in the request.",
+    "report_status": [
+     {
+      "ad_id": "ad_113",
+      "region": "Northeast",
+      "outcome_count": "unavailable",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_114",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_113",
+      "region": "Northeast",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": null
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_113",
+      "region": "West Coast",
+      "spend_usd": 191.55,
+      "outcomes": 10
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.013,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.014,
+   "step": "output",
+   "row": {
+    "case_id": "case_124",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_381\"},\"allocation_usd\":72}]",
+    "unallocated_budget_usd": 73,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_381\"},\"spend_usd\":383.05,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_381\"},\"spend_usd\":454.85,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.48,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_113\",\"element\":\"headline copy\",\"proposed_change\":\"Replace the current line with: \\\"Build your first Lovable project from the starter brief, check that the starter workflow works, then publish it and copy the live URL.\\\" Keep the same video and audience.\",\"reference\":\"Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.\",\"source_id\":\"outcome-report_1813\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_113\",\"ad_113_copy_variant\"],\"varied\":[\"headline copy: the opening question and the verification-first wording\"],\"held_fixed\":[\"audience: new builders who opened the starter project\",\"placement: scope_381 LinkedIn feed, iOS, en-US\",\"media: media/lovable/tools-that-fit-15s-2671352843267916.mp4\",\"call to action: none\",\"primary metric: verified first published project\",\"budget\"],\"decision_rule\":\"Keep the variant only if it records at least one verified first published project and post_publish_verification_failure_rate stays at or below 10%; otherwise do not extend ad_113 spend.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_124\",\"detail\":\"Request terms: $145 budget, cutoff 2026-02-04, post_publish_verification_failure_rate <= 10%.\"},{\"source_id\":\"campaign_24\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_381\",\"detail\":\"Eligible placement in Northeast; cap $145.\"},{\"source_id\":\"scope_382\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_893\",\"detail\":\"ad_113 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1813\",\"detail\":\"ad_113 Northeast: 0 qualifying outcomes.\"},{\"source_id\":\"secondary-report_962\",\"detail\":\"ad_113 Northeast: 48 of 648 over 3 days.\"},{\"source_id\":\"ad-limit_83\",\"detail\":\"ad_114: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_894\",\"detail\":\"ad_114 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1811\",\"detail\":\"ad_114 Northeast: 50 qualifying outcomes.\"},{\"source_id\":\"secondary-report_963\",\"detail\":\"ad_114 Northeast: 40 of 535 over 3 days.\"}]",
+    "rationale": "We can commit $72 now to ad_114 in scope_381, its spend ceiling, since it has 50 confirmed outcomes at $9.10 each and a 7.48% verification failure rate, within the 10% limit. The other $73 stays unallocated because signed limits and results at cutoff leave no other supported booking. Ad_113 is not funded because its outcome count is unavailable in the report status, and no settlement date is given to compare with the 2026-02-07 deadline. The follow-up creative test should not proceed yet: the account condition depends on that unavailable count, and test_room is empty, so no arm amounts can be set. Any variant should be kept only if it records at least one verified first published project and the failure rate stays at or below 10%."
+   }
+  }
+ ]
+}

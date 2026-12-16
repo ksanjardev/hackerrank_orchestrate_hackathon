@@ -1,0 +1,545 @@
+{
+ "case_id": "case_379",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_379",
+    "campaign_id": "campaign_29",
+    "question": "The Northeast Cursor account is choosing which starter exercise promo can be booked. Check the portion viewers saw and the current production clearance. Interpret the existing experiment and propose one change the client could actually test. Count one first submitted review of the assigned agent change after it passes the starter tests. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-10-08",
+    "decision_deadline": "2026-10-11",
+    "budget_usd": "125",
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_exercise_test_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "cursor.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1268",
+    "scope_1269"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_206",
+     "scope_id": "scope_1268",
+     "deliveries": [
+      "delivery_2219"
+     ],
+     "spend": 473.16,
+     "outcomes": 31,
+     "rate": 8.955223880597014,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5248",
+      "secondary-report_2248"
+     ]
+    },
+    {
+     "ad_id": "ad_207",
+     "scope_id": "scope_1268",
+     "deliveries": [
+      "delivery_2220"
+     ],
+     "spend": 473.16,
+     "outcomes": 42,
+     "rate": 8.695652173913043,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5249",
+      "secondary-report_2249"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_379"
+   ]
+  },
+  {
+   "t": 0.114,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_206",
+   "result": {
+    "ad_id": "ad_206",
+    "brand": "Cursor",
+    "source": "campaign",
+    "copy": "Open the assigned starter repository, run the tests, then submit your first review.",
+    "cta": "Open the starter exercise",
+    "media_path": "media/cursor/review-agent-work-faster-1594766782215046.mp4",
+    "served_windows_s": [
+     [
+      0.0,
+      0.933
+     ],
+     [
+      0.933,
+      2.071
+     ],
+     [
+      2.071,
+      2.9
+     ]
+    ],
+    "visual": {
+     "summary": "A man in an olive-green knit sweater sits at a wooden table in an office-like room, speaking and smiling toward his right, with no on-screen text or product visible in any frame.",
+     "on_screen_text": [],
+     "scenes": [
+      {
+       "segment": "0-0.933s",
+       "shows": "A man with short brown hair in an olive-green crew-neck knit sweater sits at a wooden table, head turned slightly right, mouth open mid-speech and smiling. Background includes a framed map on a white wall at left and a dark chalkboard with diagram lines at upper right. No on-screen text or objects besides the table are visible."
+      },
+      {
+       "segment": "0.933-2.071s",
+       "shows": "The same man in the olive sweater seated at the wooden table, turning and smiling toward his right, with varied head angles while speaking. Same framed map at left and dark chalkboard at upper right. No on-screen text or products visible."
+      },
+      {
+       "segment": "2.071-2.9s",
+       "shows": "The same man in the olive sweater seated at the table, gazing to his right with a faint smile and occasionally speaking. Same framed map and chalkboard background. No on-screen text or products visible."
+      }
+     ],
+     "details": [
+      "Only one person is shown: a man in an olive-green knit crew-neck sweater; no product, brand, logo, price, or offer is visible.",
+      "The subject fills the central and upper-middle portion of the vertical (portrait) frame, with a wooden table edge across the bottom third.",
+      "Setting appears to be an indoor office or studio with a framed map on the left wall and a dark chalkboard with diagram sketches on the upper right.",
+      "No location address, call to action, or offer text appears in any frame."
+     ]
+    },
+    "segment_engagement": [
+     {
+      "segment": "0-0.933s",
+      "segment_report_id": "video-segment_597",
+      "delivery_id": "delivery_2219",
+      "playbacks_at_start": 7363,
+      "playbacks_at_end": 5816,
+      "cta_clicks": 21,
+      "cta_clicks_per_100_starts": 0.29
+     },
+     {
+      "segment": "0.933-2.071s",
+      "segment_report_id": "video-segment_598",
+      "delivery_id": "delivery_2219",
+      "playbacks_at_start": 5816,
+      "playbacks_at_end": 4565,
+      "cta_clicks": 35,
+      "cta_clicks_per_100_starts": 0.6
+     },
+     {
+      "segment": "2.071-2.9s",
+      "segment_report_id": "video-segment_599",
+      "delivery_id": "delivery_2219",
+      "playbacks_at_start": 4565,
+      "playbacks_at_end": 4049,
+      "cta_clicks": 28,
+      "cta_clicks_per_100_starts": 0.61
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.184,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_207",
+   "result": {
+    "ad_id": "ad_207",
+    "brand": "Cursor",
+    "source": "campaign",
+    "copy": "Open the assigned starter repository, run the tests, then submit your first review.",
+    "cta": "Sign Up",
+    "media_path": "media/cursor/demo-first-review-1533986461599660.mp4",
+    "served_windows_s": [
+     [
+      0.0,
+      0.96
+     ],
+     [
+      0.96,
+      2.131
+     ],
+     [
+      2.131,
+      3.0
+     ]
+    ],
+    "visual": {
+     "summary": "A man in a dark navy long-sleeve top sits at a wooden desk working on a dark laptop in a home office with a chalkboard and framed prints, shown across frames from 0 to 3 seconds.",
+     "on_screen_text": [],
+     "scenes": [
+      {
+       "segment": "0-0.96s",
+       "shows": "A dark-haired man in a navy crew-neck sweater sits behind a wooden desk, typing on a dark grey laptop with the Apple logo visible on its lid, facing the laptop with a slight head tilt and gesturing with one hand near the edge of the frame. Background: a chalkboard covered with diagrams and handwriting on the left, two framed prints on the right wall, a potted green plant, a small plant on a shelf, and books on a lower shelf. No on-screen text visible."
+      },
+      {
+       "segment": "0.96-2.131s",
+       "shows": "The same man in a navy sweater sits at the desk behind the closed-lid-angle laptop, looking down toward the screen and typing, with his posture shifting slightly closer to the laptop. Same setting: chalkboard, framed prints, green plant, shelf with books. No on-screen text visible."
+      },
+      {
+       "segment": "2.131-3s",
+       "shows": "The man leans back slightly, looks up and toward the camera while speaking, with his face visible above the laptop screen. Same setting with chalkboard, framed prints, green plant and shelf. No on-screen text visible."
+      },
+      {
+       "segment": "still",
+       "shows": "Frames are a continuous medium shot of the man at the desk with the laptop occupying the lower-center of the frame; no product packaging, price, offer, or logo beyond the laptop's Apple logo is shown."
+      }
+     ],
+     "details": [
+      "Laptop is dark grey/space-black with a visible Apple logo on the lid; model variant not legible.",
+      "Subject wears a dark navy long-sleeve crew-neck top.",
+      "Location appears to be a home office or studio set with a chalkboard, framed prints, and a potted plant; no address or location text shown.",
+      "No offer, price, or call-to-action text is visible.",
+      "The laptop fills roughly the lower-middle third of the frame and the man occupies the centre-upper area."
+     ]
+    },
+    "segment_engagement": [
+     {
+      "segment": "0-0.96s",
+      "segment_report_id": "video-segment_600",
+      "delivery_id": "delivery_2220",
+      "playbacks_at_start": 8375,
+      "playbacks_at_end": 6616,
+      "cta_clicks": 28,
+      "cta_clicks_per_100_starts": 0.33
+     },
+     {
+      "segment": "0.96-2.131s",
+      "segment_report_id": "video-segment_601",
+      "delivery_id": "delivery_2220",
+      "playbacks_at_start": 6616,
+      "playbacks_at_end": 5192,
+      "cta_clicks": 48,
+      "cta_clicks_per_100_starts": 0.73
+     },
+     {
+      "segment": "2.131-3s",
+      "segment_report_id": "video-segment_602",
+      "delivery_id": "delivery_2220",
+      "playbacks_at_start": 5192,
+      "playbacks_at_end": 4606,
+      "cta_clicks": 38,
+      "cta_clicks_per_100_starts": 0.73
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.185,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_206",
+      "scope_id": "scope_1268",
+      "reason": "Latest signed trafficking handoff (effective 2026-10-07) requires the opening shot with the presenter visibly at an open laptop. The delivered footage (video-segment_597 to 599, 0 to 2.9s) shows a man in an olive-green sweater at a table in discussion-only framing with no laptop, which is outside clearance.",
+      "source_id": "ad-limit_861"
+     }
+    ],
+    "extra_limits": [
+     {
+      "metric": "first_exercise_test_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_207 with CTA Sign Up",
+      "ad_207 with CTA Open the starter exercise"
+     ],
+     "base_ad_id": "ad_207",
+     "varied": [
+      "CTA text: Sign Up vs Open the starter exercise"
+     ],
+     "held_fixed": [
+      "video media demo-first-review-1533986461599660.mp4",
+      "copy: Open the assigned starter repository, run the tests, then submit your first review.",
+      "audience",
+      "placement scope_1268",
+      "offer",
+      "destination"
+     ],
+     "decision_rule": "Keep the CTA with the lower cost per confirmed first submitted review at equal spend, and keep the test only if the CTA change is the sole difference between arms; otherwise keep the currently approved Sign Up CTA.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-10-11"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_207",
+      "element": "cta",
+      "proposed_change": "Test the CTA 'Open the starter exercise' against the current 'Sign Up', keeping the video, copy and audience fixed.",
+      "reference": "Sign Up",
+      "source_id": "video-segment_600"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_379": {
+      "varied": [
+       "presentation: discussion-only seated shot (ad_206, delivery_2219) vs laptop work-session shot (ad_207, delivery_2220)",
+       "CTA: Open the starter exercise (ad_206) vs Sign Up (ad_207)"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement scope_1268",
+       "delivery dates",
+       "qualifying cohort",
+       "offer",
+       "destination",
+       "spend of 473.16 per arm"
+      ],
+      "takeaway": "ad_207 produced 42 confirmed outcomes at 11.27 per outcome versus 31 at 15.26 for ad_206, and a similar first-exercise failure rate (8.70% vs 8.96%). The result cannot isolate the presentation from the CTA because both changed together, and ad_206 is now excluded from this placement for clearance reasons."
+     }
+    },
+    "notes": [
+     "Scope_1268 (Northeast, LinkedIn feed, macOS, en-US) is eligible; scope_1269 (West Coast) has eligible 0 and receives no funding.",
+     "ad_207 is the only ad left to fund in scope_1268. Its opening segment (0 to 0.96s) shows the man typing at a dark grey laptop with an Apple logo, which meets the work-session clearance. Its per-ad cap is 125 USD.",
+     "ad_207 final confirmed outcomes: 42 at 473.16 USD spend, 11.27 USD per outcome, reported 2026-10-08.",
+     "ad_207 first-exercise test failure rate is 8.70% (36/414), under the 12% limit, with about 3.3 points of headroom.",
+     "ad_206 is excluded in scope_1268 because the later 10-07 clearance supersedes the 10-05 dialogue-slot clearance. Its delivered footage shows no laptop.",
+     "Budget for live spend is 125 USD, the scope cap, funded to ad_207 only."
+    ]
+   }
+  },
+  {
+   "t": 0.185,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_207",
+     "scope": {
+      "scope_id": "scope_1268"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_206",
+     "scope_id": "scope_1268",
+     "reasons": [
+      "excluded: Latest signed trafficking handoff (effective 2026-10-07) requires the opening shot with the presenter visibly at an open laptop. The delivered footage (video-segment_597 to 599, 0 to 2.9s) shows a man in an olive-green sweater at a table in discussion-only framing with no laptop, which is outside clearance."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.185,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_379",
+     "campaign_id": "campaign_29",
+     "question": "The Northeast Cursor account is choosing which starter exercise promo can be booked. Check the portion viewers saw and the current production clearance. Interpret the existing experiment and propose one change the client could actually test. Count one first submitted review of the assigned agent change after it passes the starter tests. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+     "as_of": "2026-10-08",
+     "decision_deadline": "2026-10-11",
+     "budget_usd": "125",
+     "objective": "cost_per_outcome",
+     "success_event": "first_submitted_review_of_passing_agent_change",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "first_exercise_test_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_207",
+      "scope": {
+       "scope_id": "scope_1268"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_206",
+      "scope_id": "scope_1268",
+      "region": "Northeast",
+      "spend_usd": 473.16,
+      "outcomes": 31,
+      "cost_per_outcome_usd": 15.26,
+      "outcomes_per_100_usd": 6.55,
+      "rate_pct": 8.96,
+      "numerator": 36,
+      "denominator": 402,
+      "points_inside_limit": 3.04,
+      "max_adverse_events_within_limit": 48,
+      "rate_with_one_more_adverse_event_pct": 9.2,
+      "ad_spend_ceiling_usd": 125.0,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_207",
+      "scope_id": "scope_1268",
+      "region": "Northeast",
+      "spend_usd": 473.16,
+      "outcomes": 42,
+      "cost_per_outcome_usd": 11.27,
+      "outcomes_per_100_usd": 8.88,
+      "rate_pct": 8.7,
+      "numerator": 36,
+      "denominator": 414,
+      "points_inside_limit": 3.3,
+      "max_adverse_events_within_limit": 49,
+      "rate_with_one_more_adverse_event_pct": 8.94,
+      "ad_spend_ceiling_usd": 125.0,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 125.0,
+     "historical_spend_usd": 473.16,
+     "historical_outcomes": 42,
+     "pooled_cost_per_outcome_usd": 11.27,
+     "pooled_numerator": 36,
+     "pooled_denominator": 414,
+     "pooled_rate_pct": 8.7
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_206",
+      "scope_id": "scope_1268",
+      "reasons": [
+       "excluded: Latest signed trafficking handoff (effective 2026-10-07) requires the opening shot with the presenter visibly at an open laptop. The delivered footage (video-segment_597 to 599, 0 to 2.9s) shows a man in an olive-green sweater at a table in discussion-only framing with no laptop, which is outside clearance."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_379",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "presentation: discussion-only seated shot (ad_206, delivery_2219) vs laptop work-session shot (ad_207, delivery_2220)",
+       "CTA: Open the starter exercise (ad_206) vs Sign Up (ad_207)"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement scope_1268",
+       "delivery dates",
+       "qualifying cohort",
+       "offer",
+       "destination",
+       "spend of 473.16 per arm"
+      ],
+      "finding": "arm_01 (ad_206; delivery_2219): 31 outcomes on $473.16 ($15.26 each); first_exercise_test_failure_rate 36/402 = 8.96% (meets the 12% limit). arm_02 (ad_207; delivery_2220): 42 outcomes on $473.16 ($11.27 each); first_exercise_test_failure_rate 36/414 = 8.70% (meets the 12% limit). ad_207 produced 42 confirmed outcomes at 11.27 per outcome versus 31 at 15.26 for ad_206, and a similar first-exercise failure rate (8.70% vs 8.96%). The result cannot isolate the presentation from the CTA because both changed together, and ad_206 is now excluded from this placement for clearance reasons."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_207 with CTA Sign Up",
+       "ad_207 with CTA Open the starter exercise"
+      ],
+      "varied": [
+       "CTA text: Sign Up vs Open the starter exercise"
+      ],
+      "held_fixed": [
+       "video media demo-first-review-1533986461599660.mp4",
+       "copy: Open the assigned starter repository, run the tests, then submit your first review.",
+       "audience",
+       "placement scope_1268",
+       "offer",
+       "destination"
+      ],
+      "decision_rule": "Keep the CTA with the lower cost per confirmed first submitted review at equal spend, and keep the test only if the CTA change is the sole difference between arms; otherwise keep the currently approved Sign Up CTA."
+     }
+    ],
+    "notes": [
+     "Scope_1268 (Northeast, LinkedIn feed, macOS, en-US) is eligible; scope_1269 (West Coast) has eligible 0 and receives no funding.",
+     "ad_207 is the only ad left to fund in scope_1268. Its opening segment (0 to 0.96s) shows the man typing at a dark grey laptop with an Apple logo, which meets the work-session clearance. Its per-ad cap is 125 USD.",
+     "ad_207 final confirmed outcomes: 42 at 473.16 USD spend, 11.27 USD per outcome, reported 2026-10-08.",
+     "ad_207 first-exercise test failure rate is 8.70% (36/414), under the 12% limit, with about 3.3 points of headroom.",
+     "ad_206 is excluded in scope_1268 because the later 10-07 clearance supersedes the 10-05 dialogue-slot clearance. Its delivered footage shows no laptop.",
+     "Budget for live spend is 125 USD, the scope cap, funded to ad_207 only."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_206",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_207",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_206",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 15.26
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_137",
+      "region": "West Coast",
+      "spend_usd": 360.92,
+      "outcomes": 68
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.186,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.186,
+   "step": "output",
+   "row": {
+    "case_id": "case_379",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_207\",\"scope\":{\"scope_id\":\"scope_1268\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_206\",\"scope\":{\"scope_id\":\"scope_1268\"},\"spend_usd\":473.16,\"qualifying_outcomes\":31,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":15.26,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":8.96,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_207\",\"scope\":{\"scope_id\":\"scope_1268\"},\"spend_usd\":473.16,\"qualifying_outcomes\":42,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":8.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_207\",\"element\":\"cta\",\"proposed_change\":\"Test the CTA 'Open the starter exercise' against the current 'Sign Up', keeping the video, copy and audience fixed.\",\"reference\":\"Sign Up\",\"source_id\":\"video-segment_600\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_379\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"presentation: discussion-only seated shot (ad_206, delivery_2219) vs laptop work-session shot (ad_207, delivery_2220)\",\"CTA: Open the starter exercise (ad_206) vs Sign Up (ad_207)\"],\"held_fixed\":[\"audience\",\"placement scope_1268\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\",\"spend of 473.16 per arm\"],\"finding\":\"arm_01 (ad_206; delivery_2219): 31 outcomes on $473.16 ($15.26 each); first_exercise_test_failure_rate 36/402 = 8.96% (meets the 12% limit). arm_02 (ad_207; delivery_2220): 42 outcomes on $473.16 ($11.27 each); first_exercise_test_failure_rate 36/414 = 8.70% (meets the 12% limit). ad_207 produced 42 confirmed outcomes at 11.27 per outcome versus 31 at 15.26 for ad_206, and a similar first-exercise failure rate (8.70% vs 8.96%). The result cannot isolate the presentation from the CTA because both changed together, and ad_206 is now excluded from this placement for clearance reasons.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_207 with CTA Sign Up\",\"ad_207 with CTA Open the starter exercise\"],\"varied\":[\"CTA text: Sign Up vs Open the starter exercise\"],\"held_fixed\":[\"video media demo-first-review-1533986461599660.mp4\",\"copy: Open the assigned starter repository, run the tests, then submit your first review.\",\"audience\",\"placement scope_1268\",\"offer\",\"destination\"],\"decision_rule\":\"Keep the CTA with the lower cost per confirmed first submitted review at equal spend, and keep the test only if the CTA change is the sole difference between arms; otherwise keep the currently approved Sign Up CTA.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_379\",\"detail\":\"Request terms: $125 budget, cutoff 2026-10-08, first_exercise_test_failure_rate <= 12%.\"},{\"source_id\":\"campaign_29\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1268\",\"detail\":\"Eligible placement in Northeast; cap $125.\"},{\"source_id\":\"scope_1269\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"ad-limit_861\",\"detail\":\"ad_206: Signed trafficking handoff for both trial variants in this placement. The work-session slot needs the opening shot with the presenter visibly at an open laptop. The discussion-only framing is outside its clearance. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"delivery_2219\",\"detail\":\"ad_206 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5248\",\"detail\":\"ad_206 Northeast: 31 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2248\",\"detail\":\"ad_206 Northeast: 36 of 402 over 3 days.\"},{\"source_id\":\"ad-limit_862\",\"detail\":\"ad_207: Signed trafficking handoff for both trial variants in this placement. The work-session slot needs the opening shot with the presenter visibly at an open laptop. The discussion-only framing is outside its clearance. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"delivery_2220\",\"detail\":\"ad_207 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5249\",\"detail\":\"ad_207 Northeast: 42 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2249\",\"detail\":\"ad_207 Northeast: 36 of 414 over 3 days.\"},{\"source_id\":\"ab-test_379\",\"detail\":\"Completed comparison used to explain what changed between arms.\"},{\"source_id\":\"ad_206\",\"detail\":\"Creative inspected: A man in an olive-green knit sweater sits at a wooden table in an office-like room, speaking and smiling toward his right, with no on-screen text or product visible in any frame.\"},{\"source_id\":\"ad_207\",\"detail\":\"Creative inspected: A man in a dark navy long-sleeve top sits at a wooden desk working on a dark laptop in a home office with a chalkboard and framed prints, shown across frames from 0 to 3 seconds.\"},{\"source_id\":\"video-segment_600\",\"detail\":\"Supports the creative recommendation on cta.\"},{\"source_id\":\"video-segment_597\",\"detail\":\"ad_206 0-0.933s: 7363 starts, 21 CTA clicks.\"},{\"source_id\":\"video-segment_598\",\"detail\":\"ad_206 0.933-2.071s: 5816 starts, 35 CTA clicks.\"},{\"source_id\":\"video-segment_599\",\"detail\":\"ad_206 2.071-2.9s: 4565 starts, 28 CTA clicks.\"},{\"source_id\":\"video-segment_601\",\"detail\":\"ad_207 0.96-2.131s: 6616 starts, 48 CTA clicks.\"},{\"source_id\":\"video-segment_602\",\"detail\":\"ad_207 2.131-3s: 5192 starts, 38 CTA clicks.\"}]",
+    "rationale": "ad_207 is the only funded ad, at 125 USD, the full scope_1268 cap, because ad_206 has no placement room left. ad_206's delivered footage (video-segment_597 to 599, 0 to 2.9s) shows no laptop, which fails the 10-07 clearance. ad_207 can go live today: its 0 to 0.96s opening shows the man typing at a dark grey laptop with an Apple logo. Both completed arms met the 12% limit. ad_206 produced 31 outcomes at 15.26 USD (8.96%), and ad_207 produced 42 at 11.27 USD (8.70%), but presentation and CTA changed together, so neither can be credited alone. The follow-up changes only the CTA on ad_207, from Sign Up to Open the starter exercise, and keeps everything else fixed. The lower cost per confirmed first submitted review wins at equal spend. No test cost is set."
+   }
+  }
+ ]
+}

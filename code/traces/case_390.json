@@ -1,0 +1,277 @@
+{
+ "case_id": "case_390",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_390",
+    "campaign_id": "campaign_25",
+    "question": "Can we commit the last $150 today? The client needs retained Soundgear Clips orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+    "as_of": "2026-07-14",
+    "decision_deadline": "2026-07-17",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_soundgear_clips_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "jbl.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_529"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_117",
+     "scope_id": "scope_529",
+     "deliveries": [
+      "delivery_1119"
+     ],
+     "spend": 82.11,
+     "outcomes": null,
+     "rate": 7.142857142857143,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2333",
+      "secondary-report_1188"
+     ]
+    },
+    {
+     "ad_id": "ad_118",
+     "scope_id": "scope_529",
+     "deliveries": [
+      "delivery_1120"
+     ],
+     "spend": 82.11,
+     "outcomes": 11,
+     "rate": 8.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2332",
+      "secondary-report_1189"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": 9,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "eligible_soundgear_clips_return_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "notes": [
+     "Success is a paid, fulfilled Soundgear Clips order kept through the return window. Return rate must be at or below 10%.",
+     "ad_118 has 11 confirmed outcomes at $82.11 spend, so cost per outcome is $7.46 and it sits at 8.0% return rate. Its current approved ceiling is $75 (ad-limit_107, effective 2026-07-13), which leaves $75 of room.",
+     "ad_117 has pending outcomes: its qualification review is still open, with 0 confirmed outcomes and $82.11 spent. Its funnel shows 42 orders placed and its return rate is 7.14%, within the 10% limit. Under the 9-outcome rule it cannot be funded until it has confirmed outcomes.",
+     "The scope_529 cap is $150 in total, so the $150 commitment fits the scope cap, but only $75 can go to ad_118 under its ceiling.",
+     "The request sets no outcome value or incentive cost, so no contribution figure is set and the objective is cost per retained order.",
+     "Peer records are Anker soundcore AeroClip, a different product, and were not cited in the request. They are not a fair benchmark for Soundgear Clips and were not used."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_118",
+     "scope": {
+      "scope_id": "scope_529"
+     },
+     "allocation_usd": 75
+    }
+   ],
+   "unallocated": 75,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_117",
+     "scope_id": "scope_529",
+     "reasons": [
+      "primary metric pending",
+      "fewer than 9 confirmed outcomes"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_390",
+     "campaign_id": "campaign_25",
+     "question": "Can we commit the last $150 today? The client needs retained Soundgear Clips orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+     "as_of": "2026-07-14",
+     "decision_deadline": "2026-07-17",
+     "budget_usd": "150",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_eligible_soundgear_clips_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "eligible_soundgear_clips_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_118",
+      "scope": {
+       "scope_id": "scope_529"
+      },
+      "allocation_usd": 75
+     }
+    ],
+    "unallocated_usd": 75,
+    "placements": [
+     {
+      "ad_id": "ad_117",
+      "scope_id": "scope_529",
+      "region": "California",
+      "spend_usd": 82.11,
+      "outcomes": null,
+      "rate_pct": 7.14,
+      "numerator": 3,
+      "denominator": 42,
+      "points_inside_limit": 2.86,
+      "max_adverse_events_within_limit": 4,
+      "rate_with_one_more_adverse_event_pct": 9.52,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 75.0
+     },
+     {
+      "ad_id": "ad_118",
+      "scope_id": "scope_529",
+      "region": "California",
+      "spend_usd": 82.11,
+      "outcomes": 11,
+      "cost_per_outcome_usd": 7.46,
+      "outcomes_per_100_usd": 13.4,
+      "rate_pct": 8.0,
+      "numerator": 4,
+      "denominator": 50,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 5,
+      "rate_with_one_more_adverse_event_pct": 10.0,
+      "ad_spend_ceiling_usd": 75.0,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 75.0,
+     "historical_spend_usd": 82.11,
+     "historical_outcomes": 11,
+     "pooled_cost_per_outcome_usd": 7.46,
+     "pooled_numerator": 4,
+     "pooled_denominator": 50,
+     "pooled_rate_pct": 8.0
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_117",
+      "scope_id": "scope_529",
+      "reasons": [
+       "primary metric pending",
+       "fewer than 9 confirmed outcomes"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Success is a paid, fulfilled Soundgear Clips order kept through the return window. Return rate must be at or below 10%.",
+     "ad_118 has 11 confirmed outcomes at $82.11 spend, so cost per outcome is $7.46 and it sits at 8.0% return rate. Its current approved ceiling is $75 (ad-limit_107, effective 2026-07-13), which leaves $75 of room.",
+     "ad_117 has pending outcomes: its qualification review is still open, with 0 confirmed outcomes and $82.11 spent. Its funnel shows 42 orders placed and its return rate is 7.14%, within the 10% limit. Under the 9-outcome rule it cannot be funded until it has confirmed outcomes.",
+     "The scope_529 cap is $150 in total, so the $150 commitment fits the scope cap, but only $75 can go to ad_118 under its ceiling.",
+     "The request sets no outcome value or incentive cost, so no contribution figure is set and the objective is cost per retained order.",
+     "Peer records are Anker soundcore AeroClip, a different product, and were not cited in the request. They are not a fair benchmark for Soundgear Clips and were not used."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_117",
+      "region": "California",
+      "outcome_count": "pending",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": [
+       {
+        "report_id": "outcome-report_2333",
+        "kind": "outcome",
+        "settles_on": "2026-07-18"
+       }
+      ]
+     },
+     {
+      "ad_id": "ad_118",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_117",
+      "region": "California",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": null
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.003,
+   "step": "output",
+   "row": {
+    "case_id": "case_390",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_529\"},\"allocation_usd\":75}]",
+    "unallocated_budget_usd": 75,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_529\"},\"spend_usd\":82.11,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_529\"},\"spend_usd\":82.11,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_390\",\"detail\":\"Request terms: $150 budget, cutoff 2026-07-14, eligible_soundgear_clips_return_rate <= 10%.\"},{\"source_id\":\"campaign_25\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_529\",\"detail\":\"Eligible placement in California; cap $150.\"},{\"source_id\":\"delivery_1119\",\"detail\":\"ad_117 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2333\",\"detail\":\"ad_117 California: outcome not settled.\"},{\"source_id\":\"secondary-report_1188\",\"detail\":\"ad_117 California: 3 of 42 over 7 days.\"},{\"source_id\":\"ad-limit_107\",\"detail\":\"ad_118: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1120\",\"detail\":\"ad_118 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2332\",\"detail\":\"ad_118 California: 11 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1189\",\"detail\":\"ad_118 California: 4 of 50 over 7 days.\"}]",
+    "rationale": "No, only $75 can be committed today: ad_118 is funded at its $75 ceiling, with 11 confirmed outcomes at $7.46 each and an 8.0% return rate, 2.0 points inside the 10% limit. The other $75 stays unallocated because signed limits and results at cutoff leave no other supported booking. ad_117 is not funded because its outcome count is pending, with 0 of the 9 required confirmed outcomes, and that report settles on 2026-07-18, after the 2026-07-17 deadline. The plan would change if ad_117 reaches 9 confirmed outcomes or the ad_118 ceiling rises."
+   }
+  }
+ ]
+}

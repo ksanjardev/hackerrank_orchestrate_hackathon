@@ -1,0 +1,347 @@
+{
+ "case_id": "case_327",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_327",
+    "campaign_id": "campaign_19",
+    "question": "Can we commit the last $120 today? The client needs first paid delivered eligible app orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+    "as_of": "2026-11-17",
+    "decision_deadline": "2026-11-20",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_order_delivery_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.008,
+   "step": "tool:get_brief",
+   "file": "flipkart.md"
+  },
+  {
+   "t": 0.008,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_492"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_85",
+     "scope_id": "scope_492",
+     "deliveries": [
+      "delivery_1064"
+     ],
+     "spend": 82.23,
+     "outcomes": null,
+     "rate": 7.079646017699115,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2206",
+      "secondary-report_1133"
+     ]
+    },
+    {
+     "ad_id": "ad_86",
+     "scope_id": "scope_492",
+     "deliveries": [
+      "delivery_1065"
+     ],
+     "spend": 82.23,
+     "outcomes": 13,
+     "rate": 8.219178082191782,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2205",
+      "secondary-report_1134"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.008,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.014,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_85",
+   "result": {
+    "ad_id": "ad_85",
+    "brand": "Flipkart",
+    "source": "campaign",
+    "copy": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+    "cta": "Shop Now",
+    "media_path": "media/flipkart/apparel-first-order-2747340085716616.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A studio product shot of a man in a black short-sleeve polo shirt with a small white Nike Swoosh logo on the left chest, against a plain white background.",
+     "on_screen_text": [
+      "NIKE (logo only, no words visible)"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A young man with short dark braided or twisted hair stands facing slightly left, wearing a black short-sleeve polo with a two-button placket and a small white Nike Swoosh on the left chest. His left hand is in his pocket and his right arm hangs at his side. He wears black pants with a dark plaid or grid pattern. The background is plain white or light grey with no props or other text."
+      }
+     ],
+     "details": [
+      "Garment: black short-sleeve polo shirt, two-button placket, ribbed collar, small white Nike Swoosh embroidered on left chest",
+      "Colour: black shirt with white logo; bottoms appear black with a subtle grid pattern",
+      "Setting: plain studio backdrop, no location, address, or offer visible",
+      "Worn as a casual fit with the shirt untucked and one hand in pocket",
+      "Model fills roughly the central two-thirds of the frame from head to mid-thigh; the shirt and logo are clearly visible at centre-left"
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.018,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_86",
+   "result": {
+    "ad_id": "ad_86",
+    "brand": "Flipkart",
+    "source": "campaign",
+    "copy": "Start with something for your home. Check delivery to your PIN code and review the first-order offer in the Flipkart app.",
+    "cta": "Shop Now",
+    "media_path": "media/flipkart/pet-accessory-first-order-4829636330599991.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A studio product photo of a red twist-board style disc with raised textured bumps, silver magnetic inserts, and a white underside rim, on a plain white background.",
+     "on_screen_text": [],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A single red circular disc viewed at an angle from above, with its white lower edge visible along the bottom-right. The surface has raised dot-like bumps arranged in swirling, wave-like patterns. About ten small silver/grey magnetic dots are set into the surface. A translucent-looking circular hub sits at the centre. No people, hands, or text appear. The plain white background is empty.",
+       "objects": [
+        "red disc",
+        "raised textured bumps",
+        "silver magnetic dots (about 10)",
+        "central hub",
+        "white base rim"
+       ]
+      }
+     ],
+     "details": [
+      "Colour: red top surface with a white underside/rim.",
+      "Form: round disc, roughly circular, with a textured, bumpy surface pattern.",
+      "Features: visible magnetic inserts arranged across the surface.",
+      "Framing: the product fills most of the frame, shown on a plain white studio background.",
+      "No people, wearing or use demonstration, location, address, price, or offer appear in the image."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.019,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "min_outcomes": 11,
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "first_order_delivery_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "notes": [
+     "Campaign scope_492 (Hyderabad, Facebook feed, iOS, en-IN) has a total cap of USD 120, which is the last budget being committed.",
+     "ad_86 has 13 confirmed first paid delivered eligible app orders at USD 6.33 each. Its approved ad-level ceiling is USD 60 (ad-limit_104, effective 2026-11-16), and USD 82.23 is already spent, so USD 60 of the cap may be planned for it. Its delivery failure rate is 8.22%, within the 10% limit.",
+     "ad_85 has no confirmed outcomes: its only outcome snapshot is open (qualification review still open, reported 2026-11-14), and its 113 first-order starts are not yet confirmed orders. Its delivery failure rate is 7.08%, within the 10% limit, but it cannot be funded as an unproven option until 11 confirmed outcomes exist.",
+     "Creative check: ad_85 shows a black Nike polo on a plain white background with no location, address, or offer visible. ad_86 shows a red twist-board disc with no people, text, location, or offer visible. Neither creative has a placement rule that excludes it, so no exclusions were made.",
+     "No shared caps apply. The ad_86 USD 60 limit applies only to ad_86 in scope_492.",
+     "The Meesho peers (ad_88, ad_91) are not used as a benchmark. They are a different brand and offer, and their window (2026-11-10 to 2026-11-12) does not match this campaign's evidence. Their outcome event matches the success definition, but the Flipkart ad_86 result is a direct confirmed comparison.",
+     "No completed A/B tests are in the evidence, and the request does not ask for a test, so no test block is included. Total budget USD 670 and testing allowance USD 330 are outside the current USD 120 scope decision."
+    ]
+   }
+  },
+  {
+   "t": 0.019,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_86",
+     "scope": {
+      "scope_id": "scope_492"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated": 60,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_85",
+     "scope_id": "scope_492",
+     "reasons": [
+      "primary metric pending",
+      "fewer than 11 confirmed outcomes"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.019,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_327",
+     "campaign_id": "campaign_19",
+     "question": "Can we commit the last $120 today? The client needs first paid delivered eligible app orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+     "as_of": "2026-11-17",
+     "decision_deadline": "2026-11-20",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "first_paid_delivered_eligible_app_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "first_order_delivery_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_86",
+      "scope": {
+       "scope_id": "scope_492"
+      },
+      "allocation_usd": 60
+     }
+    ],
+    "unallocated_usd": 60,
+    "placements": [
+     {
+      "ad_id": "ad_85",
+      "scope_id": "scope_492",
+      "region": "Hyderabad",
+      "spend_usd": 82.23,
+      "outcomes": null,
+      "rate_pct": 7.08,
+      "numerator": 8,
+      "denominator": 113,
+      "points_inside_limit": 2.92,
+      "max_adverse_events_within_limit": 11,
+      "rate_with_one_more_adverse_event_pct": 7.96,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 60.0
+     },
+     {
+      "ad_id": "ad_86",
+      "scope_id": "scope_492",
+      "region": "Hyderabad",
+      "spend_usd": 82.23,
+      "outcomes": 13,
+      "cost_per_outcome_usd": 6.33,
+      "outcomes_per_100_usd": 15.81,
+      "rate_pct": 8.22,
+      "numerator": 6,
+      "denominator": 73,
+      "points_inside_limit": 1.78,
+      "max_adverse_events_within_limit": 7,
+      "rate_with_one_more_adverse_event_pct": 9.59,
+      "ad_spend_ceiling_usd": 60.0,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 60.0,
+     "historical_spend_usd": 82.23,
+     "historical_outcomes": 13,
+     "pooled_cost_per_outcome_usd": 6.33,
+     "pooled_numerator": 6,
+     "pooled_denominator": 73,
+     "pooled_rate_pct": 8.22
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_85",
+      "scope_id": "scope_492",
+      "reasons": [
+       "primary metric pending",
+       "fewer than 11 confirmed outcomes"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Campaign scope_492 (Hyderabad, Facebook feed, iOS, en-IN) has a total cap of USD 120, which is the last budget being committed.",
+     "ad_86 has 13 confirmed first paid delivered eligible app orders at USD 6.33 each. Its approved ad-level ceiling is USD 60 (ad-limit_104, effective 2026-11-16), and USD 82.23 is already spent, so USD 60 of the cap may be planned for it. Its delivery failure rate is 8.22%, within the 10% limit.",
+     "ad_85 has no confirmed outcomes: its only outcome snapshot is open (qualification review still open, reported 2026-11-14), and its 113 first-order starts are not yet confirmed orders. Its delivery failure rate is 7.08%, within the 10% limit, but it cannot be funded as an unproven option until 11 confirmed outcomes exist.",
+     "Creative check: ad_85 shows a black Nike polo on a plain white background with no location, address, or offer visible. ad_86 shows a red twist-board disc with no people, text, location, or offer visible. Neither creative has a placement rule that excludes it, so no exclusions were made.",
+     "No shared caps apply. The ad_86 USD 60 limit applies only to ad_86 in scope_492.",
+     "The Meesho peers (ad_88, ad_91) are not used as a benchmark. They are a different brand and offer, and their window (2026-11-10 to 2026-11-12) does not match this campaign's evidence. Their outcome event matches the success definition, but the Flipkart ad_86 result is a direct confirmed comparison.",
+     "No completed A/B tests are in the evidence, and the request does not ask for a test, so no test block is included. Total budget USD 670 and testing allowance USD 330 are outside the current USD 120 scope decision."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_85",
+      "region": "Hyderabad",
+      "outcome_count": "pending",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": [
+       {
+        "report_id": "outcome-report_2206",
+        "kind": "outcome",
+        "settles_on": "2026-11-21"
+       }
+      ]
+     },
+     {
+      "ad_id": "ad_86",
+      "region": "Hyderabad",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_85",
+      "region": "Hyderabad",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": null
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.02,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.02,
+   "step": "output",
+   "row": {
+    "case_id": "case_327",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_492\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": 60,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_492\"},\"spend_usd\":82.23,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.08,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_492\"},\"spend_usd\":82.23,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":8.22,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_327\",\"detail\":\"Request terms: $120 budget, cutoff 2026-11-17, first_order_delivery_failure_rate <= 10%.\"},{\"source_id\":\"campaign_19\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_492\",\"detail\":\"Eligible placement in Hyderabad; cap $120.\"},{\"source_id\":\"delivery_1064\",\"detail\":\"ad_85 in Hyderabad: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2206\",\"detail\":\"ad_85 Hyderabad: outcome not settled.\"},{\"source_id\":\"secondary-report_1133\",\"detail\":\"ad_85 Hyderabad: 8 of 113 over 3 days.\"},{\"source_id\":\"ad-limit_104\",\"detail\":\"ad_86: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1065\",\"detail\":\"ad_86 in Hyderabad: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2205\",\"detail\":\"ad_86 Hyderabad: 13 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1134\",\"detail\":\"ad_86 Hyderabad: 6 of 73 over 3 days.\"},{\"source_id\":\"ad_85\",\"detail\":\"Creative inspected: A studio product shot of a man in a black short-sleeve polo shirt with a small white Nike Swoosh logo on the left chest, against a plain white background.\"},{\"source_id\":\"ad_86\",\"detail\":\"Creative inspected: A studio product photo of a red twist-board style disc with raised textured bumps, silver magnetic inserts, and a white underside rim, on a plain white background.\"}]",
+    "rationale": "Only $60 is committed today, all to ad_86, because it has 13 confirmed first paid delivered eligible app orders at $6.33 each and an 8.22% delivery failure rate inside the 10% limit, with one more adverse event still at 9.59%, within the limit. The other $60 stays unallocated because signed limits and results at cutoff leave no other supported booking. Ad_85 cannot be funded because its primary outcome metric is pending with fewer than 11 confirmed outcomes, and its outcome report settles on 2026-11-21, after the 2026-11-20 decision deadline. So the answer to committing the last $120 today is no. Ad_85 could be reconsidered only if it later reaches 11 confirmed outcomes while staying within the limit."
+   }
+  }
+ ]
+}

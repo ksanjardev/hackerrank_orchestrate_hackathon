@@ -1,0 +1,379 @@
+{
+ "case_id": "case_161",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_161",
+    "campaign_id": "campaign_20",
+    "question": "California has a proposed change to the Nike size message. Use the completed comparison and the latest returns review to decide what goes live, and say what the test supports even if the better sales result cannot ship. If needed, propose one way to reduce the return risk in a follow-up. Count one kept eligible Air Monarch IV order after the return window.",
+    "as_of": "2026-09-26",
+    "decision_deadline": "2026-09-29",
+    "budget_usd": "125",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_air_monarch_iv_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "nike.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_208",
+    "scope_209",
+    "scope_210"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_173",
+     "scope_id": "scope_208",
+     "deliveries": [
+      "delivery_648",
+      "delivery_649"
+     ],
+     "spend": 638.85,
+     "outcomes": 113,
+     "rate": 10.458715596330276,
+     "meets_limit": false,
+     "sources": [
+      "outcome-report_1352",
+      "secondary-report_742",
+      "outcome-report_5217",
+      "secondary-report_2500"
+     ]
+    },
+    {
+     "ad_id": "ad_92",
+     "scope_id": "scope_208",
+     "deliveries": [
+      "delivery_647"
+     ],
+     "spend": 638.85,
+     "outcomes": 65,
+     "rate": 9.345794392523365,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1350",
+      "secondary-report_741"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_161"
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "eligible_air_monarch_iv_return_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_92 current copy (control)",
+      "ad_92 with added size-chart line"
+     ],
+     "base_ad_id": "ad_92",
+     "varied": [
+      "caption adds a size-chart/fit line before the original first sentence"
+     ],
+     "held_fixed": [
+      "media",
+      "original body copy",
+      "offer and CTA",
+      "scope_208 market, channel and delivery dates",
+      "mutually exclusive assignment roster",
+      "matched audit window"
+     ],
+     "decision_rule": "Fund the variant only if eligible Air Monarch IV return rate is <=10% and cost per retained order is no worse than the control, both on settled returns.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": null
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_173",
+      "element": "caption opening line",
+      "proposed_change": "Replace with: \"Check available Air Monarch IV sizes and the size chart before ordering.\"",
+      "reference": "Check available Air Monarch IV sizes before ordering.",
+      "source_id": "ab-test_161"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_161": {
+      "varied": [
+       "caption prefix \"Check available Air Monarch IV sizes before ordering.\" added before the original first sentence (ad_173 vs ad_92)"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement scope_208",
+       "media",
+       "original body copy",
+       "offer and CTA",
+       "market, channel and delivery dates",
+       "mutually exclusive assignment roster",
+       "matched audit window"
+      ],
+      "takeaway": "The size line raised retained orders per dollar (113 vs 65 at equal spend of $638.85 per ad) but pushed the eligible return rate to 10.46%, above the 10% limit, while the control passed at 9.35%. The test supports the size line as a lift in retained orders, not a safe shipping copy. It cannot isolate whether the return increase comes from the caption or from the second treatment block, because the treatment ran in two deliveries (648 and 649) against one control delivery (647). Delivery 648's 30 retained orders were not reconciled for returns after 09-14, so its return effect is not fully settled."
+     }
+    },
+    "notes": [
+     "ad_173 (size line) has 113 retained orders on $638.85 (cost per retained order $5.65) but its eligible return rate is 10.46% (57/545), above the 10% limit, so it cannot ship.",
+     "ad_92 (current copy) has 65 retained orders on $638.85 (cost per retained order $9.83) and a 9.35% return rate (50/535), inside the limit, so it is the only option that can go live.",
+     "Delivery 649 had 90 orders credited on 09-14; the 09-25 signed return reconciliation removed 7 returns, leaving 83 retained.",
+     "Delivery 648 still shows 30 retained orders from the 09-14 snapshot with no reconciliation after the return window, so its count may fall.",
+     "The ad_95 New Balance peer is not a fair benchmark: different brand, offer (in-store footwear sale vs Air Monarch IV online order), and goal.",
+     "Remaining scope_208 room is $125 against the $125 budget; the decision deadline is 2026-09-29."
+    ]
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_92",
+     "scope": {
+      "scope_id": "scope_208"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_173",
+     "scope_id": "scope_208",
+     "reasons": [
+      "secondary limit failed",
+      "extra limit on eligible_air_monarch_iv_return_rate not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_161",
+     "campaign_id": "campaign_20",
+     "question": "California has a proposed change to the Nike size message. Use the completed comparison and the latest returns review to decide what goes live, and say what the test supports even if the better sales result cannot ship. If needed, propose one way to reduce the return risk in a follow-up. Count one kept eligible Air Monarch IV order after the return window.",
+     "as_of": "2026-09-26",
+     "decision_deadline": "2026-09-29",
+     "budget_usd": "125",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_eligible_air_monarch_iv_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "eligible_air_monarch_iv_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_92",
+      "scope": {
+       "scope_id": "scope_208"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_173",
+      "scope_id": "scope_208",
+      "region": "California",
+      "spend_usd": 638.85,
+      "outcomes": 113,
+      "cost_per_outcome_usd": 5.65,
+      "outcomes_per_100_usd": 17.69,
+      "rate_pct": 10.46,
+      "numerator": 57,
+      "denominator": 545,
+      "points_inside_limit": -0.46,
+      "max_adverse_events_within_limit": 54,
+      "rate_with_one_more_adverse_event_pct": 10.64,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_92",
+      "scope_id": "scope_208",
+      "region": "California",
+      "spend_usd": 638.85,
+      "outcomes": 65,
+      "cost_per_outcome_usd": 9.83,
+      "outcomes_per_100_usd": 10.17,
+      "rate_pct": 9.35,
+      "numerator": 50,
+      "denominator": 535,
+      "points_inside_limit": 0.65,
+      "max_adverse_events_within_limit": 53,
+      "rate_with_one_more_adverse_event_pct": 9.53,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 125.0,
+     "historical_spend_usd": 638.85,
+     "historical_outcomes": 65,
+     "pooled_cost_per_outcome_usd": 9.83,
+     "pooled_numerator": 50,
+     "pooled_denominator": 535,
+     "pooled_rate_pct": 9.35
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_173",
+      "scope_id": "scope_208",
+      "reasons": [
+       "secondary limit failed",
+       "extra limit on eligible_air_monarch_iv_return_rate not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_161",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "caption prefix \"Check available Air Monarch IV sizes before ordering.\" added before the original first sentence (ad_173 vs ad_92)"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement scope_208",
+       "media",
+       "original body copy",
+       "offer and CTA",
+       "market, channel and delivery dates",
+       "mutually exclusive assignment roster",
+       "matched audit window"
+      ],
+      "finding": "arm_01 (ad_92; delivery_647): 65 outcomes on $638.85 ($9.83 each); eligible_air_monarch_iv_return_rate 50/535 = 9.35% (meets the 10% limit). arm_02 (ad_173; delivery_648, delivery_649): 113 outcomes on $638.85 ($5.65 each); eligible_air_monarch_iv_return_rate 57/545 = 10.46% (misses the 10% limit). The size line raised retained orders per dollar (113 vs 65 at equal spend of $638.85 per ad) but pushed the eligible return rate to 10.46%, above the 10% limit, while the control passed at 9.35%. The test supports the size line as a lift in retained orders, not a safe shipping copy. It cannot isolate whether the return increase comes from the caption or from the second treatment block, because the treatment ran in two deliveries (648 and 649) against one control delivery (647). Delivery 648's 30 retained orders were not reconciled for returns after 09-14, so its return effect is not fully settled."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_92 current copy (control)",
+       "ad_92 with added size-chart line"
+      ],
+      "varied": [
+       "caption adds a size-chart/fit line before the original first sentence"
+      ],
+      "held_fixed": [
+       "media",
+       "original body copy",
+       "offer and CTA",
+       "scope_208 market, channel and delivery dates",
+       "mutually exclusive assignment roster",
+       "matched audit window"
+      ],
+      "decision_rule": "Fund the variant only if eligible Air Monarch IV return rate is <=10% and cost per retained order is no worse than the control, both on settled returns."
+     }
+    ],
+    "notes": [
+     "ad_173 (size line) has 113 retained orders on $638.85 (cost per retained order $5.65) but its eligible return rate is 10.46% (57/545), above the 10% limit, so it cannot ship.",
+     "ad_92 (current copy) has 65 retained orders on $638.85 (cost per retained order $9.83) and a 9.35% return rate (50/535), inside the limit, so it is the only option that can go live.",
+     "Delivery 649 had 90 orders credited on 09-14; the 09-25 signed return reconciliation removed 7 returns, leaving 83 retained.",
+     "Delivery 648 still shows 30 retained orders from the 09-14 snapshot with no reconciliation after the return window, so its count may fall.",
+     "The ad_95 New Balance peer is not a fair benchmark: different brand, offer (in-store footwear sale vs Air Monarch IV online order), and goal.",
+     "Remaining scope_208 room is $125 against the $125 budget; the decision deadline is 2026-09-29."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_173",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_92",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_173",
+      "region": "California",
+      "reason": "fails the limit",
+      "cost_per_outcome_usd": 5.65
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_93",
+      "region": "New York",
+      "spend_usd": 543.0,
+      "outcomes": 145
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.005,
+   "step": "output",
+   "row": {
+    "case_id": "case_161",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_208\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_173\",\"scope\":{\"scope_id\":\"scope_208\"},\"spend_usd\":638.85,\"qualifying_outcomes\":113,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.65,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":10.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_208\"},\"spend_usd\":638.85,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":9.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_173\",\"element\":\"caption opening line\",\"proposed_change\":\"Replace with: \\\"Check available Air Monarch IV sizes and the size chart before ordering.\\\"\",\"reference\":\"Check available Air Monarch IV sizes before ordering.\",\"source_id\":\"ab-test_161\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_161\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"caption prefix \\\"Check available Air Monarch IV sizes before ordering.\\\" added before the original first sentence (ad_173 vs ad_92)\"],\"held_fixed\":[\"audience\",\"placement scope_208\",\"media\",\"original body copy\",\"offer and CTA\",\"market, channel and delivery dates\",\"mutually exclusive assignment roster\",\"matched audit window\"],\"finding\":\"arm_01 (ad_92; delivery_647): 65 outcomes on $638.85 ($9.83 each); eligible_air_monarch_iv_return_rate 50/535 = 9.35% (meets the 10% limit). arm_02 (ad_173; delivery_648, delivery_649): 113 outcomes on $638.85 ($5.65 each); eligible_air_monarch_iv_return_rate 57/545 = 10.46% (misses the 10% limit). The size line raised retained orders per dollar (113 vs 65 at equal spend of $638.85 per ad) but pushed the eligible return rate to 10.46%, above the 10% limit, while the control passed at 9.35%. The test supports the size line as a lift in retained orders, not a safe shipping copy. It cannot isolate whether the return increase comes from the caption or from the second treatment block, because the treatment ran in two deliveries (648 and 649) against one control delivery (647). Delivery 648's 30 retained orders were not reconciled for returns after 09-14, so its return effect is not fully settled.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_92 current copy (control)\",\"ad_92 with added size-chart line\"],\"varied\":[\"caption adds a size-chart/fit line before the original first sentence\"],\"held_fixed\":[\"media\",\"original body copy\",\"offer and CTA\",\"scope_208 market, channel and delivery dates\",\"mutually exclusive assignment roster\",\"matched audit window\"],\"decision_rule\":\"Fund the variant only if eligible Air Monarch IV return rate is <=10% and cost per retained order is no worse than the control, both on settled returns.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_161\",\"detail\":\"Request terms: $125 budget, cutoff 2026-09-26, eligible_air_monarch_iv_return_rate <= 10%.\"},{\"source_id\":\"campaign_20\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_208\",\"detail\":\"Eligible placement in California; cap $125.\"},{\"source_id\":\"scope_209\",\"detail\":\"New York placement is not eligible for this buy.\"},{\"source_id\":\"scope_210\",\"detail\":\"California placement is not eligible for this buy.\"},{\"source_id\":\"delivery_648\",\"detail\":\"ad_173 in California: historical spend and delivery.\"},{\"source_id\":\"delivery_649\",\"detail\":\"ad_173 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1352\",\"detail\":\"ad_173 California: 30 qualifying outcomes.\"},{\"source_id\":\"secondary-report_742\",\"detail\":\"ad_173 California: 30 of 330 over 7 days.\"},{\"source_id\":\"outcome-report_5217\",\"detail\":\"ad_173 California: 83 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2500\",\"detail\":\"ad_173 California: 27 of 215 over 7 days.\"},{\"source_id\":\"delivery_647\",\"detail\":\"ad_92 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1350\",\"detail\":\"ad_92 California: 65 qualifying outcomes.\"},{\"source_id\":\"secondary-report_741\",\"detail\":\"ad_92 California: 50 of 535 over 7 days.\"},{\"source_id\":\"ab-test_161\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "ad_92 goes live with the full $125 because it is the only option within the limit: 9.35% eligible Air Monarch IV returns against the 10% cap, at $9.83 per retained order. Nothing is left unallocated. ad_173's size line produced more retained orders at $5.65 each, but its 10.46% return rate fails the limit, so it cannot ship. The test supports the size line as a lift in retained orders, not as safe copy, and cannot separate the caption from the second treatment block. For a follow-up, test a size-chart line on ad_92 and fund it only if returns stay at or under 10% and cost per retained order is no worse than $9.83, both on settled returns, before 2026-09-29."
+   }
+  }
+ ]
+}

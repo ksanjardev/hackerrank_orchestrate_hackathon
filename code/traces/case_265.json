@@ -1,0 +1,356 @@
+{
+ "case_id": "case_265",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_265",
+    "campaign_id": "campaign_07",
+    "question": "The latest performance deck credits one creative for retained eligible case orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+    "as_of": "2026-05-14",
+    "decision_deadline": "2026-05-16",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_stack_case_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_case_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "dailyobjects.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_808",
+    "scope_809"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_33",
+     "scope_id": "scope_808",
+     "deliveries": [
+      "delivery_1558"
+     ],
+     "spend": 554.58,
+     "outcomes": 180,
+     "rate": 7.547169811320755,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3278",
+      "secondary-report_1627"
+     ]
+    },
+    {
+     "ad_id": "ad_34",
+     "scope_id": "scope_808",
+     "deliveries": [
+      "delivery_1557"
+     ],
+     "spend": 554.58,
+     "outcomes": 126,
+     "rate": 8.51063829787234,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3276",
+      "secondary-report_1626"
+     ]
+    },
+    {
+     "ad_id": "ad_34",
+     "scope_id": "scope_809",
+     "deliveries": [
+      "delivery_1559"
+     ],
+     "spend": 589.23,
+     "outcomes": 99,
+     "rate": 7.758620689655173,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3280",
+      "secondary-report_1628"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.003,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_33",
+   "result": {
+    "ad_id": "ad_33",
+    "brand": "DailyObjects",
+    "source": "campaign",
+    "copy": "Find the Stack Leatherette case for your phone model and pick the colour that suits you.",
+    "cta": null,
+    "media_path": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg",
+    "served_windows_s": [],
+    "visual": "media file could not be read"
+   }
+  },
+  {
+   "t": 0.011,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_34",
+   "result": {
+    "ad_id": "ad_34",
+    "brand": "DailyObjects",
+    "source": "campaign",
+    "copy": "Find the Stack Leatherette case for your phone model and pick the colour that suits you.",
+    "cta": null,
+    "media_path": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A still image of a woman in a black blazer holding a burgundy phone case on a phone, with the back of the case and camera bump as the focal point.",
+     "on_screen_text": [],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A seated woman in a black blazer, dark top, and dark trousers, looking down at a phone she holds in her right hand. The phone shows its back in a burgundy/maroon case with a raised camera bezel housing three lenses. Four small circular cutouts sit along the case's left edge, and a small logo is near the bottom right of the case, too small to read. A thin ring is on the hand holding the phone. Her left wrist wears a brown leather-strap watch. The background is a plain light grey wall."
+      }
+     ],
+     "details": [
+      "Product: a burgundy/maroon phone case with a raised camera bezel, shown on a phone with a three-lens camera array.",
+      "Case colour: deep burgundy/maroon, matte-looking finish.",
+      "Case features visible: four small circular cutouts along the left edge; small logo at bottom right, not legible.",
+      "How it is used: held in the hand and displayed facing the camera, back side up.",
+      "Framing: the phone and case fill roughly the upper-centre of the frame; the model's torso, arms and hands fill most of the rest.",
+      "Styling: all-black outfit (blazer, top, trousers) that contrasts with the red case; brown leather watch and a ring are visible accessories.",
+      "No price, offer, location, or other promotional text is visible."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.012,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "eligible_case_return_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "notes": [
+     "Primary outcome is retained eligible Stack Leatherette orders, but the evidence reports only paid-order counts and 30-day outcome snapshots. Use only the confirmed outcome counts: ad_33 in scope_808 has 180 confirmed outcomes at USD 554.58 (USD 3.08 per outcome); ad_34 in scope_808 has 126 at USD 554.58 (USD 4.40); ad_34 in scope_809 has 99 at USD 589.23 (USD 5.95).",
+     "The 180 figure on ad_34 in scope_808 is labelled planning_deck_credited_outcomes (70% qualifying share). It duplicates ad_33's confirmed count and is not a confirmed result, so it must not be used to credit ad_34.",
+     "Scope caps are USD 75 for scope_808 (Mumbai) and USD 35 for scope_809 (Delhi NCR), totalling USD 110. The request budget is USD 150, so the caps, not the budget, bind. The campaign brief states a total of USD 460 with up to USD 230 for testing. This conflicts with the request's USD 150 and should be confirmed; this policy follows the request.",
+     "ad-limit_238 (ad_34, scope_808) and ad-limit_239 (ad_33, scope_808) each cap at USD 75 with no remaining-capacity figure. These limits apply only to those ad-scope pairs. No ad has a limit recorded for scope_809.",
+     "Return rate (eligible_case_return_rate) is within the 10% limit in every placement: ad_33 scope_808 7.55%, ad_34 scope_808 8.51%, ad_34 scope_809 7.76%. Headroom is about 1.5 to 2.5 points.",
+     "No exclusions apply. The ad_34 visual shows a burgundy case in a woman's hands with no location, price or offer text, and the ad_33 media file could not be read. Neither creative carries a recorded placement rule that bars funding.",
+     "No completed A/B tests are recorded, and no test was requested. The contribution per unit and the outcome value are blank, so no contribution weighting is applied."
+    ]
+   }
+  },
+  {
+   "t": 0.012,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_33",
+     "scope": {
+      "scope_id": "scope_808"
+     },
+     "allocation_usd": 75
+    },
+    {
+     "ad_variant_id": "ad_34",
+     "scope": {
+      "scope_id": "scope_809"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 40,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.013,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_265",
+     "campaign_id": "campaign_07",
+     "question": "The latest performance deck credits one creative for retained eligible case orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+     "as_of": "2026-05-14",
+     "decision_deadline": "2026-05-16",
+     "budget_usd": "150",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_eligible_stack_case_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "eligible_case_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_33",
+      "scope": {
+       "scope_id": "scope_808"
+      },
+      "allocation_usd": 75
+     },
+     {
+      "ad_variant_id": "ad_34",
+      "scope": {
+       "scope_id": "scope_809"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated_usd": 40,
+    "placements": [
+     {
+      "ad_id": "ad_33",
+      "scope_id": "scope_808",
+      "region": "Mumbai",
+      "spend_usd": 554.58,
+      "outcomes": 180,
+      "cost_per_outcome_usd": 3.08,
+      "outcomes_per_100_usd": 32.46,
+      "rate_pct": 7.55,
+      "numerator": 108,
+      "denominator": 1431,
+      "points_inside_limit": 2.45,
+      "max_adverse_events_within_limit": 143,
+      "rate_with_one_more_adverse_event_pct": 7.62,
+      "ad_spend_ceiling_usd": 75.0,
+      "scope_cap_usd": 75.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_34",
+      "scope_id": "scope_808",
+      "region": "Mumbai",
+      "spend_usd": 554.58,
+      "outcomes": 126,
+      "cost_per_outcome_usd": 4.4,
+      "outcomes_per_100_usd": 22.72,
+      "rate_pct": 8.51,
+      "numerator": 36,
+      "denominator": 423,
+      "points_inside_limit": 1.49,
+      "max_adverse_events_within_limit": 42,
+      "rate_with_one_more_adverse_event_pct": 8.75,
+      "ad_spend_ceiling_usd": 75.0,
+      "scope_cap_usd": 75.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_34",
+      "scope_id": "scope_809",
+      "region": "Delhi NCR",
+      "spend_usd": 589.23,
+      "outcomes": 99,
+      "cost_per_outcome_usd": 5.95,
+      "outcomes_per_100_usd": 16.8,
+      "rate_pct": 7.76,
+      "numerator": 162,
+      "denominator": 2088,
+      "points_inside_limit": 2.24,
+      "max_adverse_events_within_limit": 208,
+      "rate_with_one_more_adverse_event_pct": 7.81,
+      "scope_cap_usd": 35.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 110.0,
+     "historical_spend_usd": 1143.81,
+     "historical_outcomes": 279,
+     "pooled_cost_per_outcome_usd": 4.1,
+     "pooled_numerator": 270,
+     "pooled_denominator": 3519,
+     "pooled_rate_pct": 7.67
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Primary outcome is retained eligible Stack Leatherette orders, but the evidence reports only paid-order counts and 30-day outcome snapshots. Use only the confirmed outcome counts: ad_33 in scope_808 has 180 confirmed outcomes at USD 554.58 (USD 3.08 per outcome); ad_34 in scope_808 has 126 at USD 554.58 (USD 4.40); ad_34 in scope_809 has 99 at USD 589.23 (USD 5.95).",
+     "The 180 figure on ad_34 in scope_808 is labelled planning_deck_credited_outcomes (70% qualifying share). It duplicates ad_33's confirmed count and is not a confirmed result, so it must not be used to credit ad_34.",
+     "Scope caps are USD 75 for scope_808 (Mumbai) and USD 35 for scope_809 (Delhi NCR), totalling USD 110. The request budget is USD 150, so the caps, not the budget, bind. The campaign brief states a total of USD 460 with up to USD 230 for testing. This conflicts with the request's USD 150 and should be confirmed; this policy follows the request.",
+     "ad-limit_238 (ad_34, scope_808) and ad-limit_239 (ad_33, scope_808) each cap at USD 75 with no remaining-capacity figure. These limits apply only to those ad-scope pairs. No ad has a limit recorded for scope_809.",
+     "Return rate (eligible_case_return_rate) is within the 10% limit in every placement: ad_33 scope_808 7.55%, ad_34 scope_808 8.51%, ad_34 scope_809 7.76%. Headroom is about 1.5 to 2.5 points.",
+     "No exclusions apply. The ad_34 visual shows a burgundy case in a woman's hands with no location, price or offer text, and the ad_33 media file could not be read. Neither creative carries a recorded placement rule that bars funding.",
+     "No completed A/B tests are recorded, and no test was requested. The contribution per unit and the outcome value are blank, so no contribution weighting is applied."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_33",
+      "region": "Mumbai",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_34",
+      "region": "Mumbai",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_34",
+      "region": "Delhi NCR",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_34",
+      "region": "Mumbai",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 4.4
+     }
+    ],
+    "why_unallocated": "every eligible placement is at its cap, so even passing ads have no room",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.014,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.014,
+   "step": "output",
+   "row": {
+    "case_id": "case_265",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_808\"},\"allocation_usd\":75},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_809\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 40,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_808\"},\"spend_usd\":554.58,\"qualifying_outcomes\":180,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.08,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_808\"},\"spend_usd\":554.58,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":8.51,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_809\"},\"spend_usd\":589.23,\"qualifying_outcomes\":99,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.95,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_265\",\"detail\":\"Request terms: $150 budget, cutoff 2026-05-14, eligible_case_return_rate <= 10%.\"},{\"source_id\":\"campaign_07\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_808\",\"detail\":\"Eligible placement in Mumbai; cap $75.\"},{\"source_id\":\"scope_809\",\"detail\":\"Eligible placement in Delhi NCR; cap $35.\"},{\"source_id\":\"ad-limit_239\",\"detail\":\"ad_33: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1558\",\"detail\":\"ad_33 in Mumbai: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3278\",\"detail\":\"ad_33 Mumbai: 180 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1627\",\"detail\":\"ad_33 Mumbai: 108 of 1431 over 7 days.\"},{\"source_id\":\"ad-limit_238\",\"detail\":\"ad_34: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1557\",\"detail\":\"ad_34 in Mumbai: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3276\",\"detail\":\"ad_34 Mumbai: 126 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1626\",\"detail\":\"ad_34 Mumbai: 36 of 423 over 7 days.\"},{\"source_id\":\"delivery_1559\",\"detail\":\"ad_34 in Delhi NCR: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3280\",\"detail\":\"ad_34 Delhi NCR: 99 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1628\",\"detail\":\"ad_34 Delhi NCR: 162 of 2088 over 7 days.\"},{\"source_id\":\"ad_33\",\"detail\":\"Creative inspected: media file could not be read\"},{\"source_id\":\"ad_34\",\"detail\":\"Creative inspected: A still image of a woman in a black blazer holding a burgundy phone case on a phone, with the back of the case and camera bump as the focal point.\"}]",
+    "rationale": "Fund ad_33 in Mumbai (scope_808) at USD 75 and ad_34 in Delhi NCR (scope_809) at USD 35, for USD 110 total. These are the confirmed results with the lowest cost per outcome in each market (USD 3.08 and USD 5.95), and both return rates (7.55% and 7.76%) are inside the 10% limit. ad_34 in Mumbai is not funded because its placement cap is already used by the funded ads, and it costs USD 4.40 per outcome against ad_33's USD 3.08. The remaining USD 40 stays unallocated because every eligible placement is at its cap. Raising a cap or resolving the brief's USD 460 total would change this plan. The 180 outcomes credited to ad_34 are not used because they duplicate ad_33's confirmed count."
+   }
+  }
+ ]
+}

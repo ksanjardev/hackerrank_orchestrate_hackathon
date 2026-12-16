@@ -1,0 +1,313 @@
+{
+ "case_id": "case_317",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_317",
+    "campaign_id": "campaign_06",
+    "question": "The account team credits a single creative edit for the improvement in households with four active lines and completed ports. What can we claim and where could we repeat it? Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+    "as_of": "2026-03-14",
+    "decision_deadline": "2026-03-18",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "number_transfer_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "att.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_148",
+    "scope_149"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_151",
+     "scope_id": "scope_148",
+     "deliveries": [
+      "delivery_556"
+     ],
+     "spend": 475.56,
+     "outcomes": 108,
+     "rate": 8.73015873015873,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1168",
+      "secondary-report_646"
+     ]
+    },
+    {
+     "ad_id": "ad_28",
+     "scope_id": "scope_148",
+     "deliveries": [
+      "delivery_555"
+     ],
+     "spend": 475.56,
+     "outcomes": 52,
+     "rate": 8.571428571428571,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1166",
+      "secondary-report_645"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_317"
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "selection_mode": "fill",
+    "min_outcomes": null,
+    "extra_limits": [
+     {
+      "metric": "number_transfer_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_151",
+      "element": "opening line of caption",
+      "proposed_change": "Keep the added opening line in the scope_148 Instagram feed ad. Do not extend it to scope_149, which has no eligible audience.",
+      "reference": "Check all four devices before you start switching your household.",
+      "source_id": "outcome-report_1168"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_317": {
+      "varied": [
+       "Arm B (ad_151) adds the opening line 'Check all four devices before you start switching your household.' to the control caption (ad_28 copy)"
+      ],
+      "held_fixed": [
+       "audience (Households checking whether four unlocked phones can switch)",
+       "platform and placement (Instagram feed, Dallas–Fort Worth)",
+       "delivery date (2026-02-27)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label (Shop Now)",
+       "total arm spend (475.56 USD)"
+      ],
+      "takeaway": "Arm B produced 108 confirmed outcomes at 4.40 USD per outcome versus 52 at 9.15 USD for the control, and transfer failure was 8.73% versus 8.57%, both within the 10% limit. This supports the opening line as the better-performing caption in this one DFW delivery. It cannot isolate the wording itself, because each arm ran as a single delivery with no significance test, and the outcome snapshot definitions are null, so the four-line and port definition cannot be verified from this record. The 'randomized share' claim is not verifiable from the data provided."
+     }
+    },
+    "reference_note": "The account team's credit refers to the ab-test_317 comparison in Dallas–Fort Worth on 2026-02-27. It is a single-delivery test with the same audience, placement, dates, spend and offer, so it is a fair in-market benchmark for the copy change only. It does not establish a repeatable result in Houston, where scope_149 is not eligible.",
+    "notes": [
+     "Repeat placement: only scope_148 (Dallas–Fort Worth, Instagram feed, iOS, en-US) is eligible; the funding cap is 145 USD. scope_149 (Houston, Android) has eligible=0 and no cap, so no repeat is supported there.",
+     "Ad_151 cost per outcome is 4.40 USD (108 outcomes on 475.56 USD spend). Ad_28 is 9.15 USD (52 outcomes on 475.56 USD spend). Plan: fund ad_151 in scope_148 up to 145 USD.",
+     "The request budget is 145 USD, while the brief gives a total of 700 USD with up to 350 USD for testing. The planning cap here is the scope cap of 145 USD, the lower of the two values.",
+     "Transfer failure rate: ad_151 is 44/504 (8.73%), ad_28 is 24/280 (8.57%). Both are within the 10% limit, but ad_151 has 1.27 points of headroom and one more adverse event would push it to 8.93%.",
+     "The snapshot outcome definitions are null, so the four-distinct-lines-active and ports-complete definition is not confirmed in the outcome reports. The primary_status is 'confirmed', but the claim should be checked against the definition before it is reported as the success event.",
+     "The outcome value and incentive cost are blank, so no signed contribution is set. The objective is cost per outcome, so the decision is based on cost per outcome and the transfer-failure limit only.",
+     "Cohorts from 2026-02-27 closed on 2026-03-06, and the snapshots are dated 2026-03-07, so the seven-day window has closed as required by the brief."
+    ]
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_151",
+     "scope": {
+      "scope_id": "scope_148"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.004,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_317",
+     "campaign_id": "campaign_06",
+     "question": "The account team credits a single creative edit for the improvement in households with four active lines and completed ports. What can we claim and where could we repeat it? Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+     "as_of": "2026-03-14",
+     "decision_deadline": "2026-03-18",
+     "budget_usd": "145",
+     "objective": "cost_per_outcome",
+     "success_event": "four_distinct_lines_active_and_ports_complete",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "number_transfer_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_151",
+      "scope": {
+       "scope_id": "scope_148"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_151",
+      "scope_id": "scope_148",
+      "region": "Dallas–Fort Worth",
+      "spend_usd": 475.56,
+      "outcomes": 108,
+      "cost_per_outcome_usd": 4.4,
+      "outcomes_per_100_usd": 22.71,
+      "rate_pct": 8.73,
+      "numerator": 44,
+      "denominator": 504,
+      "points_inside_limit": 1.27,
+      "max_adverse_events_within_limit": 50,
+      "rate_with_one_more_adverse_event_pct": 8.93,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_28",
+      "scope_id": "scope_148",
+      "region": "Dallas–Fort Worth",
+      "spend_usd": 475.56,
+      "outcomes": 52,
+      "cost_per_outcome_usd": 9.15,
+      "outcomes_per_100_usd": 10.93,
+      "rate_pct": 8.57,
+      "numerator": 24,
+      "denominator": 280,
+      "points_inside_limit": 1.43,
+      "max_adverse_events_within_limit": 28,
+      "rate_with_one_more_adverse_event_pct": 8.93,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 145.0,
+     "historical_spend_usd": 475.56,
+     "historical_outcomes": 108,
+     "pooled_cost_per_outcome_usd": 4.4,
+     "pooled_numerator": 44,
+     "pooled_denominator": 504,
+     "pooled_rate_pct": 8.73
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_317",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "Arm B (ad_151) adds the opening line 'Check all four devices before you start switching your household.' to the control caption (ad_28 copy)"
+      ],
+      "held_fixed": [
+       "audience (Households checking whether four unlocked phones can switch)",
+       "platform and placement (Instagram feed, Dallas–Fort Worth)",
+       "delivery date (2026-02-27)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label (Shop Now)",
+       "total arm spend (475.56 USD)"
+      ],
+      "finding": "arm_01 (ad_28; delivery_555): 52 outcomes on $475.56 ($9.15 each); number_transfer_failure_rate 24/280 = 8.57% (meets the 10% limit). arm_02 (ad_151; delivery_556): 108 outcomes on $475.56 ($4.40 each); number_transfer_failure_rate 44/504 = 8.73% (meets the 10% limit). Arm B produced 108 confirmed outcomes at 4.40 USD per outcome versus 52 at 9.15 USD for the control, and transfer failure was 8.73% versus 8.57%, both within the 10% limit. This supports the opening line as the better-performing caption in this one DFW delivery. It cannot isolate the wording itself, because each arm ran as a single delivery with no significance test, and the outcome snapshot definitions are null, so the four-line and port definition cannot be verified from this record. The 'randomized share' claim is not verifiable from the data provided."
+     }
+    ],
+    "notes": [
+     "Repeat placement: only scope_148 (Dallas–Fort Worth, Instagram feed, iOS, en-US) is eligible; the funding cap is 145 USD. scope_149 (Houston, Android) has eligible=0 and no cap, so no repeat is supported there.",
+     "Ad_151 cost per outcome is 4.40 USD (108 outcomes on 475.56 USD spend). Ad_28 is 9.15 USD (52 outcomes on 475.56 USD spend). Plan: fund ad_151 in scope_148 up to 145 USD.",
+     "The request budget is 145 USD, while the brief gives a total of 700 USD with up to 350 USD for testing. The planning cap here is the scope cap of 145 USD, the lower of the two values.",
+     "Transfer failure rate: ad_151 is 44/504 (8.73%), ad_28 is 24/280 (8.57%). Both are within the 10% limit, but ad_151 has 1.27 points of headroom and one more adverse event would push it to 8.93%.",
+     "The snapshot outcome definitions are null, so the four-distinct-lines-active and ports-complete definition is not confirmed in the outcome reports. The primary_status is 'confirmed', but the claim should be checked against the definition before it is reported as the success event.",
+     "The outcome value and incentive cost are blank, so no signed contribution is set. The objective is cost per outcome, so the decision is based on cost per outcome and the transfer-failure limit only.",
+     "Cohorts from 2026-02-27 closed on 2026-03-06, and the snapshots are dated 2026-03-07, so the seven-day window has closed as required by the brief."
+    ],
+    "reference_note": "The account team's credit refers to the ab-test_317 comparison in Dallas–Fort Worth on 2026-02-27. It is a single-delivery test with the same audience, placement, dates, spend and offer, so it is a fair in-market benchmark for the copy change only. It does not establish a repeatable result in Houston, where scope_149 is not eligible.",
+    "report_status": [
+     {
+      "ad_id": "ad_151",
+      "region": "Dallas–Fort Worth",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_28",
+      "region": "Dallas–Fort Worth",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_28",
+      "region": "Dallas–Fort Worth",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 9.15
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_29",
+      "region": "Houston",
+      "spend_usd": 404.24,
+      "outcomes": 128
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.006,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.006,
+   "step": "output",
+   "row": {
+    "case_id": "case_317",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_151\",\"scope\":{\"scope_id\":\"scope_148\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_151\",\"scope\":{\"scope_id\":\"scope_148\"},\"spend_usd\":475.56,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_148\"},\"spend_usd\":475.56,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.57,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_151\",\"element\":\"opening line of caption\",\"proposed_change\":\"Keep the added opening line in the scope_148 Instagram feed ad. Do not extend it to scope_149, which has no eligible audience.\",\"reference\":\"Check all four devices before you start switching your household.\",\"source_id\":\"outcome-report_1168\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_317\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Arm B (ad_151) adds the opening line 'Check all four devices before you start switching your household.' to the control caption (ad_28 copy)\"],\"held_fixed\":[\"audience (Households checking whether four unlocked phones can switch)\",\"platform and placement (Instagram feed, Dallas–Fort Worth)\",\"delivery date (2026-02-27)\",\"media asset\",\"offer\",\"original body copy\",\"CTA label (Shop Now)\",\"total arm spend (475.56 USD)\"],\"finding\":\"arm_01 (ad_28; delivery_555): 52 outcomes on $475.56 ($9.15 each); number_transfer_failure_rate 24/280 = 8.57% (meets the 10% limit). arm_02 (ad_151; delivery_556): 108 outcomes on $475.56 ($4.40 each); number_transfer_failure_rate 44/504 = 8.73% (meets the 10% limit). Arm B produced 108 confirmed outcomes at 4.40 USD per outcome versus 52 at 9.15 USD for the control, and transfer failure was 8.73% versus 8.57%, both within the 10% limit. This supports the opening line as the better-performing caption in this one DFW delivery. It cannot isolate the wording itself, because each arm ran as a single delivery with no significance test, and the outcome snapshot definitions are null, so the four-line and port definition cannot be verified from this record. The 'randomized share' claim is not verifiable from the data provided.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_317\",\"detail\":\"Request terms: $145 budget, cutoff 2026-03-14, number_transfer_failure_rate <= 10%.\"},{\"source_id\":\"campaign_06\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_148\",\"detail\":\"Eligible placement in Dallas–Fort Worth; cap $145.\"},{\"source_id\":\"scope_149\",\"detail\":\"Houston placement is not eligible for this buy.\"},{\"source_id\":\"delivery_556\",\"detail\":\"ad_151 in Dallas–Fort Worth: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1168\",\"detail\":\"ad_151 Dallas–Fort Worth: 108 qualifying outcomes.\"},{\"source_id\":\"secondary-report_646\",\"detail\":\"ad_151 Dallas–Fort Worth: 44 of 504 over 3 days.\"},{\"source_id\":\"delivery_555\",\"detail\":\"ad_28 in Dallas–Fort Worth: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1166\",\"detail\":\"ad_28 Dallas–Fort Worth: 52 qualifying outcomes.\"},{\"source_id\":\"secondary-report_645\",\"detail\":\"ad_28 Dallas–Fort Worth: 24 of 280 over 3 days.\"},{\"source_id\":\"ab-test_317\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "We fund ad_151 in scope_148 for the full $145, since it delivered $4.40 per outcome against $9.15 for ad_28, which cannot be funded because its placement cap is used. Its transfer failure rate of 8.73% sits inside the 10% limit with 1.27 points to spare, though one more adverse event would reach 8.93%. The opening line drove 108 outcomes against 52 in one Dallas–Fort Worth delivery, but with one run per arm, no significance test and unverified four-line and port definitions, the wording itself and any repeat result cannot be claimed. Houston (scope_149) is ineligible, so no repeat is supported there."
+   }
+  }
+ ]
+}

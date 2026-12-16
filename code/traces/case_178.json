@@ -1,0 +1,358 @@
+{
+ "case_id": "case_178",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_178",
+    "campaign_id": "campaign_10",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for unique confirmed AI factory guide downloads? Explain which breakdown matters. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+    "as_of": "2026-08-22",
+    "decision_deadline": "2026-08-25",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "nvidia.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_744",
+    "scope_745",
+    "scope_746"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_46",
+     "scope_id": "scope_744",
+     "deliveries": [
+      "delivery_1452"
+     ],
+     "spend": 320.44,
+     "outcomes": 68,
+     "rate": 4.761904761904762,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3055",
+      "secondary-report_1521"
+     ]
+    },
+    {
+     "ad_id": "ad_47",
+     "scope_id": "scope_744",
+     "deliveries": [
+      "delivery_1453"
+     ],
+     "spend": 320.44,
+     "outcomes": 36,
+     "rate": 6.25,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3057",
+      "secondary-report_1522"
+     ]
+    },
+    {
+     "ad_id": "ad_46",
+     "scope_id": "scope_745",
+     "deliveries": [
+      "delivery_1454"
+     ],
+     "spend": 320.44,
+     "outcomes": 32,
+     "rate": 5.633802816901408,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3059",
+      "secondary-report_1523"
+     ]
+    },
+    {
+     "ad_id": "ad_47",
+     "scope_id": "scope_745",
+     "deliveries": [
+      "delivery_1455"
+     ],
+     "spend": 320.44,
+     "outcomes": 84,
+     "rate": 6.293706293706293,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3061",
+      "secondary-report_1524"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "failed_guide_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "notes": [
+     "Primary metric is cost per unique confirmed AI factory guide download; the highest-efficiency unit is ad_47 in scope_745 at $3.81 per outcome (84 outcomes on $320.44), versus $4.71 for ad_46 in scope_744 and $8.90 for ad_47 in scope_744.",
+     "scope_745 has a max_spend_usd of 0.0 in the scope record, so its best ad cannot receive new spend under the scope cap. Only scope_744 has room ($120 max) for funding.",
+     "scope_746 is marked eligible=0 and has no max spend, so it cannot be funded.",
+     "The outcome snapshot definitions are null, so the uniqueness and confirmation rules for 'unique confirmed download' are not documented in the evidence. The counts are reported as outcomes only.",
+     "The request's $120 budget is treated as the decision amount. The campaign brief shows USD 800 total with up to USD 400 for testing, but no test was requested.",
+     "The failed_guide_delivery_rate gate is <= 8%. ad_46 in scope_744 is at 4.76%, ad_47 in scope_744 at 6.25%, ad_46 in scope_745 at 5.63%, and ad_47 in scope_745 at 6.29%. All four currently meet the limit, but scope_745 ads have fewer headroom points than they would need after more adverse events.",
+     "No outcome value or incentive cost was provided, so no contribution_by_ad is set; the ranking is by cost per outcome only.",
+     "No A/B test was completed or requested, so no test block is included."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_46",
+     "scope": {
+      "scope_id": "scope_744"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_178",
+     "campaign_id": "campaign_10",
+     "question": "Where would the next spend be backed by the most efficient qualified delivery for unique confirmed AI factory guide downloads? Explain which breakdown matters. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+     "as_of": "2026-08-22",
+     "decision_deadline": "2026-08-25",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "unique_confirmed_ai_factory_guide_download",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "failed_guide_delivery_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_46",
+      "scope": {
+       "scope_id": "scope_744"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_46",
+      "scope_id": "scope_744",
+      "region": "Northeast",
+      "spend_usd": 320.44,
+      "outcomes": 68,
+      "cost_per_outcome_usd": 4.71,
+      "outcomes_per_100_usd": 21.22,
+      "rate_pct": 4.76,
+      "numerator": 12,
+      "denominator": 252,
+      "points_inside_limit": 3.24,
+      "max_adverse_events_within_limit": 20,
+      "rate_with_one_more_adverse_event_pct": 5.16,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_47",
+      "scope_id": "scope_744",
+      "region": "Northeast",
+      "spend_usd": 320.44,
+      "outcomes": 36,
+      "cost_per_outcome_usd": 8.9,
+      "outcomes_per_100_usd": 11.23,
+      "rate_pct": 6.25,
+      "numerator": 12,
+      "denominator": 192,
+      "points_inside_limit": 1.75,
+      "max_adverse_events_within_limit": 15,
+      "rate_with_one_more_adverse_event_pct": 6.77,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_46",
+      "scope_id": "scope_745",
+      "region": "Northeast",
+      "spend_usd": 320.44,
+      "outcomes": 32,
+      "cost_per_outcome_usd": 10.01,
+      "outcomes_per_100_usd": 9.99,
+      "rate_pct": 5.63,
+      "numerator": 32,
+      "denominator": 568,
+      "points_inside_limit": 2.37,
+      "max_adverse_events_within_limit": 45,
+      "rate_with_one_more_adverse_event_pct": 5.81,
+      "scope_cap_usd": 0.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_47",
+      "scope_id": "scope_745",
+      "region": "Northeast",
+      "spend_usd": 320.44,
+      "outcomes": 84,
+      "cost_per_outcome_usd": 3.81,
+      "outcomes_per_100_usd": 26.21,
+      "rate_pct": 6.29,
+      "numerator": 27,
+      "denominator": 429,
+      "points_inside_limit": 1.71,
+      "max_adverse_events_within_limit": 34,
+      "rate_with_one_more_adverse_event_pct": 6.53,
+      "scope_cap_usd": 0.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 120.0,
+     "historical_spend_usd": 320.44,
+     "historical_outcomes": 68,
+     "pooled_cost_per_outcome_usd": 4.71,
+     "pooled_numerator": 12,
+     "pooled_denominator": 252,
+     "pooled_rate_pct": 4.76
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Primary metric is cost per unique confirmed AI factory guide download; the highest-efficiency unit is ad_47 in scope_745 at $3.81 per outcome (84 outcomes on $320.44), versus $4.71 for ad_46 in scope_744 and $8.90 for ad_47 in scope_744.",
+     "scope_745 has a max_spend_usd of 0.0 in the scope record, so its best ad cannot receive new spend under the scope cap. Only scope_744 has room ($120 max) for funding.",
+     "scope_746 is marked eligible=0 and has no max spend, so it cannot be funded.",
+     "The outcome snapshot definitions are null, so the uniqueness and confirmation rules for 'unique confirmed download' are not documented in the evidence. The counts are reported as outcomes only.",
+     "The request's $120 budget is treated as the decision amount. The campaign brief shows USD 800 total with up to USD 400 for testing, but no test was requested.",
+     "The failed_guide_delivery_rate gate is <= 8%. ad_46 in scope_744 is at 4.76%, ad_47 in scope_744 at 6.25%, ad_46 in scope_745 at 5.63%, and ad_47 in scope_745 at 6.29%. All four currently meet the limit, but scope_745 ads have fewer headroom points than they would need after more adverse events.",
+     "No outcome value or incentive cost was provided, so no contribution_by_ad is set; the ranking is by cost per outcome only.",
+     "No A/B test was completed or requested, so no test block is included."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_46",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_47",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_46",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_47",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_47",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 8.9
+     },
+     {
+      "ad_id": "ad_46",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 10.01
+     },
+     {
+      "ad_id": "ad_47",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 3.81
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_46",
+      "region": "West Coast",
+      "spend_usd": 854.48,
+      "outcomes": 80
+     },
+     {
+      "ad_id": "ad_47",
+      "region": "West Coast",
+      "spend_usd": 605.24,
+      "outcomes": 116
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_178",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_744\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_744\"},\"spend_usd\":320.44,\"qualifying_outcomes\":68,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":4.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_744\"},\"spend_usd\":320.44,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_745\"},\"spend_usd\":320.44,\"qualifying_outcomes\":32,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.01,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.63,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_745\"},\"spend_usd\":320.44,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.81,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_178\",\"detail\":\"Request terms: $120 budget, cutoff 2026-08-22, failed_guide_delivery_rate <= 8%.\"},{\"source_id\":\"campaign_10\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_744\",\"detail\":\"Eligible placement in Northeast; cap $120.\"},{\"source_id\":\"scope_745\",\"detail\":\"Eligible placement in Northeast; cap $0.\"},{\"source_id\":\"scope_746\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1452\",\"detail\":\"ad_46 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3055\",\"detail\":\"ad_46 Northeast: 68 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1521\",\"detail\":\"ad_46 Northeast: 12 of 252 over 3 days.\"},{\"source_id\":\"delivery_1453\",\"detail\":\"ad_47 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3057\",\"detail\":\"ad_47 Northeast: 36 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1522\",\"detail\":\"ad_47 Northeast: 12 of 192 over 3 days.\"},{\"source_id\":\"delivery_1454\",\"detail\":\"ad_46 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3059\",\"detail\":\"ad_46 Northeast: 32 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1523\",\"detail\":\"ad_46 Northeast: 32 of 568 over 3 days.\"},{\"source_id\":\"delivery_1455\",\"detail\":\"ad_47 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3061\",\"detail\":\"ad_47 Northeast: 84 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1524\",\"detail\":\"ad_47 Northeast: 27 of 429 over 3 days.\"}]",
+    "rationale": "All $120 goes to ad_46 in scope_744 (Northeast), which produced 68 confirmed guide downloads on $320.44 at $4.71 each, with a 4.76% failed-delivery rate against the 8% limit. Ad_47 in scope_745 is the most efficient at $3.81, but scope_745 has a zero spend cap, so the scope breakdown decides eligibility and it cannot receive money. Ad_47 in scope_744 ($8.90) and ad_46 in scope_745 ($10.01) are dearer, and both are blocked because the placement cap is zero or already used by the funded ads. Nothing is left unallocated. The plan would change if scope_745's cap were raised, which would make ad_47 there the better buy, or if failed delivery neared 8%; one more adverse event would still leave ad_46 at 5.16%. All reports are confirmed before the 2026-08-25 deadline."
+   }
+  }
+ ]
+}

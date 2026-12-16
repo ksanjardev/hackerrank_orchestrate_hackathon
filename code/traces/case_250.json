@@ -1,0 +1,369 @@
+{
+ "case_id": "case_250",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_250",
+    "campaign_id": "campaign_12",
+    "question": "The account team credits a single creative edit for the improvement in attended qualified demos. What can we claim and where could we repeat it? Count one attended Token Spend Management demo per qualifying company.",
+    "as_of": "2026-01-16",
+    "decision_deadline": "2026-01-20",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "qualified_demo_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "20"
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_brief",
+   "file": "ramp.md"
+  },
+  {
+   "t": 0.004,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_175",
+    "scope_176"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_161",
+     "scope_id": "scope_175",
+     "deliveries": [
+      "delivery_597"
+     ],
+     "spend": 291.06,
+     "outcomes": 75,
+     "rate": 19.09090909090909,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1250",
+      "secondary-report_689"
+     ]
+    },
+    {
+     "ad_id": "ad_54",
+     "scope_id": "scope_175",
+     "deliveries": [
+      "delivery_596"
+     ],
+     "spend": 291.06,
+     "outcomes": 33,
+     "rate": 18.75,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1248",
+      "secondary-report_688"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_250"
+   ]
+  },
+  {
+   "t": 0.005,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "qualified_demo_no_show_rate",
+      "operator": "<=",
+      "limit_pct": 20
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_161 as shipped (opening line + See Details)",
+      "ad_161 with CTA reverted to Learn More (opening line kept)"
+     ],
+     "base_ad_id": "ad_161",
+     "varied": [
+      "CTA: See Details vs Learn More"
+     ],
+     "held_fixed": [
+      "audience",
+      "platform",
+      "placement",
+      "region",
+      "delivery dates",
+      "media asset",
+      "offer",
+      "original body copy",
+      "opening line",
+      "total arm spend"
+     ],
+     "decision_rule": "Keep the arm with the lower cost per confirmed attended qualified Token Spend Management demo in the same scope, provided qualified_demo_no_show_rate stays at or below 20%. No threshold is stated in the request.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": null
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_161",
+      "element": "CTA button",
+      "proposed_change": "Change the button from “See Details” to “Learn More” and keep the opening line unchanged, to isolate whether the CTA or the opening line drove the lift.",
+      "reference": "The button reads “See Details”. Caption opens with “See which team owns a charge before your next AI-spend review.”",
+      "source_id": "ab-test_250"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_250": {
+      "varied": [
+       "Opening line added to the caption (“See which team owns a charge before your next AI-spend review.”)",
+       "CTA changed from “Learn More” to “See Details”"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform",
+       "placement",
+       "region",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "original body copy",
+       "total arm spend ($291.06)"
+      ],
+      "takeaway": "Supports only that the combined edit (opening line plus CTA) went with more confirmed attended qualified demos at equal spend: 75 vs 33 outcomes, cost per outcome $3.88 vs $8.82, and qualifying share of booked demos 44.38% vs 15.87%. It cannot isolate which change drove the lift because both elements changed together. It is one delivery per arm on 2025-10-03 in Northeast only, so it does not show the edit will repeat elsewhere."
+     }
+    },
+    "notes": [
+     "Combined edit (opening line plus CTA) is associated with 75 confirmed outcomes vs 33 at the same $291.06 spend, a cost per outcome of $3.88 vs $8.82.",
+     "The two changes were made together, so the opening line and the CTA cannot be credited separately.",
+     "Both ads kept qualified_demo_no_show_rate below the 20% limit: 19.09% (ad_161) and 18.75% (ad_54).",
+     "Repeat location: West Coast (scope_176) is marked eligible 0 with no spend cap, so the edit cannot be funded there on current evidence.",
+     "Northeast scope_175 has a max_spend of $130, which matches the request budget; the evidence shows $291.06 spent per ad in the historical delivery.",
+     "Outcome definitions in the outcome snapshots are null, so attendance criteria should be confirmed against the attendance records before the 2026-01-20 decision.",
+     "Both ads use the same media file (ai-cost-ownership-2699190287187759.jpg), so the visual is not what differed between arms."
+    ]
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_161",
+     "scope": {
+      "scope_id": "scope_175"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.005,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_250",
+     "campaign_id": "campaign_12",
+     "question": "The account team credits a single creative edit for the improvement in attended qualified demos. What can we claim and where could we repeat it? Count one attended Token Spend Management demo per qualifying company.",
+     "as_of": "2026-01-16",
+     "decision_deadline": "2026-01-20",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "attended_qualified_token_spend_demo",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "qualified_demo_no_show_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "20"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_161",
+      "scope": {
+       "scope_id": "scope_175"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_161",
+      "scope_id": "scope_175",
+      "region": "Northeast",
+      "spend_usd": 291.06,
+      "outcomes": 75,
+      "cost_per_outcome_usd": 3.88,
+      "outcomes_per_100_usd": 25.77,
+      "rate_pct": 19.09,
+      "numerator": 21,
+      "denominator": 110,
+      "points_inside_limit": 0.91,
+      "max_adverse_events_within_limit": 22,
+      "rate_with_one_more_adverse_event_pct": 20.0,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_54",
+      "scope_id": "scope_175",
+      "region": "Northeast",
+      "spend_usd": 291.06,
+      "outcomes": 33,
+      "cost_per_outcome_usd": 8.82,
+      "outcomes_per_100_usd": 11.34,
+      "rate_pct": 18.75,
+      "numerator": 39,
+      "denominator": 208,
+      "points_inside_limit": 1.25,
+      "max_adverse_events_within_limit": 41,
+      "rate_with_one_more_adverse_event_pct": 19.23,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 130.0,
+     "historical_spend_usd": 291.06,
+     "historical_outcomes": 75,
+     "pooled_cost_per_outcome_usd": 3.88,
+     "pooled_numerator": 21,
+     "pooled_denominator": 110,
+     "pooled_rate_pct": 19.09
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_250",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "Opening line added to the caption (“See which team owns a charge before your next AI-spend review.”)",
+       "CTA changed from “Learn More” to “See Details”"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform",
+       "placement",
+       "region",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "original body copy",
+       "total arm spend ($291.06)"
+      ],
+      "finding": "arm_01 (ad_54; delivery_596): 33 outcomes on $291.06 ($8.82 each); qualified_demo_no_show_rate 39/208 = 18.75% (meets the 20% limit). arm_02 (ad_161; delivery_597): 75 outcomes on $291.06 ($3.88 each); qualified_demo_no_show_rate 21/110 = 19.09% (meets the 20% limit). Supports only that the combined edit (opening line plus CTA) went with more confirmed attended qualified demos at equal spend: 75 vs 33 outcomes, cost per outcome $3.88 vs $8.82, and qualifying share of booked demos 44.38% vs 15.87%. It cannot isolate which change drove the lift because both elements changed together. It is one delivery per arm on 2025-10-03 in Northeast only, so it does not show the edit will repeat elsewhere."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_161 as shipped (opening line + See Details)",
+       "ad_161 with CTA reverted to Learn More (opening line kept)"
+      ],
+      "varied": [
+       "CTA: See Details vs Learn More"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform",
+       "placement",
+       "region",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "original body copy",
+       "opening line",
+       "total arm spend"
+      ],
+      "decision_rule": "Keep the arm with the lower cost per confirmed attended qualified Token Spend Management demo in the same scope, provided qualified_demo_no_show_rate stays at or below 20%. No threshold is stated in the request."
+     }
+    ],
+    "notes": [
+     "Combined edit (opening line plus CTA) is associated with 75 confirmed outcomes vs 33 at the same $291.06 spend, a cost per outcome of $3.88 vs $8.82.",
+     "The two changes were made together, so the opening line and the CTA cannot be credited separately.",
+     "Both ads kept qualified_demo_no_show_rate below the 20% limit: 19.09% (ad_161) and 18.75% (ad_54).",
+     "Repeat location: West Coast (scope_176) is marked eligible 0 with no spend cap, so the edit cannot be funded there on current evidence.",
+     "Northeast scope_175 has a max_spend of $130, which matches the request budget; the evidence shows $291.06 spent per ad in the historical delivery.",
+     "Outcome definitions in the outcome snapshots are null, so attendance criteria should be confirmed against the attendance records before the 2026-01-20 decision.",
+     "Both ads use the same media file (ai-cost-ownership-2699190287187759.jpg), so the visual is not what differed between arms."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_161",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_54",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_54",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 8.82
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_55",
+      "region": "West Coast",
+      "spend_usd": 247.41,
+      "outcomes": 90
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.006,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.007,
+   "step": "output",
+   "row": {
+    "case_id": "case_250",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_161\",\"scope\":{\"scope_id\":\"scope_175\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_161\",\"scope\":{\"scope_id\":\"scope_175\"},\"spend_usd\":291.06,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":19.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_175\"},\"spend_usd\":291.06,\"qualifying_outcomes\":33,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.82,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":18.75,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_161\",\"element\":\"CTA button\",\"proposed_change\":\"Change the button from “See Details” to “Learn More” and keep the opening line unchanged, to isolate whether the CTA or the opening line drove the lift.\",\"reference\":\"The button reads “See Details”. Caption opens with “See which team owns a charge before your next AI-spend review.”\",\"source_id\":\"ab-test_250\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_250\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening line added to the caption (“See which team owns a charge before your next AI-spend review.”)\",\"CTA changed from “Learn More” to “See Details”\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"region\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend ($291.06)\"],\"finding\":\"arm_01 (ad_54; delivery_596): 33 outcomes on $291.06 ($8.82 each); qualified_demo_no_show_rate 39/208 = 18.75% (meets the 20% limit). arm_02 (ad_161; delivery_597): 75 outcomes on $291.06 ($3.88 each); qualified_demo_no_show_rate 21/110 = 19.09% (meets the 20% limit). Supports only that the combined edit (opening line plus CTA) went with more confirmed attended qualified demos at equal spend: 75 vs 33 outcomes, cost per outcome $3.88 vs $8.82, and qualifying share of booked demos 44.38% vs 15.87%. It cannot isolate which change drove the lift because both elements changed together. It is one delivery per arm on 2025-10-03 in Northeast only, so it does not show the edit will repeat elsewhere.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_161 as shipped (opening line + See Details)\",\"ad_161 with CTA reverted to Learn More (opening line kept)\"],\"varied\":[\"CTA: See Details vs Learn More\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"region\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"opening line\",\"total arm spend\"],\"decision_rule\":\"Keep the arm with the lower cost per confirmed attended qualified Token Spend Management demo in the same scope, provided qualified_demo_no_show_rate stays at or below 20%. No threshold is stated in the request.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_250\",\"detail\":\"Request terms: $130 budget, cutoff 2026-01-16, qualified_demo_no_show_rate <= 20%.\"},{\"source_id\":\"campaign_12\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_175\",\"detail\":\"Eligible placement in Northeast; cap $130.\"},{\"source_id\":\"scope_176\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_597\",\"detail\":\"ad_161 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1250\",\"detail\":\"ad_161 Northeast: 75 qualifying outcomes.\"},{\"source_id\":\"secondary-report_689\",\"detail\":\"ad_161 Northeast: 21 of 110 over 3 days.\"},{\"source_id\":\"delivery_596\",\"detail\":\"ad_54 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1248\",\"detail\":\"ad_54 Northeast: 33 qualifying outcomes.\"},{\"source_id\":\"secondary-report_688\",\"detail\":\"ad_54 Northeast: 39 of 208 over 3 days.\"},{\"source_id\":\"ab-test_250\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "Fund ad_161 in Northeast (scope_175) with the full $130, since it has the lowest cost per outcome at $3.88 and a qualified no-show rate of 19.09%, 0.91 points inside the 20% limit. ad_54 costs $8.82 and cannot receive money because its placement cap is already used by the funded ad. You can claim that the combined edit, the added opening line plus the See Details CTA, produced 75 confirmed attended qualified demos against 33 at the same $291.06 spend. Neither change can be credited separately, and the result comes from one Northeast delivery, so it does not show the edit will repeat. West Coast (scope_176) is marked not eligible with no spend cap, so it cannot be funded there on current evidence. Confirm attendance criteria against the records before the 2026-01-20 decision."
+   }
+  }
+ ]
+}

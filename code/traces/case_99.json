@@ -1,0 +1,269 @@
+{
+ "case_id": "case_99",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_99",
+    "campaign_id": "campaign_15",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled featured multipack orders? Use delivery_2004 as the reference extract for this review. Count each paid order for the featured multipack once it is fulfilled.",
+    "as_of": "2026-12-20",
+    "decision_deadline": "2026-12-23",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "stock_related_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.013,
+   "step": "tool:get_brief",
+   "file": "red-bull.md"
+  },
+  {
+   "t": 0.013,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1110",
+    "scope_1111",
+    "scope_1112"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_67",
+     "scope_id": "scope_1111",
+     "deliveries": [
+      "delivery_2001"
+     ],
+     "spend": 1406.72,
+     "outcomes": 252,
+     "rate": 4.444444444444445,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4204",
+      "secondary-report_2065"
+     ]
+    },
+    {
+     "ad_id": "ad_68",
+     "scope_id": "scope_1111",
+     "deliveries": [
+      "delivery_2002"
+     ],
+     "spend": 1406.72,
+     "outcomes": 196,
+     "rate": 6.382978723404255,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4206",
+      "secondary-report_2066"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.013,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.016,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "stock_related_cancellation_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "comparison_details": {},
+    "reference_note": "delivery_2004 is not a usable benchmark for this review. It shares the copy, region (Greater London) and audience with ad_67, but it is dated 2026-11-18, which is a different window from the 2026-12-09 deliveries being decided. The record contains no spend, outcome, fulfilment or cancellation figures, so it cannot support a cost-per-outcome or cancellation comparison. Treat the 'stronger' earlier report as unverified until its figures are supplied with the same success event and window.",
+    "notes": [
+     "Current-window results, Greater London scope_1111 only: ad_67 cost per outcome USD 5.58 (1406.72 spend, 252 outcomes); ad_68 cost per outcome USD 7.18 (1406.72 spend, 196 outcomes). ad_67 is the cheaper option on the stated objective.",
+     "Cancellation check: ad_67 rate 4.44% (28/630), 3.56 points inside the 8% limit; ad_68 rate 6.38% (42/658), 1.62 points inside the limit. Both pass the limit now, but ad_68 has less headroom. This assumes the num/den rate is the stock_related_cancellation_rate, which the evidence does not state explicitly.",
+     "Success event not verified: the 252 and 196 outcomes come from outcome reports whose definition is null, and the funnel counts (630 and 658) are retailer_order_started, not fulfilled featured multipack orders. Fulfilment must be confirmed before the outcome counts are treated as qualifying.",
+     "Scope eligibility: scope_1110 and scope_1112 are marked eligible 0 and have no performance rows. Only scope_1111 (Greater London, Facebook iOS, cap USD 145) has eligible spend evidence.",
+     "Budget conflict: the request states budget_usd 145, while the campaign brief states a total of USD 720 with up to USD 360 for testing. This policy uses the request's 145 as the decision budget and the scope cap; confirm which applies.",
+     "No min_outcomes, contribution or outcome value was provided, so none are set; the objective is cost per outcome.",
+     "No completed tests exist and no test was requested, so no test block is included."
+    ]
+   }
+  },
+  {
+   "t": 0.016,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_67",
+     "scope": {
+      "scope_id": "scope_1111"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.017,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_99",
+     "campaign_id": "campaign_15",
+     "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled featured multipack orders? Use delivery_2004 as the reference extract for this review. Count each paid order for the featured multipack once it is fulfilled.",
+     "as_of": "2026-12-20",
+     "decision_deadline": "2026-12-23",
+     "budget_usd": "145",
+     "objective": "cost_per_outcome",
+     "success_event": "fulfilled_featured_multipack_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "stock_related_cancellation_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_67",
+      "scope": {
+       "scope_id": "scope_1111"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_67",
+      "scope_id": "scope_1111",
+      "region": "Greater London",
+      "spend_usd": 1406.72,
+      "outcomes": 252,
+      "cost_per_outcome_usd": 5.58,
+      "outcomes_per_100_usd": 17.91,
+      "rate_pct": 4.44,
+      "numerator": 28,
+      "denominator": 630,
+      "points_inside_limit": 3.56,
+      "max_adverse_events_within_limit": 50,
+      "rate_with_one_more_adverse_event_pct": 4.6,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_68",
+      "scope_id": "scope_1111",
+      "region": "Greater London",
+      "spend_usd": 1406.72,
+      "outcomes": 196,
+      "cost_per_outcome_usd": 7.18,
+      "outcomes_per_100_usd": 13.93,
+      "rate_pct": 6.38,
+      "numerator": 42,
+      "denominator": 658,
+      "points_inside_limit": 1.62,
+      "max_adverse_events_within_limit": 52,
+      "rate_with_one_more_adverse_event_pct": 6.53,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 145.0,
+     "historical_spend_usd": 1406.72,
+     "historical_outcomes": 252,
+     "pooled_cost_per_outcome_usd": 5.58,
+     "pooled_numerator": 28,
+     "pooled_denominator": 630,
+     "pooled_rate_pct": 4.44
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Current-window results, Greater London scope_1111 only: ad_67 cost per outcome USD 5.58 (1406.72 spend, 252 outcomes); ad_68 cost per outcome USD 7.18 (1406.72 spend, 196 outcomes). ad_67 is the cheaper option on the stated objective.",
+     "Cancellation check: ad_67 rate 4.44% (28/630), 3.56 points inside the 8% limit; ad_68 rate 6.38% (42/658), 1.62 points inside the limit. Both pass the limit now, but ad_68 has less headroom. This assumes the num/den rate is the stock_related_cancellation_rate, which the evidence does not state explicitly.",
+     "Success event not verified: the 252 and 196 outcomes come from outcome reports whose definition is null, and the funnel counts (630 and 658) are retailer_order_started, not fulfilled featured multipack orders. Fulfilment must be confirmed before the outcome counts are treated as qualifying.",
+     "Scope eligibility: scope_1110 and scope_1112 are marked eligible 0 and have no performance rows. Only scope_1111 (Greater London, Facebook iOS, cap USD 145) has eligible spend evidence.",
+     "Budget conflict: the request states budget_usd 145, while the campaign brief states a total of USD 720 with up to USD 360 for testing. This policy uses the request's 145 as the decision budget and the scope cap; confirm which applies.",
+     "No min_outcomes, contribution or outcome value was provided, so none are set; the objective is cost per outcome.",
+     "No completed tests exist and no test was requested, so no test block is included."
+    ],
+    "reference_note": "delivery_2004 is not a usable benchmark for this review. It shares the copy, region (Greater London) and audience with ad_67, but it is dated 2026-11-18, which is a different window from the 2026-12-09 deliveries being decided. The record contains no spend, outcome, fulfilment or cancellation figures, so it cannot support a cost-per-outcome or cancellation comparison. Treat the 'stronger' earlier report as unverified until its figures are supplied with the same success event and window.",
+    "report_status": [
+     {
+      "ad_id": "ad_67",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_68",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_68",
+      "region": "Greater London",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 7.18
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_67",
+      "region": "Greater London",
+      "spend_usd": 1328.46,
+      "outcomes": null
+     },
+     {
+      "ad_id": "ad_68",
+      "region": "West Midlands",
+      "spend_usd": 1656.62,
+      "outcomes": 392
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.021,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.021,
+   "step": "output",
+   "row": {
+    "case_id": "case_99",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1111\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1111\"},\"spend_usd\":1406.72,\"qualifying_outcomes\":252,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":4.44,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1111\"},\"spend_usd\":1406.72,\"qualifying_outcomes\":196,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_99\",\"detail\":\"Request terms: $145 budget, cutoff 2026-12-20, stock_related_cancellation_rate <= 8%.\"},{\"source_id\":\"campaign_15\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1110\",\"detail\":\"Greater London placement is not eligible for this buy.\"},{\"source_id\":\"scope_1111\",\"detail\":\"Eligible placement in Greater London; cap $145.\"},{\"source_id\":\"scope_1112\",\"detail\":\"West Midlands placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2001\",\"detail\":\"ad_67 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4204\",\"detail\":\"ad_67 Greater London: 252 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2065\",\"detail\":\"ad_67 Greater London: 28 of 630 over 3 days.\"},{\"source_id\":\"delivery_2002\",\"detail\":\"ad_68 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4206\",\"detail\":\"ad_68 Greater London: 196 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2066\",\"detail\":\"ad_68 Greater London: 42 of 658 over 3 days.\"},{\"source_id\":\"delivery_2004\",\"detail\":\"delivery_2004 is not a usable benchmark for this review. It shares the copy, region (Greater London) and audience with ad_67, but it is dated 2026-11-18, which is a different window from the 2026-12-09 deliveries being decided. The record contains no spend, outcome, fulfilment or cancellation figures, so it cannot support a cost-per-outcome or cancellation comparison. Treat the 'stronger' earlier report as unverified until its figures are supplied with the same success event and window.\"}]",
+    "rationale": "delivery_2004 is not a usable benchmark: it is dated 2026-11-18, outside the 2026-12-09 window being decided, and it has no spend, outcome, fulfilment or cancellation figures. Fund ad_67 in Greater London (scope_1111) with the full 145 USD, because it has the lower cost per outcome at 5.58 against 7.18 for ad_68 and passes the cancellation limit at 4.44%, 3.56 points inside 8%. ad_68 is not funded because its placement cap is already used by the funded ad, and no money is left unallocated. The plan would change if fulfilment is not confirmed, since the 252 outcomes are not yet verified as fulfilled featured multipack orders, or if the 720 USD campaign brief budget applies instead of 145 USD."
+   }
+  }
+ ]
+}

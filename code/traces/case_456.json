@@ -1,0 +1,575 @@
+{
+ "case_id": "case_456",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_456",
+    "campaign_id": "campaign_09",
+    "question": "The California Fold8 team wants to renew one of the two edits actually shown to switchers. Check the video playback window and check the current brief for the placement. How much of the observed lift can the team use, and what should a follow-up isolate? Count one paid, fulfilled Fold8 switcher order per eligible household after the returns window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-03-26",
+    "decision_deadline": "2026-03-29",
+    "budget_usd": "160",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_fold8_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "samsung.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1303",
+    "scope_1304"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_194",
+     "scope_id": "scope_1303",
+     "deliveries": [
+      "delivery_2269"
+     ],
+     "spend": 775.44,
+     "outcomes": 69,
+     "rate": 7.462686567164179,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5225",
+      "secondary-report_2294"
+     ]
+    },
+    {
+     "ad_id": "ad_195",
+     "scope_id": "scope_1303",
+     "deliveries": [
+      "delivery_2268"
+     ],
+     "spend": 775.44,
+     "outcomes": 93,
+     "rate": 6.557377049180328,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5224",
+      "secondary-report_2293"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_456"
+   ]
+  },
+  {
+   "t": 0.181,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_194",
+   "result": {
+    "ad_id": "ad_194",
+    "brand": "Samsung",
+    "source": "campaign",
+    "copy": "Explore what you can do on the Galaxy Z Fold8.",
+    "cta": "Learn More",
+    "media_path": "media/samsung/fold8-quick-share-2640137879781161.mp4",
+    "served_windows_s": [
+     [
+      7.8,
+      9.147
+     ],
+     [
+      9.147,
+      10.789
+     ],
+     [
+      10.789,
+      12.0
+     ]
+    ],
+    "visual": {
+     "summary": "A lavender foldable smartphone is shown in close-up hands-on shots demonstrating Quick Share, with a shirtless man on a blue couch appearing in the final segment.",
+     "on_screen_text": [
+      "Quick Share",
+      "12:45",
+      "Quick Share available between select Galaxy devices and compatible Apple devices, subj. to change without notice, and provided by Google. Requires Bluetooth connection. AirDrop® is a registered trademark of Apple Inc."
+     ],
+     "scenes": [
+      {
+       "segment": "7.8-9.147s",
+       "shows": "A woman's hands hold a lavender/lilac foldable phone closed-back-facing, with two rear camera lenses visible on the left. The cover screen shows the time 12:45 with a purple abstract wallpaper. A ringed hand is visible on the phone. Her face is cropped out at the top of frame, and the background is a warm, blurred interior. Small disclaimer text runs along the bottom of the frame in every frame. Across frames (7.93s to 9.01s) the camera slowly moves and the phone's angle shifts slightly."
+      },
+      {
+       "segment": "9.147-10.789s",
+       "shows": "Close-up of a pair of hands holding the unfolded lavender phone, showing a home screen with a pink-lilac wallpaper, app icons, and a Quick Share pop-up card containing a photo thumbnail. The 'Quick Share' title is overlaid in white at upper left. A hand moves across the screen, and a finger taps the Quick Share card at 9.97s and 10.30s. The background shows a wooden table and a blue book. The disclaimer text runs along the bottom."
+      },
+      {
+       "segment": "10.789-12s",
+       "shows": "The unfolded phone displays a photo of two people (a woman with long curly hair and a man in a green jacket) on a blue backdrop in a Quick Share view, with share options at the bottom. A finger taps the screen at 10.91s and 11.15s. From 11.39s to 11.88s the scene cuts to a shirtless man with short dark hair and a thin gold chain necklace, seated on a blue velvet couch in a modern room with framed artwork and a wooden sideboard. He is shown from chest up, speaking, with the disclaimer text along the bottom."
+      }
+     ],
+     "details": [
+      "Product: lavender/lilac foldable smartphone with two rear camera lenses and a cover screen showing 12:45.",
+      "Quick Share feature is the focus, shown on the unfolded inner screen with a photo-share card.",
+      "Product fills most of the frame in the hands-on shots; the phone is held in the right hand and tapped with the other.",
+      "Woman's hand wears a gold ring in the first segment.",
+      "Shirtless man appears only in the final 10.789-12s segment, seated on a blue couch with a gold chain necklace; the product is not visible in those frames.",
+      "Persistent small disclaimer text across the bottom of all frames about Quick Share compatibility and AirDrop trademark.",
+      "No location, address, price, or offer is visible."
+     ]
+    },
+    "segment_engagement": [
+     {
+      "segment": "7.8-9.147s",
+      "segment_report_id": "video-segment_525",
+      "delivery_id": "delivery_2269",
+      "playbacks_at_start": 14918,
+      "playbacks_at_end": 11785,
+      "cta_clicks": 54,
+      "cta_clicks_per_100_starts": 0.36
+     },
+     {
+      "segment": "9.147-10.789s",
+      "segment_report_id": "video-segment_526",
+      "delivery_id": "delivery_2269",
+      "playbacks_at_start": 11785,
+      "playbacks_at_end": 9249,
+      "cta_clicks": 91,
+      "cta_clicks_per_100_starts": 0.77
+     },
+     {
+      "segment": "10.789-12s",
+      "segment_report_id": "video-segment_527",
+      "delivery_id": "delivery_2269",
+      "playbacks_at_start": 9249,
+      "playbacks_at_end": 8204,
+      "cta_clicks": 73,
+      "cta_clicks_per_100_starts": 0.79
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.335,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_195",
+   "result": {
+    "ad_id": "ad_195",
+    "brand": "Samsung",
+    "source": "campaign",
+    "copy": "Explore what you can do on the Galaxy Z Fold8.",
+    "cta": "Learn More",
+    "media_path": "media/samsung/fold8-quick-share-2640137879781161.mp4",
+    "served_windows_s": [
+     [
+      0.0,
+      1.667
+     ],
+     [
+      1.667,
+      3.7
+     ],
+     [
+      3.7,
+      5.2
+     ]
+    ],
+    "visual": {
+     "summary": "A vertical Samsung-presented spot titled \"switchers\" shows a woman in a yellow cardigan on a navy sofa beside a man in a green textured shirt, with a woman in a dark turtleneck seen in a separate interior setting later in the clip.",
+     "on_screen_text": [
+      "SAMSUNG",
+      "presents",
+      "switchers"
+     ],
+     "scenes": [
+      {
+       "segment": "0-1.667s",
+       "shows": "A woman with voluminous dark curly hair wearing a pale yellow button-front cardigan and light blue wide-leg jeans sits on a navy blue sofa holding a small white object (appears to be a phone or card) in one hand. In the foreground at right, a man in brown trousers holds a dark controller or device. A framed abstract painting and a brass wall lamp are visible in the background. The 'SAMSUNG presents' title appears centred over the frame at the start, then transitions to a lowercase 'switchers' wordmark by about 1.5s, with the wordmark overlapping the sofa area.",
+       "still": false
+      },
+      {
+       "segment": "1.667-3.7s",
+       "shows": "A man with short dark swept hair wearing an olive green textured button-up shirt over a white tee, with a thin necklace, appears in close-up talking and glancing toward the camera, in a softly lit room with shelving behind. Later frames show a close-up of the woman in the yellow cardigan with curly hair, looking downward and to the side, with a navy sofa cushion in the lower frame.",
+       "still": false
+      },
+      {
+       "segment": "3.7-5.2s",
+       "shows": "A woman with long highlighted brown hair in a dark ribbed turtleneck and knit top sits in a cream chair in a close-up, speaking with a serious expression. Later frames widen to show the yellow-cardigan woman on the navy sofa on the left and the olive-shirted man in a brown trouser outfit on the right, both looking off-camera and smiling while talking.",
+       "still": false
+      }
+     ],
+     "details": [
+      "Woman's top: pale yellow button-front cardigan; bottoms: light blue wide-leg jeans.",
+      "Man's top: olive green textured button-up over a white tee; bottoms: brown trousers.",
+      "Sofa upholstery is deep navy blue velvet-like fabric.",
+      "Branding: 'SAMSUNG presents' lockup at start, then 'switchers' wordmark in white over the footage in the first 1.5s.",
+      "Framing is vertical (portrait); the people fill most of the frame in close-ups and occupy the lower two-thirds in wider shots.",
+      "No product, price, offer, or location/address is visibly shown; the device the man holds is dark and small and not clearly identifiable as a specific Samsung model."
+     ]
+    },
+    "segment_engagement": [
+     {
+      "segment": "0-1.667s",
+      "segment_report_id": "video-segment_528",
+      "delivery_id": "delivery_2268",
+      "playbacks_at_start": 11879,
+      "playbacks_at_end": 9384,
+      "cta_clicks": 47,
+      "cta_clicks_per_100_starts": 0.4
+     },
+     {
+      "segment": "1.667-3.7s",
+      "segment_report_id": "video-segment_529",
+      "delivery_id": "delivery_2268",
+      "playbacks_at_start": 9384,
+      "playbacks_at_end": 7364,
+      "cta_clicks": 78,
+      "cta_clicks_per_100_starts": 0.83
+     },
+     {
+      "segment": "3.7-5.2s",
+      "segment_report_id": "video-segment_530",
+      "delivery_id": "delivery_2268",
+      "playbacks_at_start": 7364,
+      "playbacks_at_end": 6533,
+      "cta_clicks": 62,
+      "cta_clicks_per_100_starts": 0.84
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.336,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_195",
+      "scope_id": "scope_1303",
+      "reason": "Fails the latest signed placement rule (ad-limit_789/790, effective 2026-03-25): the how-it-works placement is cleared only if a Fold8 screen explicitly labeled Quick Share is visible. The delivered footage for ad_195 (0-5.2s, cast-led 'SAMSUNG presents switchers' spot) shows no Fold8 or Quick Share screen. The earlier 'Samsung presents' rule (ad-limit_785/787) is superseded.",
+      "source_id": "ad-limit_789"
+     }
+    ],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "eligible_fold8_return_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_194 control: current Quick Share edit, opening without brand title card",
+      "ad_194 variant: same edit with 'SAMSUNG presents' title card over the first 1.5s of the served opening"
+     ],
+     "base_ad_id": "ad_194",
+     "varied": [
+      "opening brand title card 'SAMSUNG presents' over the first 1.5s"
+     ],
+     "held_fixed": [
+      "Quick Share footage from 9.147s to 12.0s",
+      "Quick Share label visibility",
+      "audience (California, Facebook feed, iOS, en-US, phone switchers)",
+      "placement",
+      "copy 'Explore what you can do on the Galaxy Z Fold8.'",
+      "CTA 'Learn More'",
+      "offer",
+      "destination",
+      "delivery dates",
+      "disclaimer text"
+     ],
+     "decision_rule": "Prefer the arm with the lower cost per retained eligible Fold8 switcher order, counting one paid, fulfilled order per eligible household after returns settle, and only if eligible_fold8_return_rate stays at or below 10%. Otherwise keep ad_194 as is.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-03-29"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_194",
+      "element": "opening title card",
+      "proposed_change": "Overlay the 'SAMSUNG presents' lockup over the first 1.5 seconds of the served opening, then keep the existing Quick Share footage, copy, CTA and disclaimer unchanged.",
+      "reference": "video-segment_525, 7.8-9.147s: closed-back phone with 12:45 on the cover screen, no brand title shown; Quick Share card and tap appear at 9.147-10.789s.",
+      "source_id": "video-segment_525"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_456": {
+      "varied": [
+       "ad_194 (arm_01, delivery_2269): Quick Share product demo with Fold8 screens at 7.8-12.0s, no 'SAMSUNG presents' opening",
+       "ad_195 (arm_02, delivery_2268): cast-led 'SAMSUNG presents switchers' spot at 0-5.2s, no Fold8 or Quick Share screen"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "qualifying cohort",
+       "offer",
+       "destination",
+       "copy 'Explore what you can do on the Galaxy Z Fold8.'",
+       "CTA 'Learn More'",
+       "spend 775.44 per arm"
+      ],
+      "takeaway": "At equal spend, arm_02 (ad_195) produced 93 confirmed outcomes against 69 for arm_01 (ad_194), so the Quick Share edit had about 26% fewer outcomes and a higher cost per outcome (11.24 vs 8.34 USD). This cannot be credited to ad_194 as a lift. Both the opening, subject matter and product visibility changed together, so the result cannot isolate which element caused the difference. Arm_02 is not usable for funding because it fails the current Quick Share rule."
+     }
+    },
+    "reference_note": "The peer records are Google Pixel campaigns with different brands, audiences, regions and outcome definitions (e.g., completed demo, engagement, outbound click). They are not a fair benchmark for this Fold8 switcher cost per retained order.",
+    "notes": [
+     "ad_194 (Quick Share edit) is the only renewable ad: its visible Fold8 Quick Share screen at 9.147-12.0s satisfies ad-limit_789/790. Confirmed outcomes are 69 on outcome-report_5225 (2026-03-26), which supersedes the 96 on 2026-03-19.",
+     "ad_194 cost per confirmed outcome is 11.24 USD on 775.44 USD spend. Return rate is 7.46% (40/536), within the 10% limit.",
+     "Observed lift in the completed arms favors the cast-led ad_195 by 24 outcomes (93 vs 69). The team cannot use any of that lift for ad_194, and ad_195 is excluded in California.",
+     "Texas scope_1304 is not eligible (eligible=0), so no Texas funding.",
+     "Request budget is 160 USD, which matches the scope cap for scope_1303. Campaign total is 620 USD with a 310 USD testing allowance.",
+     "The ads catalog lists the same media path for ad_194 and ad_195. The inspected delivered footage differs, so the evidence of what played (the delivered footage) governs the placement check."
+    ]
+   }
+  },
+  {
+   "t": 0.336,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_194",
+     "scope": {
+      "scope_id": "scope_1303"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_195",
+     "scope_id": "scope_1303",
+     "reasons": [
+      "excluded: Fails the latest signed placement rule (ad-limit_789/790, effective 2026-03-25): the how-it-works placement is cleared only if a Fold8 screen explicitly labeled Quick Share is visible. The delivered footage for ad_195 (0-5.2s, cast-led 'SAMSUNG presents switchers' spot) shows no Fold8 or Quick Share screen. The earlier 'Samsung presents' rule (ad-limit_785/787) is superseded."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.336,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_456",
+     "campaign_id": "campaign_09",
+     "question": "The California Fold8 team wants to renew one of the two edits actually shown to switchers. Check the video playback window and check the current brief for the placement. How much of the observed lift can the team use, and what should a follow-up isolate? Count one paid, fulfilled Fold8 switcher order per eligible household after the returns window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+     "as_of": "2026-03-26",
+     "decision_deadline": "2026-03-29",
+     "budget_usd": "160",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_eligible_fold8_switcher_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "eligible_fold8_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_194",
+      "scope": {
+       "scope_id": "scope_1303"
+      },
+      "allocation_usd": 160
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_194",
+      "scope_id": "scope_1303",
+      "region": "California",
+      "spend_usd": 775.44,
+      "outcomes": 69,
+      "cost_per_outcome_usd": 11.24,
+      "outcomes_per_100_usd": 8.9,
+      "rate_pct": 7.46,
+      "numerator": 40,
+      "denominator": 536,
+      "points_inside_limit": 2.54,
+      "max_adverse_events_within_limit": 53,
+      "rate_with_one_more_adverse_event_pct": 7.65,
+      "ad_spend_ceiling_usd": 160.0,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_195",
+      "scope_id": "scope_1303",
+      "region": "California",
+      "spend_usd": 775.44,
+      "outcomes": 93,
+      "cost_per_outcome_usd": 8.34,
+      "outcomes_per_100_usd": 11.99,
+      "rate_pct": 6.56,
+      "numerator": 28,
+      "denominator": 427,
+      "points_inside_limit": 3.44,
+      "max_adverse_events_within_limit": 42,
+      "rate_with_one_more_adverse_event_pct": 6.79,
+      "ad_spend_ceiling_usd": 160.0,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 160.0,
+     "historical_spend_usd": 775.44,
+     "historical_outcomes": 69,
+     "pooled_cost_per_outcome_usd": 11.24,
+     "pooled_numerator": 40,
+     "pooled_denominator": 536,
+     "pooled_rate_pct": 7.46
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_195",
+      "scope_id": "scope_1303",
+      "reasons": [
+       "excluded: Fails the latest signed placement rule (ad-limit_789/790, effective 2026-03-25): the how-it-works placement is cleared only if a Fold8 screen explicitly labeled Quick Share is visible. The delivered footage for ad_195 (0-5.2s, cast-led 'SAMSUNG presents switchers' spot) shows no Fold8 or Quick Share screen. The earlier 'Samsung presents' rule (ad-limit_785/787) is superseded."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_456",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "ad_194 (arm_01, delivery_2269): Quick Share product demo with Fold8 screens at 7.8-12.0s, no 'SAMSUNG presents' opening",
+       "ad_195 (arm_02, delivery_2268): cast-led 'SAMSUNG presents switchers' spot at 0-5.2s, no Fold8 or Quick Share screen"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "qualifying cohort",
+       "offer",
+       "destination",
+       "copy 'Explore what you can do on the Galaxy Z Fold8.'",
+       "CTA 'Learn More'",
+       "spend 775.44 per arm"
+      ],
+      "finding": "arm_01 (ad_194; delivery_2269): 69 outcomes on $775.44 ($11.24 each); eligible_fold8_return_rate 40/536 = 7.46% (meets the 10% limit). arm_02 (ad_195; delivery_2268): 93 outcomes on $775.44 ($8.34 each); eligible_fold8_return_rate 28/427 = 6.56% (meets the 10% limit). At equal spend, arm_02 (ad_195) produced 93 confirmed outcomes against 69 for arm_01 (ad_194), so the Quick Share edit had about 26% fewer outcomes and a higher cost per outcome (11.24 vs 8.34 USD). This cannot be credited to ad_194 as a lift. Both the opening, subject matter and product visibility changed together, so the result cannot isolate which element caused the difference. Arm_02 is not usable for funding because it fails the current Quick Share rule."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_194 control: current Quick Share edit, opening without brand title card",
+       "ad_194 variant: same edit with 'SAMSUNG presents' title card over the first 1.5s of the served opening"
+      ],
+      "varied": [
+       "opening brand title card 'SAMSUNG presents' over the first 1.5s"
+      ],
+      "held_fixed": [
+       "Quick Share footage from 9.147s to 12.0s",
+       "Quick Share label visibility",
+       "audience (California, Facebook feed, iOS, en-US, phone switchers)",
+       "placement",
+       "copy 'Explore what you can do on the Galaxy Z Fold8.'",
+       "CTA 'Learn More'",
+       "offer",
+       "destination",
+       "delivery dates",
+       "disclaimer text"
+      ],
+      "decision_rule": "Prefer the arm with the lower cost per retained eligible Fold8 switcher order, counting one paid, fulfilled order per eligible household after returns settle, and only if eligible_fold8_return_rate stays at or below 10%. Otherwise keep ad_194 as is."
+     }
+    ],
+    "notes": [
+     "ad_194 (Quick Share edit) is the only renewable ad: its visible Fold8 Quick Share screen at 9.147-12.0s satisfies ad-limit_789/790. Confirmed outcomes are 69 on outcome-report_5225 (2026-03-26), which supersedes the 96 on 2026-03-19.",
+     "ad_194 cost per confirmed outcome is 11.24 USD on 775.44 USD spend. Return rate is 7.46% (40/536), within the 10% limit.",
+     "Observed lift in the completed arms favors the cast-led ad_195 by 24 outcomes (93 vs 69). The team cannot use any of that lift for ad_194, and ad_195 is excluded in California.",
+     "Texas scope_1304 is not eligible (eligible=0), so no Texas funding.",
+     "Request budget is 160 USD, which matches the scope cap for scope_1303. Campaign total is 620 USD with a 310 USD testing allowance.",
+     "The ads catalog lists the same media path for ad_194 and ad_195. The inspected delivered footage differs, so the evidence of what played (the delivered footage) governs the placement check."
+    ],
+    "reference_note": "The peer records are Google Pixel campaigns with different brands, audiences, regions and outcome definitions (e.g., completed demo, engagement, outbound click). They are not a fair benchmark for this Fold8 switcher cost per retained order.",
+    "report_status": [
+     {
+      "ad_id": "ad_194",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_195",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_195",
+      "region": "California",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 8.34
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_45",
+      "region": "Texas",
+      "spend_usd": 753.76,
+      "outcomes": 144
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.337,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.337,
+   "step": "output",
+   "row": {
+    "case_id": "case_456",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_194\",\"scope\":{\"scope_id\":\"scope_1303\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_194\",\"scope\":{\"scope_id\":\"scope_1303\"},\"spend_usd\":775.44,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_195\",\"scope\":{\"scope_id\":\"scope_1303\"},\"spend_usd\":775.44,\"qualifying_outcomes\":93,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":6.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_194\",\"element\":\"opening title card\",\"proposed_change\":\"Overlay the 'SAMSUNG presents' lockup over the first 1.5 seconds of the served opening, then keep the existing Quick Share footage, copy, CTA and disclaimer unchanged.\",\"reference\":\"video-segment_525, 7.8-9.147s: closed-back phone with 12:45 on the cover screen, no brand title shown; Quick Share card and tap appear at 9.147-10.789s.\",\"source_id\":\"video-segment_525\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_456\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_194 (arm_01, delivery_2269): Quick Share product demo with Fold8 screens at 7.8-12.0s, no 'SAMSUNG presents' opening\",\"ad_195 (arm_02, delivery_2268): cast-led 'SAMSUNG presents switchers' spot at 0-5.2s, no Fold8 or Quick Share screen\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\",\"copy 'Explore what you can do on the Galaxy Z Fold8.'\",\"CTA 'Learn More'\",\"spend 775.44 per arm\"],\"finding\":\"arm_01 (ad_194; delivery_2269): 69 outcomes on $775.44 ($11.24 each); eligible_fold8_return_rate 40/536 = 7.46% (meets the 10% limit). arm_02 (ad_195; delivery_2268): 93 outcomes on $775.44 ($8.34 each); eligible_fold8_return_rate 28/427 = 6.56% (meets the 10% limit). At equal spend, arm_02 (ad_195) produced 93 confirmed outcomes against 69 for arm_01 (ad_194), so the Quick Share edit had about 26% fewer outcomes and a higher cost per outcome (11.24 vs 8.34 USD). This cannot be credited to ad_194 as a lift. Both the opening, subject matter and product visibility changed together, so the result cannot isolate which element caused the difference. Arm_02 is not usable for funding because it fails the current Quick Share rule.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_194 control: current Quick Share edit, opening without brand title card\",\"ad_194 variant: same edit with 'SAMSUNG presents' title card over the first 1.5s of the served opening\"],\"varied\":[\"opening brand title card 'SAMSUNG presents' over the first 1.5s\"],\"held_fixed\":[\"Quick Share footage from 9.147s to 12.0s\",\"Quick Share label visibility\",\"audience (California, Facebook feed, iOS, en-US, phone switchers)\",\"placement\",\"copy 'Explore what you can do on the Galaxy Z Fold8.'\",\"CTA 'Learn More'\",\"offer\",\"destination\",\"delivery dates\",\"disclaimer text\"],\"decision_rule\":\"Prefer the arm with the lower cost per retained eligible Fold8 switcher order, counting one paid, fulfilled order per eligible household after returns settle, and only if eligible_fold8_return_rate stays at or below 10%. Otherwise keep ad_194 as is.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_456\",\"detail\":\"Request terms: $160 budget, cutoff 2026-03-26, eligible_fold8_return_rate <= 10%.\"},{\"source_id\":\"campaign_09\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1303\",\"detail\":\"Eligible placement in California; cap $160.\"},{\"source_id\":\"scope_1304\",\"detail\":\"Texas placement is not eligible for this buy.\"},{\"source_id\":\"ad-limit_790\",\"detail\":\"ad_194: Signed trafficking handoff for both trial variants in this placement. Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"delivery_2269\",\"detail\":\"ad_194 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5225\",\"detail\":\"ad_194 California: 69 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2294\",\"detail\":\"ad_194 California: 40 of 536 over 7 days.\"},{\"source_id\":\"ad-limit_789\",\"detail\":\"ad_195: Signed trafficking handoff for both trial variants in this placement. Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"delivery_2268\",\"detail\":\"ad_195 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5224\",\"detail\":\"ad_195 California: 93 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2293\",\"detail\":\"ad_195 California: 28 of 427 over 7 days.\"},{\"source_id\":\"ab-test_456\",\"detail\":\"Completed comparison used to explain what changed between arms.\"},{\"source_id\":\"ad_194\",\"detail\":\"Creative inspected: A lavender foldable smartphone is shown in close-up hands-on shots demonstrating Quick Share, with a shirtless man on a blue couch appearing in the final segment.\"},{\"source_id\":\"ad_195\",\"detail\":\"Creative inspected: A vertical Samsung-presented spot titled \\\"switchers\\\" shows a woman in a yellow cardigan on a navy sofa beside a man in a green textured shirt, with a woman in a dark turtleneck seen in a separate interior setting later in the clip.\"},{\"source_id\":\"video-segment_525\",\"detail\":\"Supports the creative recommendation on opening title card.\"},{\"source_id\":\"video-segment_526\",\"detail\":\"ad_194 9.147-10.789s: 11785 starts, 91 CTA clicks.\"},{\"source_id\":\"video-segment_527\",\"detail\":\"ad_194 10.789-12s: 9249 starts, 73 CTA clicks.\"},{\"source_id\":\"video-segment_528\",\"detail\":\"ad_195 0-1.667s: 11879 starts, 47 CTA clicks.\"},{\"source_id\":\"video-segment_529\",\"detail\":\"ad_195 1.667-3.7s: 9384 starts, 78 CTA clicks.\"},{\"source_id\":\"video-segment_530\",\"detail\":\"ad_195 3.7-5.2s: 7364 starts, 62 CTA clicks.\"}]",
+    "rationale": "Ad_194 goes live today with the full $160, because its Fold8 Quick Share screen at 9.147-12.0s meets the placement rule and its 40/536 (7.46%) return rate is within the 10% limit. The team can use none of the observed lift: ad_195 produced 93 outcomes against 69 for ad_194 on equal $775.44 spend, but its cast-led opening and missing Fold8 screen changed together, so the gap cannot be credited to ad_194. Ad_195 is not funded because its placement cap is zero or already used by the funded ads. The follow-up should isolate only the opening brand title card, testing 'SAMSUNG presents' over the first 1.5s of ad_194 against the current opening, and adopt it only if return rate stays at or below 10%."
+   }
+  }
+ ]
+}

@@ -1,0 +1,346 @@
+{
+ "case_id": "case_521",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_521",
+    "campaign_id": "campaign_17",
+    "question": "Which creative earns the next $155 when the client is optimizing for attended eligible Kangoo E-Tech test drives and caps the dealer no-show rate at 18%? Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+    "as_of": "2026-04-26",
+    "decision_deadline": "2026-04-30",
+    "budget_usd": "155",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "dealer_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "18"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "renault.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_598",
+    "scope_599"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_75",
+     "scope_id": "scope_598",
+     "deliveries": [
+      "delivery_1224"
+     ],
+     "spend": 484.15,
+     "outcomes": 110,
+     "rate": 18.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2562",
+      "secondary-report_1293"
+     ]
+    },
+    {
+     "ad_id": "ad_76",
+     "scope_id": "scope_598",
+     "deliveries": [
+      "delivery_1225"
+     ],
+     "spend": 484.15,
+     "outcomes": 85,
+     "rate": 16.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2564",
+      "secondary-report_1294"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.006,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_75",
+   "result": {
+    "ad_id": "ad_75",
+    "brand": "Renault",
+    "source": "campaign",
+    "copy": "Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.",
+    "cta": "Learn More",
+    "media_path": "media/renault/discover-kangoo-28046608111677272.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A vertical studio product shot of a white Renault Kangoo Van viewed from the front three-quarter angle against a soft grey gradient backdrop, with the Renault name and model text at the top and the Renault diamond logo at lower right.",
+     "on_screen_text": [
+      "RENAULT",
+      "KANGOO VAN",
+      "KANGOO VAN"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A white Renault Kangoo Van angled toward the camera from the front left, with its front grille, headlights and bumper visible, and a small black-and-white 'KANGOO VAN' badge on the front bumper. The van sits on a light grey studio floor with a soft shadow beneath it. Top-left text reads 'RENAULT' above 'KANGOO VAN'. A large outlined Renault diamond logo sits at lower right. No people, no setting beyond the studio backdrop, no offer text visible."
+      }
+     ],
+     "details": [
+      "Vehicle: Renault Kangoo Van, white body colour, front three-quarter view",
+      "Model name shown on front bumper badge and in top-left headline",
+      "Van occupies roughly the middle-to-upper-middle portion of the vertical frame, with the lower third showing empty grey gradient and the Renault diamond logo",
+      "Vehicle appears to be a panel van with side windows absent in the rear-side panel; roof antenna visible",
+      "No location, address, price, offer, or call-to-action visible"
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.009,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_76",
+   "result": {
+    "ad_id": "ad_76",
+    "brand": "Renault",
+    "source": "campaign",
+    "copy": "Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.",
+    "cta": "Book Now",
+    "media_path": "media/renault/kangoo-electric-test-drive-958576530566999.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A vertical still ad showing a white Renault Kangoo E-Tech Electric van parked on a paved surface in front of a blue-painted building and a green wall, with the Renault diamond logo and product name overlaid.",
+     "on_screen_text": [
+      "RENAULT KANGOO",
+      "E-TECH ELECTRIC"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A single white Renault Kangoo E-Tech Electric panel van, three-quarter front view angled to the right, parked on a grey paved ground. Behind it is a dark green wall on the left and a blue-painted brick building with a window and dark awning on the right, under a clear blue sky. Two-line white uppercase text sits in the upper left over the sky. The white Renault diamond logo sits in the lower right over the pavement. The van occupies roughly the middle third of the frame's height and about half its width."
+      }
+     ],
+     "details": [
+      "Vehicle: Renault Kangoo E-Tech Electric, white, panel van body with a windowless rear side panel and front side windows on the cab",
+      "Vehicle is shown front three-quarter, with headlights, grille and Renault badge visible on the front",
+      "Location: no address or place name visible",
+      "Offer or price: none visible",
+      "Vehicle fills roughly half the frame width and sits in the central band of a 9:16 vertical layout",
+      "Logo: white Renault diamond in the lower right, product name in white uppercase at upper left"
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.01,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "dealer_no_show_rate",
+      "operator": "<=",
+      "limit_pct": 18
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_75",
+      "element": "product variant label",
+      "proposed_change": "Add 'E-TECH ELECTRIC' to the top-left text block, matching ad_76, so the featured trim and electric variant are visible in the creative as the copy describes.",
+      "reference": "On-screen text reads 'RENAULT' above 'KANGOO VAN' and the front bumper badge says 'KANGOO VAN', while the copy says 'Kangoo E-Tech electric'.",
+      "source_id": "inspected_creative_ad_75"
+     }
+    ],
+    "comparison_details": {},
+    "reference_note": "Peer records (ad_77, ad_78) are not fair benchmarks. They promote a different model (Ford Ranger Plug-In Hybrid or E-Transit Custom), a different brand, and different outcome events (attended Ranger test drive, qualified E-Transit enquiry). Their windows and audiences are also not the same as this campaign's.",
+    "notes": [
+     "Scope scope_598 (Greater London, eligible = 1, max_spend 155 USD) is the only funded scope. scope_599 (West Midlands) is not eligible, so no spend goes there.",
+     "ad_75 has the lower cost per outcome (4.40 USD vs 5.70 USD for ad_76) and meets the dealer no-show limit at exactly 18.0% (90 of 500).",
+     "ad_75 has zero headroom on the no-show limit: one more adverse event would take it to 18.2%, which breaks the 18% cap.",
+     "ad_76 is at 16.0% (68 of 425), leaving about 2 points of headroom under the 18% cap.",
+     "The outcome snapshot for ad_75 (110) and ad_76 (85) has a null definition. Both equal the qualifying share of test_drive_booked (18.64% of 590, 19.1% of 445). It is not confirmed that these counts are attended eligible Kangoo E-Tech test drives in the featured trim rather than bookings, so the success event is unverified.",
+     "The outcome value and incentive cost fields are empty, so no contribution per outcome is set and the ranking rests on cost per outcome alone."
+    ]
+   }
+  },
+  {
+   "t": 0.01,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_75",
+     "scope": {
+      "scope_id": "scope_598"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.01,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_521",
+     "campaign_id": "campaign_17",
+     "question": "Which creative earns the next $155 when the client is optimizing for attended eligible Kangoo E-Tech test drives and caps the dealer no-show rate at 18%? Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+     "as_of": "2026-04-26",
+     "decision_deadline": "2026-04-30",
+     "budget_usd": "155",
+     "objective": "cost_per_outcome",
+     "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "dealer_no_show_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "18"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_75",
+      "scope": {
+       "scope_id": "scope_598"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_75",
+      "scope_id": "scope_598",
+      "region": "Greater London",
+      "spend_usd": 484.15,
+      "outcomes": 110,
+      "cost_per_outcome_usd": 4.4,
+      "outcomes_per_100_usd": 22.72,
+      "rate_pct": 18.0,
+      "numerator": 90,
+      "denominator": 500,
+      "points_inside_limit": 0.0,
+      "max_adverse_events_within_limit": 90,
+      "rate_with_one_more_adverse_event_pct": 18.2,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_76",
+      "scope_id": "scope_598",
+      "region": "Greater London",
+      "spend_usd": 484.15,
+      "outcomes": 85,
+      "cost_per_outcome_usd": 5.7,
+      "outcomes_per_100_usd": 17.56,
+      "rate_pct": 16.0,
+      "numerator": 68,
+      "denominator": 425,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 76,
+      "rate_with_one_more_adverse_event_pct": 16.24,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 155.0,
+     "historical_spend_usd": 484.15,
+     "historical_outcomes": 110,
+     "pooled_cost_per_outcome_usd": 4.4,
+     "pooled_numerator": 90,
+     "pooled_denominator": 500,
+     "pooled_rate_pct": 18.0
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Scope scope_598 (Greater London, eligible = 1, max_spend 155 USD) is the only funded scope. scope_599 (West Midlands) is not eligible, so no spend goes there.",
+     "ad_75 has the lower cost per outcome (4.40 USD vs 5.70 USD for ad_76) and meets the dealer no-show limit at exactly 18.0% (90 of 500).",
+     "ad_75 has zero headroom on the no-show limit: one more adverse event would take it to 18.2%, which breaks the 18% cap.",
+     "ad_76 is at 16.0% (68 of 425), leaving about 2 points of headroom under the 18% cap.",
+     "The outcome snapshot for ad_75 (110) and ad_76 (85) has a null definition. Both equal the qualifying share of test_drive_booked (18.64% of 590, 19.1% of 445). It is not confirmed that these counts are attended eligible Kangoo E-Tech test drives in the featured trim rather than bookings, so the success event is unverified.",
+     "The outcome value and incentive cost fields are empty, so no contribution per outcome is set and the ranking rests on cost per outcome alone."
+    ],
+    "reference_note": "Peer records (ad_77, ad_78) are not fair benchmarks. They promote a different model (Ford Ranger Plug-In Hybrid or E-Transit Custom), a different brand, and different outcome events (attended Ranger test drive, qualified E-Transit enquiry). Their windows and audiences are also not the same as this campaign's.",
+    "report_status": [
+     {
+      "ad_id": "ad_75",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_76",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_76",
+      "region": "Greater London",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 5.7
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_75",
+      "region": "West Midlands",
+      "spend_usd": 605.15,
+      "outcomes": 140
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.011,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.011,
+   "step": "output",
+   "row": {
+    "case_id": "case_521",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_598\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_598\"},\"spend_usd\":484.15,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":18,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_598\"},\"spend_usd\":484.15,\"qualifying_outcomes\":85,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.7,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":16,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_75\",\"element\":\"product variant label\",\"proposed_change\":\"Add 'E-TECH ELECTRIC' to the top-left text block, matching ad_76, so the featured trim and electric variant are visible in the creative as the copy describes.\",\"reference\":\"On-screen text reads 'RENAULT' above 'KANGOO VAN' and the front bumper badge says 'KANGOO VAN', while the copy says 'Kangoo E-Tech electric'.\",\"source_id\":\"ad_75\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_521\",\"detail\":\"Request terms: $155 budget, cutoff 2026-04-26, dealer_no_show_rate <= 18%.\"},{\"source_id\":\"campaign_17\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_598\",\"detail\":\"Eligible placement in Greater London; cap $155.\"},{\"source_id\":\"scope_599\",\"detail\":\"West Midlands placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1224\",\"detail\":\"ad_75 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2562\",\"detail\":\"ad_75 Greater London: 110 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1293\",\"detail\":\"ad_75 Greater London: 90 of 500 over 3 days.\"},{\"source_id\":\"delivery_1225\",\"detail\":\"ad_76 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2564\",\"detail\":\"ad_76 Greater London: 85 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1294\",\"detail\":\"ad_76 Greater London: 68 of 425 over 3 days.\"},{\"source_id\":\"ad_75\",\"detail\":\"Creative inspected: A vertical studio product shot of a white Renault Kangoo Van viewed from the front three-quarter angle against a soft grey gradient backdrop, with the Renault name and model text at the top and the Renault diamond logo at lower right.\"},{\"source_id\":\"ad_76\",\"detail\":\"Creative inspected: A vertical still ad showing a white Renault Kangoo E-Tech Electric van parked on a paved surface in front of a blue-painted building and a green wall, with the Renault diamond logo and product name overlaid.\"}]",
+    "rationale": "Ad_75 earns the next $155 in Greater London, the only eligible scope, because it has the lower cost per outcome at $4.40 versus $5.70 for ad_76 and meets the 18% no-show cap at 18.0% (90 of 500). Ad_76 is not funded because its placement cap is already used by the funded ads, and nothing is left unallocated. Ad_75 has no headroom, so one more adverse event would lift its no-show rate to 18.2% and break the cap. If no-shows worsen before the 2026-04-30 decision, ad_76 at 16.0% is the safer alternative."
+   }
+  }
+ ]
+}

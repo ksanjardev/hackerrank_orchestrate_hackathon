@@ -1,0 +1,275 @@
+{
+ "case_id": "case_177",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_177",
+    "campaign_id": "campaign_11",
+    "question": "Can we commit the last $125 today? The client needs net contribution from retained eligible playsets and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+    "as_of": "2026-12-16",
+    "decision_deadline": "2026-12-19",
+    "budget_usd": "125",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "outcome_value_usd": "26.0",
+    "incentive_cost_usd": "",
+    "secondary_metric": "late_gift_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "barnes-and-noble.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_408"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_50",
+     "scope_id": "scope_408",
+     "deliveries": [
+      "delivery_935"
+     ],
+     "spend": 119.68,
+     "outcomes": 22,
+     "rate": 6.0606060606060606,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1911",
+      "secondary-report_1004"
+     ]
+    },
+    {
+     "ad_id": "ad_51",
+     "scope_id": "scope_408",
+     "deliveries": [
+      "delivery_936"
+     ],
+     "spend": 119.68,
+     "outcomes": 13,
+     "rate": 5.681818181818182,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1909",
+      "secondary-report_1005"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": 11,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {
+     "ad_50": 26,
+     "ad_51": 26
+    },
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "late_gift_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "No peer records or past reports were cited in the request.",
+    "notes": [
+     "Request sets a $125 budget and requires at least 11 confirmed outcomes before funding an unproven option.",
+     "ad_50 (Cozy Cottage) has 22 confirmed outcomes at $119.68 spend, meeting the 11-outcome requirement.",
+     "ad_51 (Country Home) has 13 confirmed outcomes at $119.68 spend, meeting the 11-outcome requirement.",
+     "ad_51 has a current approved ad-level ceiling of $62 in scope_408 (effective 2026-12-15), which caps its funding.",
+     "ad_50 has no ad-level limit record in scope_408; the scope cap is $125.",
+     "Outcome value is $26 per retained eligible playset order; no incentive cost was stated, so contribution per unit is taken as $26.",
+     "Secondary guardrail: late_gift_delivery_rate must be at or below 8%.",
+     "No A/B test was requested or completed; no test block is included."
+    ]
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_408"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.002,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_177",
+     "campaign_id": "campaign_11",
+     "question": "Can we commit the last $125 today? The client needs net contribution from retained eligible playsets and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+     "as_of": "2026-12-16",
+     "decision_deadline": "2026-12-19",
+     "budget_usd": "125",
+     "objective": "net_value",
+     "success_event": "retained_eligible_playset_order",
+     "outcome_value_usd": "26.0",
+     "incentive_cost_usd": "",
+     "secondary_metric": "late_gift_delivery_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_50",
+      "scope": {
+       "scope_id": "scope_408"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_50",
+      "scope_id": "scope_408",
+      "region": "Northeast",
+      "spend_usd": 119.68,
+      "outcomes": 22,
+      "cost_per_outcome_usd": 5.44,
+      "outcomes_per_100_usd": 18.38,
+      "rate_pct": 6.06,
+      "numerator": 6,
+      "denominator": 99,
+      "points_inside_limit": 1.94,
+      "max_adverse_events_within_limit": 7,
+      "rate_with_one_more_adverse_event_pct": 7.07,
+      "net_value_usd": 452.32,
+      "unit_value_usd": 26.0,
+      "gross_contribution_usd": 572.0,
+      "net_value_per_usd": 3.78,
+      "net_value_with_one_outcome_reversed_usd": 426.32,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_51",
+      "scope_id": "scope_408",
+      "region": "Northeast",
+      "spend_usd": 119.68,
+      "outcomes": 13,
+      "cost_per_outcome_usd": 9.21,
+      "outcomes_per_100_usd": 10.86,
+      "rate_pct": 5.68,
+      "numerator": 5,
+      "denominator": 88,
+      "points_inside_limit": 2.32,
+      "max_adverse_events_within_limit": 7,
+      "rate_with_one_more_adverse_event_pct": 6.82,
+      "net_value_usd": 218.32,
+      "unit_value_usd": 26.0,
+      "gross_contribution_usd": 338.0,
+      "net_value_per_usd": 1.82,
+      "net_value_with_one_outcome_reversed_usd": 192.32,
+      "ad_spend_ceiling_usd": 62.0,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 125.0,
+     "historical_spend_usd": 119.68,
+     "historical_outcomes": 22,
+     "pooled_cost_per_outcome_usd": 5.44,
+     "pooled_numerator": 6,
+     "pooled_denominator": 99,
+     "pooled_rate_pct": 6.06
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Request sets a $125 budget and requires at least 11 confirmed outcomes before funding an unproven option.",
+     "ad_50 (Cozy Cottage) has 22 confirmed outcomes at $119.68 spend, meeting the 11-outcome requirement.",
+     "ad_51 (Country Home) has 13 confirmed outcomes at $119.68 spend, meeting the 11-outcome requirement.",
+     "ad_51 has a current approved ad-level ceiling of $62 in scope_408 (effective 2026-12-15), which caps its funding.",
+     "ad_50 has no ad-level limit record in scope_408; the scope cap is $125.",
+     "Outcome value is $26 per retained eligible playset order; no incentive cost was stated, so contribution per unit is taken as $26.",
+     "Secondary guardrail: late_gift_delivery_rate must be at or below 8%.",
+     "No A/B test was requested or completed; no test block is included."
+    ],
+    "reference_note": "No peer records or past reports were cited in the request.",
+    "report_status": [
+     {
+      "ad_id": "ad_50",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_51",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_51",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 9.21
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.003,
+   "step": "output",
+   "row": {
+    "case_id": "case_177",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_408\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_408\"},\"spend_usd\":119.68,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"net_value\",\"value\":452.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":6.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_408\"},\"spend_usd\":119.68,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"net_value\",\"value\":218.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.68,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_177\",\"detail\":\"Request terms: $125 budget, cutoff 2026-12-16, late_gift_delivery_rate <= 8%.\"},{\"source_id\":\"campaign_11\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_408\",\"detail\":\"Eligible placement in Northeast; cap $125.\"},{\"source_id\":\"delivery_935\",\"detail\":\"ad_50 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1911\",\"detail\":\"ad_50 Northeast: 22 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1004\",\"detail\":\"ad_50 Northeast: 6 of 99 over 3 days.\"},{\"source_id\":\"ad-limit_89\",\"detail\":\"ad_51: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_936\",\"detail\":\"ad_51 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1909\",\"detail\":\"ad_51 Northeast: 13 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1005\",\"detail\":\"ad_51 Northeast: 5 of 88 over 3 days.\"}]",
+    "rationale": "Yes, commit the full $125 today to ad_50 (Cozy Cottage) in scope_408. It has 22 confirmed retained eligible playset orders at $5.44 each, net value of $452.32, and a late gift delivery rate of 6.06%, inside the 8% limit with room for one more adverse event (7.07%). Nothing is left unallocated, and the scope room is fully used. ad_51 (Country Home) also clears the 11-outcome requirement with 13 confirmed outcomes, but it was not funded because its placement cap is zero or already used by the funded ad, and its $9.21 cost per outcome is higher than ad_50's $5.44. Both ads' metrics are confirmed with nothing unsettled before the 2026-12-19 deadline."
+   }
+  }
+ ]
+}

@@ -1,0 +1,363 @@
+{
+ "case_id": "case_611",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_611",
+    "campaign_id": "campaign_29",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for first submitted reviews of passing agent changes? Explain which breakdown matters. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+    "as_of": "2026-10-09",
+    "decision_deadline": "2026-10-12",
+    "budget_usd": "125",
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_exercise_test_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "cursor.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1058",
+    "scope_1059",
+    "scope_1060"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_135",
+     "scope_id": "scope_1058",
+     "deliveries": [
+      "delivery_1926"
+     ],
+     "spend": 297.16,
+     "outcomes": 80,
+     "rate": 10.344827586206897,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4049",
+      "secondary-report_1995"
+     ]
+    },
+    {
+     "ad_id": "ad_136",
+     "scope_id": "scope_1058",
+     "deliveries": [
+      "delivery_1927"
+     ],
+     "spend": 297.16,
+     "outcomes": 48,
+     "rate": 9.523809523809524,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4051",
+      "secondary-report_1996"
+     ]
+    },
+    {
+     "ad_id": "ad_135",
+     "scope_id": "scope_1059",
+     "deliveries": [
+      "delivery_1928"
+     ],
+     "spend": 297.16,
+     "outcomes": 44,
+     "rate": 9.836065573770492,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4053",
+      "secondary-report_1997"
+     ]
+    },
+    {
+     "ad_id": "ad_136",
+     "scope_id": "scope_1059",
+     "deliveries": [
+      "delivery_1929"
+     ],
+     "spend": 297.16,
+     "outcomes": 96,
+     "rate": 9.411764705882353,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4055",
+      "secondary-report_1998"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.004,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "first_exercise_test_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": null,
+    "notes": [
+     "Objective is cost per confirmed first submitted review of a passing agent change; the secondary guardrail is first_exercise_test_failure_rate <= 12%.",
+     "scope_1058 (Northeast, Facebook iOS) is eligible with a USD 125 cap; ad_135 there has cost per outcome USD 3.71 and 10.34% failure rate, and ad_136 there has USD 6.19 and 9.52%.",
+     "scope_1059 (Northeast, Facebook web) is eligible but its cap is USD 0, so it cannot receive spend; ad_136 there was the cheapest at USD 3.10 per outcome.",
+     "scope_1060 (West Coast) is not eligible for funding (eligible = 0, no spend cap).",
+     "No completed A/B tests, peer records, or cited references were provided, and the outcome value and incentive cost are blank, so no contribution or test policy is set.",
+     "Creative inspection was not needed because no placement rule, location, or edit request was stated."
+    ]
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_135",
+     "scope": {
+      "scope_id": "scope_1058"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.004,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_611",
+     "campaign_id": "campaign_29",
+     "question": "Where would the next spend be backed by the most efficient qualified delivery for first submitted reviews of passing agent changes? Explain which breakdown matters. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+     "as_of": "2026-10-09",
+     "decision_deadline": "2026-10-12",
+     "budget_usd": "125",
+     "objective": "cost_per_outcome",
+     "success_event": "first_submitted_review_of_passing_agent_change",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "first_exercise_test_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_135",
+      "scope": {
+       "scope_id": "scope_1058"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_135",
+      "scope_id": "scope_1058",
+      "region": "Northeast",
+      "spend_usd": 297.16,
+      "outcomes": 80,
+      "cost_per_outcome_usd": 3.71,
+      "outcomes_per_100_usd": 26.92,
+      "rate_pct": 10.34,
+      "numerator": 12,
+      "denominator": 116,
+      "points_inside_limit": 1.66,
+      "max_adverse_events_within_limit": 13,
+      "rate_with_one_more_adverse_event_pct": 11.21,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_136",
+      "scope_id": "scope_1058",
+      "region": "Northeast",
+      "spend_usd": 297.16,
+      "outcomes": 48,
+      "cost_per_outcome_usd": 6.19,
+      "outcomes_per_100_usd": 16.15,
+      "rate_pct": 9.52,
+      "numerator": 32,
+      "denominator": 336,
+      "points_inside_limit": 2.48,
+      "max_adverse_events_within_limit": 40,
+      "rate_with_one_more_adverse_event_pct": 9.82,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_135",
+      "scope_id": "scope_1059",
+      "region": "Northeast",
+      "spend_usd": 297.16,
+      "outcomes": 44,
+      "cost_per_outcome_usd": 6.75,
+      "outcomes_per_100_usd": 14.81,
+      "rate_pct": 9.84,
+      "numerator": 24,
+      "denominator": 244,
+      "points_inside_limit": 2.16,
+      "max_adverse_events_within_limit": 29,
+      "rate_with_one_more_adverse_event_pct": 10.25,
+      "scope_cap_usd": 0.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_136",
+      "scope_id": "scope_1059",
+      "region": "Northeast",
+      "spend_usd": 297.16,
+      "outcomes": 96,
+      "cost_per_outcome_usd": 3.1,
+      "outcomes_per_100_usd": 32.31,
+      "rate_pct": 9.41,
+      "numerator": 32,
+      "denominator": 340,
+      "points_inside_limit": 2.59,
+      "max_adverse_events_within_limit": 40,
+      "rate_with_one_more_adverse_event_pct": 9.71,
+      "scope_cap_usd": 0.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 125.0,
+     "historical_spend_usd": 297.16,
+     "historical_outcomes": 80,
+     "pooled_cost_per_outcome_usd": 3.71,
+     "pooled_numerator": 12,
+     "pooled_denominator": 116,
+     "pooled_rate_pct": 10.34
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Objective is cost per confirmed first submitted review of a passing agent change; the secondary guardrail is first_exercise_test_failure_rate <= 12%.",
+     "scope_1058 (Northeast, Facebook iOS) is eligible with a USD 125 cap; ad_135 there has cost per outcome USD 3.71 and 10.34% failure rate, and ad_136 there has USD 6.19 and 9.52%.",
+     "scope_1059 (Northeast, Facebook web) is eligible but its cap is USD 0, so it cannot receive spend; ad_136 there was the cheapest at USD 3.10 per outcome.",
+     "scope_1060 (West Coast) is not eligible for funding (eligible = 0, no spend cap).",
+     "No completed A/B tests, peer records, or cited references were provided, and the outcome value and incentive cost are blank, so no contribution or test policy is set.",
+     "Creative inspection was not needed because no placement rule, location, or edit request was stated."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_135",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_136",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_135",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_136",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_136",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 6.19
+     },
+     {
+      "ad_id": "ad_135",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 6.75
+     },
+     {
+      "ad_id": "ad_136",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 3.1
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_135",
+      "region": "West Coast",
+      "spend_usd": 792.44,
+      "outcomes": 92
+     },
+     {
+      "ad_id": "ad_136",
+      "region": "West Coast",
+      "spend_usd": 561.28,
+      "outcomes": 128
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.005,
+   "step": "output",
+   "row": {
+    "case_id": "case_611",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1058\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1058\"},\"spend_usd\":297.16,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.34,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1058\"},\"spend_usd\":297.16,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":9.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1059\"},\"spend_usd\":297.16,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":9.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1059\"},\"spend_usd\":297.16,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":9.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_611\",\"detail\":\"Request terms: $125 budget, cutoff 2026-10-09, first_exercise_test_failure_rate <= 12%.\"},{\"source_id\":\"campaign_29\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1058\",\"detail\":\"Eligible placement in Northeast; cap $125.\"},{\"source_id\":\"scope_1059\",\"detail\":\"Eligible placement in Northeast; cap $0.\"},{\"source_id\":\"scope_1060\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1926\",\"detail\":\"ad_135 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4049\",\"detail\":\"ad_135 Northeast: 80 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1995\",\"detail\":\"ad_135 Northeast: 12 of 116 over 3 days.\"},{\"source_id\":\"delivery_1927\",\"detail\":\"ad_136 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4051\",\"detail\":\"ad_136 Northeast: 48 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1996\",\"detail\":\"ad_136 Northeast: 32 of 336 over 3 days.\"},{\"source_id\":\"delivery_1928\",\"detail\":\"ad_135 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4053\",\"detail\":\"ad_135 Northeast: 44 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1997\",\"detail\":\"ad_135 Northeast: 24 of 244 over 3 days.\"},{\"source_id\":\"delivery_1929\",\"detail\":\"ad_136 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4055\",\"detail\":\"ad_136 Northeast: 96 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1998\",\"detail\":\"ad_136 Northeast: 32 of 340 over 3 days.\"}]",
+    "rationale": "All $125 goes to ad_135 in scope_1058 (Northeast, Facebook iOS), which produced 80 confirmed reviews at $3.71 each with a 10.34% failure rate, 1.66 points inside the 12% limit; one more failure would still leave it at 11.21%. Scope is the breakdown that matters because caps apply per scope, and region alone would hide that scope_1059 has no room. Ad_136 in scope_1059 was cheapest at $3.10, but its cap is $0, and ad_136 in scope_1058 costs $6.19 and its cap is used by the funded ad. Nothing is left unallocated. Opening scope_1059's cap would be the change that could move money to ad_136."
+   }
+  }
+ ]
+}

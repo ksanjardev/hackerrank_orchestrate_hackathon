@@ -1,0 +1,619 @@
+{
+ "case_id": "case_612",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_612",
+    "campaign_id": "campaign_06",
+    "question": "AT&T needs a Dallas–Fort Worth four-line placement after the inventory handoff. Compare what the two delivered cuts actually show, reconcile the account terms, and decide what to reserve. Explain the historical result and design a useful next test. Credit one household after four eligible lines are active and the required transfers finish within seven days of the ad click. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-03-13",
+    "decision_deadline": "2026-03-17",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "number_transfer_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "att.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1371",
+    "scope_1372"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_196",
+     "scope_id": "scope_1371",
+     "deliveries": [
+      "delivery_2360"
+     ],
+     "spend": 599.76,
+     "outcomes": 19,
+     "rate": 7.352941176470588,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5228",
+      "secondary-report_2371"
+     ]
+    },
+    {
+     "ad_id": "ad_197",
+     "scope_id": "scope_1371",
+     "deliveries": [
+      "delivery_2361"
+     ],
+     "spend": 599.76,
+     "outcomes": 26,
+     "rate": 6.451612903225806,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5229",
+      "secondary-report_2372"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_612"
+   ]
+  },
+  {
+   "t": 0.139,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_196",
+   "result": {
+    "ad_id": "ad_196",
+    "brand": "AT&T",
+    "source": "campaign",
+    "copy": "Check which of your household’s unlocked phones qualify before transferring four lines.",
+    "cta": "Learn More",
+    "media_path": "media/att/bring-your-phone-video-1001434886017838.mp4",
+    "served_windows_s": [
+     [
+      1.7,
+      2.883
+     ],
+     [
+      2.883,
+      4.326
+     ],
+     [
+      4.326,
+      5.4
+     ]
+    ],
+    "visual": {
+     "summary": "A short blue-background video opens with the text 'Same phones. New plan.' and then shows a hand fanning out four colored phone cases (white, teal, purple, orange) with the text partly obscured.",
+     "on_screen_text": [
+      "Same phones.",
+      "New plan."
+     ],
+     "scenes": [
+      {
+       "segment": "1.7-2.883s",
+       "shows": "Solid bright blue background with centered white text 'Same phones.' above 'New plan.' In the frames at 2.53s and 2.76s, 'New plan.' shifts from white to dark blue, with a lighter blue 'pl' fragment mid-transition at 2.53s. No people or products visible."
+      },
+      {
+       "segment": "2.883-4.326s",
+       "shows": "Same blue background with the text 'Same phones. New plan.' with 'New plan.' now in dark blue. At 3.89s a small orange blurred shape enters from the top-right corner. At 4.18s a hand holding several phone cases in motion sweeps across the frame, partly covering the text."
+      },
+      {
+       "segment": "4.326-5.4s",
+       "shows": "A hand with pink nail polish and a ring holds four fanned-out phone cases against the blue background: white (front), teal, purple/navy, and orange, each with a multi-lens camera cutout. The fan shifts position across frames, and the partly visible text 'S.' appears on the right at 4.65s and fragments of the text show behind the phones at 4.86s-5.29s. The products fill most of the frame."
+      }
+     ],
+     "details": [
+      "Product shown: four colored phone cases (white, teal, purple, orange) with camera cutouts, held in one hand; no specific phone brand or model name is visible.",
+      "Colour palette: bright blue background, white and dark-blue text, multicolour cases.",
+      "Products fill roughly the central half to two-thirds of the frame in the final segment.",
+      "No price, offer, location, or call to action is visible in the frames provided."
+     ]
+    },
+    "segment_engagement": [
+     {
+      "segment": "1.7-2.883s",
+      "segment_report_id": "video-segment_540",
+      "delivery_id": "delivery_2360",
+      "playbacks_at_start": 11585,
+      "playbacks_at_end": 9152,
+      "cta_clicks": 35,
+      "cta_clicks_per_100_starts": 0.3
+     },
+     {
+      "segment": "2.883-4.326s",
+      "segment_report_id": "video-segment_541",
+      "delivery_id": "delivery_2360",
+      "playbacks_at_start": 9152,
+      "playbacks_at_end": 7182,
+      "cta_clicks": 59,
+      "cta_clicks_per_100_starts": 0.64
+     },
+     {
+      "segment": "4.326-5.4s",
+      "segment_report_id": "video-segment_542",
+      "delivery_id": "delivery_2360",
+      "playbacks_at_start": 7182,
+      "playbacks_at_end": 6371,
+      "cta_clicks": 47,
+      "cta_clicks_per_100_starts": 0.65
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.284,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_197",
+   "result": {
+    "ad_id": "ad_197",
+    "brand": "AT&T",
+    "source": "campaign",
+    "copy": "Check which of your household’s unlocked phones qualify before transferring four lines.",
+    "cta": "Shop Now",
+    "media_path": "media/att/bring-your-phone-video-1001434886017838.mp4",
+    "served_windows_s": [
+     [
+      7.2,
+      8.607
+     ],
+     [
+      8.607,
+      10.323
+     ],
+     [
+      10.323,
+      11.6
+     ]
+    ],
+    "visual": {
+     "summary": "A blue-background AT&T ad promoting unlimited service starting at $25 per month per line for 4 lines, with hands holding up colorful phone cases that move into and out of frame.",
+     "on_screen_text": [
+      "AT&T",
+      "Learn how to get",
+      "AT&T unlimited",
+      "starting at",
+      "$25",
+      "mo",
+      "per line",
+      "for 4 lines",
+      "AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra. Terms & restrictions apply."
+     ],
+     "scenes": [
+      {
+       "segment": "7.2-8.607s, frame at 7.34s",
+       "shows": "Blue background with a wave graphic at lower half. AT&T logo at top, 'Learn how to get' and 'AT&T unlimited starting at' text. No price, phones, or hands visible."
+      },
+      {
+       "segment": "7.2-8.607s, frame at 7.62s",
+       "shows": "Same layout with '$25 mo per line' added. Blurred hands and phone cases entering from the bottom left and right edges. No 'for 4 lines' or fine print yet."
+      },
+      {
+       "segment": "7.2-8.607s, frame at 7.90s",
+       "shows": "Hands from left and right hold up phones in cases (checkered gray/white, mint green striped, orange, and a white/yellow phone at bottom) in a cluster. Headline and '$25 mo per line' remain. No 'for 4 lines' or fine print yet."
+      },
+      {
+       "segment": "7.2-8.607s, frame at 8.18s",
+       "shows": "Phones still clustered at bottom center in the same arrangement. 'for 4 lines' now appears under the price. No fine print."
+      },
+      {
+       "segment": "7.2-8.607s, frame at 8.47s",
+       "shows": "Same cluster of hands and phones. Fine print line 'AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra. Terms & restrictions apply.' appears above the hands."
+      },
+      {
+       "segment": "8.607-10.323s, frame at 8.78s",
+       "shows": "Static layout: logo, headline, $25 price, 'for 4 lines', and fine print. Hands hold the checkered, mint striped, orange, and white/yellow phones in the bottom third. Slight motion blur on the price."
+      },
+      {
+       "segment": "8.607-10.323s, frame at 9.12s",
+       "shows": "Same copy and hands holding the four phone cases. Phones positioned slightly higher and tilted."
+      },
+      {
+       "segment": "8.607-10.323s, frame at 9.46s",
+       "shows": "Same copy. Phone cluster is steady at bottom center with the checkered, mint striped, and orange cases visible."
+      },
+      {
+       "segment": "8.607-10.323s, frame at 9.81s",
+       "shows": "Same copy and phone cluster, with the white/yellow phone visible at lower left of the group."
+      },
+      {
+       "segment": "8.607-10.323s, frame at 10.15s",
+       "shows": "Same copy and phone cluster, with the hands in similar positions."
+      },
+      {
+       "segment": "10.323-11.6s, frame at 10.45s",
+       "shows": "Same copy and fine print. Phones and hands are in the bottom cluster."
+      },
+      {
+       "segment": "10.323-11.6s, frame at 10.71s",
+       "shows": "Same copy and fine print, with phones held in the same cluster at bottom."
+      },
+      {
+       "segment": "10.323-11.6s, frame at 10.96s",
+       "shows": "Same copy and fine print. Phone cluster unchanged."
+      },
+      {
+       "segment": "10.323-11.6s, frame at 11.22s",
+       "shows": "Same copy and fine print. Hands and phones still in the bottom cluster."
+      },
+      {
+       "segment": "10.323-11.6s, frame at 11.47s",
+       "shows": "Fine print is gone. 'for 4 lines', price, and headline remain. Hands and phones are blurred and moving out of frame at the bottom edges."
+      }
+     ],
+     "details": [
+      "Brand: AT&T, logo at top center.",
+      "Offer: AT&T unlimited starting at $25 mo per line, for 4 lines.",
+      "Fine print: 'AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra. Terms & restrictions apply.' appears from about 8.47s and is gone by 11.47s.",
+      "Background: solid bright blue with a lighter blue wave graphic across the lower half.",
+      "Product shown: phones in cases held up by hands. Visible cases: checkered gray/white, mint green with stripes, orange with textured pattern, and a white/yellow phone at the bottom.",
+      "Hands: one pair in a knit sweater sleeve on the right, others bare-skinned on the left and bottom.",
+      "Framing: the phones and hands occupy roughly the bottom third of the square frame, under the text block."
+     ]
+    },
+    "segment_engagement": [
+     {
+      "segment": "7.2-8.607s",
+      "segment_report_id": "video-segment_537",
+      "delivery_id": "delivery_2361",
+      "playbacks_at_start": 12526,
+      "playbacks_at_end": 9895,
+      "cta_clicks": 40,
+      "cta_clicks_per_100_starts": 0.32
+     },
+     {
+      "segment": "8.607-10.323s",
+      "segment_report_id": "video-segment_538",
+      "delivery_id": "delivery_2361",
+      "playbacks_at_start": 9895,
+      "playbacks_at_end": 7766,
+      "cta_clicks": 66,
+      "cta_clicks_per_100_starts": 0.67
+     },
+     {
+      "segment": "10.323-11.6s",
+      "segment_report_id": "video-segment_539",
+      "delivery_id": "delivery_2361",
+      "playbacks_at_start": 7766,
+      "playbacks_at_end": 6889,
+      "cta_clicks": 53,
+      "cta_clicks_per_100_starts": 0.68
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.285,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_196",
+      "scope_id": "scope_1371",
+      "reason": "Fails the signed 2026-03-12 trafficking limit. The footage that played in this placement (served windows 1.7–5.4s) shows only 'Same phones. New plan.' and four phone cases. The starting monthly price and the four-line qualifier are not legible on screen, so the slot is not cleared.",
+      "source_id": "ad-limit_801"
+     }
+    ],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "number_transfer_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_197 with 'Shop Now' CTA (current)",
+      "ad_197 with 'Learn More' CTA"
+     ],
+     "base_ad_id": "ad_197",
+     "varied": [
+      "call-to-action label only"
+     ],
+     "held_fixed": [
+      "video asset video-segment_537 to video-segment_539 (price-led footage)",
+      "copy 'Check which of your household's unlocked phones qualify before transferring four lines.'",
+      "scope_1371 (Dallas–Fort Worth, Instagram feed, iOS, en-US)",
+      "audience",
+      "placement",
+      "offer ($25 mo per line, for 4 lines)",
+      "destination",
+      "qualifying outcome rule"
+     ],
+     "decision_rule": "Run both arms on the same scope and dates. After each household's seven-day activation window closes, compare cost per household with four distinct lines active and transfers complete. Scale only the arm with the lower cost per outcome, provided transfer failure rate is at or below 10%.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": null
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_197",
+      "element": "cta",
+      "proposed_change": "Change the CTA label from 'Shop Now' to 'Learn More' for the follow-up test only. Keep the video and copy unchanged.",
+      "reference": "Copy line: 'Check which of your household's unlocked phones qualify before transferring four lines.' with the ad_197 CTA 'Shop Now' from the ad catalog. The price-led footage shows '$25 mo per line' at 8.18s and 'for 4 lines' at 8.18s.",
+      "source_id": "video-segment_537"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_612": {
+      "varied": [
+       "Presentation: arm_01 (ad_197, delivery_2361) shows a price-led offer, '$25 mo per line for 4 lines', while arm_02 (ad_196, delivery_2360) shows 'Same phones. New plan.' with four phone cases",
+       "CTA: arm_01 uses 'Shop Now' and arm_02 uses 'Learn More'"
+      ],
+      "held_fixed": [
+       "audience (eligible randomized)",
+       "placement",
+       "delivery dates",
+       "qualifying cohort",
+       "offer",
+       "destination",
+       "copy line"
+      ],
+      "takeaway": "The price-led arm produced 26 confirmed outcomes at USD 23.07 per outcome, against 19 at USD 31.57 for the phone-led arm. This supports the price-led presentation as the stronger performer in this pilot, but presentation and CTA changed together, so the result cannot isolate either one. The phone-led arm also fails the current placement rule and cannot be funded."
+     }
+    },
+    "reference_note": "No peer records or past reports were cited. The completed pilot ab-test_612 is the internal benchmark. Both arms ran on the same scope, dates and qualifying cohort, so the comparison is fair on goal and window, but not on single-element isolation.",
+    "notes": [
+     "Only scope_1371 (Dallas–Fort Worth, eligible 1) is funded. scope_1372 (Houston) has eligible 0 and no ads, so it is not funded.",
+     "The scope cap is USD 145 and the total budget is USD 700 with up to USD 350 for testing. The fund is limited to the scope cap.",
+     "ad_197 clears the 2026-03-12 limit: '$25 mo per line' appears at 7.62s, 'for 4 lines' at 8.18s, and the fine print from 8.47s to 11.47s. Its scope cap is USD 145.",
+     "ad_196 is excluded in scope_1371 because the price and four-line qualifier are not on screen in the footage that played (1.7–5.4s). Its historical 19 outcomes at USD 31.57 are not a basis for funding now.",
+     "The 2026-03-10 limits on ad_196 and ad_197 were superseded by the 2026-03-12 signed handoff, so only the 2026-03-12 rule applies.",
+     "Historical pilot outcomes were reported 2026-03-13 as final. ad_197 had 26 outcomes from 186 switch starts (13.98% qualifying share). ad_196 had 19 outcomes from 204 switch starts (9.31% qualifying share).",
+     "Outcome value and incentive cost are blank, so contribution per outcome cannot be computed and the policy sets no contribution.",
+     "The primary metric is cost per household with four lines active and transfers complete. The secondary transfer-failure gate is at or below 10%."
+    ]
+   }
+  },
+  {
+   "t": 0.285,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_197",
+     "scope": {
+      "scope_id": "scope_1371"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_196",
+     "scope_id": "scope_1371",
+     "reasons": [
+      "excluded: Fails the signed 2026-03-12 trafficking limit. The footage that played in this placement (served windows 1.7–5.4s) shows only 'Same phones. New plan.' and four phone cases. The starting monthly price and the four-line qualifier are not legible on screen, so the slot is not cleared."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.285,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_612",
+     "campaign_id": "campaign_06",
+     "question": "AT&T needs a Dallas–Fort Worth four-line placement after the inventory handoff. Compare what the two delivered cuts actually show, reconcile the account terms, and decide what to reserve. Explain the historical result and design a useful next test. Credit one household after four eligible lines are active and the required transfers finish within seven days of the ad click. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+     "as_of": "2026-03-13",
+     "decision_deadline": "2026-03-17",
+     "budget_usd": "145",
+     "objective": "cost_per_outcome",
+     "success_event": "four_distinct_lines_active_and_ports_complete",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "number_transfer_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_197",
+      "scope": {
+       "scope_id": "scope_1371"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_196",
+      "scope_id": "scope_1371",
+      "region": "Dallas–Fort Worth",
+      "spend_usd": 599.76,
+      "outcomes": 19,
+      "cost_per_outcome_usd": 31.57,
+      "outcomes_per_100_usd": 3.17,
+      "rate_pct": 7.35,
+      "numerator": 25,
+      "denominator": 340,
+      "points_inside_limit": 2.65,
+      "max_adverse_events_within_limit": 34,
+      "rate_with_one_more_adverse_event_pct": 7.65,
+      "ad_spend_ceiling_usd": 145.0,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_197",
+      "scope_id": "scope_1371",
+      "region": "Dallas–Fort Worth",
+      "spend_usd": 599.76,
+      "outcomes": 26,
+      "cost_per_outcome_usd": 23.07,
+      "outcomes_per_100_usd": 4.34,
+      "rate_pct": 6.45,
+      "numerator": 24,
+      "denominator": 372,
+      "points_inside_limit": 3.55,
+      "max_adverse_events_within_limit": 37,
+      "rate_with_one_more_adverse_event_pct": 6.72,
+      "ad_spend_ceiling_usd": 145.0,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 145.0,
+     "historical_spend_usd": 599.76,
+     "historical_outcomes": 26,
+     "pooled_cost_per_outcome_usd": 23.07,
+     "pooled_numerator": 24,
+     "pooled_denominator": 372,
+     "pooled_rate_pct": 6.45
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_196",
+      "scope_id": "scope_1371",
+      "reasons": [
+       "excluded: Fails the signed 2026-03-12 trafficking limit. The footage that played in this placement (served windows 1.7–5.4s) shows only 'Same phones. New plan.' and four phone cases. The starting monthly price and the four-line qualifier are not legible on screen, so the slot is not cleared."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_612",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "Presentation: arm_01 (ad_197, delivery_2361) shows a price-led offer, '$25 mo per line for 4 lines', while arm_02 (ad_196, delivery_2360) shows 'Same phones. New plan.' with four phone cases",
+       "CTA: arm_01 uses 'Shop Now' and arm_02 uses 'Learn More'"
+      ],
+      "held_fixed": [
+       "audience (eligible randomized)",
+       "placement",
+       "delivery dates",
+       "qualifying cohort",
+       "offer",
+       "destination",
+       "copy line"
+      ],
+      "finding": "arm_01 (ad_197; delivery_2361): 26 outcomes on $599.76 ($23.07 each); number_transfer_failure_rate 24/372 = 6.45% (meets the 10% limit). arm_02 (ad_196; delivery_2360): 19 outcomes on $599.76 ($31.57 each); number_transfer_failure_rate 25/340 = 7.35% (meets the 10% limit). The price-led arm produced 26 confirmed outcomes at USD 23.07 per outcome, against 19 at USD 31.57 for the phone-led arm. This supports the price-led presentation as the stronger performer in this pilot, but presentation and CTA changed together, so the result cannot isolate either one. The phone-led arm also fails the current placement rule and cannot be funded."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_197 with 'Shop Now' CTA (current)",
+       "ad_197 with 'Learn More' CTA"
+      ],
+      "varied": [
+       "call-to-action label only"
+      ],
+      "held_fixed": [
+       "video asset video-segment_537 to video-segment_539 (price-led footage)",
+       "copy 'Check which of your household's unlocked phones qualify before transferring four lines.'",
+       "scope_1371 (Dallas–Fort Worth, Instagram feed, iOS, en-US)",
+       "audience",
+       "placement",
+       "offer ($25 mo per line, for 4 lines)",
+       "destination",
+       "qualifying outcome rule"
+      ],
+      "decision_rule": "Run both arms on the same scope and dates. After each household's seven-day activation window closes, compare cost per household with four distinct lines active and transfers complete. Scale only the arm with the lower cost per outcome, provided transfer failure rate is at or below 10%."
+     }
+    ],
+    "notes": [
+     "Only scope_1371 (Dallas–Fort Worth, eligible 1) is funded. scope_1372 (Houston) has eligible 0 and no ads, so it is not funded.",
+     "The scope cap is USD 145 and the total budget is USD 700 with up to USD 350 for testing. The fund is limited to the scope cap.",
+     "ad_197 clears the 2026-03-12 limit: '$25 mo per line' appears at 7.62s, 'for 4 lines' at 8.18s, and the fine print from 8.47s to 11.47s. Its scope cap is USD 145.",
+     "ad_196 is excluded in scope_1371 because the price and four-line qualifier are not on screen in the footage that played (1.7–5.4s). Its historical 19 outcomes at USD 31.57 are not a basis for funding now.",
+     "The 2026-03-10 limits on ad_196 and ad_197 were superseded by the 2026-03-12 signed handoff, so only the 2026-03-12 rule applies.",
+     "Historical pilot outcomes were reported 2026-03-13 as final. ad_197 had 26 outcomes from 186 switch starts (13.98% qualifying share). ad_196 had 19 outcomes from 204 switch starts (9.31% qualifying share).",
+     "Outcome value and incentive cost are blank, so contribution per outcome cannot be computed and the policy sets no contribution.",
+     "The primary metric is cost per household with four lines active and transfers complete. The secondary transfer-failure gate is at or below 10%."
+    ],
+    "reference_note": "No peer records or past reports were cited. The completed pilot ab-test_612 is the internal benchmark. Both arms ran on the same scope, dates and qualifying cohort, so the comparison is fair on goal and window, but not on single-element isolation.",
+    "report_status": [
+     {
+      "ad_id": "ad_196",
+      "region": "Dallas–Fort Worth",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_197",
+      "region": "Dallas–Fort Worth",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_196",
+      "region": "Dallas–Fort Worth",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 31.57
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_151",
+      "region": "Houston",
+      "spend_usd": 327.6,
+      "outcomes": 45
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.286,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.286,
+   "step": "output",
+   "row": {
+    "case_id": "case_612",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_197\",\"scope\":{\"scope_id\":\"scope_1371\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_196\",\"scope\":{\"scope_id\":\"scope_1371\"},\"spend_usd\":599.76,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":31.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_197\",\"scope\":{\"scope_id\":\"scope_1371\"},\"spend_usd\":599.76,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":23.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":6.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_197\",\"element\":\"cta\",\"proposed_change\":\"Change the CTA label from 'Shop Now' to 'Learn More' for the follow-up test only. Keep the video and copy unchanged.\",\"reference\":\"Copy line: 'Check which of your household's unlocked phones qualify before transferring four lines.' with the ad_197 CTA 'Shop Now' from the ad catalog. The price-led footage shows '$25 mo per line' at 8.18s and 'for 4 lines' at 8.18s.\",\"source_id\":\"video-segment_537\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_612\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Presentation: arm_01 (ad_197, delivery_2361) shows a price-led offer, '$25 mo per line for 4 lines', while arm_02 (ad_196, delivery_2360) shows 'Same phones. New plan.' with four phone cases\",\"CTA: arm_01 uses 'Shop Now' and arm_02 uses 'Learn More'\"],\"held_fixed\":[\"audience (eligible randomized)\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\",\"copy line\"],\"finding\":\"arm_01 (ad_197; delivery_2361): 26 outcomes on $599.76 ($23.07 each); number_transfer_failure_rate 24/372 = 6.45% (meets the 10% limit). arm_02 (ad_196; delivery_2360): 19 outcomes on $599.76 ($31.57 each); number_transfer_failure_rate 25/340 = 7.35% (meets the 10% limit). The price-led arm produced 26 confirmed outcomes at USD 23.07 per outcome, against 19 at USD 31.57 for the phone-led arm. This supports the price-led presentation as the stronger performer in this pilot, but presentation and CTA changed together, so the result cannot isolate either one. The phone-led arm also fails the current placement rule and cannot be funded.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_197 with 'Shop Now' CTA (current)\",\"ad_197 with 'Learn More' CTA\"],\"varied\":[\"call-to-action label only\"],\"held_fixed\":[\"video asset video-segment_537 to video-segment_539 (price-led footage)\",\"copy 'Check which of your household's unlocked phones qualify before transferring four lines.'\",\"scope_1371 (Dallas–Fort Worth, Instagram feed, iOS, en-US)\",\"audience\",\"placement\",\"offer ($25 mo per line, for 4 lines)\",\"destination\",\"qualifying outcome rule\"],\"decision_rule\":\"Run both arms on the same scope and dates. After each household's seven-day activation window closes, compare cost per household with four distinct lines active and transfers complete. Scale only the arm with the lower cost per outcome, provided transfer failure rate is at or below 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_612\",\"detail\":\"Request terms: $145 budget, cutoff 2026-03-13, number_transfer_failure_rate <= 10%.\"},{\"source_id\":\"campaign_06\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1371\",\"detail\":\"Eligible placement in Dallas–Fort Worth; cap $145.\"},{\"source_id\":\"scope_1372\",\"detail\":\"Houston placement is not eligible for this buy.\"},{\"source_id\":\"ad-limit_801\",\"detail\":\"ad_196: Signed trafficking handoff for both trial variants in this placement. The current price-led slot is cleared only if the starting monthly price and four-line qualifier are both legible on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"delivery_2360\",\"detail\":\"ad_196 in Dallas–Fort Worth: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5228\",\"detail\":\"ad_196 Dallas–Fort Worth: 19 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2371\",\"detail\":\"ad_196 Dallas–Fort Worth: 25 of 340 over 3 days.\"},{\"source_id\":\"ad-limit_802\",\"detail\":\"ad_197: Signed trafficking handoff for both trial variants in this placement. The current price-led slot is cleared only if the starting monthly price and four-line qualifier are both legible on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"delivery_2361\",\"detail\":\"ad_197 in Dallas–Fort Worth: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5229\",\"detail\":\"ad_197 Dallas–Fort Worth: 26 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2372\",\"detail\":\"ad_197 Dallas–Fort Worth: 24 of 372 over 3 days.\"},{\"source_id\":\"ab-test_612\",\"detail\":\"Completed comparison used to explain what changed between arms.\"},{\"source_id\":\"ad_196\",\"detail\":\"Creative inspected: A short blue-background video opens with the text 'Same phones. New plan.' and then shows a hand fanning out four colored phone cases (white, teal, purple, orange) with the text partly obscured.\"},{\"source_id\":\"ad_197\",\"detail\":\"Creative inspected: A blue-background AT&T ad promoting unlimited service starting at $25 per month per line for 4 lines, with hands holding up colorful phone cases that move into and out of frame.\"},{\"source_id\":\"video-segment_537\",\"detail\":\"Supports the creative recommendation on cta.\"},{\"source_id\":\"video-segment_540\",\"detail\":\"ad_196 1.7-2.883s: 11585 starts, 35 CTA clicks.\"},{\"source_id\":\"video-segment_541\",\"detail\":\"ad_196 2.883-4.326s: 9152 starts, 59 CTA clicks.\"},{\"source_id\":\"video-segment_542\",\"detail\":\"ad_196 4.326-5.4s: 7182 starts, 47 CTA clicks.\"},{\"source_id\":\"video-segment_538\",\"detail\":\"ad_197 8.607-10.323s: 9895 starts, 66 CTA clicks.\"},{\"source_id\":\"video-segment_539\",\"detail\":\"ad_197 10.323-11.6s: 7766 starts, 53 CTA clicks.\"}]",
+    "rationale": "Ad_197 is funded at the full $145 Dallas–Fort Worth cap because its 26 outcomes at $23.07 each beat ad_196's 19 at $31.57, and its 6.45% transfer failure rate sits 3.55 points inside the 10% limit. Nothing is left unallocated because the cap is fully used. Ad_196 is not funded because it passes its limit, but its placement cap is zero or already used by the funded ads. Today's live copy is the clear price line '$25 mo per line' at 7.62s and 'for 4 lines' at 8.18s. Presentation and CTA changed together in the pilot, so the gap cannot be isolated. The proposed test changes only the CTA, Shop Now versus Learn More, and scales the lower cost per household arm only if transfer failure stays at or below 10%."
+   }
+  }
+ ]
+}

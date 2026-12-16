@@ -1,0 +1,415 @@
+{
+ "case_id": "case_449",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_449",
+    "campaign_id": "campaign_20",
+    "question": "California has a proposed change to the Nike size message. Use the completed comparison and the latest returns review to decide what goes live, and say what the test supports even if the better sales result cannot ship. If needed, propose one way to reduce the return risk in a follow-up. Count one kept eligible Air Monarch IV order after the return window.",
+    "as_of": "2026-09-26",
+    "decision_deadline": "2026-09-29",
+    "budget_usd": "125",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_air_monarch_iv_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_brief",
+   "file": "nike.md"
+  },
+  {
+   "t": 0.004,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_206",
+    "scope_207"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_173",
+     "scope_id": "scope_206",
+     "deliveries": [
+      "delivery_644",
+      "delivery_645"
+     ],
+     "spend": 638.85,
+     "outcomes": 120,
+     "rate": 9.174311926605505,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1344",
+      "secondary-report_738",
+      "outcome-report_1346",
+      "secondary-report_739"
+     ]
+    },
+    {
+     "ad_id": "ad_92",
+     "scope_id": "scope_206",
+     "deliveries": [
+      "delivery_643"
+     ],
+     "spend": 638.85,
+     "outcomes": 65,
+     "rate": 9.345794392523365,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1342",
+      "secondary-report_737"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_449"
+   ]
+  },
+  {
+   "t": 9.6,
+   "step": "self_check",
+   "missing": [
+    "test"
+   ],
+   "added": {
+    "test": {
+     "arms": [
+      "ad_92 (control, original body copy)",
+      "ad_92 plus fit-guidance line (new variant)"
+     ],
+     "base_ad_id": "ad_92",
+     "varied": [
+      "Adds the fit-guidance line 'Not sure about your fit? Use the size guide before you order.' after the existing body copy"
+     ],
+     "held_fixed": [
+      "audience",
+      "placement (instagram_feed, scope_206 California)",
+      "offer and CTA (Shop Now)",
+      "media and original body copy",
+      "market",
+      "delivery dates",
+      "mutually exclusive assignment roster",
+      "matched audit window"
+     ],
+     "decision_rule": "Ship the variant only if its cost per retained eligible Air Monarch IV order is lower than ad_92 and the eligible Air Monarch IV return rate stays at or below 10%.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": null
+    }
+   }
+  },
+  {
+   "t": 9.6,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_173",
+      "scope_id": "scope_206",
+      "reason": "The size-check caption is a proposed California change that is not in effect or rollout-approved as of the 2026-09-26 cutoff, so it cannot be funded in California. Its better result is evidence only.",
+      "source_id": "campaign_brief"
+     }
+    ],
+    "selection_mode": "fill",
+    "comparison_details": {
+     "ab-test_449": {
+      "varied": [
+       "Caption adds 'Check available Air Monarch IV sizes before ordering.' before the original first sentence (arm_02 only)",
+       "Arm_02 ran across two deliveries (delivery_644 and delivery_645), while arm_01 ran in one delivery (delivery_643); both sets were dated 2026-09-07"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement (instagram_feed, scope_206 California)",
+       "offer and CTA (Shop Now)",
+       "media and original body copy",
+       "market",
+       "delivery dates",
+       "mutually exclusive assignment roster",
+       "matched audit window"
+      ],
+      "takeaway": "Supports that the added size-check sentence was associated with more retained orders per dollar: ad_173 (arm_02) had 120 outcomes on USD 638.85 (USD 5.32 per outcome, 9.17% return rate, 50/545) versus ad_92 (arm_01) with 65 outcomes (USD 9.83 per outcome, 9.35% return rate, 50/535). Both arms stay under the 10% return limit. It cannot isolate the sentence's effect from the split across two deliveries, and it does not show the sentence would ship in California, since that change is not approved."
+     }
+    },
+    "notes": [
+     "ad_92 in scope_206 is the only fundable ad: USD 638.85 spend, 65 retained orders, USD 9.83 per outcome, 9.35% return rate (limit 10%, 0.65 points inside the limit, about 53 more adverse events possible before breaching).",
+     "ad_173 has the better result (USD 5.32 per outcome, 120 outcomes, 9.17% return rate) but cannot ship in California because the size message is only proposed.",
+     "Scope_206 cap is USD 125 with USD 125 room left after the current plan; scope_207 is not eligible.",
+     "The follow-up return-risk idea must stay within the 10% limit; ad_92 has only 0.65 points of headroom, so any follow-up should be checked against the same return metric before scaling."
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_92",
+      "element": "body copy",
+      "proposed_change": "Add a fit-guidance line after the existing body copy: 'Not sure about your fit? Use the size guide before you order.' This is a follow-up test, not a change to the live ad until it is approved.",
+      "reference": "A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.",
+      "source_id": "ad_92"
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_92 (control, original body copy)",
+      "ad_92 plus fit-guidance line (new variant)"
+     ],
+     "base_ad_id": "ad_92",
+     "varied": [
+      "Adds the fit-guidance line 'Not sure about your fit? Use the size guide before you order.' after the existing body copy"
+     ],
+     "held_fixed": [
+      "audience",
+      "placement (instagram_feed, scope_206 California)",
+      "offer and CTA (Shop Now)",
+      "media and original body copy",
+      "market",
+      "delivery dates",
+      "mutually exclusive assignment roster",
+      "matched audit window"
+     ],
+     "decision_rule": "Ship the variant only if its cost per retained eligible Air Monarch IV order is lower than ad_92 and the eligible Air Monarch IV return rate stays at or below 10%.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": null
+    }
+   }
+  },
+  {
+   "t": 9.6,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_92",
+     "scope": {
+      "scope_id": "scope_206"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_173",
+     "scope_id": "scope_206",
+     "reasons": [
+      "excluded: The size-check caption is a proposed California change that is not in effect or rollout-approved as of the 2026-09-26 cutoff, so it cannot be funded in California. Its better result is evidence only."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 9.601,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_449",
+     "campaign_id": "campaign_20",
+     "question": "California has a proposed change to the Nike size message. Use the completed comparison and the latest returns review to decide what goes live, and say what the test supports even if the better sales result cannot ship. If needed, propose one way to reduce the return risk in a follow-up. Count one kept eligible Air Monarch IV order after the return window.",
+     "as_of": "2026-09-26",
+     "decision_deadline": "2026-09-29",
+     "budget_usd": "125",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_eligible_air_monarch_iv_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "eligible_air_monarch_iv_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_92",
+      "scope": {
+       "scope_id": "scope_206"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_173",
+      "scope_id": "scope_206",
+      "region": "California",
+      "spend_usd": 638.85,
+      "outcomes": 120,
+      "cost_per_outcome_usd": 5.32,
+      "outcomes_per_100_usd": 18.78,
+      "rate_pct": 9.17,
+      "numerator": 50,
+      "denominator": 545,
+      "points_inside_limit": 0.83,
+      "max_adverse_events_within_limit": 54,
+      "rate_with_one_more_adverse_event_pct": 9.36,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_92",
+      "scope_id": "scope_206",
+      "region": "California",
+      "spend_usd": 638.85,
+      "outcomes": 65,
+      "cost_per_outcome_usd": 9.83,
+      "outcomes_per_100_usd": 10.17,
+      "rate_pct": 9.35,
+      "numerator": 50,
+      "denominator": 535,
+      "points_inside_limit": 0.65,
+      "max_adverse_events_within_limit": 53,
+      "rate_with_one_more_adverse_event_pct": 9.53,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 125.0,
+     "historical_spend_usd": 638.85,
+     "historical_outcomes": 65,
+     "pooled_cost_per_outcome_usd": 9.83,
+     "pooled_numerator": 50,
+     "pooled_denominator": 535,
+     "pooled_rate_pct": 9.35
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_173",
+      "scope_id": "scope_206",
+      "reasons": [
+       "excluded: The size-check caption is a proposed California change that is not in effect or rollout-approved as of the 2026-09-26 cutoff, so it cannot be funded in California. Its better result is evidence only."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_449",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "Caption adds 'Check available Air Monarch IV sizes before ordering.' before the original first sentence (arm_02 only)",
+       "Arm_02 ran across two deliveries (delivery_644 and delivery_645), while arm_01 ran in one delivery (delivery_643); both sets were dated 2026-09-07"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement (instagram_feed, scope_206 California)",
+       "offer and CTA (Shop Now)",
+       "media and original body copy",
+       "market",
+       "delivery dates",
+       "mutually exclusive assignment roster",
+       "matched audit window"
+      ],
+      "finding": "arm_01 (ad_92; delivery_643): 65 outcomes on $638.85 ($9.83 each); eligible_air_monarch_iv_return_rate 50/535 = 9.35% (meets the 10% limit). arm_02 (ad_173; delivery_644, delivery_645): 120 outcomes on $638.85 ($5.32 each); eligible_air_monarch_iv_return_rate 50/545 = 9.17% (meets the 10% limit). Supports that the added size-check sentence was associated with more retained orders per dollar: ad_173 (arm_02) had 120 outcomes on USD 638.85 (USD 5.32 per outcome, 9.17% return rate, 50/545) versus ad_92 (arm_01) with 65 outcomes (USD 9.83 per outcome, 9.35% return rate, 50/535). Both arms stay under the 10% return limit. It cannot isolate the sentence's effect from the split across two deliveries, and it does not show the sentence would ship in California, since that change is not approved."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_92 (control, original body copy)",
+       "ad_92 plus fit-guidance line (new variant)"
+      ],
+      "varied": [
+       "Adds the fit-guidance line 'Not sure about your fit? Use the size guide before you order.' after the existing body copy"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement (instagram_feed, scope_206 California)",
+       "offer and CTA (Shop Now)",
+       "media and original body copy",
+       "market",
+       "delivery dates",
+       "mutually exclusive assignment roster",
+       "matched audit window"
+      ],
+      "decision_rule": "Ship the variant only if its cost per retained eligible Air Monarch IV order is lower than ad_92 and the eligible Air Monarch IV return rate stays at or below 10%."
+     }
+    ],
+    "notes": [
+     "ad_92 in scope_206 is the only fundable ad: USD 638.85 spend, 65 retained orders, USD 9.83 per outcome, 9.35% return rate (limit 10%, 0.65 points inside the limit, about 53 more adverse events possible before breaching).",
+     "ad_173 has the better result (USD 5.32 per outcome, 120 outcomes, 9.17% return rate) but cannot ship in California because the size message is only proposed.",
+     "Scope_206 cap is USD 125 with USD 125 room left after the current plan; scope_207 is not eligible.",
+     "The follow-up return-risk idea must stay within the 10% limit; ad_92 has only 0.65 points of headroom, so any follow-up should be checked against the same return metric before scaling."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_173",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_92",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_173",
+      "region": "California",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 5.32
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_93",
+      "region": "New York",
+      "spend_usd": 663.42,
+      "outcomes": 174
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 22.67,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 22.67,
+   "step": "output",
+   "row": {
+    "case_id": "case_449",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_206\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_173\",\"scope\":{\"scope_id\":\"scope_206\"},\"spend_usd\":638.85,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":9.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_206\"},\"spend_usd\":638.85,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":9.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_92\",\"element\":\"body copy\",\"proposed_change\":\"Add a fit-guidance line after the existing body copy: 'Not sure about your fit? Use the size guide before you order.' This is a follow-up test, not a change to the live ad until it is approved.\",\"reference\":\"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\",\"source_id\":\"ad_92\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_449\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Caption adds 'Check available Air Monarch IV sizes before ordering.' before the original first sentence (arm_02 only)\",\"Arm_02 ran across two deliveries (delivery_644 and delivery_645), while arm_01 ran in one delivery (delivery_643); both sets were dated 2026-09-07\"],\"held_fixed\":[\"audience\",\"placement (instagram_feed, scope_206 California)\",\"offer and CTA (Shop Now)\",\"media and original body copy\",\"market\",\"delivery dates\",\"mutually exclusive assignment roster\",\"matched audit window\"],\"finding\":\"arm_01 (ad_92; delivery_643): 65 outcomes on $638.85 ($9.83 each); eligible_air_monarch_iv_return_rate 50/535 = 9.35% (meets the 10% limit). arm_02 (ad_173; delivery_644, delivery_645): 120 outcomes on $638.85 ($5.32 each); eligible_air_monarch_iv_return_rate 50/545 = 9.17% (meets the 10% limit). Supports that the added size-check sentence was associated with more retained orders per dollar: ad_173 (arm_02) had 120 outcomes on USD 638.85 (USD 5.32 per outcome, 9.17% return rate, 50/545) versus ad_92 (arm_01) with 65 outcomes (USD 9.83 per outcome, 9.35% return rate, 50/535). Both arms stay under the 10% return limit. It cannot isolate the sentence's effect from the split across two deliveries, and it does not show the sentence would ship in California, since that change is not approved.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_92 (control, original body copy)\",\"ad_92 plus fit-guidance line (new variant)\"],\"varied\":[\"Adds the fit-guidance line 'Not sure about your fit? Use the size guide before you order.' after the existing body copy\"],\"held_fixed\":[\"audience\",\"placement (instagram_feed, scope_206 California)\",\"offer and CTA (Shop Now)\",\"media and original body copy\",\"market\",\"delivery dates\",\"mutually exclusive assignment roster\",\"matched audit window\"],\"decision_rule\":\"Ship the variant only if its cost per retained eligible Air Monarch IV order is lower than ad_92 and the eligible Air Monarch IV return rate stays at or below 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_449\",\"detail\":\"Request terms: $125 budget, cutoff 2026-09-26, eligible_air_monarch_iv_return_rate <= 10%.\"},{\"source_id\":\"campaign_20\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_206\",\"detail\":\"Eligible placement in California; cap $125.\"},{\"source_id\":\"scope_207\",\"detail\":\"New York placement is not eligible for this buy.\"},{\"source_id\":\"delivery_644\",\"detail\":\"ad_173 in California: historical spend and delivery.\"},{\"source_id\":\"delivery_645\",\"detail\":\"ad_173 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1344\",\"detail\":\"ad_173 California: 30 qualifying outcomes.\"},{\"source_id\":\"secondary-report_738\",\"detail\":\"ad_173 California: 30 of 330 over 7 days.\"},{\"source_id\":\"outcome-report_1346\",\"detail\":\"ad_173 California: 90 qualifying outcomes.\"},{\"source_id\":\"secondary-report_739\",\"detail\":\"ad_173 California: 20 of 215 over 7 days.\"},{\"source_id\":\"delivery_643\",\"detail\":\"ad_92 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1342\",\"detail\":\"ad_92 California: 65 qualifying outcomes.\"},{\"source_id\":\"secondary-report_737\",\"detail\":\"ad_92 California: 50 of 535 over 7 days.\"},{\"source_id\":\"ab-test_449\",\"detail\":\"Completed comparison used to explain what changed between arms.\"},{\"source_id\":\"ad_92\",\"detail\":\"Supports the creative recommendation on body copy.\"}]",
+    "rationale": "Ad_92 goes live in California with the full $125, the only fundable ad, leaving nothing unallocated. It has cost $9.83 per retained eligible Air Monarch IV order at a 9.35% return rate, inside the 10% limit by 0.65 points. Ad_173 cannot ship because its size-check caption is not rollout-approved in California; its $5.32 per order and 9.17% return rate show the sentence was linked to more orders per dollar, but split deliveries prevent isolating its effect. The proposed fit-guidance line on ad_92 is the return-risk follow-up, shipping only if its cost per order is lower and its return rate stays at or below 10%, decided by 2026-09-29."
+   }
+  }
+ ]
+}

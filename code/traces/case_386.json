@@ -1,0 +1,516 @@
+{
+ "case_id": "case_386",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_386",
+    "campaign_id": "campaign_23",
+    "question": "The client has $140 left. How many dollars can go into next week’s budget to support first completed assigned test-mode checkouts, and how would you test the second variant later? The shared cap covers ad_107 and ad_108 together. The shared cap published and effective on 2026-10-14 was $148. The shared cap published and effective on 2026-10-20 is $140. The draft creative question is ‘should test mode be shown before the first payment interaction?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+    "as_of": "2026-10-21",
+    "decision_deadline": "2026-10-24",
+    "budget_usd": "140",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "live_mode_misrouting_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "2"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "stripe.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1419",
+    "scope_1420"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_107",
+     "scope_id": "scope_1419",
+     "deliveries": [
+      "delivery_2424"
+     ],
+     "spend": 434.05,
+     "outcomes": 125,
+     "rate": 0.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5084",
+      "secondary-report_2435"
+     ]
+    },
+    {
+     "ad_id": "ad_108",
+     "scope_id": "scope_1420",
+     "deliveries": [
+      "delivery_2425"
+     ],
+     "spend": 434.05,
+     "outcomes": 95,
+     "rate": 0.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5086",
+      "secondary-report_2436"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.201,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_107",
+   "result": {
+    "ad_id": "ad_107",
+    "brand": "Stripe",
+    "source": "campaign",
+    "copy": "Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.",
+    "cta": "Sign Up",
+    "media_path": "media/stripe/share-a-payment-link-1683921193299585.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A man in a dark cap, clear-framed glasses and a black sweatshirt talks to camera in a split-screen-style short video, with a screen-recording of a Stripe-style payment link setup shown in the top portion of some frames, while captions highlight key words.",
+     "on_screen_text": [
+      "SYSTEMS",
+      "SOMETHING",
+      "LINKS",
+      "SIMPLY",
+      "INSTANTLY.",
+      "PAYMENT",
+      "EVEN",
+      "WHATEVER",
+      "LOCAL",
+      "IN",
+      "COMPLIANCE",
+      "CHASING",
+      "QUARTER",
+      "SAME",
+      "JUGGLING",
+      "TO BE."
+     ],
+     "scenes": [
+      {
+       "segment": "0-46.296s, frames at 1.45s, 4.34s, 33.28s, 36.17s, 39.06s, 41.96s, 44.85s",
+       "shows": "Man in a dark cap with 'ORIGINAL'-style gold lettering, clear glasses and black top, speaking to camera in a room with a white fridge and red sign in background. Captions appear centered on his chest: SYSTEMS, SOMETHING, CHASING, QUARTER, SAME, JUGGLING, TO BE."
+      },
+      {
+       "segment": "0-46.296s, frame at 7.23s, 10.13s, 13.02s, 15.91s, 18.81s",
+       "shows": "Top portion shows a screen recording of a payment link creator (select type menu, add a product form with 'Consulting Session - 60 Minutes' at A$299.00, a test payment link, and a buy button preview). Man speaks in lower portion. Captions: LINKS, SIMPLY, INSTANTLY., PAYMENT."
+      },
+      {
+       "segment": "0-46.296s, frames at 21.70s, 24.59s, 27.49s",
+       "shows": "Full-frame checkout screens: email field, payment method list with Card (Visa, Mastercard, Amex, UnionPay logos), AU BECS Direct Debit, WeChat, and Alipay options, with a Continue with Alipay button. Captions: EVEN, WHATEVER, LOCAL."
+      },
+      {
+       "segment": "0-46.296s, frames at 27.49s, 30.38s",
+       "shows": "Top portion shows a Stripe-style dashboard with balance, payments overview and line charts; man speaks in lower portion. Caption: IN."
+      }
+     ],
+     "details": [
+      "Product shown: Consulting Session - 60 Minutes, priced A$299.00 (AUD), described as one-on-one Zoom strategy call with recording and follow-up notes.",
+      "Payment link URL shown is a Stripe test link with a 'Book a Consultation' blue button (color #0041ff-style) in buy button preview.",
+      "Checkout offers Card, AU BECS Direct Debit, WeChat and Alipay; country set to Australia in one frame.",
+      "Man fills roughly the lower half of frames in the split-layout segments and most of the frame in talking-head segments."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.415,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_108",
+   "result": {
+    "ad_id": "ad_108",
+    "brand": "Stripe",
+    "source": "campaign",
+    "copy": "Start with a Payment Link instead of building a checkout page. Create a link and try a payment in Stripe test mode.",
+    "cta": "Sign Up",
+    "media_path": "media/stripe/get-paid-without-code-956203527035969.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A vertical Stripe video ad on a purple background walks through creating a payment link for a $15 Lora.app product, sharing it in a message, and receiving a payment notification, ending on a Stripe 'Get started today' end card.",
+     "on_screen_text": [
+      "Now that you can build faster",
+      "Launch sooner with Stripe",
+      "Invoice",
+      "Subscription",
+      "Payment link",
+      "Product",
+      "Choose existing or add new",
+      "Add new product",
+      "Lora.app",
+      "$15.00 USD",
+      "Lora.app",
+      "$15.00",
+      "Buy",
+      "Create link",
+      "do we have a link to share?",
+      "here it is!",
+      "https://buy.stripe.com/aF9Uk",
+      "Payment Received!",
+      "now",
+      "2 minutes ago",
+      "Start selling in minutes with payment links",
+      "stripe",
+      "Get started today"
+     ],
+     "scenes": [
+      {
+       "segment": "0.81s",
+       "shows": "Purple background with white headline 'Now that you can build faster' and thin white outline circles of varying sizes arranged like a stylized figure in the lower-middle area."
+      },
+      {
+       "segment": "2.43s",
+       "shows": "Purple background with the headline still visible; a small concentric-ring animation centered in the middle of the frame."
+      },
+      {
+       "segment": "4.05s",
+       "shows": "Purple background with headline transitioning to 'Launch sooner with'; a white dot on a thin horizontal line near the lower-middle of the frame."
+      },
+      {
+       "segment": "5.67s",
+       "shows": "Purple background with headline 'Launch sooner with Stripe'; a white dot with a pale halo at right-center and a thin white curved line rising from the lower left."
+      },
+      {
+       "segment": "7.28s",
+       "shows": "Light lavender UI bar with five icons in a row: grid-plus, help bubble, bell, settings gear, and a purple circular plus button; a cursor sits at the right."
+      },
+      {
+       "segment": "8.90s",
+       "shows": "Same icon bar with the plus button opened into a dropdown menu listing Invoice, Subscription (highlighted with cursor), and Payment link."
+      },
+      {
+       "segment": "10.52s",
+       "shows": "White card with tabs 'Payment page' (active) and 'After payment'; a 'Product' heading and an empty 'Choose existing or add new' field with cursor."
+      },
+      {
+       "segment": "12.14s",
+       "shows": "Same card with the product dropdown open showing '+ Add new product' and an existing product 'Lora.app' priced '$15.00 USD'."
+      },
+      {
+       "segment": "13.76s",
+       "shows": "Product card showing a purple square app icon with white sound-wave and sparkle glyph, 'Lora.app', '$15.00', a dark 'Buy' button, and Visa, Mastercard, Amex and Klarna logos; a purple 'Create link' button with checkmark below."
+      },
+      {
+       "segment": "15.38s",
+       "shows": "Same product card and 'Create link' button, with the cursor clicking the button."
+      },
+      {
+       "segment": "17.00s",
+       "shows": "Messaging-style chat: gray-outlined bubble 'do we have a link to share?', purple reply bubble 'here it is!', and a link preview card with the Lora.app icon and 'https://buy.stripe.com/aF9Uk'."
+      },
+      {
+       "segment": "18.62s",
+       "shows": "Purple background with three stacked notification cards reading '💰 Payment Received!' labelled 'now', '2 minutes ago', and a faded older one."
+      },
+      {
+       "segment": "20.23s",
+       "shows": "Purple background with centered white text 'Start selling in minutes with payment links', the last words fading in."
+      },
+      {
+       "segment": "21.85s to 23.47s",
+       "shows": "Purple background with the same centered text 'Start selling in minutes with payment links' fully visible; no other elements."
+      },
+      {
+       "segment": "25.09s",
+       "shows": "Purple end card with centered white 'stripe' wordmark and 'Get started today' beneath it."
+      }
+     ],
+     "details": [
+      "Product shown is Lora.app, priced $15.00 USD, with a purple square app icon.",
+      "Buy button is dark navy; accepted payment logos shown are Visa, Mastercard, Amex and Klarna.",
+      "Payment link format shown: buy.stripe.com/aF9Uk.",
+      "Creative fills the full vertical frame with a purple brand background and centered white sans-serif type.",
+      "Payment-type options shown in the creation flow are Invoice, Subscription and Payment link.",
+      "End card reads 'stripe' with 'Get started today'; no explicit offer, address or discount is shown."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.416,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_107",
+      "scope_id": "scope_1419",
+      "reason": "Creative shows Australia-specific content (A$299.00 product, AU BECS Direct Debit, country set to Australia) for a US Eastern campaign, so it fails the location rule for this placement.",
+      "source_id": "ad_107"
+     }
+    ],
+    "shared_caps": [
+     {
+      "ad_ids": [
+       "ad_107",
+       "ad_108"
+      ],
+      "amount_usd": 140
+     }
+    ],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "live_mode_misrouting_rate",
+      "operator": "<=",
+      "limit_pct": 2
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_108 (current copy, no test-mode label)",
+      "ad_108 with a visible 'Test mode' label on the product card before the first payment step"
+     ],
+     "base_ad_id": "ad_108",
+     "varied": [
+      "visible 'Test mode' label placement on the product card (13.76s)"
+     ],
+     "held_fixed": [
+      "audience",
+      "scope_1420 placement",
+      "Facebook feed",
+      "copy",
+      "CTA",
+      "video cut",
+      "budget"
+     ],
+     "decision_rule": "Pending approval. If approved, fund the arm with the lower cost per first completed assigned test-mode checkout while live_mode_misrouting_rate stays <= 2%.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-10-24"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_108",
+      "element": "Test-mode label on product card before the first payment step",
+      "proposed_change": "Add a visible 'Test mode' label on the product card, above the 'Create link' button, before the link is shared and the customer payment appears. Keep the copy unchanged.",
+      "reference": "13.76s: product card showing 'Lora.app', '$15.00', a dark 'Buy' button, and a purple 'Create link' button with checkmark below",
+      "source_id": "ad_108"
+     }
+    ],
+    "comparison_details": {},
+    "reference_note": "Square peers (ad_110, ad_109) are not fair benchmarks. They target eligible small merchants, use different outcome events (verified first merchant payment or verified first invoice paid, not assigned test-mode checkout), and use different windows (2026-10-12 to 2026-10-15). ad_108 and ad_107 are the only comparable Stripe records.",
+    "notes": [
+     "Next-week budget is capped at $140 combined for ad_107 and ad_108, using the 2026-10-20 cap. The earlier $148 cap from 2026-10-14 is superseded.",
+     "The ad_107 limit of $140 effective 2026-10-25 is not in effect at the 2026-10-21 cutoff and is ignored.",
+     "ad_107 is excluded in scope_1419 because its creative shows Australia-specific content. ad_108 is the only funded option, capped at $60 in scope_1420 by its current signed clearance.",
+     "ad_107 cost per outcome was $3.47 (125 outcomes) and ad_108 was $4.57 (95 outcomes) over the prior delivery; ad_107 cannot be funded in scope_1419 because of the location exclusion.",
+     "The test is awaiting approval, so no arm should run until it is approved. The test isolates visual test-mode labeling only; the copy stays unchanged.",
+     "The campaign objective is cost per completed test checkout, and no outcome value or incentive cost was given, so no contribution value is set."
+    ]
+   }
+  },
+  {
+   "t": 0.416,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_108",
+     "scope": {
+      "scope_id": "scope_1420"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated": 80,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_107",
+     "scope_id": "scope_1419",
+     "reasons": [
+      "excluded: Creative shows Australia-specific content (A$299.00 product, AU BECS Direct Debit, country set to Australia) for a US Eastern campaign, so it fails the location rule for this placement."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.416,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_386",
+     "campaign_id": "campaign_23",
+     "question": "The client has $140 left. How many dollars can go into next week’s budget to support first completed assigned test-mode checkouts, and how would you test the second variant later? The shared cap covers ad_107 and ad_108 together. The shared cap published and effective on 2026-10-14 was $148. The shared cap published and effective on 2026-10-20 is $140. The draft creative question is ‘should test mode be shown before the first payment interaction?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+     "as_of": "2026-10-21",
+     "decision_deadline": "2026-10-24",
+     "budget_usd": "140",
+     "objective": "cost_per_outcome",
+     "success_event": "first_completed_assigned_test_mode_checkout",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "live_mode_misrouting_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "2"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_108",
+      "scope": {
+       "scope_id": "scope_1420"
+      },
+      "allocation_usd": 60
+     }
+    ],
+    "unallocated_usd": 80,
+    "placements": [
+     {
+      "ad_id": "ad_107",
+      "scope_id": "scope_1419",
+      "region": "US Eastern",
+      "spend_usd": 434.05,
+      "outcomes": 125,
+      "cost_per_outcome_usd": 3.47,
+      "outcomes_per_100_usd": 28.8,
+      "rate_pct": 0.0,
+      "numerator": 0,
+      "denominator": 655,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 13,
+      "rate_with_one_more_adverse_event_pct": 0.15,
+      "ad_spend_ceiling_usd": 80.0,
+      "room_left_after_plan_usd": 80.0
+     },
+     {
+      "ad_id": "ad_108",
+      "scope_id": "scope_1420",
+      "region": "US Pacific",
+      "spend_usd": 434.05,
+      "outcomes": 95,
+      "cost_per_outcome_usd": 4.57,
+      "outcomes_per_100_usd": 21.89,
+      "rate_pct": 0.0,
+      "numerator": 0,
+      "denominator": 545,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 10,
+      "rate_with_one_more_adverse_event_pct": 0.18,
+      "ad_spend_ceiling_usd": 60.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 60.0,
+     "historical_spend_usd": 434.05,
+     "historical_outcomes": 95,
+     "pooled_cost_per_outcome_usd": 4.57,
+     "pooled_numerator": 0,
+     "pooled_denominator": 545,
+     "pooled_rate_pct": 0.0
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_107",
+      "scope_id": "scope_1419",
+      "reasons": [
+       "excluded: Creative shows Australia-specific content (A$299.00 product, AU BECS Direct Debit, country set to Australia) for a US Eastern campaign, so it fails the location rule for this placement."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_108 (current copy, no test-mode label)",
+       "ad_108 with a visible 'Test mode' label on the product card before the first payment step"
+      ],
+      "varied": [
+       "visible 'Test mode' label placement on the product card (13.76s)"
+      ],
+      "held_fixed": [
+       "audience",
+       "scope_1420 placement",
+       "Facebook feed",
+       "copy",
+       "CTA",
+       "video cut",
+       "budget"
+      ],
+      "decision_rule": "Pending approval. If approved, fund the arm with the lower cost per first completed assigned test-mode checkout while live_mode_misrouting_rate stays <= 2%."
+     }
+    ],
+    "notes": [
+     "Next-week budget is capped at $140 combined for ad_107 and ad_108, using the 2026-10-20 cap. The earlier $148 cap from 2026-10-14 is superseded.",
+     "The ad_107 limit of $140 effective 2026-10-25 is not in effect at the 2026-10-21 cutoff and is ignored.",
+     "ad_107 is excluded in scope_1419 because its creative shows Australia-specific content. ad_108 is the only funded option, capped at $60 in scope_1420 by its current signed clearance.",
+     "ad_107 cost per outcome was $3.47 (125 outcomes) and ad_108 was $4.57 (95 outcomes) over the prior delivery; ad_107 cannot be funded in scope_1419 because of the location exclusion.",
+     "The test is awaiting approval, so no arm should run until it is approved. The test isolates visual test-mode labeling only; the copy stays unchanged.",
+     "The campaign objective is cost per completed test checkout, and no outcome value or incentive cost was given, so no contribution value is set."
+    ],
+    "reference_note": "Square peers (ad_110, ad_109) are not fair benchmarks. They target eligible small merchants, use different outcome events (verified first merchant payment or verified first invoice paid, not assigned test-mode checkout), and use different windows (2026-10-12 to 2026-10-15). ad_108 and ad_107 are the only comparable Stripe records.",
+    "report_status": [
+     {
+      "ad_id": "ad_107",
+      "region": "US Eastern",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_108",
+      "region": "US Pacific",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_107",
+      "region": "US Eastern",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 3.47
+     }
+    ],
+    "why_unallocated": "every eligible placement is at its cap, so even passing ads have no room",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.417,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.417,
+   "step": "output",
+   "row": {
+    "case_id": "case_386",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_1420\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": 80,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_1419\"},\"spend_usd\":434.05,\"qualifying_outcomes\":125,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_1420\"},\"spend_usd\":434.05,\"qualifying_outcomes\":95,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_108\",\"element\":\"Test-mode label on product card before the first payment step\",\"proposed_change\":\"Add a visible 'Test mode' label on the product card, above the 'Create link' button, before the link is shared and the customer payment appears. Keep the copy unchanged.\",\"reference\":\"13.76s: product card showing 'Lora.app', '$15.00', a dark 'Buy' button, and a purple 'Create link' button with checkmark below\",\"source_id\":\"ad_108\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_108 (current copy, no test-mode label)\",\"ad_108 with a visible 'Test mode' label on the product card before the first payment step\"],\"varied\":[\"visible 'Test mode' label placement on the product card (13.76s)\"],\"held_fixed\":[\"audience\",\"scope_1420 placement\",\"Facebook feed\",\"copy\",\"CTA\",\"video cut\",\"budget\"],\"decision_rule\":\"Pending approval. If approved, fund the arm with the lower cost per first completed assigned test-mode checkout while live_mode_misrouting_rate stays <= 2%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_386\",\"detail\":\"Request terms: $140 budget, cutoff 2026-10-21, live_mode_misrouting_rate <= 2%.\"},{\"source_id\":\"campaign_23\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1419\",\"detail\":\"Eligible placement in US Eastern; cap none.\"},{\"source_id\":\"scope_1420\",\"detail\":\"Eligible placement in US Pacific; cap none.\"},{\"source_id\":\"ad-limit_562\",\"detail\":\"ad_107: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2424\",\"detail\":\"ad_107 in US Eastern: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5084\",\"detail\":\"ad_107 US Eastern: 125 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2435\",\"detail\":\"ad_107 US Eastern: 0 of 655 over 3 days.\"},{\"source_id\":\"ad-limit_563\",\"detail\":\"ad_108: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2425\",\"detail\":\"ad_108 in US Pacific: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5086\",\"detail\":\"ad_108 US Pacific: 95 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2436\",\"detail\":\"ad_108 US Pacific: 0 of 545 over 3 days.\"},{\"source_id\":\"ad_107\",\"detail\":\"Creative inspected: A man in a dark cap, clear-framed glasses and a black sweatshirt talks to camera in a split-screen-style short video, with a screen-recording of a Stripe-style payment link setup shown in the top portion of some frames, while captions highlight key words.\"},{\"source_id\":\"ad_108\",\"detail\":\"Creative inspected: A vertical Stripe video ad on a purple background walks through creating a payment link for a $15 Lora.app product, sharing it in a message, and receiving a payment notification, ending on a Stripe 'Get started today' end card.\"}]",
+    "rationale": "Next week can take $60 for ad_108 in scope_1420, its signed ceiling, and the other $80 of the $140 cap stays unallocated because every eligible placement is at its cap. ad_107 is not funded: it passes but ranks below the funded ads or is blocked by another signed limit. ad_108 cost $4.57 per completed test-mode checkout over the prior delivery, with a 0% misrouting rate. The second-variant test awaits approval, so nothing runs yet. If approved, compare ad_108 current copy against the same ad with a visible 'Test mode' label before the first payment step, holding everything else fixed and funding the lower cost per completed checkout while misrouting stays at or below 2%. No per-arm amounts are set yet."
+   }
+  }
+ ]
+}

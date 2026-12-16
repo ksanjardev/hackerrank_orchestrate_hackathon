@@ -1,0 +1,386 @@
+{
+ "case_id": "case_437",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_437",
+    "campaign_id": "campaign_27",
+    "question": "Review the A/B report for retained orders containing a featured Creme Bar. Can the team apply the proposed creative edit in Northeast before the next flight? Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+    "as_of": "2026-05-08",
+    "decision_deadline": "2026-05-12",
+    "budget_usd": "160",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "featured_bar_substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_brief",
+   "file": "hersheys.md"
+  },
+  {
+   "t": 0.004,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_237",
+    "scope_238"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_127",
+     "scope_id": "scope_237",
+     "deliveries": [
+      "delivery_690"
+     ],
+     "spend": 652.88,
+     "outcomes": 112,
+     "rate": 8.791208791208792,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1436",
+      "secondary-report_787"
+     ]
+    },
+    {
+     "ad_id": "ad_183",
+     "scope_id": "scope_237",
+     "deliveries": [
+      "delivery_691"
+     ],
+     "spend": 652.88,
+     "outcomes": 184,
+     "rate": null,
+     "meets_limit": null,
+     "sources": [
+      "outcome-report_1438",
+      "secondary-report_788"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_437"
+   ]
+  },
+  {
+   "t": 0.006,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "featured_bar_substitution_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_127",
+      "ad_183"
+     ],
+     "base_ad_id": "ad_127",
+     "varied": [
+      "opening line of caption (ad_183 opens with 'Look for the Affogato Creme Bar in your retailer’s current stock.')"
+     ],
+     "held_fixed": [
+      "audience",
+      "platform and placement (Facebook feed, Northeast, iOS)",
+      "delivery date (2026-04-25)",
+      "media asset",
+      "offer",
+      "original body copy",
+      "CTA 'Shop Now'",
+      "total arm spend (652.88)"
+     ],
+     "decision_rule": "Apply the opener in Northeast only if the outcome definition is confirmed as a paid, fulfilled order with a featured Creme Bar after returns and substitutions, and ad_183's featured_bar_substitution_rate is reported and <=10%.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-05-12"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_127",
+      "element": "caption opening line",
+      "proposed_change": "Add the opener 'Look for the Affogato Creme Bar in your retailer’s current stock.' before the existing copy, keeping the rest of the copy and the 'Shop Now' CTA unchanged. Apply in Northeast only after the decision rule in the test is met.",
+      "reference": "Current caption opens with 'Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order.'",
+      "source_id": "ab-test_437"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_437": {
+      "varied": [
+       "caption opening line: 'Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order...' (ad_127) vs 'Look for the Affogato Creme Bar in your retailer’s current stock.' (ad_183)"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform and placement (Facebook feed, Northeast)",
+       "delivery date 2026-04-25",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA 'Shop Now'",
+       "total arm spend 652.88"
+      ],
+      "takeaway": "Single-element test on one day. ad_183 reported 184 confirmed outcomes vs 112 for ad_127 at the same spend (cost per outcome 3.55 vs 5.83). This supports the opener as the stronger variant on the reported outcome. It cannot confirm the retained-after-returns definition, because both outcome snapshots have a null definition. It also cannot confirm the substitution limit for ad_183, because no rate was reported. It cannot separate the effect from day-specific noise, since there was one delivery day."
+     }
+    },
+    "reference_note": "The request cites the A/B report for retained orders with a featured Creme Bar. The report is a fair benchmark for the same campaign, audience and placement on one day. It is not a fair benchmark for the retained-order definition, because the snapshot definitions are null.",
+    "notes": [
+     "Northeast scope_237 has a max spend of 160 USD. Both arms spent 652.88 USD on 2026-04-25 in that scope, so the scope cap is already the binding limit for the next flight.",
+     "ad_183 cost per confirmed outcome was 3.55 USD (184 outcomes) vs 5.83 USD for ad_127 (112 outcomes).",
+     "ad_127 featured_bar_substitution_rate is 8.79% (64/728), inside the 10% limit with 1.21 points of headroom.",
+     "ad_183 has no substitution rate (numerator and denominator null), so its compliance with the 10% limit cannot be confirmed.",
+     "Both outcome snapshots (outcome-report_1436 and outcome-report_1438) have a null definition, so it is not confirmed that they count only paid, fulfilled orders with a featured Creme Bar after returns and substitutions.",
+     "Funnel counts were 902 featured_bar_order_placed for ad_127 and 811 for ad_183, with qualifying shares of 12.42% and 22.69%. Those shares match the outcome counts, but the funnel event is an order placed, not a retained order.",
+     "Answer for the decision: the team can apply the edit in Northeast only if the retained-order definition and ad_183's substitution rate are confirmed by 2026-05-12."
+    ]
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_127",
+     "scope": {
+      "scope_id": "scope_237"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_183",
+     "scope_id": "scope_237",
+     "reasons": [
+      "secondary pending",
+      "extra limit on featured_bar_substitution_rate not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.007,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_437",
+     "campaign_id": "campaign_27",
+     "question": "Review the A/B report for retained orders containing a featured Creme Bar. Can the team apply the proposed creative edit in Northeast before the next flight? Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+     "as_of": "2026-05-08",
+     "decision_deadline": "2026-05-12",
+     "budget_usd": "160",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_order_with_featured_creme_bar",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "featured_bar_substitution_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_127",
+      "scope": {
+       "scope_id": "scope_237"
+      },
+      "allocation_usd": 160
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_127",
+      "scope_id": "scope_237",
+      "region": "Northeast",
+      "spend_usd": 652.88,
+      "outcomes": 112,
+      "cost_per_outcome_usd": 5.83,
+      "outcomes_per_100_usd": 17.15,
+      "rate_pct": 8.79,
+      "numerator": 64,
+      "denominator": 728,
+      "points_inside_limit": 1.21,
+      "max_adverse_events_within_limit": 72,
+      "rate_with_one_more_adverse_event_pct": 8.93,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_183",
+      "scope_id": "scope_237",
+      "region": "Northeast",
+      "spend_usd": 652.88,
+      "outcomes": 184,
+      "cost_per_outcome_usd": 3.55,
+      "outcomes_per_100_usd": 28.18,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 160.0,
+     "historical_spend_usd": 652.88,
+     "historical_outcomes": 112,
+     "pooled_cost_per_outcome_usd": 5.83,
+     "pooled_numerator": 64,
+     "pooled_denominator": 728,
+     "pooled_rate_pct": 8.79
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_183",
+      "scope_id": "scope_237",
+      "reasons": [
+       "secondary pending",
+       "extra limit on featured_bar_substitution_rate not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_437",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "caption opening line: 'Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order...' (ad_127) vs 'Look for the Affogato Creme Bar in your retailer’s current stock.' (ad_183)"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform and placement (Facebook feed, Northeast)",
+       "delivery date 2026-04-25",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA 'Shop Now'",
+       "total arm spend 652.88"
+      ],
+      "finding": "arm_01 (ad_127; delivery_690): 112 outcomes on $652.88 ($5.83 each); featured_bar_substitution_rate 64/728 = 8.79% (meets the 10% limit). arm_02 (ad_183; delivery_691): 184 outcomes on $652.88 ($3.55 each); featured_bar_substitution_rate pending. Single-element test on one day. ad_183 reported 184 confirmed outcomes vs 112 for ad_127 at the same spend (cost per outcome 3.55 vs 5.83). This supports the opener as the stronger variant on the reported outcome. It cannot confirm the retained-after-returns definition, because both outcome snapshots have a null definition. It also cannot confirm the substitution limit for ad_183, because no rate was reported. It cannot separate the effect from day-specific noise, since there was one delivery day."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_127",
+       "ad_183"
+      ],
+      "varied": [
+       "opening line of caption (ad_183 opens with 'Look for the Affogato Creme Bar in your retailer’s current stock.')"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform and placement (Facebook feed, Northeast, iOS)",
+       "delivery date (2026-04-25)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA 'Shop Now'",
+       "total arm spend (652.88)"
+      ],
+      "decision_rule": "Apply the opener in Northeast only if the outcome definition is confirmed as a paid, fulfilled order with a featured Creme Bar after returns and substitutions, and ad_183's featured_bar_substitution_rate is reported and <=10%."
+     }
+    ],
+    "notes": [
+     "Northeast scope_237 has a max spend of 160 USD. Both arms spent 652.88 USD on 2026-04-25 in that scope, so the scope cap is already the binding limit for the next flight.",
+     "ad_183 cost per confirmed outcome was 3.55 USD (184 outcomes) vs 5.83 USD for ad_127 (112 outcomes).",
+     "ad_127 featured_bar_substitution_rate is 8.79% (64/728), inside the 10% limit with 1.21 points of headroom.",
+     "ad_183 has no substitution rate (numerator and denominator null), so its compliance with the 10% limit cannot be confirmed.",
+     "Both outcome snapshots (outcome-report_1436 and outcome-report_1438) have a null definition, so it is not confirmed that they count only paid, fulfilled orders with a featured Creme Bar after returns and substitutions.",
+     "Funnel counts were 902 featured_bar_order_placed for ad_127 and 811 for ad_183, with qualifying shares of 12.42% and 22.69%. Those shares match the outcome counts, but the funnel event is an order placed, not a retained order.",
+     "Answer for the decision: the team can apply the edit in Northeast only if the retained-order definition and ad_183's substitution rate are confirmed by 2026-05-12."
+    ],
+    "reference_note": "The request cites the A/B report for retained orders with a featured Creme Bar. The report is a fair benchmark for the same campaign, audience and placement on one day. It is not a fair benchmark for the retained-order definition, because the snapshot definitions are null.",
+    "report_status": [
+     {
+      "ad_id": "ad_127",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_183",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "pending",
+      "unsettled_reports": [
+       {
+        "report_id": "secondary-report_788",
+        "kind": "secondary",
+        "settles_on": "2026-05-13"
+       }
+      ]
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_183",
+      "region": "Northeast",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": 3.55
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_128",
+      "region": "Midwest",
+      "spend_usd": 554.96,
+      "outcomes": 224
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.01,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.01,
+   "step": "output",
+   "row": {
+    "case_id": "case_437",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_237\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_237\"},\"spend_usd\":652.88,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":8.79,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_183\",\"scope\":{\"scope_id\":\"scope_237\"},\"spend_usd\":652.88,\"qualifying_outcomes\":184,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_127\",\"element\":\"caption opening line\",\"proposed_change\":\"Add the opener 'Look for the Affogato Creme Bar in your retailer’s current stock.' before the existing copy, keeping the rest of the copy and the 'Shop Now' CTA unchanged. Apply in Northeast only after the decision rule in the test is met.\",\"reference\":\"Current caption opens with 'Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order.'\",\"source_id\":\"ab-test_437\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_437\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"caption opening line: 'Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order...' (ad_127) vs 'Look for the Affogato Creme Bar in your retailer’s current stock.' (ad_183)\"],\"held_fixed\":[\"audience\",\"platform and placement (Facebook feed, Northeast)\",\"delivery date 2026-04-25\",\"media asset\",\"offer\",\"original body copy\",\"CTA 'Shop Now'\",\"total arm spend 652.88\"],\"finding\":\"arm_01 (ad_127; delivery_690): 112 outcomes on $652.88 ($5.83 each); featured_bar_substitution_rate 64/728 = 8.79% (meets the 10% limit). arm_02 (ad_183; delivery_691): 184 outcomes on $652.88 ($3.55 each); featured_bar_substitution_rate pending. Single-element test on one day. ad_183 reported 184 confirmed outcomes vs 112 for ad_127 at the same spend (cost per outcome 3.55 vs 5.83). This supports the opener as the stronger variant on the reported outcome. It cannot confirm the retained-after-returns definition, because both outcome snapshots have a null definition. It also cannot confirm the substitution limit for ad_183, because no rate was reported. It cannot separate the effect from day-specific noise, since there was one delivery day.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_127\",\"ad_183\"],\"varied\":[\"opening line of caption (ad_183 opens with 'Look for the Affogato Creme Bar in your retailer’s current stock.')\"],\"held_fixed\":[\"audience\",\"platform and placement (Facebook feed, Northeast, iOS)\",\"delivery date (2026-04-25)\",\"media asset\",\"offer\",\"original body copy\",\"CTA 'Shop Now'\",\"total arm spend (652.88)\"],\"decision_rule\":\"Apply the opener in Northeast only if the outcome definition is confirmed as a paid, fulfilled order with a featured Creme Bar after returns and substitutions, and ad_183's featured_bar_substitution_rate is reported and <=10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_437\",\"detail\":\"Request terms: $160 budget, cutoff 2026-05-08, featured_bar_substitution_rate <= 10%.\"},{\"source_id\":\"campaign_27\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_237\",\"detail\":\"Eligible placement in Northeast; cap $160.\"},{\"source_id\":\"scope_238\",\"detail\":\"Midwest placement is not eligible for this buy.\"},{\"source_id\":\"delivery_690\",\"detail\":\"ad_127 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1436\",\"detail\":\"ad_127 Northeast: 112 qualifying outcomes.\"},{\"source_id\":\"secondary-report_787\",\"detail\":\"ad_127 Northeast: 64 of 728 over 3 days.\"},{\"source_id\":\"delivery_691\",\"detail\":\"ad_183 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1438\",\"detail\":\"ad_183 Northeast: 184 qualifying outcomes.\"},{\"source_id\":\"secondary-report_788\",\"detail\":\"ad_183 Northeast: secondary count pending until 2026-05-13.\"},{\"source_id\":\"ab-test_437\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "ad_127 gets the full $160 Northeast allocation because the scope cap is binding and it delivered 112 outcomes at $5.83 each with an 8.79% substitution rate, inside the 10% limit by 1.21 points. Nothing is unallocated. ad_183 is not funded because a result is not settled or not available: its substitution-rate metric settles on 2026-05-13, after the 2026-05-12 deadline, so the team cannot apply the opener in Northeast before the next flight. Its 184 outcomes at $3.55 each look stronger, but applying it would need that rate at or below 10% and a confirmed retained-order definition."
+   }
+  }
+ ]
+}

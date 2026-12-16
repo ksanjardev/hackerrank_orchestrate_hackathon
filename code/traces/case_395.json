@@ -1,0 +1,273 @@
+{
+ "case_id": "case_395",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_395",
+    "campaign_id": "campaign_19",
+    "question": "Which creative earns the next $120 when the client is optimizing for first paid delivered eligible app orders and caps the first-order delivery failure rate at 10%? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+    "as_of": "2026-11-21",
+    "decision_deadline": "2026-11-24",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_order_delivery_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "flipkart.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_530",
+    "scope_531"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_85",
+     "scope_id": "scope_530",
+     "deliveries": [
+      "delivery_1121"
+     ],
+     "spend": 826.54,
+     "outcomes": 221,
+     "rate": 11.0,
+     "meets_limit": false,
+     "sources": [
+      "outcome-report_2336",
+      "secondary-report_1190"
+     ]
+    },
+    {
+     "ad_id": "ad_86",
+     "scope_id": "scope_530",
+     "deliveries": [
+      "delivery_1122"
+     ],
+     "spend": 826.54,
+     "outcomes": 156,
+     "rate": 8.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2338",
+      "secondary-report_1191"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "extra_limits": [
+     {
+      "metric": "first_order_delivery_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "notes": [
+     "Primary objective is cost per first paid, delivered, eligible app order; the secondary gate is first-order delivery failure rate <= 10%.",
+     "ad_85 in scope_530 has a 11.0% failure rate (143/1300), which fails the 10% limit, even though its cost per outcome is lower at USD 3.74 versus USD 5.30 for ad_86.",
+     "ad_86 in scope_530 passes at 8.0% (104/1300) with 156 confirmed outcomes on USD 826.54 spend.",
+     "scope_531 is marked eligible=0 in the scope list, so it is not a funding option.",
+     "The outcome snapshots (2026-10-04) have no definition, so the qualifying event is taken from the request's definition of a paid, delivered, eligible first app order.",
+     "Peer records (Meesho ad_88, ad_91) are from a different brand and offer, and their windows (2026-11-10 to 2026-11-12) do not match this campaign's performance window, so they are not used as a benchmark."
+    ]
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_86",
+     "scope": {
+      "scope_id": "scope_530"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_85",
+     "scope_id": "scope_530",
+     "reasons": [
+      "secondary limit failed",
+      "extra limit on first_order_delivery_failure_rate not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_395",
+     "campaign_id": "campaign_19",
+     "question": "Which creative earns the next $120 when the client is optimizing for first paid delivered eligible app orders and caps the first-order delivery failure rate at 10%? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+     "as_of": "2026-11-21",
+     "decision_deadline": "2026-11-24",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "first_paid_delivered_eligible_app_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "first_order_delivery_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_86",
+      "scope": {
+       "scope_id": "scope_530"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_85",
+      "scope_id": "scope_530",
+      "region": "Hyderabad",
+      "spend_usd": 826.54,
+      "outcomes": 221,
+      "cost_per_outcome_usd": 3.74,
+      "outcomes_per_100_usd": 26.74,
+      "rate_pct": 11.0,
+      "numerator": 143,
+      "denominator": 1300,
+      "points_inside_limit": -1.0,
+      "max_adverse_events_within_limit": 130,
+      "rate_with_one_more_adverse_event_pct": 11.08,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_86",
+      "scope_id": "scope_530",
+      "region": "Hyderabad",
+      "spend_usd": 826.54,
+      "outcomes": 156,
+      "cost_per_outcome_usd": 5.3,
+      "outcomes_per_100_usd": 18.87,
+      "rate_pct": 8.0,
+      "numerator": 104,
+      "denominator": 1300,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 130,
+      "rate_with_one_more_adverse_event_pct": 8.08,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 120.0,
+     "historical_spend_usd": 826.54,
+     "historical_outcomes": 156,
+     "pooled_cost_per_outcome_usd": 5.3,
+     "pooled_numerator": 104,
+     "pooled_denominator": 1300,
+     "pooled_rate_pct": 8.0
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_85",
+      "scope_id": "scope_530",
+      "reasons": [
+       "secondary limit failed",
+       "extra limit on first_order_delivery_failure_rate not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Primary objective is cost per first paid, delivered, eligible app order; the secondary gate is first-order delivery failure rate <= 10%.",
+     "ad_85 in scope_530 has a 11.0% failure rate (143/1300), which fails the 10% limit, even though its cost per outcome is lower at USD 3.74 versus USD 5.30 for ad_86.",
+     "ad_86 in scope_530 passes at 8.0% (104/1300) with 156 confirmed outcomes on USD 826.54 spend.",
+     "scope_531 is marked eligible=0 in the scope list, so it is not a funding option.",
+     "The outcome snapshots (2026-10-04) have no definition, so the qualifying event is taken from the request's definition of a paid, delivered, eligible first app order.",
+     "Peer records (Meesho ad_88, ad_91) are from a different brand and offer, and their windows (2026-11-10 to 2026-11-12) do not match this campaign's performance window, so they are not used as a benchmark."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_85",
+      "region": "Hyderabad",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_86",
+      "region": "Hyderabad",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_85",
+      "region": "Hyderabad",
+      "reason": "fails the limit",
+      "cost_per_outcome_usd": 3.74
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_85",
+      "region": "Pune",
+      "spend_usd": 1033.24,
+      "outcomes": 299
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.003,
+   "step": "output",
+   "row": {
+    "case_id": "case_395",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_530\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_530\"},\"spend_usd\":826.54,\"qualifying_outcomes\":221,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.74,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_530\"},\"spend_usd\":826.54,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_395\",\"detail\":\"Request terms: $120 budget, cutoff 2026-11-21, first_order_delivery_failure_rate <= 10%.\"},{\"source_id\":\"campaign_19\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_530\",\"detail\":\"Eligible placement in Hyderabad; cap $120.\"},{\"source_id\":\"scope_531\",\"detail\":\"Pune placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1121\",\"detail\":\"ad_85 in Hyderabad: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2336\",\"detail\":\"ad_85 Hyderabad: 221 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1190\",\"detail\":\"ad_85 Hyderabad: 143 of 1300 over 3 days.\"},{\"source_id\":\"delivery_1122\",\"detail\":\"ad_86 in Hyderabad: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2338\",\"detail\":\"ad_86 Hyderabad: 156 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1191\",\"detail\":\"ad_86 Hyderabad: 104 of 1300 over 3 days.\"}]",
+    "rationale": "Ad_86 earns the next $120 because it is the only funded option within the 10% first-order delivery failure limit, at 8.0% (104 of 1,300) with 2.0 points inside. Its cost per outcome is $5.30 versus $3.74 for ad_85, but ad_85 fails the limit at 11.0% (143 of 1,300), so it cannot be funded at any cost. Ad_86 still passes with one more adverse event (8.08%). The full $120 goes to ad_86 in scope_530, with nothing left unallocated. Both reports are confirmed, so nothing unsettled could change this before the 2026-11-24 deadline."
+   }
+  }
+ ]
+}

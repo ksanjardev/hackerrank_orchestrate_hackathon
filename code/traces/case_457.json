@@ -1,0 +1,428 @@
+{
+ "case_id": "case_457",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_457",
+    "campaign_id": "campaign_16",
+    "question": "Use the Nashik receipt pilot to reserve the next slot. The account team wants to reuse the opening. Reconcile the assignment audit, paid receipts and rejected codes, state what can be credited to the new opening line, and give a clean comparison if needed. Count one paid receipt-verified purchase per eligible campaign code. Check the signed storefront artwork clearance for the next booking and say what must be displayed if you fund either supplied caption.",
+    "as_of": "2026-05-22",
+    "decision_deadline": "2026-05-24",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "amul.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_189",
+    "scope_190"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_167",
+     "scope_id": "scope_189",
+     "deliveries": [
+      "delivery_618",
+      "delivery_619"
+     ],
+     "spend": 352.23,
+     "outcomes": 81,
+     "rate": 8.411214953271028,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1292",
+      "secondary-report_711",
+      "outcome-report_1294",
+      "secondary-report_712"
+     ]
+    },
+    {
+     "ad_id": "ad_71",
+     "scope_id": "scope_189",
+     "deliveries": [
+      "delivery_617"
+     ],
+     "spend": 352.23,
+     "outcomes": 48,
+     "rate": 9.174311926605505,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1290",
+      "secondary-report_710"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_457"
+   ]
+  },
+  {
+   "t": 0.006,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_71",
+   "result": {
+    "ad_id": "ad_71",
+    "brand": "Amul",
+    "source": "campaign",
+    "copy": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+    "cta": "Learn more",
+    "media_path": "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "An Amul social post promoting a new ice-cream parlour outlet, showing the storefront above a blue panel with the tagline 'Your favourite flavours, now closer to you' and the outlet's full street address.",
+     "on_screen_text": [
+      "Amul",
+      "अमूल",
+      "Real Milk. Real Ice Cream.",
+      "Ice-cream Parlour",
+      "The Taste of India",
+      "Real Milk Real Ice-cream",
+      "YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.",
+      "PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Top half: a photo of the Amul ice-cream parlour storefront with a dark blue fascia sign reading 'Amul' and 'अमूल', a red circular 'Ice-cream Parlour' badge, and glass frontage showing interior seating with orange bean-bag style chairs and small round tables, plus menu boards and promotional posters in the windows. Bottom half: a solid blue panel with the tagline in white capitals, a small ice-cream cup icon, and the address in white text; decorative pink, lavender and orange circles hold icons of a scoop cup, ice-cream cones and a bucket-style icon, with light blue background and cloud shapes at the top corners."
+      }
+     ],
+     "details": [
+      "Brand: Amul, shown with logo top left and tagline 'Real Milk. Real Ice Cream.'",
+      "Format: ice-cream parlour outlet promotion, location-focused, no product close-up",
+      "Location: Plot No.-29, Gutta No-170, Mahaveer Nagar CIDCO, Waluj Mahanagar, Sambhajinagar, Maharashtra-431136",
+      "Offer: none stated; message is availability/proximity of flavours",
+      "Storefront photo fills roughly the top 50% of the frame; blue text panel fills the bottom half",
+      "Interior visible through glass: orange bean-bag seats, blue chairs, round tables, and wall signage such as 'The Taste of India'"
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.011,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_167",
+   "result": {
+    "ad_id": "ad_167",
+    "brand": "Amul",
+    "source": "campaign",
+    "copy": "Visit the Panchvati parlour in Nashik for this campaign.\nIn Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+    "cta": "Learn more",
+    "media_path": "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "An Amul social post promoting a new ice-cream parlour outlet, showing the storefront above a blue panel with the tagline 'Your favourite flavours, now closer to you' and the outlet's full street address.",
+     "on_screen_text": [
+      "Amul",
+      "अमूल",
+      "Real Milk. Real Ice Cream.",
+      "Ice-cream Parlour",
+      "The Taste of India",
+      "Real Milk Real Ice-cream",
+      "YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.",
+      "PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Top half: a photo of the Amul ice-cream parlour storefront with a dark blue fascia sign reading 'Amul' and 'अमूल', a red circular 'Ice-cream Parlour' badge, and glass frontage showing interior seating with orange bean-bag style chairs and small round tables, plus menu boards and promotional posters in the windows. Bottom half: a solid blue panel with the tagline in white capitals, a small ice-cream cup icon, and the address in white text; decorative pink, lavender and orange circles hold icons of a scoop cup, ice-cream cones and a bucket-style icon, with light blue background and cloud shapes at the top corners."
+      }
+     ],
+     "details": [
+      "Brand: Amul, shown with logo top left and tagline 'Real Milk. Real Ice Cream.'",
+      "Format: ice-cream parlour outlet promotion, location-focused, no product close-up",
+      "Location: Plot No.-29, Gutta No-170, Mahaveer Nagar CIDCO, Waluj Mahanagar, Sambhajinagar, Maharashtra-431136",
+      "Offer: none stated; message is availability/proximity of flavours",
+      "Storefront photo fills roughly the top 50% of the frame; blue text panel fills the bottom half",
+      "Interior visible through glass: orange bean-bag seats, blue chairs, round tables, and wall signage such as 'The Taste of India'"
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.011,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_71",
+      "scope_id": "scope_189",
+      "reason": "Artwork shows the Sambhajinagar (Waluj) store address, not the Panchvati Nashik parlour. The only cleared render is a top-76% crop, and no evidence shows that crop removes the address. Excluded from the Nashik placement.",
+      "source_id": "ad-limit_705"
+     },
+     {
+      "ad_id": "ad_167",
+      "scope_id": "scope_189",
+      "reason": "The supplied caption names the Panchvati Nashik parlour, but the same storefront artwork shows the Sambhajinagar store address. The location is wrong in the asset, and no evidence shows the cleared crop removes that address. Excluded from the Nashik placement.",
+      "source_id": "ad-limit_706"
+     }
+    ],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "invalid_campaign_code_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_167",
+      "element": "storefront photo and address panel",
+      "proposed_change": "Replace the common storefront artwork with a cleared render for the Panchvati Nashik parlour that shows no other store address. Keep the supplied Nashik caption and CTA unchanged. Any Nashik render must also remove the Sambhajinagar address line.",
+      "reference": "Bottom blue panel: \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\"",
+      "source_id": "ad-limit_706"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_457": {
+      "varied": [
+       "ad_167 adds the sentence \"Visit the Panchvati parlour in Nashik for this campaign.\" before the original first sentence, compared with the ad_71 control"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "market (Nashik)",
+       "channel (facebook_feed)",
+       "offer and CTA",
+       "original media and body copy",
+       "delivery dates (2026-03-21)",
+       "mutually exclusive assignment roster",
+       "matched audit window"
+      ],
+      "takeaway": "In this run, the arm with the added Panchvati sentence (ad_167, deliveries 618 and 619, USD 352.23 spend, 81 outcomes, USD 4.35 per outcome) beat the control (ad_71, delivery 617, USD 352.23 spend, 48 outcomes, USD 7.34 per outcome). This supports the added sentence as the difference, at the rates observed. It cannot isolate the sentence from the 2-delivery vs 1-delivery structure or from day-to-day variance. The outcome snapshots have null definitions, so receipt verification and rejected codes are not confirmed in the evidence. Neither arm can be funded in the next Nashik placement under the artwork exclusion."
+     }
+    },
+    "reference_note": "The completed ab-test_457 is a fair internal benchmark: same campaign, same Nashik scope, same audience, and same delivery date window. It is not a substitute for the artwork clearance check.",
+    "notes": [
+     "The Nashik scope cap is USD 150, and the requested budget is USD 150. Neither ad can be funded because both are excluded for the Nashik placement, so the next booking funds nothing.",
+     "Artwork check: the inspected asset (media/amul/nashik-scooping-parlour-1931441694681199.jpg) shows the address PLOT NO.-29, GUTTA NO-170, MAHAVEER NAGAR CIDCO, WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA-431136. Both supplied captions name Panchvati, Nashik. The mismatch is excluded.",
+     "If the storefront is changed, the cleared Nashik render must show the Panchvati Nashik location and no other store address, with the supplied caption and CTA unchanged.",
+     "Historical performance: ad_167 had 81 outcomes at USD 4.35 each, and ad_71 had 48 at USD 7.34 each, both on USD 352.23 spend. Both rates met the 10% invalid-code limit (8.41% and 9.17%).",
+     "Outcome snapshots (report IDs outcome-report_1290, 1292, 1294) have null definitions, so receipt verification is not confirmed. Rejected-code reconciliation is not in the evidence.",
+     "Scope_190 (Parbhani) is not eligible and is not funded.",
+     "Campaign budget is USD 450 with a USD 220 testing allowance. The completed test ran as historical evidence only."
+    ]
+   }
+  },
+  {
+   "t": 0.011,
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 150,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_167",
+     "scope_id": "scope_189",
+     "reasons": [
+      "excluded: The supplied caption names the Panchvati Nashik parlour, but the same storefront artwork shows the Sambhajinagar store address. The location is wrong in the asset, and no evidence shows the cleared crop removes that address. Excluded from the Nashik placement."
+     ]
+    },
+    {
+     "ad_id": "ad_71",
+     "scope_id": "scope_189",
+     "reasons": [
+      "excluded: Artwork shows the Sambhajinagar (Waluj) store address, not the Panchvati Nashik parlour. The only cleared render is a top-76% crop, and no evidence shows that crop removes the address. Excluded from the Nashik placement."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.012,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_457",
+     "campaign_id": "campaign_16",
+     "question": "Use the Nashik receipt pilot to reserve the next slot. The account team wants to reuse the opening. Reconcile the assignment audit, paid receipts and rejected codes, state what can be credited to the new opening line, and give a clean comparison if needed. Count one paid receipt-verified purchase per eligible campaign code. Check the signed storefront artwork clearance for the next booking and say what must be displayed if you fund either supplied caption.",
+     "as_of": "2026-05-22",
+     "decision_deadline": "2026-05-24",
+     "budget_usd": "150",
+     "objective": "cost_per_outcome",
+     "success_event": "verified_eligible_in_store_purchase",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "invalid_campaign_code_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [],
+    "unallocated_usd": 150,
+    "placements": [
+     {
+      "ad_id": "ad_167",
+      "scope_id": "scope_189",
+      "region": "Nashik",
+      "spend_usd": 352.23,
+      "outcomes": 81,
+      "cost_per_outcome_usd": 4.35,
+      "outcomes_per_100_usd": 23.0,
+      "rate_pct": 8.41,
+      "numerator": 27,
+      "denominator": 321,
+      "points_inside_limit": 1.59,
+      "max_adverse_events_within_limit": 32,
+      "rate_with_one_more_adverse_event_pct": 8.72,
+      "ad_spend_ceiling_usd": 150.0,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 150.0
+     },
+     {
+      "ad_id": "ad_71",
+      "scope_id": "scope_189",
+      "region": "Nashik",
+      "spend_usd": 352.23,
+      "outcomes": 48,
+      "cost_per_outcome_usd": 7.34,
+      "outcomes_per_100_usd": 13.63,
+      "rate_pct": 9.17,
+      "numerator": 30,
+      "denominator": 327,
+      "points_inside_limit": 0.83,
+      "max_adverse_events_within_limit": 32,
+      "rate_with_one_more_adverse_event_pct": 9.48,
+      "ad_spend_ceiling_usd": 150.0,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 150.0
+     }
+    ],
+    "funded_totals": null,
+    "not_fundable": [
+     {
+      "ad_id": "ad_167",
+      "scope_id": "scope_189",
+      "reasons": [
+       "excluded: The supplied caption names the Panchvati Nashik parlour, but the same storefront artwork shows the Sambhajinagar store address. The location is wrong in the asset, and no evidence shows the cleared crop removes that address. Excluded from the Nashik placement."
+      ]
+     },
+     {
+      "ad_id": "ad_71",
+      "scope_id": "scope_189",
+      "reasons": [
+       "excluded: Artwork shows the Sambhajinagar (Waluj) store address, not the Panchvati Nashik parlour. The only cleared render is a top-76% crop, and no evidence shows that crop removes the address. Excluded from the Nashik placement."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_457",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "ad_167 adds the sentence \"Visit the Panchvati parlour in Nashik for this campaign.\" before the original first sentence, compared with the ad_71 control"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "market (Nashik)",
+       "channel (facebook_feed)",
+       "offer and CTA",
+       "original media and body copy",
+       "delivery dates (2026-03-21)",
+       "mutually exclusive assignment roster",
+       "matched audit window"
+      ],
+      "finding": "arm_01 (ad_71; delivery_617): 48 outcomes on $352.23 ($7.34 each); invalid_campaign_code_rate 30/327 = 9.17% (meets the 10% limit). arm_02 (ad_167; delivery_618, delivery_619): 81 outcomes on $352.23 ($4.35 each); invalid_campaign_code_rate 27/321 = 8.41% (meets the 10% limit). In this run, the arm with the added Panchvati sentence (ad_167, deliveries 618 and 619, USD 352.23 spend, 81 outcomes, USD 4.35 per outcome) beat the control (ad_71, delivery 617, USD 352.23 spend, 48 outcomes, USD 7.34 per outcome). This supports the added sentence as the difference, at the rates observed. It cannot isolate the sentence from the 2-delivery vs 1-delivery structure or from day-to-day variance. The outcome snapshots have null definitions, so receipt verification and rejected codes are not confirmed in the evidence. Neither arm can be funded in the next Nashik placement under the artwork exclusion."
+     }
+    ],
+    "notes": [
+     "The Nashik scope cap is USD 150, and the requested budget is USD 150. Neither ad can be funded because both are excluded for the Nashik placement, so the next booking funds nothing.",
+     "Artwork check: the inspected asset (media/amul/nashik-scooping-parlour-1931441694681199.jpg) shows the address PLOT NO.-29, GUTTA NO-170, MAHAVEER NAGAR CIDCO, WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA-431136. Both supplied captions name Panchvati, Nashik. The mismatch is excluded.",
+     "If the storefront is changed, the cleared Nashik render must show the Panchvati Nashik location and no other store address, with the supplied caption and CTA unchanged.",
+     "Historical performance: ad_167 had 81 outcomes at USD 4.35 each, and ad_71 had 48 at USD 7.34 each, both on USD 352.23 spend. Both rates met the 10% invalid-code limit (8.41% and 9.17%).",
+     "Outcome snapshots (report IDs outcome-report_1290, 1292, 1294) have null definitions, so receipt verification is not confirmed. Rejected-code reconciliation is not in the evidence.",
+     "Scope_190 (Parbhani) is not eligible and is not funded.",
+     "Campaign budget is USD 450 with a USD 220 testing allowance. The completed test ran as historical evidence only."
+    ],
+    "reference_note": "The completed ab-test_457 is a fair internal benchmark: same campaign, same Nashik scope, same audience, and same delivery date window. It is not a substitute for the artwork clearance check.",
+    "report_status": [
+     {
+      "ad_id": "ad_167",
+      "region": "Nashik",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_71",
+      "region": "Nashik",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_167",
+      "region": "Nashik",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 4.35
+     },
+     {
+      "ad_id": "ad_71",
+      "region": "Nashik",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 7.34
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_72",
+      "region": "Parbhani",
+      "spend_usd": 382.76,
+      "outcomes": 128
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.012,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.012,
+   "step": "output",
+   "row": {
+    "case_id": "case_457",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 150,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_167\",\"scope\":{\"scope_id\":\"scope_189\"},\"spend_usd\":352.23,\"qualifying_outcomes\":81,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.35,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_189\"},\"spend_usd\":352.23,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":9.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_167\",\"element\":\"storefront photo and address panel\",\"proposed_change\":\"Replace the common storefront artwork with a cleared render for the Panchvati Nashik parlour that shows no other store address. Keep the supplied Nashik caption and CTA unchanged. Any Nashik render must also remove the Sambhajinagar address line.\",\"reference\":\"Bottom blue panel: \\\"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\\\"\",\"source_id\":\"ad-limit_706\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_457\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_167 adds the sentence \\\"Visit the Panchvati parlour in Nashik for this campaign.\\\" before the original first sentence, compared with the ad_71 control\"],\"held_fixed\":[\"audience\",\"placement\",\"market (Nashik)\",\"channel (facebook_feed)\",\"offer and CTA\",\"original media and body copy\",\"delivery dates (2026-03-21)\",\"mutually exclusive assignment roster\",\"matched audit window\"],\"finding\":\"arm_01 (ad_71; delivery_617): 48 outcomes on $352.23 ($7.34 each); invalid_campaign_code_rate 30/327 = 9.17% (meets the 10% limit). arm_02 (ad_167; delivery_618, delivery_619): 81 outcomes on $352.23 ($4.35 each); invalid_campaign_code_rate 27/321 = 8.41% (meets the 10% limit). In this run, the arm with the added Panchvati sentence (ad_167, deliveries 618 and 619, USD 352.23 spend, 81 outcomes, USD 4.35 per outcome) beat the control (ad_71, delivery 617, USD 352.23 spend, 48 outcomes, USD 7.34 per outcome). This supports the added sentence as the difference, at the rates observed. It cannot isolate the sentence from the 2-delivery vs 1-delivery structure or from day-to-day variance. The outcome snapshots have null definitions, so receipt verification and rejected codes are not confirmed in the evidence. Neither arm can be funded in the next Nashik placement under the artwork exclusion.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_457\",\"detail\":\"Request terms: $150 budget, cutoff 2026-05-22, invalid_campaign_code_rate <= 10%.\"},{\"source_id\":\"campaign_16\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_189\",\"detail\":\"Eligible placement in Nashik; cap $150.\"},{\"source_id\":\"scope_190\",\"detail\":\"Parbhani placement is not eligible for this buy.\"},{\"source_id\":\"ad-limit_706\",\"detail\":\"ad_167: For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.\"},{\"source_id\":\"delivery_618\",\"detail\":\"ad_167 in Nashik: historical spend and delivery.\"},{\"source_id\":\"delivery_619\",\"detail\":\"ad_167 in Nashik: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1292\",\"detail\":\"ad_167 Nashik: 24 qualifying outcomes.\"},{\"source_id\":\"secondary-report_711\",\"detail\":\"ad_167 Nashik: 15 of 180 over 3 days.\"},{\"source_id\":\"outcome-report_1294\",\"detail\":\"ad_167 Nashik: 57 qualifying outcomes.\"},{\"source_id\":\"secondary-report_712\",\"detail\":\"ad_167 Nashik: 12 of 141 over 3 days.\"},{\"source_id\":\"ad-limit_705\",\"detail\":\"ad_71: For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.\"},{\"source_id\":\"delivery_617\",\"detail\":\"ad_71 in Nashik: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1290\",\"detail\":\"ad_71 Nashik: 48 qualifying outcomes.\"},{\"source_id\":\"secondary-report_710\",\"detail\":\"ad_71 Nashik: 30 of 327 over 3 days.\"},{\"source_id\":\"ab-test_457\",\"detail\":\"Completed comparison used to explain what changed between arms.\"},{\"source_id\":\"ad_71\",\"detail\":\"Creative inspected: An Amul social post promoting a new ice-cream parlour outlet, showing the storefront above a blue panel with the tagline 'Your favourite flavours, now closer to you' and the outlet's full street address.\"},{\"source_id\":\"ad_167\",\"detail\":\"Creative inspected: An Amul social post promoting a new ice-cream parlour outlet, showing the storefront above a blue panel with the tagline 'Your favourite flavours, now closer to you' and the outlet's full street address.\"}]",
+    "rationale": "Nothing is funded, so the full $150 stays unallocated because signed limits and results leave no other supported booking. Both ads are excluded because the artwork shows the Sambhajinagar address, so neither can be credited to the new opening line. Receipt verification and rejected-code reconciliation are unconfirmed in the evidence, so paid receipts cannot be matched. The completed comparison favours ad_167 at $4.35 per outcome against $7.34, but it is historical only. A future Nashik booking needs a cleared render showing the Panchvati Nashik location and no other store address, with the caption and CTA unchanged."
+   }
+  }
+ ]
+}

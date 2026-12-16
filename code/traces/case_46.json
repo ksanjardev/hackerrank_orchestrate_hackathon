@@ -1,0 +1,267 @@
+{
+ "case_id": "case_46",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_46",
+    "campaign_id": "campaign_13",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first verified two-channel cross-posts? Use delivery_1963 as the reference extract for this review. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+    "as_of": "2026-04-11",
+    "decision_deadline": "2026-04-14",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "two_channel_publication_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.009,
+   "step": "tool:get_brief",
+   "file": "fanout.md"
+  },
+  {
+   "t": 0.009,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1081",
+    "scope_1082",
+    "scope_1083"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_58",
+     "scope_id": "scope_1082",
+     "deliveries": [
+      "delivery_1960"
+     ],
+     "spend": 310.15,
+     "outcomes": 75,
+     "rate": 10.416666666666666,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4120",
+      "secondary-report_2029"
+     ]
+    },
+    {
+     "ad_id": "ad_61",
+     "scope_id": "scope_1082",
+     "deliveries": [
+      "delivery_1961"
+     ],
+     "spend": 310.15,
+     "outcomes": 55,
+     "rate": 9.803921568627452,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4122",
+      "secondary-report_2030"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.009,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.01,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "extra_limits": [
+     {
+      "metric": "two_channel_publication_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12
+     }
+    ],
+    "reference_note": "delivery_1963 is not a usable performance benchmark. It matches on audience (new workspaces preparing a first two-channel announcement), region (US Eastern), ad (ad_58) and source (campaign). However, the record gives only the date (2026-03-10), copy and case link, with no spend, outcomes, failure rate or confirmation status. Its date also falls before the current delivery window (2026-03-31). The report's stronger look cannot be checked against this extract, so it should not set the cost-per-outcome target.",
+    "notes": [
+     "Primary metric is cost per first confirmed two-channel cross-post. Scope scope_1082 (US Eastern) is the only eligible scope with a spend cap, at USD 135.",
+     "ad_58 in scope_1082: 75 confirmed outcomes on USD 310.15 spend, cost per outcome USD 4.14, failure rate 10.42% (25/240), inside the 12% limit with 1.58 points of room.",
+     "ad_61 in scope_1082: 55 confirmed outcomes on USD 310.15 spend, cost per outcome USD 5.64, failure rate 9.80% (25/255), inside the 12% limit with 2.20 points of room.",
+     "ad_58 is cheaper per confirmed outcome (USD 4.14 vs USD 5.64) but has a higher failure rate (10.42% vs 9.80%). Both pass the failure-rate limit.",
+     "Neither ad has a creative placement rule in the evidence (media is empty and no visual was needed), so no exclusions apply.",
+     "The brief's total budget of USD 560 with a USD 280 testing allowance is not the decision cap. The request's USD 135 scope cap applies to this review.",
+     "No outcome value or incentive cost was given, so no contribution per outcome is set and net-value optimisation is not used.",
+     "No test was requested and no completed A/B tests exist, so no test block is included."
+    ]
+   }
+  },
+  {
+   "t": 0.01,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_58",
+     "scope": {
+      "scope_id": "scope_1082"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.011,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_46",
+     "campaign_id": "campaign_13",
+     "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first verified two-channel cross-posts? Use delivery_1963 as the reference extract for this review. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+     "as_of": "2026-04-11",
+     "decision_deadline": "2026-04-14",
+     "budget_usd": "135",
+     "objective": "cost_per_outcome",
+     "success_event": "first_confirmed_two_channel_cross_post",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "two_channel_publication_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_58",
+      "scope": {
+       "scope_id": "scope_1082"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_58",
+      "scope_id": "scope_1082",
+      "region": "US Eastern",
+      "spend_usd": 310.15,
+      "outcomes": 75,
+      "cost_per_outcome_usd": 4.14,
+      "outcomes_per_100_usd": 24.18,
+      "rate_pct": 10.42,
+      "numerator": 25,
+      "denominator": 240,
+      "points_inside_limit": 1.58,
+      "max_adverse_events_within_limit": 28,
+      "rate_with_one_more_adverse_event_pct": 10.83,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_61",
+      "scope_id": "scope_1082",
+      "region": "US Eastern",
+      "spend_usd": 310.15,
+      "outcomes": 55,
+      "cost_per_outcome_usd": 5.64,
+      "outcomes_per_100_usd": 17.73,
+      "rate_pct": 9.8,
+      "numerator": 25,
+      "denominator": 255,
+      "points_inside_limit": 2.2,
+      "max_adverse_events_within_limit": 30,
+      "rate_with_one_more_adverse_event_pct": 10.2,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 135.0,
+     "historical_spend_usd": 310.15,
+     "historical_outcomes": 75,
+     "pooled_cost_per_outcome_usd": 4.14,
+     "pooled_numerator": 25,
+     "pooled_denominator": 240,
+     "pooled_rate_pct": 10.42
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Primary metric is cost per first confirmed two-channel cross-post. Scope scope_1082 (US Eastern) is the only eligible scope with a spend cap, at USD 135.",
+     "ad_58 in scope_1082: 75 confirmed outcomes on USD 310.15 spend, cost per outcome USD 4.14, failure rate 10.42% (25/240), inside the 12% limit with 1.58 points of room.",
+     "ad_61 in scope_1082: 55 confirmed outcomes on USD 310.15 spend, cost per outcome USD 5.64, failure rate 9.80% (25/255), inside the 12% limit with 2.20 points of room.",
+     "ad_58 is cheaper per confirmed outcome (USD 4.14 vs USD 5.64) but has a higher failure rate (10.42% vs 9.80%). Both pass the failure-rate limit.",
+     "Neither ad has a creative placement rule in the evidence (media is empty and no visual was needed), so no exclusions apply.",
+     "The brief's total budget of USD 560 with a USD 280 testing allowance is not the decision cap. The request's USD 135 scope cap applies to this review.",
+     "No outcome value or incentive cost was given, so no contribution per outcome is set and net-value optimisation is not used.",
+     "No test was requested and no completed A/B tests exist, so no test block is included."
+    ],
+    "reference_note": "delivery_1963 is not a usable performance benchmark. It matches on audience (new workspaces preparing a first two-channel announcement), region (US Eastern), ad (ad_58) and source (campaign). However, the record gives only the date (2026-03-10), copy and case link, with no spend, outcomes, failure rate or confirmation status. Its date also falls before the current delivery window (2026-03-31). The report's stronger look cannot be checked against this extract, so it should not set the cost-per-outcome target.",
+    "report_status": [
+     {
+      "ad_id": "ad_58",
+      "region": "US Eastern",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_61",
+      "region": "US Eastern",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_61",
+      "region": "US Eastern",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 5.64
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_58",
+      "region": "US Eastern",
+      "spend_usd": 292.9,
+      "outcomes": null
+     },
+     {
+      "ad_id": "ad_61",
+      "region": "US Pacific",
+      "spend_usd": 365.25,
+      "outcomes": 125
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.012,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.012,
+   "step": "output",
+   "row": {
+    "case_id": "case_46",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1082\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1082\"},\"spend_usd\":310.15,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.42,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1082\"},\"spend_usd\":310.15,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.64,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_46\",\"detail\":\"Request terms: $135 budget, cutoff 2026-04-11, two_channel_publication_failure_rate <= 12%.\"},{\"source_id\":\"campaign_13\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1081\",\"detail\":\"US Eastern placement is not eligible for this buy.\"},{\"source_id\":\"scope_1082\",\"detail\":\"Eligible placement in US Eastern; cap $135.\"},{\"source_id\":\"scope_1083\",\"detail\":\"US Pacific placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1960\",\"detail\":\"ad_58 in US Eastern: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4120\",\"detail\":\"ad_58 US Eastern: 75 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2029\",\"detail\":\"ad_58 US Eastern: 25 of 240 over 3 days.\"},{\"source_id\":\"delivery_1961\",\"detail\":\"ad_61 in US Eastern: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4122\",\"detail\":\"ad_61 US Eastern: 55 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2030\",\"detail\":\"ad_61 US Eastern: 25 of 255 over 3 days.\"},{\"source_id\":\"delivery_1963\",\"detail\":\"delivery_1963 is not a usable performance benchmark. It matches on audience (new workspaces preparing a first two-channel announcement), region (US Eastern), ad (ad_58) and source (campaign). However, the record gives only the date (2026-03-10), copy and case link, with no spend, outcomes, failure rate or confirmation status. Its date also falls before the current delivery window (2026-03-31). The report's stronger look cannot be checked against this extract, so it should not set the cost-per-outcome target.\"}]",
+    "rationale": "The past report is not a usable benchmark: delivery_1963 gives only a date, copy and case link, with no spend, outcomes, failure rate or confirmation status, and it predates the current delivery window, so it should not set the cost-per-outcome target. The full USD 135 goes to ad_58 in US Eastern (scope_1082), which delivered 75 confirmed outcomes at USD 4.14 each, versus USD 5.64 for ad_61. Its 10.42% failure rate sits inside the 12% limit with 1.58 points of room, and one more adverse event would still be inside at 10.83%. ad_61 is not funded because its placement cap is already used by the funded ads. Both ads' outcome counts and failure rates are confirmed with no unsettled reports, so nothing is pending before the 2026-04-14 deadline."
+   }
+  }
+ ]
+}

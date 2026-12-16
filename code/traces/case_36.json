@@ -1,0 +1,308 @@
+{
+ "case_id": "case_36",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_36",
+    "campaign_id": "campaign_02",
+    "question": "We can run one more $125 block for Target. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for ad_09 and $25 for ad_11. These amounts already reflect returns and offer credits. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+    "as_of": "2026-12-16",
+    "decision_deadline": "2026-12-19",
+    "budget_usd": "125",
+    "objective": "net_value",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "late_gift_fulfillment_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "6"
+   }
+  },
+  {
+   "t": 0.029,
+   "step": "tool:get_brief",
+   "file": "target.md"
+  },
+  {
+   "t": 0.029,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1379"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_09",
+     "scope_id": "scope_1379",
+     "deliveries": [
+      "delivery_2372"
+     ],
+     "spend": 1340.64,
+     "outcomes": 280,
+     "rate": 3.6144578313253013,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4980",
+      "secondary-report_2383"
+     ]
+    },
+    {
+     "ad_id": "ad_11",
+     "scope_id": "scope_1379",
+     "deliveries": [
+      "delivery_2373"
+     ],
+     "spend": 1340.64,
+     "outcomes": 224,
+     "rate": 3.8461538461538463,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4982",
+      "secondary-report_2384"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.029,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.031,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "single_block",
+    "blocks": [
+     {
+      "ad_id": "ad_09",
+      "scope_id": "scope_1379",
+      "price_usd": 125
+     },
+     {
+      "ad_id": "ad_11",
+      "scope_id": "scope_1379",
+      "price_usd": 125
+     }
+    ],
+    "contribution_by_ad": {
+     "ad_09": 22,
+     "ad_11": 25
+    },
+    "extra_limits": [
+     {
+      "metric": "late_gift_fulfillment_rate",
+      "operator": "<=",
+      "limit_pct": 6
+     }
+    ],
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "The peer record (ad_10, Best Buy, Garmin fēnix 8) is not a fair benchmark. It is a different brand, product and campaign goal (fulfilled Garmin units), and its delivery_2290 counts engagement interactions over a different reporting window. Use it for no decision.",
+    "notes": [
+     "Only one $125 block can be funded, and only one of ad_09 (Apple Watch Series 12, contribution $22 per qualifying unit) or ad_11 (AirPods Max 2, contribution $25 per qualifying unit) can be chosen. Both blocks sit in scope_1379 (Twin Cities, Instagram feed, iOS, en-US).",
+     "Contribution per qualifying unit is the signed value published and effective 2026-12-15, already net of returns and offer credits. Confirmed outcomes are counted as featured Apple units paid and fulfilled, with cancellations and returns deducted.",
+     "Historical performance in scope_1379 (Dec 1 delivery, $1,340.64 spend each): ad_09 had 280 outcomes (cost per outcome $4.79) and ad_11 had 224 outcomes (cost per outcome $5.99). Those outcomes are in the evidence but the per-unit contribution, not the outcome count, drives the value comparison.",
+     "The secondary metric is late_gift_fulfillment_rate, which must be at or below 6%. ad_09 measured a rate of 3.61% and ad_11 a rate of 3.85%, both inside the limit, with 2.39 and 2.15 points of headroom respectively.",
+     "No completed tests exist and no creative edit or placement rule was requested, so no creative inspection or test was needed."
+    ]
+   }
+  },
+  {
+   "t": 0.031,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_09",
+     "scope": {
+      "scope_id": "scope_1379"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "mode": "single_block",
+   "blocks": [
+    {
+     "ad_id": "ad_09",
+     "scope_id": "scope_1379",
+     "price_usd": 125.0,
+     "projected_outcomes": 26,
+     "projected_value": 447.0
+    },
+    {
+     "ad_id": "ad_11",
+     "scope_id": "scope_1379",
+     "price_usd": 125.0,
+     "projected_outcomes": 20,
+     "projected_value": 375.0
+    }
+   ],
+   "not_fundable": []
+  },
+  {
+   "t": 0.031,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_36",
+     "campaign_id": "campaign_02",
+     "question": "We can run one more $125 block for Target. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for ad_09 and $25 for ad_11. These amounts already reflect returns and offer credits. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+     "as_of": "2026-12-16",
+     "decision_deadline": "2026-12-19",
+     "budget_usd": "125",
+     "objective": "net_value",
+     "success_event": "net_fulfilled_featured_apple_unit",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "late_gift_fulfillment_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "6"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_09",
+      "scope": {
+       "scope_id": "scope_1379"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_09",
+      "scope_id": "scope_1379",
+      "region": "Twin Cities",
+      "spend_usd": 1340.64,
+      "outcomes": 280,
+      "cost_per_outcome_usd": 4.79,
+      "outcomes_per_100_usd": 20.89,
+      "rate_pct": 3.61,
+      "numerator": 42,
+      "denominator": 1162,
+      "points_inside_limit": 2.39,
+      "max_adverse_events_within_limit": 69,
+      "rate_with_one_more_adverse_event_pct": 3.7,
+      "net_value_usd": 4819.36,
+      "unit_value_usd": 22.0,
+      "gross_contribution_usd": 6160.0,
+      "net_value_per_usd": 3.59,
+      "net_value_with_one_outcome_reversed_usd": 4797.36,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_11",
+      "scope_id": "scope_1379",
+      "region": "Twin Cities",
+      "spend_usd": 1340.64,
+      "outcomes": 224,
+      "cost_per_outcome_usd": 5.99,
+      "outcomes_per_100_usd": 16.71,
+      "rate_pct": 3.85,
+      "numerator": 28,
+      "denominator": 728,
+      "points_inside_limit": 2.15,
+      "max_adverse_events_within_limit": 43,
+      "rate_with_one_more_adverse_event_pct": 3.98,
+      "net_value_usd": 4259.36,
+      "unit_value_usd": 25.0,
+      "gross_contribution_usd": 5600.0,
+      "net_value_per_usd": 3.18,
+      "net_value_with_one_outcome_reversed_usd": 4234.36,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 125.0,
+     "historical_spend_usd": 1340.64,
+     "historical_outcomes": 280,
+     "pooled_cost_per_outcome_usd": 4.79,
+     "pooled_numerator": 42,
+     "pooled_denominator": 1162,
+     "pooled_rate_pct": 3.61
+    },
+    "not_fundable": [],
+    "blocks": [
+     {
+      "ad_id": "ad_09",
+      "scope_id": "scope_1379",
+      "price_usd": 125.0,
+      "projected_outcomes": 26,
+      "projected_value": 447.0
+     },
+     {
+      "ad_id": "ad_11",
+      "scope_id": "scope_1379",
+      "price_usd": 125.0,
+      "projected_outcomes": 20,
+      "projected_value": 375.0
+     }
+    ],
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Only one $125 block can be funded, and only one of ad_09 (Apple Watch Series 12, contribution $22 per qualifying unit) or ad_11 (AirPods Max 2, contribution $25 per qualifying unit) can be chosen. Both blocks sit in scope_1379 (Twin Cities, Instagram feed, iOS, en-US).",
+     "Contribution per qualifying unit is the signed value published and effective 2026-12-15, already net of returns and offer credits. Confirmed outcomes are counted as featured Apple units paid and fulfilled, with cancellations and returns deducted.",
+     "Historical performance in scope_1379 (Dec 1 delivery, $1,340.64 spend each): ad_09 had 280 outcomes (cost per outcome $4.79) and ad_11 had 224 outcomes (cost per outcome $5.99). Those outcomes are in the evidence but the per-unit contribution, not the outcome count, drives the value comparison.",
+     "The secondary metric is late_gift_fulfillment_rate, which must be at or below 6%. ad_09 measured a rate of 3.61% and ad_11 a rate of 3.85%, both inside the limit, with 2.39 and 2.15 points of headroom respectively.",
+     "No completed tests exist and no creative edit or placement rule was requested, so no creative inspection or test was needed."
+    ],
+    "reference_note": "The peer record (ad_10, Best Buy, Garmin fēnix 8) is not a fair benchmark. It is a different brand, product and campaign goal (fulfilled Garmin units), and its delivery_2290 counts engagement interactions over a different reporting window. Use it for no decision.",
+    "report_status": [
+     {
+      "ad_id": "ad_09",
+      "region": "Twin Cities",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_11",
+      "region": "Twin Cities",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_11",
+      "region": "Twin Cities",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 5.99
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.033,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.033,
+   "step": "output",
+   "row": {
+    "case_id": "case_36",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1379\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1379\"},\"spend_usd\":1340.64,\"qualifying_outcomes\":280,\"primary\":{\"name\":\"net_value\",\"value\":4819.36,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.61,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1379\"},\"spend_usd\":1340.64,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"net_value\",\"value\":4259.36,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.85,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1379\"},\"spend_usd\":125,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"net_value\",\"value\":447,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.61,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1379\"},\"spend_usd\":125,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"net_value\",\"value\":375,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.85,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_36\",\"detail\":\"Request terms: $125 budget, cutoff 2026-12-16, late_gift_fulfillment_rate <= 6%.\"},{\"source_id\":\"campaign_02\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1379\",\"detail\":\"Eligible placement in Twin Cities; cap $125.\"},{\"source_id\":\"delivery_2372\",\"detail\":\"ad_09 in Twin Cities: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4980\",\"detail\":\"ad_09 Twin Cities: 280 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2383\",\"detail\":\"ad_09 Twin Cities: 42 of 1162 over 3 days.\"},{\"source_id\":\"delivery_2373\",\"detail\":\"ad_11 in Twin Cities: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4982\",\"detail\":\"ad_11 Twin Cities: 224 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2384\",\"detail\":\"ad_11 Twin Cities: 28 of 728 over 3 days.\"}]",
+    "rationale": "ad_09 (Apple Watch Series 12) leads and receives the full $125 block, with nothing left unallocated. ad_11 (AirPods Max 2) has the higher signed contribution at $25 per unit against $22, but its placement cap is zero or already used by the funded ads, so it cannot take this money. ad_09's projected value is $447 against $375 for ad_11's block, and its late_gift_fulfillment_rate of 3.61% sits 2.39 points inside the 6% limit, rising only to 3.70% with one more adverse event. The plan would change if ad_11's placement cap opened, since its higher contribution would then favor it. Both outcome counts and the secondary metric are confirmed, so no report is pending before the 2026-12-19 deadline."
+   }
+  }
+ ]
+}

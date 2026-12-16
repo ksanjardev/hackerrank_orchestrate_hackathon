@@ -1,0 +1,258 @@
+{
+ "case_id": "case_218",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_218",
+    "campaign_id": "campaign_18",
+    "question": "Which creative earns the next $160 when the client is optimizing for fulfilled first grocery orders and caps the substitution rate at 10%? Count one paid and fulfilled first grocery order per eligible customer.",
+    "as_of": "2026-07-05",
+    "decision_deadline": "2026-07-09",
+    "budget_usd": "160",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "amazon.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_429",
+    "scope_430"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_81",
+     "scope_id": "scope_429",
+     "deliveries": [
+      "delivery_967"
+     ],
+     "spend": 691.2,
+     "outcomes": 136,
+     "rate": 10.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1981",
+      "secondary-report_1036"
+     ]
+    },
+    {
+     "ad_id": "ad_82",
+     "scope_id": "scope_429",
+     "deliveries": [
+      "delivery_968"
+     ],
+     "spend": 691.2,
+     "outcomes": 96,
+     "rate": 8.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1983",
+      "secondary-report_1037"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.001,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "substitution_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "notes": [
+     "Objective is cost per fulfilled first grocery order, with the primary value for each ad taken from confirmed outcomes: ad_81 at $5.08 per outcome (136 outcomes on $691.2) and ad_82 at $7.20 per outcome (96 outcomes on $691.2).",
+     "Substitution rate is the secondary gate at <=10%. ad_81 is exactly at 10.0% (73/730) and passes, but has zero headroom: one more adverse event would make it 10.14%. ad_82 is at 8.0% (64/800), with 2 points of headroom.",
+     "scope_429 (Atlanta, Instagram Reels, iOS, en-US) is the only eligible scope, with a $160 max spend. scope_430 is not eligible and has no performance data, so it is not funded.",
+     "No outcome value or incentive cost was provided, so no contribution figure is set; the decision is on cost per outcome and the substitution gate only.",
+     "Both ads have confirmed outcome snapshots dated 2026-06-20, and the decision deadline is 2026-07-09, with the cutoff on 2026-07-05.",
+     "No completed A/B test, peer benchmark or creative edit was requested, so no test or creative recommendation is included."
+    ]
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_81",
+     "scope": {
+      "scope_id": "scope_429"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.001,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_218",
+     "campaign_id": "campaign_18",
+     "question": "Which creative earns the next $160 when the client is optimizing for fulfilled first grocery orders and caps the substitution rate at 10%? Count one paid and fulfilled first grocery order per eligible customer.",
+     "as_of": "2026-07-05",
+     "decision_deadline": "2026-07-09",
+     "budget_usd": "160",
+     "objective": "cost_per_outcome",
+     "success_event": "fulfilled_eligible_first_grocery_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "substitution_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_81",
+      "scope": {
+       "scope_id": "scope_429"
+      },
+      "allocation_usd": 160
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_81",
+      "scope_id": "scope_429",
+      "region": "Atlanta",
+      "spend_usd": 691.2,
+      "outcomes": 136,
+      "cost_per_outcome_usd": 5.08,
+      "outcomes_per_100_usd": 19.68,
+      "rate_pct": 10.0,
+      "numerator": 73,
+      "denominator": 730,
+      "points_inside_limit": 0.0,
+      "max_adverse_events_within_limit": 73,
+      "rate_with_one_more_adverse_event_pct": 10.14,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_82",
+      "scope_id": "scope_429",
+      "region": "Atlanta",
+      "spend_usd": 691.2,
+      "outcomes": 96,
+      "cost_per_outcome_usd": 7.2,
+      "outcomes_per_100_usd": 13.89,
+      "rate_pct": 8.0,
+      "numerator": 64,
+      "denominator": 800,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 80,
+      "rate_with_one_more_adverse_event_pct": 8.12,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 160.0,
+     "historical_spend_usd": 691.2,
+     "historical_outcomes": 136,
+     "pooled_cost_per_outcome_usd": 5.08,
+     "pooled_numerator": 73,
+     "pooled_denominator": 730,
+     "pooled_rate_pct": 10.0
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Objective is cost per fulfilled first grocery order, with the primary value for each ad taken from confirmed outcomes: ad_81 at $5.08 per outcome (136 outcomes on $691.2) and ad_82 at $7.20 per outcome (96 outcomes on $691.2).",
+     "Substitution rate is the secondary gate at <=10%. ad_81 is exactly at 10.0% (73/730) and passes, but has zero headroom: one more adverse event would make it 10.14%. ad_82 is at 8.0% (64/800), with 2 points of headroom.",
+     "scope_429 (Atlanta, Instagram Reels, iOS, en-US) is the only eligible scope, with a $160 max spend. scope_430 is not eligible and has no performance data, so it is not funded.",
+     "No outcome value or incentive cost was provided, so no contribution figure is set; the decision is on cost per outcome and the substitution gate only.",
+     "Both ads have confirmed outcome snapshots dated 2026-06-20, and the decision deadline is 2026-07-09, with the cutoff on 2026-07-05.",
+     "No completed A/B test, peer benchmark or creative edit was requested, so no test or creative recommendation is included."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_81",
+      "region": "Atlanta",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_82",
+      "region": "Atlanta",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_82",
+      "region": "Atlanta",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 7.2
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_81",
+      "region": "Chicago",
+      "spend_usd": 863.92,
+      "outcomes": 184
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.002,
+   "step": "output",
+   "row": {
+    "case_id": "case_218",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_429\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_429\"},\"spend_usd\":691.2,\"qualifying_outcomes\":136,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.08,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":10,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_429\"},\"spend_usd\":691.2,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_218\",\"detail\":\"Request terms: $160 budget, cutoff 2026-07-05, substitution_rate <= 10%.\"},{\"source_id\":\"campaign_18\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_429\",\"detail\":\"Eligible placement in Atlanta; cap $160.\"},{\"source_id\":\"scope_430\",\"detail\":\"Chicago placement is not eligible for this buy.\"},{\"source_id\":\"delivery_967\",\"detail\":\"ad_81 in Atlanta: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1981\",\"detail\":\"ad_81 Atlanta: 136 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1036\",\"detail\":\"ad_81 Atlanta: 73 of 730 over 3 days.\"},{\"source_id\":\"delivery_968\",\"detail\":\"ad_82 in Atlanta: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1983\",\"detail\":\"ad_82 Atlanta: 96 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1037\",\"detail\":\"ad_82 Atlanta: 64 of 800 over 3 days.\"}]",
+    "rationale": "ad_81 earns the next $160 in Atlanta (scope_429) because it has the lower cost per fulfilled first grocery order, $5.08 against $7.20 for ad_82, and it passes the 10% substitution cap at exactly 10.0%. It has no headroom, though: one more substitution event would push it to 10.14%, outside the limit. ad_82 is not funded because its placement cap is already used by the funded ads, even though it passes at 8.0%. All $160 is allocated, so nothing is left over. If ad_81's substitution rate exceeds 10%, the money should move to ad_82."
+   }
+  }
+ ]
+}

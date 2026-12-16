@@ -1,0 +1,364 @@
+{
+ "case_id": "case_625",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_625",
+    "campaign_id": "campaign_17",
+    "question": "We need to book the Renault dealer-calendar placement in Greater London today. Compare the copy and artwork of both apparently eligible units to the signed conditions. Which one can be reserved, and what exact cue belongs in future dealer-calendar artwork? Count one attended test drive in the featured electric trim per eligible business.",
+    "as_of": "2026-04-24",
+    "decision_deadline": "2026-04-28",
+    "budget_usd": "155",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "dealer_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "18"
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_brief",
+   "file": "renault.md"
+  },
+  {
+   "t": 0.004,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1375",
+    "scope_1376"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_75",
+     "scope_id": "scope_1375",
+     "deliveries": [
+      "delivery_2366"
+     ],
+     "spend": 376.3,
+     "outcomes": 60,
+     "rate": 14.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4968",
+      "secondary-report_2377"
+     ]
+    },
+    {
+     "ad_id": "ad_76",
+     "scope_id": "scope_1375",
+     "deliveries": [
+      "delivery_2367"
+     ],
+     "spend": 376.3,
+     "outcomes": 60,
+     "rate": 14.285714285714286,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4970",
+      "secondary-report_2378"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.007,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_75",
+   "result": {
+    "ad_id": "ad_75",
+    "brand": "Renault",
+    "source": "campaign",
+    "copy": "Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.",
+    "cta": "Learn More",
+    "media_path": "media/renault/discover-kangoo-28046608111677272.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A vertical studio product shot of a white Renault Kangoo Van viewed from the front three-quarter angle against a soft grey gradient backdrop, with the Renault name and model text at the top and the Renault diamond logo at lower right.",
+     "on_screen_text": [
+      "RENAULT",
+      "KANGOO VAN",
+      "KANGOO VAN"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A white Renault Kangoo Van angled toward the camera from the front left, with its front grille, headlights and bumper visible, and a small black-and-white 'KANGOO VAN' badge on the front bumper. The van sits on a light grey studio floor with a soft shadow beneath it. Top-left text reads 'RENAULT' above 'KANGOO VAN'. A large outlined Renault diamond logo sits at lower right. No people, no setting beyond the studio backdrop, no offer text visible."
+      }
+     ],
+     "details": [
+      "Vehicle: Renault Kangoo Van, white body colour, front three-quarter view",
+      "Model name shown on front bumper badge and in top-left headline",
+      "Van occupies roughly the middle-to-upper-middle portion of the vertical frame, with the lower third showing empty grey gradient and the Renault diamond logo",
+      "Vehicle appears to be a panel van with side windows absent in the rear-side panel; roof antenna visible",
+      "No location, address, price, offer, or call-to-action visible"
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.011,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_76",
+   "result": {
+    "ad_id": "ad_76",
+    "brand": "Renault",
+    "source": "campaign",
+    "copy": "Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.",
+    "cta": "Book Now",
+    "media_path": "media/renault/kangoo-electric-test-drive-958576530566999.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A vertical still ad showing a white Renault Kangoo E-Tech Electric van parked on a paved surface in front of a blue-painted building and a green wall, with the Renault diamond logo and product name overlaid.",
+     "on_screen_text": [
+      "RENAULT KANGOO",
+      "E-TECH ELECTRIC"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A single white Renault Kangoo E-Tech Electric panel van, three-quarter front view angled to the right, parked on a grey paved ground. Behind it is a dark green wall on the left and a blue-painted brick building with a window and dark awning on the right, under a clear blue sky. Two-line white uppercase text sits in the upper left over the sky. The white Renault diamond logo sits in the lower right over the pavement. The van occupies roughly the middle third of the frame's height and about half its width."
+      }
+     ],
+     "details": [
+      "Vehicle: Renault Kangoo E-Tech Electric, white, panel van body with a windowless rear side panel and front side windows on the cab",
+      "Vehicle is shown front three-quarter, with headlights, grille and Renault badge visible on the front",
+      "Location: no address or place name visible",
+      "Offer or price: none visible",
+      "Vehicle fills roughly half the frame width and sits in the central band of a 9:16 vertical layout",
+      "Logo: white Renault diamond in the lower right, product name in white uppercase at upper left"
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.011,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_75",
+      "scope_id": "scope_1375",
+      "reason": "Book Now direct-booking flight requires the exact E-Tech Electric trim in the artwork itself; ad_75 artwork shows only 'KANGOO VAN' on screen and on the bumper badge, and its caption is not sufficient.",
+      "source_id": "ad-limit_695"
+     }
+    ],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "dealer_no_show_rate",
+      "operator": "<=",
+      "limit_pct": 18
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_75",
+      "element": "trim line in artwork",
+      "proposed_change": "Add the exact trim text 'KANGOO E-TECH ELECTRIC' to the artwork (next to or below the existing 'KANGOO VAN' text) before any Book Now placement, and keep the participating-dealer invitation.",
+      "reference": "On-screen text 'KANGOO VAN' top-left and 'KANGOO VAN' badge on the front bumper; no E-Tech Electric trim shown",
+      "source_id": "ad-limit_695"
+     }
+    ],
+    "notes": [
+     "Only ad_76 is eligible to reserve: its Book Now artwork shows 'E-TECH ELECTRIC' on screen and its copy keeps the participating Renault dealer invitation.",
+     "ad_76 is capped at USD 128 by the latest limit (ad-limit_692, effective 2026-04-23), superseding the earlier USD 155 cap; this is within the USD 155 scope cap and the USD 155 budget.",
+     "ad_76 recorded 60 outcomes on USD 376.3 spend (USD 6.27 per outcome) with a dealer no-show rate of 14.29%, inside the 18% limit (3.71 points of headroom).",
+     "The outcome snapshot for ad_76 has no stated definition, and the funnel shows 203 test_drive_booked. The attended-test-drive definition needs confirmation before counting outcomes as attended test drives.",
+     "No completed A/B tests are in the evidence, so no test is planned.",
+     "The Ford Pro peer records are not fair benchmarks: they are for a different product (Ranger and E-Transit Custom), a different event, and a different window, so they were not used."
+    ]
+   }
+  },
+  {
+   "t": 0.011,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_76",
+     "scope": {
+      "scope_id": "scope_1375"
+     },
+     "allocation_usd": 128
+    }
+   ],
+   "unallocated": 27,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_75",
+     "scope_id": "scope_1375",
+     "reasons": [
+      "excluded: Book Now direct-booking flight requires the exact E-Tech Electric trim in the artwork itself; ad_75 artwork shows only 'KANGOO VAN' on screen and on the bumper badge, and its caption is not sufficient."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.011,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_625",
+     "campaign_id": "campaign_17",
+     "question": "We need to book the Renault dealer-calendar placement in Greater London today. Compare the copy and artwork of both apparently eligible units to the signed conditions. Which one can be reserved, and what exact cue belongs in future dealer-calendar artwork? Count one attended test drive in the featured electric trim per eligible business.",
+     "as_of": "2026-04-24",
+     "decision_deadline": "2026-04-28",
+     "budget_usd": "155",
+     "objective": "cost_per_outcome",
+     "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "dealer_no_show_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "18"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_76",
+      "scope": {
+       "scope_id": "scope_1375"
+      },
+      "allocation_usd": 128
+     }
+    ],
+    "unallocated_usd": 27,
+    "placements": [
+     {
+      "ad_id": "ad_75",
+      "scope_id": "scope_1375",
+      "region": "Greater London",
+      "spend_usd": 376.3,
+      "outcomes": 60,
+      "cost_per_outcome_usd": 6.27,
+      "outcomes_per_100_usd": 15.94,
+      "rate_pct": 14.0,
+      "numerator": 35,
+      "denominator": 250,
+      "points_inside_limit": 4.0,
+      "max_adverse_events_within_limit": 45,
+      "rate_with_one_more_adverse_event_pct": 14.4,
+      "ad_spend_ceiling_usd": 155.0,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 27.0
+     },
+     {
+      "ad_id": "ad_76",
+      "scope_id": "scope_1375",
+      "region": "Greater London",
+      "spend_usd": 376.3,
+      "outcomes": 60,
+      "cost_per_outcome_usd": 6.27,
+      "outcomes_per_100_usd": 15.94,
+      "rate_pct": 14.29,
+      "numerator": 29,
+      "denominator": 203,
+      "points_inside_limit": 3.71,
+      "max_adverse_events_within_limit": 36,
+      "rate_with_one_more_adverse_event_pct": 14.78,
+      "ad_spend_ceiling_usd": 128.0,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 128.0,
+     "historical_spend_usd": 376.3,
+     "historical_outcomes": 60,
+     "pooled_cost_per_outcome_usd": 6.27,
+     "pooled_numerator": 29,
+     "pooled_denominator": 203,
+     "pooled_rate_pct": 14.29
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_75",
+      "scope_id": "scope_1375",
+      "reasons": [
+       "excluded: Book Now direct-booking flight requires the exact E-Tech Electric trim in the artwork itself; ad_75 artwork shows only 'KANGOO VAN' on screen and on the bumper badge, and its caption is not sufficient."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Only ad_76 is eligible to reserve: its Book Now artwork shows 'E-TECH ELECTRIC' on screen and its copy keeps the participating Renault dealer invitation.",
+     "ad_76 is capped at USD 128 by the latest limit (ad-limit_692, effective 2026-04-23), superseding the earlier USD 155 cap; this is within the USD 155 scope cap and the USD 155 budget.",
+     "ad_76 recorded 60 outcomes on USD 376.3 spend (USD 6.27 per outcome) with a dealer no-show rate of 14.29%, inside the 18% limit (3.71 points of headroom).",
+     "The outcome snapshot for ad_76 has no stated definition, and the funnel shows 203 test_drive_booked. The attended-test-drive definition needs confirmation before counting outcomes as attended test drives.",
+     "No completed A/B tests are in the evidence, so no test is planned.",
+     "The Ford Pro peer records are not fair benchmarks: they are for a different product (Ranger and E-Transit Custom), a different event, and a different window, so they were not used."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_75",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_76",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_75",
+      "region": "Greater London",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 6.27
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_169",
+      "region": "West Midlands",
+      "spend_usd": 425.55,
+      "outcomes": 90
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.012,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.012,
+   "step": "output",
+   "row": {
+    "case_id": "case_625",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_1375\"},\"allocation_usd\":128}]",
+    "unallocated_budget_usd": 27,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1375\"},\"spend_usd\":376.3,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_1375\"},\"spend_usd\":376.3,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":14.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_75\",\"element\":\"trim line in artwork\",\"proposed_change\":\"Add the exact trim text 'KANGOO E-TECH ELECTRIC' to the artwork (next to or below the existing 'KANGOO VAN' text) before any Book Now placement, and keep the participating-dealer invitation.\",\"reference\":\"On-screen text 'KANGOO VAN' top-left and 'KANGOO VAN' badge on the front bumper; no E-Tech Electric trim shown\",\"source_id\":\"ad-limit_695\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_625\",\"detail\":\"Request terms: $155 budget, cutoff 2026-04-24, dealer_no_show_rate <= 18%.\"},{\"source_id\":\"campaign_17\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1375\",\"detail\":\"Eligible placement in Greater London; cap $155.\"},{\"source_id\":\"scope_1376\",\"detail\":\"West Midlands placement is not eligible for this buy.\"},{\"source_id\":\"ad-limit_695\",\"detail\":\"ad_75: Cross-check this unit against the same placement sign-off. This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.\"},{\"source_id\":\"delivery_2366\",\"detail\":\"ad_75 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4968\",\"detail\":\"ad_75 Greater London: 60 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2377\",\"detail\":\"ad_75 Greater London: 35 of 250 over 3 days.\"},{\"source_id\":\"ad-limit_692\",\"detail\":\"ad_76: This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.\"},{\"source_id\":\"delivery_2367\",\"detail\":\"ad_76 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4970\",\"detail\":\"ad_76 Greater London: 60 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2378\",\"detail\":\"ad_76 Greater London: 29 of 203 over 3 days.\"},{\"source_id\":\"ad_75\",\"detail\":\"Creative inspected: A vertical studio product shot of a white Renault Kangoo Van viewed from the front three-quarter angle against a soft grey gradient backdrop, with the Renault name and model text at the top and the Renault diamond logo at lower right.\"},{\"source_id\":\"ad_76\",\"detail\":\"Creative inspected: A vertical still ad showing a white Renault Kangoo E-Tech Electric van parked on a paved surface in front of a blue-painted building and a green wall, with the Renault diamond logo and product name overlaid.\"}]",
+    "rationale": "ad_76 is funded at USD 128, capped by ad-limit_692 effective 2026-04-23. It is the only eligible unit: its Book Now artwork shows \"E-TECH ELECTRIC\" on screen and its copy keeps the dealer invitation. ad_75 cannot be reserved because its artwork shows only \"KANGOO VAN\" on screen and bumper badge, and its caption is not sufficient. ad_76 has USD 6.27 per outcome and a 14.29% dealer no-show rate, 3.71 points inside the 18% limit. USD 27 stays unallocated because signed limits and cutoff results leave no other supported booking. Future dealer-calendar artwork needs \"E-TECH ELECTRIC\" on screen, and attended drives need a confirmed definition before counting."
+   }
+  }
+ ]
+}

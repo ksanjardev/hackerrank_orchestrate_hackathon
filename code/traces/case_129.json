@@ -1,0 +1,275 @@
+{
+ "case_id": "case_129",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_129",
+    "campaign_id": "campaign_05",
+    "question": "Can we commit the last $140 today? The client needs unique intended PDF downloads and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+    "as_of": "2026-02-18",
+    "decision_deadline": "2026-02-21",
+    "budget_usd": "140",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_brief",
+   "file": "postman.md"
+  },
+  {
+   "t": 0.004,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_383"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_24",
+     "scope_id": "scope_383",
+     "deliveries": [
+      "delivery_896"
+     ],
+     "spend": 108.27,
+     "outcomes": null,
+     "rate": 5.833333333333333,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1820",
+      "secondary-report_965"
+     ]
+    },
+    {
+     "ad_id": "ad_25",
+     "scope_id": "scope_383",
+     "deliveries": [
+      "delivery_897"
+     ],
+     "spend": 108.27,
+     "outcomes": 11,
+     "rate": 5.825242718446602,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1819",
+      "secondary-report_966"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.008,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "min_outcomes": 9,
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "failed_guide_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "notes": [
+     "Confirmed-download threshold is 9. ad_25 has 11 confirmed outcomes at $9.84 cost per outcome, so it meets the proof requirement. ad_24 has no confirmed outcomes yet (primary_status pending, qualification review open), so it cannot be funded until its outcomes are confirmed.",
+     "ad-limit_84 caps ad_25 in scope_383 at $70 (effective 2026-02-17, the latest limit record). ad_25 has already reported $108.27 of spend in the delivery, which is above that $70 cap, so the code should treat its remaining room as zero or negative unless the cap is confirmed as applying only to new spend. ad_24 has no limit record, so its room is bounded only by the $140 scope cap.",
+     "The scope cap is $140 (scope_383, max_spend_usd 140), which matches the $140 available today. The campaign's $560 total and $280 testing allowance do not change this decision.",
+     "The success event is one unique confirmed intended guide download per eligible person, so ad_25's 11 confirmed outcomes count toward the cost-per-outcome objective only once per person. The data does not show duplicate-person counts.",
+     "The secondary gate is failed guide delivery rate at or below 8%. The evidence shows no failed-delivery count, so the gate can't be verified from the evidence.",
+     "No outcome value or incentive cost is given, so no contribution figures are set. The objective is cost per outcome, which is handled by the fill allocation.",
+     "No test was requested and no completed tests exist. No creative change was requested, and no placement or clearance rule was cited in the request, so no creative inspection or exclusion is needed."
+    ]
+   }
+  },
+  {
+   "t": 0.008,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_25",
+     "scope": {
+      "scope_id": "scope_383"
+     },
+     "allocation_usd": 70
+    }
+   ],
+   "unallocated": 70,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_24",
+     "scope_id": "scope_383",
+     "reasons": [
+      "primary metric pending",
+      "fewer than 9 confirmed outcomes"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.008,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_129",
+     "campaign_id": "campaign_05",
+     "question": "Can we commit the last $140 today? The client needs unique intended PDF downloads and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+     "as_of": "2026-02-18",
+     "decision_deadline": "2026-02-21",
+     "budget_usd": "140",
+     "objective": "cost_per_outcome",
+     "success_event": "unique_confirmed_intended_guide_download",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "failed_guide_delivery_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_25",
+      "scope": {
+       "scope_id": "scope_383"
+      },
+      "allocation_usd": 70
+     }
+    ],
+    "unallocated_usd": 70,
+    "placements": [
+     {
+      "ad_id": "ad_24",
+      "scope_id": "scope_383",
+      "region": "United States",
+      "spend_usd": 108.27,
+      "outcomes": null,
+      "rate_pct": 5.83,
+      "numerator": 7,
+      "denominator": 120,
+      "points_inside_limit": 2.17,
+      "max_adverse_events_within_limit": 9,
+      "rate_with_one_more_adverse_event_pct": 6.67,
+      "scope_cap_usd": 140.0,
+      "room_left_after_plan_usd": 70.0
+     },
+     {
+      "ad_id": "ad_25",
+      "scope_id": "scope_383",
+      "region": "United States",
+      "spend_usd": 108.27,
+      "outcomes": 11,
+      "cost_per_outcome_usd": 9.84,
+      "outcomes_per_100_usd": 10.16,
+      "rate_pct": 5.83,
+      "numerator": 6,
+      "denominator": 103,
+      "points_inside_limit": 2.17,
+      "max_adverse_events_within_limit": 8,
+      "rate_with_one_more_adverse_event_pct": 6.8,
+      "ad_spend_ceiling_usd": 70.0,
+      "scope_cap_usd": 140.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 70.0,
+     "historical_spend_usd": 108.27,
+     "historical_outcomes": 11,
+     "pooled_cost_per_outcome_usd": 9.84,
+     "pooled_numerator": 6,
+     "pooled_denominator": 103,
+     "pooled_rate_pct": 5.83
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_24",
+      "scope_id": "scope_383",
+      "reasons": [
+       "primary metric pending",
+       "fewer than 9 confirmed outcomes"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Confirmed-download threshold is 9. ad_25 has 11 confirmed outcomes at $9.84 cost per outcome, so it meets the proof requirement. ad_24 has no confirmed outcomes yet (primary_status pending, qualification review open), so it cannot be funded until its outcomes are confirmed.",
+     "ad-limit_84 caps ad_25 in scope_383 at $70 (effective 2026-02-17, the latest limit record). ad_25 has already reported $108.27 of spend in the delivery, which is above that $70 cap, so the code should treat its remaining room as zero or negative unless the cap is confirmed as applying only to new spend. ad_24 has no limit record, so its room is bounded only by the $140 scope cap.",
+     "The scope cap is $140 (scope_383, max_spend_usd 140), which matches the $140 available today. The campaign's $560 total and $280 testing allowance do not change this decision.",
+     "The success event is one unique confirmed intended guide download per eligible person, so ad_25's 11 confirmed outcomes count toward the cost-per-outcome objective only once per person. The data does not show duplicate-person counts.",
+     "The secondary gate is failed guide delivery rate at or below 8%. The evidence shows no failed-delivery count, so the gate can't be verified from the evidence.",
+     "No outcome value or incentive cost is given, so no contribution figures are set. The objective is cost per outcome, which is handled by the fill allocation.",
+     "No test was requested and no completed tests exist. No creative change was requested, and no placement or clearance rule was cited in the request, so no creative inspection or exclusion is needed."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_24",
+      "region": "United States",
+      "outcome_count": "pending",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": [
+       {
+        "report_id": "outcome-report_1820",
+        "kind": "outcome",
+        "settles_on": "2026-02-22"
+       }
+      ]
+     },
+     {
+      "ad_id": "ad_25",
+      "region": "United States",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_24",
+      "region": "United States",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": null
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.01,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.01,
+   "step": "output",
+   "row": {
+    "case_id": "case_129",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_383\"},\"allocation_usd\":70}]",
+    "unallocated_budget_usd": 70,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_383\"},\"spend_usd\":108.27,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.83,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_383\"},\"spend_usd\":108.27,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.84,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.83,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_129\",\"detail\":\"Request terms: $140 budget, cutoff 2026-02-18, failed_guide_delivery_rate <= 8%.\"},{\"source_id\":\"campaign_05\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_383\",\"detail\":\"Eligible placement in United States; cap $140.\"},{\"source_id\":\"delivery_896\",\"detail\":\"ad_24 in United States: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1820\",\"detail\":\"ad_24 United States: outcome not settled.\"},{\"source_id\":\"secondary-report_965\",\"detail\":\"ad_24 United States: 7 of 120 over 3 days.\"},{\"source_id\":\"ad-limit_84\",\"detail\":\"ad_25: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_897\",\"detail\":\"ad_25 in United States: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1819\",\"detail\":\"ad_25 United States: 11 qualifying outcomes.\"},{\"source_id\":\"secondary-report_966\",\"detail\":\"ad_25 United States: 6 of 103 over 3 days.\"}]",
+    "rationale": "Fund $70 for ad_25 in scope_383: it has 11 confirmed outcomes at $9.84 each, clearing the 9-outcome proof threshold, and its 5.83% failed-delivery rate is inside the 8% limit. The other $70 stays unallocated because ad_25's $70 limit is binding and no other supported booking exists. Ad_24 cannot be funded until outcome-report_1820 settles on 2026-02-22, after the 2026-02-21 deadline. We cannot commit the full $140 today; the plan is $70."
+   }
+  }
+ ]
+}

@@ -1,0 +1,265 @@
+{
+ "case_id": "case_635",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_635",
+    "campaign_id": "campaign_30",
+    "question": "Can we commit the last $130 today? The client needs first verified assigned workflows after install and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+    "as_of": "2026-11-11",
+    "decision_deadline": "2026-11-14",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "workflow_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "github.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_654"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_139",
+     "scope_id": "scope_654",
+     "deliveries": [
+      "delivery_1312"
+     ],
+     "spend": 106.94,
+     "outcomes": 21,
+     "rate": 10.526315789473685,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2766",
+      "secondary-report_1381"
+     ]
+    },
+    {
+     "ad_id": "ad_140",
+     "scope_id": "scope_654",
+     "deliveries": [
+      "delivery_1313"
+     ],
+     "spend": 106.94,
+     "outcomes": 12,
+     "rate": 9.821428571428571,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2764",
+      "secondary-report_1382"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.005,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": 10,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "workflow_verification_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "No peer or past-report benchmark was cited, so none is used.",
+    "notes": [
+     "Budget: $130 remaining on scope_654, which matches the scope cap of $130.",
+     "ad_140 has a current per-ad ceiling of $65 (ad-limit_130, effective 2026-11-10), so it can receive at most $65 of the remaining $130.",
+     "ad_139 has no per-ad ceiling in the evidence and can use the remaining scope budget.",
+     "ad_139: 21 confirmed outcomes (final after reconciliation, 2026-11-10), $5.09 cost per outcome, failure rate 10/95 = 10.53% (within the 12% limit).",
+     "ad_140: 12 confirmed outcomes, $8.91 cost per outcome, failure rate 11/112 = 9.82% (within the 12% limit). Its outcome snapshot (2026-11-04) has no definition, so confirm its status before final commitment.",
+     "Both ads clear the 10-outcome minimum for funding.",
+     "No outcome_value_usd or incentive_cost_usd was provided, so no contribution margin is applied and the decision uses cost per outcome.",
+     "Creative was not inspected because the request asks only for a funding plan, not a creative change, placement rule, or test.",
+     "Decision deadline is 2026-11-14 and the as_of date is 2026-11-11, so the plan can be committed within the deadline."
+    ]
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_139",
+     "scope": {
+      "scope_id": "scope_654"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.005,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_635",
+     "campaign_id": "campaign_30",
+     "question": "Can we commit the last $130 today? The client needs first verified assigned workflows after install and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+     "as_of": "2026-11-11",
+     "decision_deadline": "2026-11-14",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "first_verified_assigned_workflow_after_install",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "workflow_verification_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_139",
+      "scope": {
+       "scope_id": "scope_654"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_139",
+      "scope_id": "scope_654",
+      "region": "Northeast",
+      "spend_usd": 106.94,
+      "outcomes": 21,
+      "cost_per_outcome_usd": 5.09,
+      "outcomes_per_100_usd": 19.64,
+      "rate_pct": 10.53,
+      "numerator": 10,
+      "denominator": 95,
+      "points_inside_limit": 1.47,
+      "max_adverse_events_within_limit": 11,
+      "rate_with_one_more_adverse_event_pct": 11.58,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_140",
+      "scope_id": "scope_654",
+      "region": "Northeast",
+      "spend_usd": 106.94,
+      "outcomes": 12,
+      "cost_per_outcome_usd": 8.91,
+      "outcomes_per_100_usd": 11.22,
+      "rate_pct": 9.82,
+      "numerator": 11,
+      "denominator": 112,
+      "points_inside_limit": 2.18,
+      "max_adverse_events_within_limit": 13,
+      "rate_with_one_more_adverse_event_pct": 10.71,
+      "ad_spend_ceiling_usd": 65.0,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 130.0,
+     "historical_spend_usd": 106.94,
+     "historical_outcomes": 21,
+     "pooled_cost_per_outcome_usd": 5.09,
+     "pooled_numerator": 10,
+     "pooled_denominator": 95,
+     "pooled_rate_pct": 10.53
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Budget: $130 remaining on scope_654, which matches the scope cap of $130.",
+     "ad_140 has a current per-ad ceiling of $65 (ad-limit_130, effective 2026-11-10), so it can receive at most $65 of the remaining $130.",
+     "ad_139 has no per-ad ceiling in the evidence and can use the remaining scope budget.",
+     "ad_139: 21 confirmed outcomes (final after reconciliation, 2026-11-10), $5.09 cost per outcome, failure rate 10/95 = 10.53% (within the 12% limit).",
+     "ad_140: 12 confirmed outcomes, $8.91 cost per outcome, failure rate 11/112 = 9.82% (within the 12% limit). Its outcome snapshot (2026-11-04) has no definition, so confirm its status before final commitment.",
+     "Both ads clear the 10-outcome minimum for funding.",
+     "No outcome_value_usd or incentive_cost_usd was provided, so no contribution margin is applied and the decision uses cost per outcome.",
+     "Creative was not inspected because the request asks only for a funding plan, not a creative change, placement rule, or test.",
+     "Decision deadline is 2026-11-14 and the as_of date is 2026-11-11, so the plan can be committed within the deadline."
+    ],
+    "reference_note": "No peer or past-report benchmark was cited, so none is used.",
+    "report_status": [
+     {
+      "ad_id": "ad_139",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_140",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_140",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 8.91
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.006,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.007,
+   "step": "output",
+   "row": {
+    "case_id": "case_635",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_654\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_654\"},\"spend_usd\":106.94,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.09,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10.53,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_654\"},\"spend_usd\":106.94,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.91,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":9.82,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_635\",\"detail\":\"Request terms: $130 budget, cutoff 2026-11-11, workflow_verification_failure_rate <= 12%.\"},{\"source_id\":\"campaign_30\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_654\",\"detail\":\"Eligible placement in Northeast; cap $130.\"},{\"source_id\":\"delivery_1312\",\"detail\":\"ad_139 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2766\",\"detail\":\"ad_139 Northeast: 21 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1381\",\"detail\":\"ad_139 Northeast: 10 of 95 over 3 days.\"},{\"source_id\":\"ad-limit_130\",\"detail\":\"ad_140: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1313\",\"detail\":\"ad_140 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2764\",\"detail\":\"ad_140 Northeast: 12 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1382\",\"detail\":\"ad_140 Northeast: 11 of 112 over 3 days.\"}]",
+    "rationale": "Yes, commit the full $130 today to ad_139 in scope_654. It has the lowest cost per outcome at $5.09, with 21 confirmed verified workflows and a 10.53% failure rate, 1.47 points inside the 12% limit; one more adverse event would still leave it at 11.58%. ad_140 is not funded because its placement cap is already used by the funded ad, and it costs $8.91 per outcome against $5.09 in the same Northeast market. Nothing is left unallocated, and the plan would change if ad_139's failure rate passed 12%, well before the 2026-11-14 deadline."
+   }
+  }
+ ]
+}

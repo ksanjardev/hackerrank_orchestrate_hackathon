@@ -1,0 +1,492 @@
+{
+ "case_id": "case_196",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_196",
+    "campaign_id": "campaign_18",
+    "question": "Review the A/B report for fulfilled first grocery orders. Can the team apply the proposed creative edit in Atlanta before the next flight? Count one paid and fulfilled first grocery order per eligible customer.",
+    "as_of": "2026-07-04",
+    "decision_deadline": "2026-07-08",
+    "budget_usd": "160",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.0,
+   "step": "tool:get_brief",
+   "file": "amazon.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_198",
+    "scope_199"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_170",
+     "scope_id": "scope_198",
+     "deliveries": [
+      "delivery_632"
+     ],
+     "spend": 673.5,
+     "outcomes": 132,
+     "rate": 9.090909090909092,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1320",
+      "secondary-report_725"
+     ]
+    },
+    {
+     "ad_id": "ad_81",
+     "scope_id": "scope_198",
+     "deliveries": [
+      "delivery_631"
+     ],
+     "spend": 673.5,
+     "outcomes": 78,
+     "rate": 8.849557522123893,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1318",
+      "secondary-report_724"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_196"
+   ]
+  },
+  {
+   "t": 0.153,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_170",
+   "result": {
+    "ad_id": "ad_170",
+    "brand": "Amazon",
+    "source": "campaign",
+    "copy": "Check grocery delivery for your ZIP code before building a basket.\nPlanning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.",
+    "cta": "Shop Now",
+    "media_path": "media/amazon/grocery-feeding-a-household-1075967455322605.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A 15-second Amazon Grocery video shows a woman in a navy polo-style top and jeans delivering Amazon Grocery bags to a doorstep, a phone app screen with the 'Low prices, every day.' tagline, a family snack scene at a kitchen table, and closes on a paper Amazon Grocery bag of fresh produce and bread with 'Spend less. Smile more.' text.",
+     "on_screen_text": [
+      "amazon grocery",
+      "amazon",
+      "Low prices, every day.",
+      "Spend less. Smile more."
+     ],
+     "scenes": [
+      {
+       "segment": "0-15.015s (frame at 0.47s)",
+       "shows": "A woman in a dark navy top and wide-leg jeans with a brown belt walks out of a dark front door onto a doormat, holding a small green object, while several brown paper Amazon grocery bags sit on the stoop beside a trimmed shrub and wall planter. Bag text reads 'amazon grocery' with smile arrow logo."
+      },
+      {
+       "segment": "0-15.015s (frames at 1.41s and 2.35s)",
+       "shows": "Close-medium shots of the same woman in the navy button-placket top, brown belt and jeans, facing camera and smiling in front of a dark door and white door frame. No product visible."
+      },
+      {
+       "segment": "0-15.015s (frames at 3.28s, 4.22s, 5.16s)",
+       "shows": "A hand holds a phone with a mint-green case showing the Amazon app: 'amazon' wordmark, the headline 'Low prices, every day.' on a green panel, and a illustrated paper grocery bag labelled 'amazon grocery' with produce spilling out. Bottom navigation icons are visible."
+      },
+      {
+       "segment": "0-15.015s (frames at 6.10s, 7.04s, 7.98s, 8.92s, 9.85s, 10.79s)",
+       "shows": "A kitchen table with several people, including the woman in the navy top in the centre and two girls in light-blue sporty tops with numbers, eating and snacking. Table holds sandwiches, a cucumber, strawberries, an apple, oranges, grapes, a bowl, juice boxes and a jar. Framed landscape painting on the wall behind."
+      },
+      {
+       "segment": "0-15.015s (frames at 11.73s, 12.67s, 13.61s, 14.55s)",
+       "shows": "Static end card: a paper Amazon Grocery bag on a wooden table filled with carrots with greens, cherry tomatoes, basil, and a bread loaf. Headline 'Spend less. Smile more.' sits above in white text on a dark background; a white chair is partly visible at left."
+      }
+     ],
+     "details": [
+      "Product: Amazon Grocery branded paper bags, shown filled with carrots, cherry tomatoes, basil, herbs and bread.",
+      "Bag colour is kraft brown with black 'amazon grocery' wordmark and smile arrow.",
+      "App screen uses a bright green panel with black headline 'Low prices, every day.' and mint-green phone case.",
+      "Delivery shown at a residential front door with a doormat; no address or location text visible.",
+      "Offer: no discount or price figure is shown; only the 'Low prices, every day.' claim.",
+      "Product fills a large portion of the frame in the end card; app screen fills most of the phone-held frames.",
+      "Woman in navy top and jeans appears throughout as the on-screen presenter; no clothing sold is labelled."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.318,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_81",
+   "result": {
+    "ad_id": "ad_81",
+    "brand": "Amazon",
+    "source": "campaign",
+    "copy": "Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.",
+    "cta": "Shop Now",
+    "media_path": "media/amazon/grocery-feeding-a-household-1075967455322605.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A 15-second Amazon Grocery video shows a woman in a navy polo-style top and jeans delivering Amazon Grocery bags to a doorstep, a phone app screen with the 'Low prices, every day.' tagline, a family snack scene at a kitchen table, and closes on a paper Amazon Grocery bag of fresh produce and bread with 'Spend less. Smile more.' text.",
+     "on_screen_text": [
+      "amazon grocery",
+      "amazon",
+      "Low prices, every day.",
+      "Spend less. Smile more."
+     ],
+     "scenes": [
+      {
+       "segment": "0-15.015s (frame at 0.47s)",
+       "shows": "A woman in a dark navy top and wide-leg jeans with a brown belt walks out of a dark front door onto a doormat, holding a small green object, while several brown paper Amazon grocery bags sit on the stoop beside a trimmed shrub and wall planter. Bag text reads 'amazon grocery' with smile arrow logo."
+      },
+      {
+       "segment": "0-15.015s (frames at 1.41s and 2.35s)",
+       "shows": "Close-medium shots of the same woman in the navy button-placket top, brown belt and jeans, facing camera and smiling in front of a dark door and white door frame. No product visible."
+      },
+      {
+       "segment": "0-15.015s (frames at 3.28s, 4.22s, 5.16s)",
+       "shows": "A hand holds a phone with a mint-green case showing the Amazon app: 'amazon' wordmark, the headline 'Low prices, every day.' on a green panel, and a illustrated paper grocery bag labelled 'amazon grocery' with produce spilling out. Bottom navigation icons are visible."
+      },
+      {
+       "segment": "0-15.015s (frames at 6.10s, 7.04s, 7.98s, 8.92s, 9.85s, 10.79s)",
+       "shows": "A kitchen table with several people, including the woman in the navy top in the centre and two girls in light-blue sporty tops with numbers, eating and snacking. Table holds sandwiches, a cucumber, strawberries, an apple, oranges, grapes, a bowl, juice boxes and a jar. Framed landscape painting on the wall behind."
+      },
+      {
+       "segment": "0-15.015s (frames at 11.73s, 12.67s, 13.61s, 14.55s)",
+       "shows": "Static end card: a paper Amazon Grocery bag on a wooden table filled with carrots with greens, cherry tomatoes, basil, and a bread loaf. Headline 'Spend less. Smile more.' sits above in white text on a dark background; a white chair is partly visible at left."
+      }
+     ],
+     "details": [
+      "Product: Amazon Grocery branded paper bags, shown filled with carrots, cherry tomatoes, basil, herbs and bread.",
+      "Bag colour is kraft brown with black 'amazon grocery' wordmark and smile arrow.",
+      "App screen uses a bright green panel with black headline 'Low prices, every day.' and mint-green phone case.",
+      "Delivery shown at a residential front door with a doormat; no address or location text visible.",
+      "Offer: no discount or price figure is shown; only the 'Low prices, every day.' claim.",
+      "Product fills a large portion of the frame in the end card; app screen fills most of the phone-held frames.",
+      "Woman in navy top and jeans appears throughout as the on-screen presenter; no clothing sold is labelled."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.319,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "substitution_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_81 (control): caption opens 'Planning dinners for the week?'",
+      "ad_170 (treatment): caption opens 'Check grocery delivery for your ZIP code before building a basket.'"
+     ],
+     "base_ad_id": "ad_81",
+     "varied": [
+      "opening caption line"
+     ],
+     "held_fixed": [
+      "audience",
+      "platform",
+      "placement (Instagram feed, Atlanta)",
+      "delivery date (2026-06-19)",
+      "media asset",
+      "offer",
+      "original body copy",
+      "CTA 'Shop Now'",
+      "arm spend (673.5 USD each)"
+     ],
+     "decision_rule": "Apply the ad_170 opening line in Atlanta only if cost per fulfilled first grocery order stays lower than the control and substitution_rate stays at or below 10%, with the outcome definition confirmed.",
+     "arm_media_usd": 673.5,
+     "setup_fee_usd": 0,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": "2026-06-19",
+     "result_needed_by": "2026-07-08"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_170",
+      "element": "opening caption line",
+      "proposed_change": "Use 'Check grocery delivery for your ZIP code before building a basket.' as the opening line for the Atlanta flight, keeping the rest of the copy, CTA and video unchanged.",
+      "reference": "Caption opens with 'Check grocery delivery for your ZIP code before building a basket.' ahead of 'Planning dinners for the week? Build your first Amazon Grocery basket...'",
+      "source_id": "outcome-report_1320"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_196": {
+      "varied": [
+       "opening caption line: ad_170 opens 'Check grocery delivery for your ZIP code before building a basket.' while ad_81 opens 'Planning dinners for the week?'"
+      ],
+      "held_fixed": [
+       "audience (New Amazon Grocery customers checking ZIP-code delivery)",
+       "platform and placement (Instagram feed, Atlanta)",
+       "delivery date (2026-06-19)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA 'Shop Now'",
+       "arm spend (673.5 USD each)"
+      ],
+      "takeaway": "Supports that the ZIP-first opening line produced 132 fulfilled first orders versus 78 at the same spend (cost per outcome 5.10 vs 8.63 USD), with both arms under the 10% substitution limit. It cannot isolate which words drive the gain, and it comes from one day in one scope with random assignment, so it is a single-day result."
+     }
+    },
+    "reference_note": "No peer or past report was cited. The A/B test is a within-campaign comparison on the same scope, spend and window, so it is a fair benchmark for this decision.",
+    "notes": [
+     "ad_170 (ZIP-first opening) produced 132 outcomes at 5.10 USD per outcome versus 78 outcomes at 8.63 USD for ad_81 (control), on equal spend of 673.5 USD each.",
+     "Qualifying share of cart starts was 14.09% for ad_170 (132 of 937) versus 8.24% for ad_81 (78 of 947).",
+     "Substitution rate was 9.09% for ad_170 (limit 10%, 0.91 points inside) and 8.85% for ad_81 (1.15 points inside), so both pass the secondary limit.",
+     "Only scope_198 (Atlanta, Instagram feed, iOS) is eligible; scope_199 (Chicago) is not eligible and is not funded. Atlanta spend cap is 160 USD.",
+     "Outcome snapshots (outcome-report_1318 and outcome-report_1320) were reported 2026-06-23 with no definition given. Confirm that the count is paid, fulfilled, one per eligible customer before rollout.",
+     "The test ran on one day (2026-06-19) with one scope, so the result is a short single-day read; the 160 USD Atlanta cap limits the next flight to a small spend."
+    ]
+   }
+  },
+  {
+   "t": 0.319,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_170",
+     "scope": {
+      "scope_id": "scope_198"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.319,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_196",
+     "campaign_id": "campaign_18",
+     "question": "Review the A/B report for fulfilled first grocery orders. Can the team apply the proposed creative edit in Atlanta before the next flight? Count one paid and fulfilled first grocery order per eligible customer.",
+     "as_of": "2026-07-04",
+     "decision_deadline": "2026-07-08",
+     "budget_usd": "160",
+     "objective": "cost_per_outcome",
+     "success_event": "fulfilled_eligible_first_grocery_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "substitution_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_170",
+      "scope": {
+       "scope_id": "scope_198"
+      },
+      "allocation_usd": 160
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_170",
+      "scope_id": "scope_198",
+      "region": "Atlanta",
+      "spend_usd": 673.5,
+      "outcomes": 132,
+      "cost_per_outcome_usd": 5.1,
+      "outcomes_per_100_usd": 19.6,
+      "rate_pct": 9.09,
+      "numerator": 48,
+      "denominator": 528,
+      "points_inside_limit": 0.91,
+      "max_adverse_events_within_limit": 52,
+      "rate_with_one_more_adverse_event_pct": 9.28,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_81",
+      "scope_id": "scope_198",
+      "region": "Atlanta",
+      "spend_usd": 673.5,
+      "outcomes": 78,
+      "cost_per_outcome_usd": 8.63,
+      "outcomes_per_100_usd": 11.58,
+      "rate_pct": 8.85,
+      "numerator": 60,
+      "denominator": 678,
+      "points_inside_limit": 1.15,
+      "max_adverse_events_within_limit": 67,
+      "rate_with_one_more_adverse_event_pct": 9.0,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 160.0,
+     "historical_spend_usd": 673.5,
+     "historical_outcomes": 132,
+     "pooled_cost_per_outcome_usd": 5.1,
+     "pooled_numerator": 48,
+     "pooled_denominator": 528,
+     "pooled_rate_pct": 9.09
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_196",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening caption line: ad_170 opens 'Check grocery delivery for your ZIP code before building a basket.' while ad_81 opens 'Planning dinners for the week?'"
+      ],
+      "held_fixed": [
+       "audience (New Amazon Grocery customers checking ZIP-code delivery)",
+       "platform and placement (Instagram feed, Atlanta)",
+       "delivery date (2026-06-19)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA 'Shop Now'",
+       "arm spend (673.5 USD each)"
+      ],
+      "finding": "arm_01 (ad_81; delivery_631): 78 outcomes on $673.5 ($8.63 each); substitution_rate 60/678 = 8.85% (meets the 10% limit). arm_02 (ad_170; delivery_632): 132 outcomes on $673.5 ($5.10 each); substitution_rate 48/528 = 9.09% (meets the 10% limit). Supports that the ZIP-first opening line produced 132 fulfilled first orders versus 78 at the same spend (cost per outcome 5.10 vs 8.63 USD), with both arms under the 10% substitution limit. It cannot isolate which words drive the gain, and it comes from one day in one scope with random assignment, so it is a single-day result."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_81 (control): caption opens 'Planning dinners for the week?'",
+       "ad_170 (treatment): caption opens 'Check grocery delivery for your ZIP code before building a basket.'"
+      ],
+      "varied": [
+       "opening caption line"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform",
+       "placement (Instagram feed, Atlanta)",
+       "delivery date (2026-06-19)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA 'Shop Now'",
+       "arm spend (673.5 USD each)"
+      ],
+      "decision_rule": "Apply the ad_170 opening line in Atlanta only if cost per fulfilled first grocery order stays lower than the control and substitution_rate stays at or below 10%, with the outcome definition confirmed.",
+      "estimated_cost_usd": 1347,
+      "available_for_test_usd": 0,
+      "fits_budget": false
+     }
+    ],
+    "notes": [
+     "ad_170 (ZIP-first opening) produced 132 outcomes at 5.10 USD per outcome versus 78 outcomes at 8.63 USD for ad_81 (control), on equal spend of 673.5 USD each.",
+     "Qualifying share of cart starts was 14.09% for ad_170 (132 of 937) versus 8.24% for ad_81 (78 of 947).",
+     "Substitution rate was 9.09% for ad_170 (limit 10%, 0.91 points inside) and 8.85% for ad_81 (1.15 points inside), so both pass the secondary limit.",
+     "Only scope_198 (Atlanta, Instagram feed, iOS) is eligible; scope_199 (Chicago) is not eligible and is not funded. Atlanta spend cap is 160 USD.",
+     "Outcome snapshots (outcome-report_1318 and outcome-report_1320) were reported 2026-06-23 with no definition given. Confirm that the count is paid, fulfilled, one per eligible customer before rollout.",
+     "The test ran on one day (2026-06-19) with one scope, so the result is a short single-day read; the 160 USD Atlanta cap limits the next flight to a small spend."
+    ],
+    "reference_note": "No peer or past report was cited. The A/B test is a within-campaign comparison on the same scope, spend and window, so it is a fair benchmark for this decision.",
+    "report_status": [
+     {
+      "ad_id": "ad_170",
+      "region": "Atlanta",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_81",
+      "region": "Atlanta",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_81",
+      "region": "Atlanta",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 8.63
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_82",
+      "region": "Chicago",
+      "spend_usd": 572.52,
+      "outcomes": 162
+     }
+    ],
+    "test_room": [
+     {
+      "cost_usd": 1347,
+      "available_usd": 0.0,
+      "arms": 2,
+      "cost_per_arm_usd": 673.5,
+      "available_per_arm_usd": 0.0,
+      "spare_usd": 0.0,
+      "shortfall_usd": 1347.0,
+      "shortfall_per_arm_usd": 673.5
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.32,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.32,
+   "step": "output",
+   "row": {
+    "case_id": "case_196",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_170\",\"scope\":{\"scope_id\":\"scope_198\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_170\",\"scope\":{\"scope_id\":\"scope_198\"},\"spend_usd\":673.5,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_198\"},\"spend_usd\":673.5,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.63,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":8.85,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_170\",\"element\":\"opening caption line\",\"proposed_change\":\"Use 'Check grocery delivery for your ZIP code before building a basket.' as the opening line for the Atlanta flight, keeping the rest of the copy, CTA and video unchanged.\",\"reference\":\"Caption opens with 'Check grocery delivery for your ZIP code before building a basket.' ahead of 'Planning dinners for the week? Build your first Amazon Grocery basket...'\",\"source_id\":\"outcome-report_1320\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_196\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening caption line: ad_170 opens 'Check grocery delivery for your ZIP code before building a basket.' while ad_81 opens 'Planning dinners for the week?'\"],\"held_fixed\":[\"audience (New Amazon Grocery customers checking ZIP-code delivery)\",\"platform and placement (Instagram feed, Atlanta)\",\"delivery date (2026-06-19)\",\"media asset\",\"offer\",\"original body copy\",\"CTA 'Shop Now'\",\"arm spend (673.5 USD each)\"],\"finding\":\"arm_01 (ad_81; delivery_631): 78 outcomes on $673.5 ($8.63 each); substitution_rate 60/678 = 8.85% (meets the 10% limit). arm_02 (ad_170; delivery_632): 132 outcomes on $673.5 ($5.10 each); substitution_rate 48/528 = 9.09% (meets the 10% limit). Supports that the ZIP-first opening line produced 132 fulfilled first orders versus 78 at the same spend (cost per outcome 5.10 vs 8.63 USD), with both arms under the 10% substitution limit. It cannot isolate which words drive the gain, and it comes from one day in one scope with random assignment, so it is a single-day result.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_81 (control): caption opens 'Planning dinners for the week?'\",\"ad_170 (treatment): caption opens 'Check grocery delivery for your ZIP code before building a basket.'\"],\"varied\":[\"opening caption line\"],\"held_fixed\":[\"audience\",\"platform\",\"placement (Instagram feed, Atlanta)\",\"delivery date (2026-06-19)\",\"media asset\",\"offer\",\"original body copy\",\"CTA 'Shop Now'\",\"arm spend (673.5 USD each)\"],\"decision_rule\":\"Apply the ad_170 opening line in Atlanta only if cost per fulfilled first grocery order stays lower than the control and substitution_rate stays at or below 10%, with the outcome definition confirmed.\",\"estimated_cost_usd\":1347,\"available_for_test_usd\":0,\"fits_budget\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_196\",\"detail\":\"Request terms: $160 budget, cutoff 2026-07-04, substitution_rate <= 10%.\"},{\"source_id\":\"campaign_18\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_198\",\"detail\":\"Eligible placement in Atlanta; cap $160.\"},{\"source_id\":\"scope_199\",\"detail\":\"Chicago placement is not eligible for this buy.\"},{\"source_id\":\"delivery_632\",\"detail\":\"ad_170 in Atlanta: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1320\",\"detail\":\"ad_170 Atlanta: 132 qualifying outcomes.\"},{\"source_id\":\"secondary-report_725\",\"detail\":\"ad_170 Atlanta: 48 of 528 over 3 days.\"},{\"source_id\":\"delivery_631\",\"detail\":\"ad_81 in Atlanta: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1318\",\"detail\":\"ad_81 Atlanta: 78 qualifying outcomes.\"},{\"source_id\":\"secondary-report_724\",\"detail\":\"ad_81 Atlanta: 60 of 678 over 3 days.\"},{\"source_id\":\"ab-test_196\",\"detail\":\"Completed comparison used to explain what changed between arms.\"},{\"source_id\":\"ad_170\",\"detail\":\"Creative inspected: A 15-second Amazon Grocery video shows a woman in a navy polo-style top and jeans delivering Amazon Grocery bags to a doorstep, a phone app screen with the 'Low prices, every day.' tagline, a family snack scene at a kitchen table, and closes on a paper Amazon Grocery bag of fresh produce and bread with 'Spend less. Smile more.' text.\"},{\"source_id\":\"ad_81\",\"detail\":\"Creative inspected: A 15-second Amazon Grocery video shows a woman in a navy polo-style top and jeans delivering Amazon Grocery bags to a doorstep, a phone app screen with the 'Low prices, every day.' tagline, a family snack scene at a kitchen table, and closes on a paper Amazon Grocery bag of fresh produce and bread with 'Spend less. Smile more.' text.\"}]",
+    "rationale": "Only ad_170 is funded in Atlanta at the 160 USD cap, with nothing left unallocated. It returned 132 fulfilled first orders at 5.10 USD each, against 8.63 USD for ad_81, and its 9.09% substitution rate is 0.91 points inside the 10% limit (9.28% with one more adverse event). ad_81 is not funded because its placement cap is already used by the funded ad, even though it passes the limit. The proposed confirmatory test cannot run: it costs 1,347 USD with 0 available, a 1,347 USD shortfall (673.5 USD per arm). The team can use ad_170's opening line in the funded flight on this single-day result, but it is not a tested rollout."
+   }
+  }
+ ]
+}

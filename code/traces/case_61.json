@@ -1,0 +1,405 @@
+{
+ "case_id": "case_61",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_61",
+    "campaign_id": "campaign_14",
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would explaining the first session more plainly improve verified opens? Placement approval requires the shipped creative to use football-season first-app-session explainer. Count one eligible first app open following a new install attributed to the ad.",
+    "as_of": "2026-09-17",
+    "decision_deadline": "2026-09-19",
+    "budget_usd": "140",
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "install_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "5"
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "tool:get_brief",
+   "file": "draftkings.md"
+  },
+  {
+   "t": 0.007,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1087",
+    "scope_1088"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_63",
+     "scope_id": "scope_1087",
+     "deliveries": [
+      "delivery_1968"
+     ],
+     "spend": 635.16,
+     "outcomes": 78,
+     "rate": 1.6666666666666667,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4136",
+      "secondary-report_2035"
+     ]
+    },
+    {
+     "ad_id": "ad_64",
+     "scope_id": "scope_1087",
+     "deliveries": [
+      "delivery_1969"
+     ],
+     "spend": 635.16,
+     "outcomes": 78,
+     "rate": 2.272727272727273,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4138",
+      "secondary-report_2036"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.007,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.19,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_63",
+   "result": {
+    "ad_id": "ad_63",
+    "brand": "DraftKings",
+    "source": "campaign",
+    "copy": "Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.",
+    "cta": "Install Now",
+    "media_path": "media/draftkings/battle-royale-app-1697032385453118.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A vertical promotional card introducing DraftKings' \"Battle Royale\" product, with a dark scaled background, an orange banner, a crown logo, and responsible-gambling and sponsor text at the bottom.",
+     "on_screen_text": [
+      "INTRODUCING",
+      "BATTLE ROYALE",
+      "GAMBLING PROBLEM? CALL 1-800-GAMBLER or 877-8-HOPENY/text HOPENY (467369) (NY). Help is available for problem gambling. Call (888) 789-7777 or visit ccpg.org (CT).",
+      "18+ in most eligible states, but age varies by jurisdiction. Eligibility restrictions apply. Void where prohibited. See terms at draftkings.com.",
+      "DRAFTKINGS",
+      "Official Daily Fantasy Sports Partner of the NFL."
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Static full-frame graphic on a dark black background with an overlapping scale or feather texture, with an orange horizontal banner near the top reading INTRODUCING. Centered below is an orange crown icon above the white stylized wordmark BATTLE ROYALE, framed by orange corner brackets. At the bottom are the responsible-gambling disclaimer text block, the DraftKings wordmark and an NFL shield logo with the sponsor line. No people, products, or device screens are visible."
+      }
+     ],
+     "details": [
+      "Brand is DraftKings; the product named is Battle Royale, shown as a wordmark rather than a product variant.",
+      "Colour palette is black, white, and orange.",
+      "The NFL shield and 'Official Daily Fantasy Sports Partner of the NFL' line appear in the lower right.",
+      "No location, specific offer, or call to action beyond the disclaimer text is visible.",
+      "The wordmark and crown occupy the central portion of the frame; the disclaimer text is small and confined to the bottom third."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.194,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_64",
+   "result": {
+    "ad_id": "ad_64",
+    "brand": "DraftKings",
+    "source": "campaign",
+    "copy": "New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.",
+    "cta": "Install Now",
+    "media_path": "media/draftkings/football-season-app-1321092556798997.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A vertical DraftKings ad for NFL daily fantasy, headlined \"This player won $50,000 with one $3 lineup,\" with a phone screenshot of a contest leaderboard and responsible-gambling disclaimers.",
+     "on_screen_text": [
+      "DRAFTKINGS",
+      "Official Daily Fantasy Partner of the NFL",
+      "THIS PLAYER WON",
+      "$50,000",
+      "WITH ONE $3 LINEUP",
+      "Could your lineup be next?",
+      "Play for BIG weekly prizes.",
+      "Winning lineup for NFL Play-Action contest!",
+      "WINNING LINEUP!",
+      "NFL $100K Play-Action Contest",
+      "WINNING",
+      "$50,000",
+      "PLAYER",
+      "FPTS",
+      "FANTASY POINTS 243.64",
+      "29.74",
+      "22.70",
+      "17.30",
+      "35.30",
+      "32.10",
+      "23.30",
+      "GAMBLING PROBLEM? CALL 1-800-GAMBLER or 877-8-HOPENY/text HOPENY (467369) (NY). Help is available for problem gambling. Call (888) 789-7777 or visit ccpg.org (CT).",
+      "18+ in most eligible states, bar ages vary by jurisdiction. Eligibility restrictions apply. Void where prohibited. See terms at draftkings.com.",
+      "*Prize won in an NFL Classic contest on 10/11/26. As of 11/10/26, the average net winnings for NFL Classic contests with a $3 entry fee over the last 30 days is $0.47. Past performance is not an indicator of future results. See https://www.draftkings.com/average-results for details on average results."
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Dark football-field background with yard lines and a visible '50' yard marker. Top left: DraftKings logo and NFL shield with the sponsorship line. Center-left: large white and orange headline text. Upper right: a phone-style screenshot of an NFL $100K Play-Action Contest leaderboard listing six player rows with small jersey icons, names, salaries, and fantasy points, plus a 'WINNING LINEUP!' badge and a total of 243.64 fantasy points. Lower area: gambling-help text and small-print disclaimers in white on the dark background.",
+       "on_screen_text": [
+        "DRAFTKINGS",
+        "THIS PLAYER WON $50,000 WITH ONE $3 LINEUP",
+        "WINNING LINEUP!",
+        "FANTASY POINTS 243.64",
+        "GAMBLING PROBLEM? CALL 1-800-GAMBLER"
+       ],
+       "objects": [
+        "DraftKings logo",
+        "NFL shield",
+        "smartphone-style contest screenshot",
+        "jersey icons",
+        "football field graphic"
+       ]
+      }
+     ],
+     "details": [
+      "Single static vertical frame with a dark football-field background.",
+      "Brand: DraftKings, shown as the Official Daily Fantasy Partner of the NFL; NFL shield appears beside the logo.",
+      "Offer/claim: a $50,000 win from a $3 lineup in an NFL Play-Action contest, with a call to play for weekly prizes.",
+      "No people or product worn or used are shown; the only product depiction is the phone-style contest screenshot in the upper right, which fills roughly a third of the frame's width and the middle-right area.",
+      "Leaderboard shows six player rows with fantasy points from 17.30 to 35.30 and a total of 243.64.",
+      "Lower third is dominated by gambling-help text and 18+ eligibility disclaimers; small print is partly illegible at this resolution.",
+      "No location or address is shown."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.195,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_63",
+      "scope_id": "scope_1087",
+      "reason": "Inspected visual is a 'Battle Royale' product introduction card, not a football-season first-app-session explainer required for placement approval.",
+      "source_id": "inspected_creatives:ad_63"
+     },
+     {
+      "ad_id": "ad_64",
+      "scope_id": "scope_1087",
+      "reason": "Inspected visual is a '$50,000 with one $3 lineup' winning-contest ad with a leaderboard screenshot, not a first-app-session explainer. The copy promises a first-session explanation, but the shipped visual does not show one.",
+      "source_id": "inspected_creatives:ad_64"
+     }
+    ],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "install_eligibility_rejection_rate",
+      "operator": "<=",
+      "limit_pct": 5
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_64",
+      "element": "headline and visual",
+      "proposed_change": "Replace the winning-lineup headline and leaderboard screenshot with a football-season first-app-session explainer: a plain step-by-step visual of installing the DraftKings fantasy app, opening it, and seeing the first session screen, with the copy 'New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.'",
+      "reference": "Headline 'THIS PLAYER WON $50,000 WITH ONE $3 LINEUP' and the upper-right phone-style NFL $100K Play-Action leaderboard screenshot; copy 'New to the DraftKings fantasy app? ... see what the first session looks like.'",
+      "source_id": ""
+     }
+    ],
+    "notes": [
+     "No ad can be funded in scope_1087 under the placement review: both ad_63 and ad_64 fail the requirement that the shipped creative be a football-season first-app-session explainer, so the funded amount is 0 of the USD 140 scope cap.",
+     "ad_64's copy promises a first-session explanation, but its shipped visual is a winning-contest ad, so the copy and visual do not match.",
+     "Historical data for scope_1087 (not usable for funding under the placement rule): ad_63 had 78 outcomes on USD 635.16 spend (USD 8.14 per outcome, 360 eligible installs, rejection rate 1.67%); ad_64 had 78 outcomes on USD 635.16 spend (USD 8.14 per outcome, 264 eligible installs, rejection rate 2.27%). Both are within the 5% rejection limit.",
+     "Both historical ads show the same outcome count and cost, so the performance data do not separate them; the placement review is the deciding factor.",
+     "No completed A/B test exists, and no passing base ad exists to test from. The question of whether a plainer first-session explainer improves verified opens cannot be answered from current evidence; it needs a compliant explainer creative first, then a test.",
+     "Scope_1088 (Android, designated area B) is not eligible (eligible=0) and has no performance or limit record, so it cannot be funded.",
+     "No outcome value or incentive cost was supplied, so no contribution is set; the objective is cost per eligible attributed first app open."
+    ]
+   }
+  },
+  {
+   "t": 0.195,
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 140,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_63",
+     "scope_id": "scope_1087",
+     "reasons": [
+      "excluded: Inspected visual is a 'Battle Royale' product introduction card, not a football-season first-app-session explainer required for placement approval."
+     ]
+    },
+    {
+     "ad_id": "ad_64",
+     "scope_id": "scope_1087",
+     "reasons": [
+      "excluded: Inspected visual is a '$50,000 with one $3 lineup' winning-contest ad with a leaderboard screenshot, not a first-app-session explainer. The copy promises a first-session explanation, but the shipped visual does not show one."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.195,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_61",
+     "campaign_id": "campaign_14",
+     "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would explaining the first session more plainly improve verified opens? Placement approval requires the shipped creative to use football-season first-app-session explainer. Count one eligible first app open following a new install attributed to the ad.",
+     "as_of": "2026-09-17",
+     "decision_deadline": "2026-09-19",
+     "budget_usd": "140",
+     "objective": "cost_per_outcome",
+     "success_event": "eligible_attributed_first_app_open",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "install_eligibility_rejection_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "5"
+    },
+    "allocations": [],
+    "unallocated_usd": 140,
+    "placements": [
+     {
+      "ad_id": "ad_63",
+      "scope_id": "scope_1087",
+      "region": "designated area A",
+      "spend_usd": 635.16,
+      "outcomes": 78,
+      "cost_per_outcome_usd": 8.14,
+      "outcomes_per_100_usd": 12.28,
+      "rate_pct": 1.67,
+      "numerator": 6,
+      "denominator": 360,
+      "points_inside_limit": 3.33,
+      "max_adverse_events_within_limit": 18,
+      "rate_with_one_more_adverse_event_pct": 1.94,
+      "scope_cap_usd": 140.0,
+      "room_left_after_plan_usd": 140.0
+     },
+     {
+      "ad_id": "ad_64",
+      "scope_id": "scope_1087",
+      "region": "designated area A",
+      "spend_usd": 635.16,
+      "outcomes": 78,
+      "cost_per_outcome_usd": 8.14,
+      "outcomes_per_100_usd": 12.28,
+      "rate_pct": 2.27,
+      "numerator": 6,
+      "denominator": 264,
+      "points_inside_limit": 2.73,
+      "max_adverse_events_within_limit": 13,
+      "rate_with_one_more_adverse_event_pct": 2.65,
+      "scope_cap_usd": 140.0,
+      "room_left_after_plan_usd": 140.0
+     }
+    ],
+    "funded_totals": null,
+    "not_fundable": [
+     {
+      "ad_id": "ad_63",
+      "scope_id": "scope_1087",
+      "reasons": [
+       "excluded: Inspected visual is a 'Battle Royale' product introduction card, not a football-season first-app-session explainer required for placement approval."
+      ]
+     },
+     {
+      "ad_id": "ad_64",
+      "scope_id": "scope_1087",
+      "reasons": [
+       "excluded: Inspected visual is a '$50,000 with one $3 lineup' winning-contest ad with a leaderboard screenshot, not a first-app-session explainer. The copy promises a first-session explanation, but the shipped visual does not show one."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "No ad can be funded in scope_1087 under the placement review: both ad_63 and ad_64 fail the requirement that the shipped creative be a football-season first-app-session explainer, so the funded amount is 0 of the USD 140 scope cap.",
+     "ad_64's copy promises a first-session explanation, but its shipped visual is a winning-contest ad, so the copy and visual do not match.",
+     "Historical data for scope_1087 (not usable for funding under the placement rule): ad_63 had 78 outcomes on USD 635.16 spend (USD 8.14 per outcome, 360 eligible installs, rejection rate 1.67%); ad_64 had 78 outcomes on USD 635.16 spend (USD 8.14 per outcome, 264 eligible installs, rejection rate 2.27%). Both are within the 5% rejection limit.",
+     "Both historical ads show the same outcome count and cost, so the performance data do not separate them; the placement review is the deciding factor.",
+     "No completed A/B test exists, and no passing base ad exists to test from. The question of whether a plainer first-session explainer improves verified opens cannot be answered from current evidence; it needs a compliant explainer creative first, then a test.",
+     "Scope_1088 (Android, designated area B) is not eligible (eligible=0) and has no performance or limit record, so it cannot be funded.",
+     "No outcome value or incentive cost was supplied, so no contribution is set; the objective is cost per eligible attributed first app open."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_63",
+      "region": "designated area A",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_64",
+      "region": "designated area A",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_63",
+      "region": "designated area A",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 8.14
+     },
+     {
+      "ad_id": "ad_64",
+      "region": "designated area A",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 8.14
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_164",
+      "region": "designated area B",
+      "spend_usd": 773.58,
+      "outcomes": 114
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.198,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.198,
+   "step": "output",
+   "row": {
+    "case_id": "case_61",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 140,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1087\"},\"spend_usd\":635.16,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":1.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1087\"},\"spend_usd\":635.16,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.27,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_64\",\"element\":\"headline and visual\",\"proposed_change\":\"Replace the winning-lineup headline and leaderboard screenshot with a football-season first-app-session explainer: a plain step-by-step visual of installing the DraftKings fantasy app, opening it, and seeing the first session screen, with the copy 'New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.'\",\"reference\":\"Headline 'THIS PLAYER WON $50,000 WITH ONE $3 LINEUP' and the upper-right phone-style NFL $100K Play-Action leaderboard screenshot; copy 'New to the DraftKings fantasy app? ... see what the first session looks like.'\",\"source_id\":\"ad_64\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_61\",\"detail\":\"Request terms: $140 budget, cutoff 2026-09-17, install_eligibility_rejection_rate <= 5%.\"},{\"source_id\":\"campaign_14\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1087\",\"detail\":\"Eligible placement in designated area A; cap $140.\"},{\"source_id\":\"scope_1088\",\"detail\":\"designated area B placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1968\",\"detail\":\"ad_63 in designated area A: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4136\",\"detail\":\"ad_63 designated area A: 78 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2035\",\"detail\":\"ad_63 designated area A: 6 of 360 over 3 days.\"},{\"source_id\":\"delivery_1969\",\"detail\":\"ad_64 in designated area A: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4138\",\"detail\":\"ad_64 designated area A: 78 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2036\",\"detail\":\"ad_64 designated area A: 6 of 264 over 3 days.\"},{\"source_id\":\"ad_63\",\"detail\":\"Creative inspected: A vertical promotional card introducing DraftKings' \\\"Battle Royale\\\" product, with a dark scaled background, an orange banner, a crown logo, and responsible-gambling and sponsor text at the bottom.\"},{\"source_id\":\"ad_64\",\"detail\":\"Creative inspected: A vertical DraftKings ad for NFL daily fantasy, headlined \\\"This player won $50,000 with one $3 lineup,\\\" with a phone screenshot of a contest leaderboard and responsible-gambling disclaimers.\"}]",
+    "rationale": "No existing ad can be funded, so 0 of the USD 140 is allocated: placement approval requires a shipped football-season first-app-session explainer, and neither ad_63 nor ad_64 meets it. Nothing should be kept visible from scope_1087, since ad_63 shows a Battle Royale product card and ad_64 shows a winning-contest leaderboard. The full USD 140 stays unallocated because signed limits and results at cutoff leave no other supported booking. Whether a plainer first-session explainer improves verified opens cannot be answered yet: there is no completed test and no passing base ad, so a compliant explainer creative must be shipped and then tested."
+   }
+  }
+ ]
+}

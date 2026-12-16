@@ -1,0 +1,605 @@
+{
+ "case_id": "case_228",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_228",
+    "campaign_id": "campaign_24",
+    "question": "The Northeast Lovable account must reserve one workspace creative. The edits came from the same master, so check the portion that actually ran and the current handoff. Explain what the readout supports and give a follow-up test for the eligible edit. Credit the first qualifying project publication after the assigned starter workflow works and the published URL is verified. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-02-06",
+    "decision_deadline": "2026-02-09",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "post_publish_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "lovable.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1174",
+    "scope_1175"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_198",
+     "scope_id": "scope_1174",
+     "deliveries": [
+      "delivery_2091"
+     ],
+     "spend": 801.9,
+     "outcomes": 39,
+     "rate": 7.352941176470588,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5233",
+      "secondary-report_2141"
+     ]
+    },
+    {
+     "ad_id": "ad_199",
+     "scope_id": "scope_1174",
+     "deliveries": [
+      "delivery_2090"
+     ],
+     "spend": 801.9,
+     "outcomes": 53,
+     "rate": 6.451612903225806,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5232",
+      "secondary-report_2140"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_228"
+   ]
+  },
+  {
+   "t": 0.159,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_198",
+   "result": {
+    "ad_id": "ad_198",
+    "brand": "Lovable",
+    "source": "campaign",
+    "copy": "Build the assigned starter workflow, check that it works, and verify the URL after you publish.",
+    "cta": null,
+    "media_path": "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+    "served_windows_s": [
+     [
+      6.3,
+      7.963
+     ],
+     [
+      7.963,
+      9.991
+     ],
+     [
+      9.991,
+      11.5
+     ]
+    ],
+    "visual": {
+     "summary": "A scheduling app ad for Damson & Rye shows a weekly shift grid, check-in status, and a time-off approval flow, ending with the headline 'One schedule the whole team can see'.",
+     "on_screen_text": [
+      "Damson & Rye",
+      "Shifts",
+      "Shared with 10",
+      "This week",
+      "Thu, Nov 12 to Sun, Nov 15",
+      "Crew",
+      "Thu 12 Today",
+      "Fri 13",
+      "Sat 14",
+      "Sun 15",
+      "Maya Chen",
+      "Shift lead",
+      "Leo Ramos",
+      "Barista",
+      "Sam Whitfield",
+      "Barista",
+      "Priya Nair",
+      "Front of house",
+      "3–10p Close",
+      "6a–1p Open",
+      "10a–4p Mid",
+      "9a–3p Mid",
+      "6a–1p Open",
+      "10a–4p Mid",
+      "7a–2p Open",
+      "Off Leave",
+      "Today",
+      "1 of 2 in",
+      "2 of 2 in",
+      "In 5:58a",
+      "In 9:10a",
+      "Time off",
+      "1 request",
+      "All caught up",
+      "Priya Nair, Fri, Nov 13 to Mon, Nov 16 · 4 days",
+      "Decline",
+      "Approve",
+      "Approved",
+      "Check in",
+      "One schedule the whole team can see"
+     ],
+     " scenes": [
+      {
+       "segment": "6.3-7.963s",
+       "shows": "Shifts app screen on a dark-to-purple gradient background. Cursor moves across the Thu 12 column and Leo Ramos and Sam Whitfield rows, then hovers the Check in button for Sam Whitfield. Today panel shows Priya Nair checked in at 5:58a with 1 of 2 in, and Sam Whitfield with a Check in button. Time off panel shows Priya Nair's request with Decline and Approve buttons. Frame at 7.80s shows the cursor on Check in, which is then clicked."
+      },
+      {
+       "segment": "7.963-9.991s",
+       "shows": "Same app screen. Sam Whitfield is checked in at 9:10a and the Today count changes to 2 of 2 in. The cursor moves to Approve, and Priya Nair's time-off request is approved, with Fri 13, Sat 14 and Sun 15 shown as Off Leave and the status reading All caught up and Approved."
+      },
+      {
+       "segment": "9.991-11.5s",
+       "shows": "Same app screen with the headline 'One schedule the whole team can see' above it on a dark background. The schedule, check-in status and approved time off are static, with no cursor visible. Frames show the grid with Sam Whitfield and Priya Nair checked in and Priya's Friday to Sunday shown as Off Leave."
+      }
+     ],
+     "details": [
+      "Product is a shift-scheduling app interface for the Damson & Rye team, shown on a phone-style card over a dark purple-to-pink gradient.",
+      "The schedule shows Thu 12 through Sun 15 with named crew members and shift times: 3–10p Close, 6a–1p Open, 10a–4p Mid, 9a–3p Mid, 7a–2p Open, and Off Leave.",
+      "Check-in flow: Priya Nair In 5:58a, Sam Whitfield In 9:10a; the Today count moves from 1 of 2 to 2 of 2.",
+      "Time-off request for Priya Nair (Fri Nov 13 to Mon Nov 16, 4 days) is approved, and the app shows All caught up.",
+      "The UI fills most of the frame, centred, with the headline text overlaid above it in the final segment. No product packaging, people using a physical product, or address is shown."
+     ]
+    },
+    "segment_engagement": [
+     {
+      "segment": "6.3-7.963s",
+      "segment_report_id": "video-segment_549",
+      "delivery_id": "delivery_2091",
+      "playbacks_at_start": 17299,
+      "playbacks_at_end": 13666,
+      "cta_clicks": 67,
+      "cta_clicks_per_100_starts": 0.39
+     },
+     {
+      "segment": "7.963-9.991s",
+      "segment_report_id": "video-segment_550",
+      "delivery_id": "delivery_2091",
+      "playbacks_at_start": 13666,
+      "playbacks_at_end": 10725,
+      "cta_clicks": 112,
+      "cta_clicks_per_100_starts": 0.82
+     },
+     {
+      "segment": "9.991-11.5s",
+      "segment_report_id": "video-segment_551",
+      "delivery_id": "delivery_2091",
+      "playbacks_at_start": 10725,
+      "playbacks_at_end": 9514,
+      "cta_clicks": 90,
+      "cta_clicks_per_100_starts": 0.84
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.285,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_199",
+   "result": {
+    "ad_id": "ad_199",
+    "brand": "Lovable",
+    "source": "campaign",
+    "copy": "Build the assigned starter workflow, check that it works, and verify the URL after you publish.",
+    "cta": null,
+    "media_path": "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+    "served_windows_s": [
+     [
+      0.0,
+      1.663
+     ],
+     [
+      1.663,
+      3.691
+     ],
+     [
+      3.691,
+      5.2
+     ]
+    ],
+    "visual": {
+     "summary": "A vertical video ad for Lovable shows a group-chat shift-scheduling pain point, then types a prompt asking to create a shared shift schedule with attendance and leave.",
+     "on_screen_text": [
+      "Still sorting shifts in the group chat?",
+      "Damson & Rye crew · 10",
+      "Anyone take my Thu close?",
+      "Running 10 late",
+      "Off Fri–Mon?",
+      "Ask Lovable...",
+      "Create a shared shift schedule with attendance and leave"
+     ],
+     "scenes": [
+      {
+       "segment": "0-1.663s",
+       "shows": "Opens on a dark-to-purple/pink gradient background with the headline 'Still sorting shifts' (then 'in the group chat?' appears by 0.50s). Below sits a mock group-chat card titled 'Damson & Rye crew · 10' with three messages: Maya 'Anyone take my Thu close?', Sam 'Running 10 late', Priya 'Off Fri–Mon?', each with a small circular avatar. The card then blurs and fades out, replaced by a dark rounded input box reading 'Ask Lovable...' with a plus button, a voice icon, and a send arrow, with the headline still above it. By 1.50s the input shows 'Cre' typed."
+      },
+      {
+       "segment": "1.663-3.691s",
+       "shows": "Same gradient background and headline 'Still sorting shifts in the group chat?' above a dark input box. The prompt types out progressively: 'Create a s', 'Create a shared sh', 'Create a shared shift sche', then 'Create a shared shift schedule wit' with a text cursor visible. No people or products shown."
+      },
+      {
+       "segment": "3.691-5.2s",
+       "shows": "Same layout with the headline above the input box. The prompt completes as 'Create a shared shift schedule with attendance and leave' across two lines. A mouse cursor appears at the lower right and moves toward the send arrow button, which is then hovered/clicked near the end at 5.05s."
+      }
+     ],
+     "details": [
+      "Product: Lovable (AI prompt input shown as 'Ask Lovable...'), dark UI with white send button turning active once text is typed.",
+      "Visual style: black-to-blue-to-pink gradient background, white bold sans-serif headline, no logos or people visible beyond small avatars in the mock chat.",
+      "Offer/location/price: none shown.",
+      "Product fills the central-lower portion of the frame as a wide rounded input bar; the mock chat card occupies the middle of the frame in the first segment.",
+      "Sequence: problem (group chat messages about shifts) transitions to product prompt demonstrating a shared shift schedule with attendance and leave."
+     ]
+    },
+    "segment_engagement": [
+     {
+      "segment": "0-1.663s",
+      "segment_report_id": "video-segment_552",
+      "delivery_id": "delivery_2090",
+      "playbacks_at_start": 13099,
+      "playbacks_at_end": 10348,
+      "cta_clicks": 39,
+      "cta_clicks_per_100_starts": 0.3
+     },
+     {
+      "segment": "1.663-3.691s",
+      "segment_report_id": "video-segment_553",
+      "delivery_id": "delivery_2090",
+      "playbacks_at_start": 10348,
+      "playbacks_at_end": 8121,
+      "cta_clicks": 66,
+      "cta_clicks_per_100_starts": 0.64
+     },
+     {
+      "segment": "3.691-5.2s",
+      "segment_report_id": "video-segment_554",
+      "delivery_id": "delivery_2090",
+      "playbacks_at_start": 8121,
+      "playbacks_at_end": 7204,
+      "cta_clicks": 52,
+      "cta_clicks_per_100_starts": 0.64
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.286,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_199",
+      "scope_id": "scope_1174",
+      "reason": "Delivered footage for the workflow-results slot shows only the group-chat problem and the prompt being typed, never the populated weekly shift schedule. The signed handoff requires the populated schedule, so this placement fails the current rule.",
+      "source_id": "ad-limit_813"
+     }
+    ],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "post_publish_verification_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_198 current headline: 'One schedule the whole team can see'",
+      "new variant: headline 'Your starter workflow, checked and live'"
+     ],
+     "base_ad_id": "ad_198",
+     "varied": [
+      "end-card headline wording at 9.991-11.5s"
+     ],
+     "held_fixed": [
+      "audience",
+      "placement",
+      "scope_1174",
+      "video asset and populated schedule footage",
+      "caption copy",
+      "CTA (none)",
+      "offer",
+      "destination",
+      "delivery dates"
+     ],
+     "decision_rule": "Fund the arm with lower cost per verified first published project among arms that keep the post-publish verification failure rate at or below 10%; keep the base if the difference is not clear.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-02-09"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_198",
+      "element": "end-card headline",
+      "proposed_change": "Replace 'One schedule the whole team can see' with 'Your starter workflow, checked and live' on the same dark background, keeping the populated schedule visible underneath.",
+      "reference": "9.991-11.5s: headline 'One schedule the whole team can see' above the static schedule with Sam Whitfield and Priya Nair checked in",
+      "source_id": "video-segment_551"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_228": {
+      "varied": [
+       "ad_199 opens with a group-chat problem and a prompt being typed; ad_198 opens directly on the populated schedule with check-in and time-off approval",
+       "ad_198 ends on the headline 'One schedule the whole team can see'; ad_199 has no end headline and ends on the send action"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "qualifying cohort",
+       "offer",
+       "destination"
+      ],
+      "takeaway": "Arm_02 (ad_199) had lower cost per outcome, 15.13 vs 20.56 for arm_01 (ad_198), on 53 vs 39 final attributed outcomes. The readout cannot isolate which element drove the gap because the hook, the prompt demo and the schedule state all differed. Also, ad_199 fails the current workflow-results rule in this placement, so its result cannot justify funding it there."
+     }
+    },
+    "reference_note": "The completed A/B test is the in-account randomized pilot with the same audience, placement and dates, so it is a fair internal benchmark. It does not license funding ad_199 in scope_1174 because the signed handoff excludes it.",
+    "notes": [
+     "ad_198 is the only eligible ad in scope_1174: its delivered footage (6.3-11.5s) shows the populated shift schedule, which satisfies ad-limit_813 and ad-limit_814.",
+     "Forward cap for ad_198 in scope_1174 is USD 145 (ad-limit_814), which matches the Northeast budget; scope_1175 is not eligible, so nothing is funded there.",
+     "ad_198 final result: 39 confirmed outcomes on USD 801.9 spend, cost per outcome 20.56, post-publish failure rate 7.35% (45/612), inside the 10% limit with 2.65 points of headroom.",
+     "ad_199 excluded in scope_1174: 53 outcomes, cost per outcome 15.13, failure rate 6.45%, but its delivered footage never shows the populated schedule.",
+     "Spend shown in past deliveries (801.9 per ad) is historical and does not reduce the forward cap of USD 145.",
+     "The ad_198 CTA is null, so the follow-up test keeps the CTA unchanged at none.",
+     "The copy 'Build the assigned starter workflow, check that it works, and verify the URL after you publish.' is the cue and is held fixed; only the end-card headline changes.",
+     "Arm media cost, sample size and daily pacing are not stated in the request, so they are left null."
+    ]
+   }
+  },
+  {
+   "t": 0.286,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_198",
+     "scope": {
+      "scope_id": "scope_1174"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_199",
+     "scope_id": "scope_1174",
+     "reasons": [
+      "excluded: Delivered footage for the workflow-results slot shows only the group-chat problem and the prompt being typed, never the populated weekly shift schedule. The signed handoff requires the populated schedule, so this placement fails the current rule."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.286,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_228",
+     "campaign_id": "campaign_24",
+     "question": "The Northeast Lovable account must reserve one workspace creative. The edits came from the same master, so check the portion that actually ran and the current handoff. Explain what the readout supports and give a follow-up test for the eligible edit. Credit the first qualifying project publication after the assigned starter workflow works and the published URL is verified. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+     "as_of": "2026-02-06",
+     "decision_deadline": "2026-02-09",
+     "budget_usd": "145",
+     "objective": "cost_per_outcome",
+     "success_event": "verified_first_published_working_project",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "post_publish_verification_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_198",
+      "scope": {
+       "scope_id": "scope_1174"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_198",
+      "scope_id": "scope_1174",
+      "region": "Northeast",
+      "spend_usd": 801.9,
+      "outcomes": 39,
+      "cost_per_outcome_usd": 20.56,
+      "outcomes_per_100_usd": 4.86,
+      "rate_pct": 7.35,
+      "numerator": 45,
+      "denominator": 612,
+      "points_inside_limit": 2.65,
+      "max_adverse_events_within_limit": 61,
+      "rate_with_one_more_adverse_event_pct": 7.52,
+      "ad_spend_ceiling_usd": 145.0,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_199",
+      "scope_id": "scope_1174",
+      "region": "Northeast",
+      "spend_usd": 801.9,
+      "outcomes": 53,
+      "cost_per_outcome_usd": 15.13,
+      "outcomes_per_100_usd": 6.61,
+      "rate_pct": 6.45,
+      "numerator": 36,
+      "denominator": 558,
+      "points_inside_limit": 3.55,
+      "max_adverse_events_within_limit": 55,
+      "rate_with_one_more_adverse_event_pct": 6.63,
+      "ad_spend_ceiling_usd": 145.0,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 145.0,
+     "historical_spend_usd": 801.9,
+     "historical_outcomes": 39,
+     "pooled_cost_per_outcome_usd": 20.56,
+     "pooled_numerator": 45,
+     "pooled_denominator": 612,
+     "pooled_rate_pct": 7.35
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_199",
+      "scope_id": "scope_1174",
+      "reasons": [
+       "excluded: Delivered footage for the workflow-results slot shows only the group-chat problem and the prompt being typed, never the populated weekly shift schedule. The signed handoff requires the populated schedule, so this placement fails the current rule."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_228",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "ad_199 opens with a group-chat problem and a prompt being typed; ad_198 opens directly on the populated schedule with check-in and time-off approval",
+       "ad_198 ends on the headline 'One schedule the whole team can see'; ad_199 has no end headline and ends on the send action"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "qualifying cohort",
+       "offer",
+       "destination"
+      ],
+      "finding": "arm_01 (ad_198; delivery_2091): 39 outcomes on $801.9 ($20.56 each); post_publish_verification_failure_rate 45/612 = 7.35% (meets the 10% limit). arm_02 (ad_199; delivery_2090): 53 outcomes on $801.9 ($15.13 each); post_publish_verification_failure_rate 36/558 = 6.45% (meets the 10% limit). Arm_02 (ad_199) had lower cost per outcome, 15.13 vs 20.56 for arm_01 (ad_198), on 53 vs 39 final attributed outcomes. The readout cannot isolate which element drove the gap because the hook, the prompt demo and the schedule state all differed. Also, ad_199 fails the current workflow-results rule in this placement, so its result cannot justify funding it there."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_198 current headline: 'One schedule the whole team can see'",
+       "new variant: headline 'Your starter workflow, checked and live'"
+      ],
+      "varied": [
+       "end-card headline wording at 9.991-11.5s"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "scope_1174",
+       "video asset and populated schedule footage",
+       "caption copy",
+       "CTA (none)",
+       "offer",
+       "destination",
+       "delivery dates"
+      ],
+      "decision_rule": "Fund the arm with lower cost per verified first published project among arms that keep the post-publish verification failure rate at or below 10%; keep the base if the difference is not clear."
+     }
+    ],
+    "notes": [
+     "ad_198 is the only eligible ad in scope_1174: its delivered footage (6.3-11.5s) shows the populated shift schedule, which satisfies ad-limit_813 and ad-limit_814.",
+     "Forward cap for ad_198 in scope_1174 is USD 145 (ad-limit_814), which matches the Northeast budget; scope_1175 is not eligible, so nothing is funded there.",
+     "ad_198 final result: 39 confirmed outcomes on USD 801.9 spend, cost per outcome 20.56, post-publish failure rate 7.35% (45/612), inside the 10% limit with 2.65 points of headroom.",
+     "ad_199 excluded in scope_1174: 53 outcomes, cost per outcome 15.13, failure rate 6.45%, but its delivered footage never shows the populated schedule.",
+     "Spend shown in past deliveries (801.9 per ad) is historical and does not reduce the forward cap of USD 145.",
+     "The ad_198 CTA is null, so the follow-up test keeps the CTA unchanged at none.",
+     "The copy 'Build the assigned starter workflow, check that it works, and verify the URL after you publish.' is the cue and is held fixed; only the end-card headline changes.",
+     "Arm media cost, sample size and daily pacing are not stated in the request, so they are left null."
+    ],
+    "reference_note": "The completed A/B test is the in-account randomized pilot with the same audience, placement and dates, so it is a fair internal benchmark. It does not license funding ad_199 in scope_1174 because the signed handoff excludes it.",
+    "report_status": [
+     {
+      "ad_id": "ad_198",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_199",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_199",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 15.13
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_116",
+      "region": "West Coast",
+      "spend_usd": 541.75,
+      "outcomes": 85
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.287,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.287,
+   "step": "output",
+   "row": {
+    "case_id": "case_228",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_198\",\"scope\":{\"scope_id\":\"scope_1174\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_198\",\"scope\":{\"scope_id\":\"scope_1174\"},\"spend_usd\":801.9,\"qualifying_outcomes\":39,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":20.56,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_199\",\"scope\":{\"scope_id\":\"scope_1174\"},\"spend_usd\":801.9,\"qualifying_outcomes\":53,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":15.13,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":6.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_198\",\"element\":\"end-card headline\",\"proposed_change\":\"Replace 'One schedule the whole team can see' with 'Your starter workflow, checked and live' on the same dark background, keeping the populated schedule visible underneath.\",\"reference\":\"9.991-11.5s: headline 'One schedule the whole team can see' above the static schedule with Sam Whitfield and Priya Nair checked in\",\"source_id\":\"video-segment_551\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_228\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_199 opens with a group-chat problem and a prompt being typed; ad_198 opens directly on the populated schedule with check-in and time-off approval\",\"ad_198 ends on the headline 'One schedule the whole team can see'; ad_199 has no end headline and ends on the send action\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\"],\"finding\":\"arm_01 (ad_198; delivery_2091): 39 outcomes on $801.9 ($20.56 each); post_publish_verification_failure_rate 45/612 = 7.35% (meets the 10% limit). arm_02 (ad_199; delivery_2090): 53 outcomes on $801.9 ($15.13 each); post_publish_verification_failure_rate 36/558 = 6.45% (meets the 10% limit). Arm_02 (ad_199) had lower cost per outcome, 15.13 vs 20.56 for arm_01 (ad_198), on 53 vs 39 final attributed outcomes. The readout cannot isolate which element drove the gap because the hook, the prompt demo and the schedule state all differed. Also, ad_199 fails the current workflow-results rule in this placement, so its result cannot justify funding it there.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_198 current headline: 'One schedule the whole team can see'\",\"new variant: headline 'Your starter workflow, checked and live'\"],\"varied\":[\"end-card headline wording at 9.991-11.5s\"],\"held_fixed\":[\"audience\",\"placement\",\"scope_1174\",\"video asset and populated schedule footage\",\"caption copy\",\"CTA (none)\",\"offer\",\"destination\",\"delivery dates\"],\"decision_rule\":\"Fund the arm with lower cost per verified first published project among arms that keep the post-publish verification failure rate at or below 10%; keep the base if the difference is not clear.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_228\",\"detail\":\"Request terms: $145 budget, cutoff 2026-02-06, post_publish_verification_failure_rate <= 10%.\"},{\"source_id\":\"campaign_24\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1174\",\"detail\":\"Eligible placement in Northeast; cap $145.\"},{\"source_id\":\"scope_1175\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"ad-limit_814\",\"detail\":\"ad_198: Signed trafficking handoff for both trial variants in this placement. For the workflow-results slot, viewers must see the populated weekly shift schedule. A window that shows only the prompt is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"delivery_2091\",\"detail\":\"ad_198 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5233\",\"detail\":\"ad_198 Northeast: 39 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2141\",\"detail\":\"ad_198 Northeast: 45 of 612 over 3 days.\"},{\"source_id\":\"ad-limit_813\",\"detail\":\"ad_199: Signed trafficking handoff for both trial variants in this placement. For the workflow-results slot, viewers must see the populated weekly shift schedule. A window that shows only the prompt is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"delivery_2090\",\"detail\":\"ad_199 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5232\",\"detail\":\"ad_199 Northeast: 53 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2140\",\"detail\":\"ad_199 Northeast: 36 of 558 over 3 days.\"},{\"source_id\":\"ab-test_228\",\"detail\":\"Completed comparison used to explain what changed between arms.\"},{\"source_id\":\"ad_198\",\"detail\":\"Creative inspected: A scheduling app ad for Damson & Rye shows a weekly shift grid, check-in status, and a time-off approval flow, ending with the headline 'One schedule the whole team can see'.\"},{\"source_id\":\"ad_199\",\"detail\":\"Creative inspected: A vertical video ad for Lovable shows a group-chat shift-scheduling pain point, then types a prompt asking to create a shared shift schedule with attendance and leave.\"},{\"source_id\":\"video-segment_551\",\"detail\":\"Supports the creative recommendation on end-card headline.\"},{\"source_id\":\"video-segment_549\",\"detail\":\"ad_198 6.3-7.963s: 17299 starts, 67 CTA clicks.\"},{\"source_id\":\"video-segment_550\",\"detail\":\"ad_198 7.963-9.991s: 13666 starts, 112 CTA clicks.\"},{\"source_id\":\"video-segment_552\",\"detail\":\"ad_199 0-1.663s: 13099 starts, 39 CTA clicks.\"},{\"source_id\":\"video-segment_553\",\"detail\":\"ad_199 1.663-3.691s: 10348 starts, 66 CTA clicks.\"},{\"source_id\":\"video-segment_554\",\"detail\":\"ad_199 3.691-5.2s: 8121 starts, 52 CTA clicks.\"}]",
+    "rationale": "Ad_198 goes live with $145 in scope_1174 because its 6.3-11.5 second footage shows the populated schedule the signed handoff requires, and its 7.35% failure rate is within the 10% limit. Ad_199 is unfunded because its placement cap is already used. The completed test gave ad_199 53 outcomes at $15.13 and ad_198 39 at $20.56, but the hook, prompt demo and schedule state all changed, so no single cause is isolated. The follow-up changes only the end headline at 9.991-11.5 seconds, from 'One schedule the whole team can see' to 'Your starter workflow, checked and live', and funds the arm with lower cost per verified project if failure stays at or below 10%."
+   }
+  }
+ ]
+}

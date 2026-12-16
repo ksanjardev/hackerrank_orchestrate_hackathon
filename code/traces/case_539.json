@@ -1,0 +1,374 @@
+{
+ "case_id": "case_539",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_539",
+    "campaign_id": "campaign_01",
+    "question": "The account team credits a single creative edit for the improvement in verified eligible kit requests. What can we claim and where could we repeat it? Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+    "as_of": "2026-01-30",
+    "decision_deadline": "2026-02-02",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "kit_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "ikea.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_127",
+    "scope_128"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_01",
+     "scope_id": "scope_127",
+     "deliveries": [
+      "delivery_523"
+     ],
+     "spend": 668.01,
+     "outcomes": 84,
+     "rate": 10.714285714285714,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1102",
+      "secondary-report_612"
+     ]
+    },
+    {
+     "ad_id": "ad_143",
+     "scope_id": "scope_127",
+     "deliveries": [
+      "delivery_524"
+     ],
+     "spend": 668.01,
+     "outcomes": 182,
+     "rate": 11.016949152542374,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1104",
+      "secondary-report_613"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_539"
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "kit_eligibility_rejection_rate",
+      "operator": "<=",
+      "limit_pct": 12
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_01",
+      "ad_143"
+     ],
+     "base_ad_id": "ad_01",
+     "varied": [
+      "opening caption line: 'Check your dresser model before requesting the free anchoring kit.' added before the original body copy"
+     ],
+     "held_fixed": [
+      "audience",
+      "platform and placement (Instagram feed)",
+      "region (New York City)",
+      "delivery dates (2025-12-06)",
+      "media asset",
+      "offer",
+      "original body copy",
+      "CTA label (Learn More)",
+      "total arm spend"
+     ],
+     "decision_rule": "Claim only a single-scope, single-day association. Repeat in another eligible scope (scope_127 only) with confirmed outcomes and the rejection-rate limit before scaling.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": null
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_143",
+      "element": "caption opening line",
+      "proposed_change": "Keep 'Check your dresser model before requesting the free anchoring kit.' as the first line of the caption in any repeat of this edit; keep the original body copy and Learn More CTA unchanged.",
+      "reference": "Check your dresser model before requesting the free anchoring kit.",
+      "source_id": "outcome-report_1104"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_539": {
+      "varied": [
+       "added opening caption line 'Check your dresser model before requesting the free anchoring kit.' (ad_143 arm only)"
+      ],
+      "held_fixed": [
+       "audience (Dresser owners looking up anchoring instructions)",
+       "platform and placement (Instagram feed)",
+       "region (New York City)",
+       "delivery dates (2025-12-06)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label (Learn More)",
+       "total arm spend"
+      ],
+      "takeaway": "Supports that the added opening line (ad_143) was associated with more confirmed outcomes than the control (ad_01): 182 vs 84, cost per outcome 3.67 vs 7.95 USD, and kit_request_started 737 vs 618. It cannot isolate the line from delivery noise, because it is one scope on one day with one run per arm, and the outcome snapshot definition is null. It also cannot show the effect transfers to Chicago, where scope_128 is not eligible."
+     }
+    },
+    "reference_note": "The completed IKEA test is a fair within-scope comparison (same region, audience, platform, dates, asset and spend), but it is a single-day run and does not establish a repeatable effect in other markets.",
+    "notes": [
+     "ad_143 (opening line added) had 182 confirmed outcomes vs 84 for ad_01 control, at 3.67 vs 7.95 USD cost per outcome.",
+     "Both arms passed the rejection-rate limit: ad_01 10.71% and ad_143 11.02%, both at or below 12%.",
+     "Kit_request_started counts were 618 (ad_01) and 737 (ad_143), with qualifying shares of 13.59% and 24.69%.",
+     "The outcome snapshot definition is null in the records, so confirm that the 84 and 182 counts match the confirmed eligible kit request definition before claiming them.",
+     "scope_128 (Chicago, Android) is marked eligible 0 and has no spend cap, so the edit cannot be repeated there.",
+     "The only listed scope with spend cap is scope_127 (NYC, Instagram feed), capped at 120 USD; the test-arm spend of 668.01 USD per arm is IKEA's historical run and exceeds that cap, so it is not a plan spend.",
+     "The campaign budget is 600 USD with up to 300 USD for testing, and the decision deadline is 2026-02-02.",
+     "Outcome value and incentive cost are blank, so no net contribution can be computed."
+    ]
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_143",
+     "scope": {
+      "scope_id": "scope_127"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_539",
+     "campaign_id": "campaign_01",
+     "question": "The account team credits a single creative edit for the improvement in verified eligible kit requests. What can we claim and where could we repeat it? Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+     "as_of": "2026-01-30",
+     "decision_deadline": "2026-02-02",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "confirmed_eligible_kit_request",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "kit_eligibility_rejection_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_143",
+      "scope": {
+       "scope_id": "scope_127"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_01",
+      "scope_id": "scope_127",
+      "region": "New York City",
+      "spend_usd": 668.01,
+      "outcomes": 84,
+      "cost_per_outcome_usd": 7.95,
+      "outcomes_per_100_usd": 12.57,
+      "rate_pct": 10.71,
+      "numerator": 63,
+      "denominator": 588,
+      "points_inside_limit": 1.29,
+      "max_adverse_events_within_limit": 70,
+      "rate_with_one_more_adverse_event_pct": 10.88,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_143",
+      "scope_id": "scope_127",
+      "region": "New York City",
+      "spend_usd": 668.01,
+      "outcomes": 182,
+      "cost_per_outcome_usd": 3.67,
+      "outcomes_per_100_usd": 27.25,
+      "rate_pct": 11.02,
+      "numerator": 78,
+      "denominator": 708,
+      "points_inside_limit": 0.98,
+      "max_adverse_events_within_limit": 84,
+      "rate_with_one_more_adverse_event_pct": 11.16,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 120.0,
+     "historical_spend_usd": 668.01,
+     "historical_outcomes": 182,
+     "pooled_cost_per_outcome_usd": 3.67,
+     "pooled_numerator": 78,
+     "pooled_denominator": 708,
+     "pooled_rate_pct": 11.02
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_539",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "added opening caption line 'Check your dresser model before requesting the free anchoring kit.' (ad_143 arm only)"
+      ],
+      "held_fixed": [
+       "audience (Dresser owners looking up anchoring instructions)",
+       "platform and placement (Instagram feed)",
+       "region (New York City)",
+       "delivery dates (2025-12-06)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label (Learn More)",
+       "total arm spend"
+      ],
+      "finding": "arm_01 (ad_01; delivery_523): 84 outcomes on $668.01 ($7.95 each); kit_eligibility_rejection_rate 63/588 = 10.71% (meets the 12% limit). arm_02 (ad_143; delivery_524): 182 outcomes on $668.01 ($3.67 each); kit_eligibility_rejection_rate 78/708 = 11.02% (meets the 12% limit). Supports that the added opening line (ad_143) was associated with more confirmed outcomes than the control (ad_01): 182 vs 84, cost per outcome 3.67 vs 7.95 USD, and kit_request_started 737 vs 618. It cannot isolate the line from delivery noise, because it is one scope on one day with one run per arm, and the outcome snapshot definition is null. It also cannot show the effect transfers to Chicago, where scope_128 is not eligible."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_01",
+       "ad_143"
+      ],
+      "varied": [
+       "opening caption line: 'Check your dresser model before requesting the free anchoring kit.' added before the original body copy"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform and placement (Instagram feed)",
+       "region (New York City)",
+       "delivery dates (2025-12-06)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label (Learn More)",
+       "total arm spend"
+      ],
+      "decision_rule": "Claim only a single-scope, single-day association. Repeat in another eligible scope (scope_127 only) with confirmed outcomes and the rejection-rate limit before scaling."
+     }
+    ],
+    "notes": [
+     "ad_143 (opening line added) had 182 confirmed outcomes vs 84 for ad_01 control, at 3.67 vs 7.95 USD cost per outcome.",
+     "Both arms passed the rejection-rate limit: ad_01 10.71% and ad_143 11.02%, both at or below 12%.",
+     "Kit_request_started counts were 618 (ad_01) and 737 (ad_143), with qualifying shares of 13.59% and 24.69%.",
+     "The outcome snapshot definition is null in the records, so confirm that the 84 and 182 counts match the confirmed eligible kit request definition before claiming them.",
+     "scope_128 (Chicago, Android) is marked eligible 0 and has no spend cap, so the edit cannot be repeated there.",
+     "The only listed scope with spend cap is scope_127 (NYC, Instagram feed), capped at 120 USD; the test-arm spend of 668.01 USD per arm is IKEA's historical run and exceeds that cap, so it is not a plan spend.",
+     "The campaign budget is 600 USD with up to 300 USD for testing, and the decision deadline is 2026-02-02.",
+     "Outcome value and incentive cost are blank, so no net contribution can be computed."
+    ],
+    "reference_note": "The completed IKEA test is a fair within-scope comparison (same region, audience, platform, dates, asset and spend), but it is a single-day run and does not establish a repeatable effect in other markets.",
+    "report_status": [
+     {
+      "ad_id": "ad_01",
+      "region": "New York City",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_143",
+      "region": "New York City",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_01",
+      "region": "New York City",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 7.95
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_05",
+      "region": "Chicago",
+      "spend_usd": 567.84,
+      "outcomes": 217
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.003,
+   "step": "output",
+   "row": {
+    "case_id": "case_539",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_143\",\"scope\":{\"scope_id\":\"scope_127\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_127\"},\"spend_usd\":668.01,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.95,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":10.71,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_143\",\"scope\":{\"scope_id\":\"scope_127\"},\"spend_usd\":668.01,\"qualifying_outcomes\":182,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":11.02,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_143\",\"element\":\"caption opening line\",\"proposed_change\":\"Keep 'Check your dresser model before requesting the free anchoring kit.' as the first line of the caption in any repeat of this edit; keep the original body copy and Learn More CTA unchanged.\",\"reference\":\"Check your dresser model before requesting the free anchoring kit.\",\"source_id\":\"outcome-report_1104\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_539\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"added opening caption line 'Check your dresser model before requesting the free anchoring kit.' (ad_143 arm only)\"],\"held_fixed\":[\"audience (Dresser owners looking up anchoring instructions)\",\"platform and placement (Instagram feed)\",\"region (New York City)\",\"delivery dates (2025-12-06)\",\"media asset\",\"offer\",\"original body copy\",\"CTA label (Learn More)\",\"total arm spend\"],\"finding\":\"arm_01 (ad_01; delivery_523): 84 outcomes on $668.01 ($7.95 each); kit_eligibility_rejection_rate 63/588 = 10.71% (meets the 12% limit). arm_02 (ad_143; delivery_524): 182 outcomes on $668.01 ($3.67 each); kit_eligibility_rejection_rate 78/708 = 11.02% (meets the 12% limit). Supports that the added opening line (ad_143) was associated with more confirmed outcomes than the control (ad_01): 182 vs 84, cost per outcome 3.67 vs 7.95 USD, and kit_request_started 737 vs 618. It cannot isolate the line from delivery noise, because it is one scope on one day with one run per arm, and the outcome snapshot definition is null. It also cannot show the effect transfers to Chicago, where scope_128 is not eligible.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_01\",\"ad_143\"],\"varied\":[\"opening caption line: 'Check your dresser model before requesting the free anchoring kit.' added before the original body copy\"],\"held_fixed\":[\"audience\",\"platform and placement (Instagram feed)\",\"region (New York City)\",\"delivery dates (2025-12-06)\",\"media asset\",\"offer\",\"original body copy\",\"CTA label (Learn More)\",\"total arm spend\"],\"decision_rule\":\"Claim only a single-scope, single-day association. Repeat in another eligible scope (scope_127 only) with confirmed outcomes and the rejection-rate limit before scaling.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_539\",\"detail\":\"Request terms: $120 budget, cutoff 2026-01-30, kit_eligibility_rejection_rate <= 12%.\"},{\"source_id\":\"campaign_01\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_127\",\"detail\":\"Eligible placement in New York City; cap $120.\"},{\"source_id\":\"scope_128\",\"detail\":\"Chicago placement is not eligible for this buy.\"},{\"source_id\":\"delivery_523\",\"detail\":\"ad_01 in New York City: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1102\",\"detail\":\"ad_01 New York City: 84 qualifying outcomes.\"},{\"source_id\":\"secondary-report_612\",\"detail\":\"ad_01 New York City: 63 of 588 over 3 days.\"},{\"source_id\":\"delivery_524\",\"detail\":\"ad_143 in New York City: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1104\",\"detail\":\"ad_143 New York City: 182 qualifying outcomes.\"},{\"source_id\":\"secondary-report_613\",\"detail\":\"ad_143 New York City: 78 of 708 over 3 days.\"},{\"source_id\":\"ab-test_539\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "We can claim only a single-scope, single-day link: ad_143's added opening line drew 182 confirmed outcomes against 84 for ad_01 in New York City, at $3.67 versus $7.95 each, once checked against the eligible kit definition. All $120 goes to ad_143 in scope_127, because ad_01's placement cap is zero or already used. Its 11.02% rejection rate meets the 12% limit, and one more adverse event would still keep it within. The edit cannot be repeated in Chicago, where scope_128 is ineligible and has no cap, so repeat it only in scope_127 with confirmed outcomes before scaling, ahead of the 2026-02-02 deadline."
+   }
+  }
+ ]
+}

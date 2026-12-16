@@ -1,0 +1,611 @@
+{
+ "case_id": "case_268",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_268",
+    "campaign_id": "campaign_30",
+    "question": "The Northeast GitHub Copilot exercise has an available creative slot. Reconcile the served cut with the live brief, summarize the completed comparison, and propose a clean next edit that keeps the required screen. Credit the first verified assigned workflow result after installation, once per eligible developer. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-11-13",
+    "decision_deadline": "2026-11-16",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "workflow_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_brief",
+   "file": "github.md"
+  },
+  {
+   "t": 0.004,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1196",
+    "scope_1197"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_202",
+     "scope_id": "scope_1196",
+     "deliveries": [
+      "delivery_2122"
+     ],
+     "spend": 419.46,
+     "outcomes": 47,
+     "rate": 8.19672131147541,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5238",
+      "secondary-report_2170"
+     ]
+    },
+    {
+     "ad_id": "ad_203",
+     "scope_id": "scope_1196",
+     "deliveries": [
+      "delivery_2123"
+     ],
+     "spend": 419.46,
+     "outcomes": 64,
+     "rate": 8.16326530612245,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5239",
+      "secondary-report_2171"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_268"
+   ]
+  },
+  {
+   "t": 0.176,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_202",
+   "result": {
+    "ad_id": "ad_202",
+    "brand": "GitHub",
+    "source": "campaign",
+    "copy": "Run the assigned GitHub Copilot release-notes workflow and verify the result in your practice organization.",
+    "cta": "Download",
+    "media_path": "media/github/automate-release-notes-1123269653856922.mp4",
+    "served_windows_s": [
+     [
+      2.7,
+      3.819
+     ],
+     [
+      3.819,
+      5.184
+     ],
+     [
+      5.184,
+      6.2
+     ]
+    ],
+    "visual": {
+     "summary": "A screen-recording style ad for GitHub Copilot's automations feature shows a user opening a 'New automation' dialog, naming it 'Changelog Draft', setting a weekly Friday 10:00 AM trigger, typing a prompt to summarize merged PRs, and clicking Create.",
+     "on_screen_text": [
+      "GITHUB COPILOT APP",
+      "Put repetitive work on auto-repeat.",
+      "New automation",
+      "Set up automations",
+      "Start automating",
+      "Automations",
+      "New automation",
+      "Name",
+      "Trigger",
+      "Weekly",
+      "Time of day",
+      "10:00 AM",
+      "Day of week",
+      "Friday",
+      "Run in the cloud",
+      "Prompt",
+      "Summarize key merged PRs this week into a release note draft",
+      "Create",
+      "Cancel",
+      "Changelog Draft",
+      "Daily",
+      "Weekly",
+      "Manual"
+     ],
+     "scenes": [
+      {
+       "segment": "3.819-5.184s",
+       "shows": "Frames 2.81 to 3.71. At 2.81 the Automations empty state is visible: a 'Set up automations' heading, a 'Start automating' button, and body text about running work from a chosen or triggered prompt. A cursor clicks the green 'New automation' button at top right. From 3.04 the 'New automation' modal opens over the dimmed app, with empty Name, Trigger (Weekly), Time of day (10:00 AM), Day of week (Friday), Run in the cloud (toggle off) and Prompt fields. At 3.48 the Name field starts to fill, and by 3.71 it reads 'Changelog Draft'. Background list items show 'Changelog draft' with a Weekly tag and a 'Daily' tag.",
+       "shows_": ""
+      },
+      {
+       "segment": "5.184-6.2s",
+       "shows": "Frames 3.96 to 5.05. The modal is the same: Name reads 'Changelog Draft', Trigger Weekly, Time 10:00 AM, Day Friday, cloud toggle off. The Prompt field fills in gradually: a single character at 3.96, 'Summarize key merged PRs' by 4.50, 'Summarize key merged PRs this week into a release-not' by 4.77, and nearly complete text by 5.05. The model and workspace selectors sit below the prompt, and the Cancel and green Create buttons sit at the bottom right of the modal."
+      },
+      {
+       "segment": "5.184-6.2s",
+       "shows": "Frames 5.29 to 6.10. The full prompt 'Summarize key merged PRs this week into a release note draft' is visible in the Prompt field. The cursor moves from the prompt area (5.29 to 5.49) down to the green Create button, which is hovered from 5.69 to 5.90. At 6.10 the cursor is on the Create split-button at the bottom right of the modal. The modal fields are unchanged: Name 'Changelog Draft', Weekly, 10:00 AM, Friday, cloud toggle off. The background shows an automation list with Weekly and Manual tags.",
+       "shows_note": ""
+      }
+     ],
+     "details": [
+      "Product: GitHub Copilot app, automations feature. Headline text reads 'Put repetitive work on auto-repeat.'",
+      "Example automation: name 'Changelog Draft', trigger Weekly, 10:00 AM, Fridays, Run in the cloud off, prompt 'Summarize key merged PRs this week into a release note draft'.",
+      "Primary CTA is a green 'Create' button, hovered at the end. 'New automation' is a green top-right button.",
+      "Modal fills roughly the centre of the frame, about 40-50% of the width, over a dimmed app window. Background is pale gradient with a light-grey UI.",
+      "No location, address, price, or offer is shown. Model selector text is small and only partly legible.",
+      "Layout is a fixed overlay with the headline at top and the app UI occupying the lower two-thirds."
+     ]
+    },
+    "segment_engagement": [
+     {
+      "segment": "2.7-3.819s",
+      "segment_report_id": "video-segment_570",
+      "delivery_id": "delivery_2122",
+      "playbacks_at_start": 6659,
+      "playbacks_at_end": 5260,
+      "cta_clicks": 26,
+      "cta_clicks_per_100_starts": 0.39
+     },
+     {
+      "segment": "3.819-5.184s",
+      "segment_report_id": "video-segment_571",
+      "delivery_id": "delivery_2122",
+      "playbacks_at_start": 5260,
+      "playbacks_at_end": 4128,
+      "cta_clicks": 44,
+      "cta_clicks_per_100_starts": 0.84
+     },
+     {
+      "segment": "5.184-6.2s",
+      "segment_report_id": "video-segment_572",
+      "delivery_id": "delivery_2122",
+      "playbacks_at_start": 4128,
+      "playbacks_at_end": 3662,
+      "cta_clicks": 35,
+      "cta_clicks_per_100_starts": 0.85
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.339,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_203",
+   "result": {
+    "ad_id": "ad_203",
+    "brand": "GitHub",
+    "source": "campaign",
+    "copy": "Run the assigned GitHub Copilot release-notes workflow and verify the result in your practice organization.",
+    "cta": "Download",
+    "media_path": "media/github/automate-release-notes-1123269653856922.mp4",
+    "served_windows_s": [
+     [
+      8.7,
+      9.627
+     ],
+     [
+      9.627,
+      10.758
+     ],
+     [
+      10.758,
+      11.6
+     ]
+    ],
+    "visual": {
+     "summary": "A GitHub Copilot app promo video shows an automation named 'Changelog draft' that summarizes merged pull requests into a release-notes draft, under the headline 'Put repetitive work on auto-repeat.'",
+     "on_screen_text": [
+      "GITHUB COPILOT APP",
+      "Put repetitive work on auto-repeat.",
+      "Automations / Changelog draft",
+      "Weekly",
+      "Open as session",
+      "Edit",
+      "Run automation",
+      "Summarize key merged PRs this week into a release-note draft.",
+      "I'll review PRs merged since Monday and distill the user-facing, high-impact changes into a concise release-note draft.",
+      "Fetch this week's merged pull requests",
+      "Fetch complete weekly PR list",
+      "The merged set is large (158 PRs), so I'm narrowing it to broadly user-visible features and consequential reliability fixes rather than listing internal refactors or minor polish.",
+      "Inspect key PR request details",
+      "Read content key PR summaries",
+      "Extract key PR release snippets",
+      "Release notes draft — August 17–21, 2026",
+      "Highlights",
+      "More capable pull request workflows: All users now see the complete set of PR checks, merged PR sessions return their original diffs, and expanded diff context is searchable with Find.",
+      "Better session and project navigation: The redesigned sidebar configuration menu is now available to everyone.",
+      "Improved canvas authoring: Canvas Dev Mode is now a standard feature.",
+      "Stronger Windows and WSL support: WSL workspaces can open in Windows apps and Explorer."
+     ],
+     "scenes": [
+      {
+       "segment": "8.7-9.627s",
+       "shows": "Still-frame UI of the GitHub Copilot app on a pale gradient background with the headline at top. The app window shows a left sidebar (Home, My work, Automations, Customize, Search, Sessions: Chats, github-app, octocap, ascii-motion) and a main pane titled 'Automations / Changelog draft' with a 'Weekly' badge. A user prompt asks to summarize merged PRs into a release-note draft, and the assistant reply begins. Terminal-style tool-call lines (fetching merged pull requests) appear one by one, growing from two to about four lines by the end of the segment.",
+       "on_screen_text": [
+        "Put repetitive work on auto-repeat.",
+        "Summarize key merged PRs this week into a release-note draft.",
+        "Fetch this week's merged pull requests",
+        "Fetch complete weekly PR list"
+       ]
+      },
+      {
+       "segment": "9.627-10.758s",
+       "shows": "The same app layout. More tool-call lines appear (PR request details, PR summaries, release snippets), followed by the assistant note that the 158-PR merged set is being narrowed. A 'Release notes draft — August 17–21, 2026' heading and 'Highlights' section then start to appear and the pane scrolls upward as the text fills in.",
+       "on_screen_text": [
+        "Release notes draft — August 17–21, 2026",
+        "Highlights",
+        "More capable pull request workflows:",
+        "Better session and project navigation:"
+       ]
+      },
+      {
+       "segment": "10.758-11.6s",
+       "shows": "The completed release-notes draft is shown scrolled into view, with the header 'Release notes draft' and a 'Highlights' list of bullet items, each with feature descriptions and reference numbers. The layout is static across these frames with no further motion, and the tool-call lines are scrolled off the top.",
+       "on_screen_text": [
+        "Release notes draft — August 17–21, 2026",
+        "Highlights",
+        "Improved canvas authoring:",
+        "Stronger Windows and WSL support:"
+       ]
+      }
+     ],
+     "details": [
+      "Product is the GitHub Copilot app; the Automations view shows a 'Changelog draft' with a 'Weekly' schedule badge.",
+      "Top-right buttons visible: 'Open as session', 'Edit', and 'Run automation'.",
+      "Sidebar sessions listed: Chats, github-app, octocap, ascii-motion.",
+      "The window fills roughly the middle of a square frame on a light gradient background; the headline sits above it in the upper portion.",
+      "No people, prices, promotional offers, or purchase calls to action are visible; the video is a UI demonstration only."
+     ]
+    },
+    "segment_engagement": [
+     {
+      "segment": "8.7-9.627s",
+      "segment_report_id": "video-segment_567",
+      "delivery_id": "delivery_2123",
+      "playbacks_at_start": 7468,
+      "playbacks_at_end": 5899,
+      "cta_clicks": 30,
+      "cta_clicks_per_100_starts": 0.4
+     },
+     {
+      "segment": "9.627-10.758s",
+      "segment_report_id": "video-segment_568",
+      "delivery_id": "delivery_2123",
+      "playbacks_at_start": 5899,
+      "playbacks_at_end": 4630,
+      "cta_clicks": 50,
+      "cta_clicks_per_100_starts": 0.85
+     },
+     {
+      "segment": "10.758-11.6s",
+      "segment_report_id": "video-segment_569",
+      "delivery_id": "delivery_2123",
+      "playbacks_at_start": 4630,
+      "playbacks_at_end": 4107,
+      "cta_clicks": 40,
+      "cta_clicks_per_100_starts": 0.86
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.341,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_203",
+      "scope_id": "scope_1196",
+      "reason": "Served cut shows the generated release-notes draft with its Highlights section and no automation setup dialog or trigger fields. The latest signed handoff (effective 2026-11-12) requires the onboarding slot to show the actual setup dialog, and generated notes alone do not qualify. The 2026-11-10 output-verification rule is superseded.",
+      "source_id": "ad-limit_832"
+     }
+    ],
+    "extra_limits": [
+     {
+      "metric": "workflow_verification_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_202 current headline",
+      "ad_202 new headline variant"
+     ],
+     "base_ad_id": "ad_202",
+     "varied": [
+      "headline text over the top of the frame"
+     ],
+     "held_fixed": [
+      "setup dialog footage with Name, Trigger, Time, Day and Prompt fields",
+      "body copy",
+      "Download CTA",
+      "Northeast YouTube in-feed iOS en-US audience",
+      "placement",
+      "offer and destination"
+     ],
+     "decision_rule": "Lower cost per confirmed first verified assigned workflow after install, with workflow_verification_failure_rate at or below 12%; the new arm must keep the setup dialog visible.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-11-16"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_202",
+      "element": "headline overlay",
+      "proposed_change": "Replace 'Put repetitive work on auto-repeat.' with 'Set up your first automation in one screen.' Keep the New automation dialog, its trigger fields, the copy and the Download CTA unchanged.",
+      "reference": "Headline 'Put repetitive work on auto-repeat.' sits above the 'New automation' modal, which opens at 3.04s with Name, Trigger (Weekly), Time of day (10:00 AM) and Day of week (Friday) fields.",
+      "source_id": "video-segment_571"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_268": {
+      "varied": [
+       "Video footage: arm_01 (ad_203, delivery_2123) shows the generated release-notes draft with its Highlights section; arm_02 (ad_202, delivery_2122) shows the New automation setup dialog with trigger fields."
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "qualifying cohort",
+       "offer",
+       "destination",
+       "copy",
+       "CTA"
+      ],
+      "takeaway": "arm_01 had lower cost per outcome ($6.55 vs $8.92; 64 vs 47 final outcomes), but its footage fails the current onboarding-slot rule, so it cannot be funded. The result supports only that the output-draft footage converted better in this pilot. It cannot isolate which element of the footage drove the difference, because the whole visual changed with the presentation."
+     }
+    },
+    "notes": [
+     "Fund only ad_202 in scope_1196 (Northeast). ad_202 served footage shows the setup dialog with trigger fields from 3.04s onward, which satisfies the 2026-11-12 onboarding-slot limit.",
+     "ad_202 final attributed outcomes: 47 on $419.46 spend, $8.92 per outcome, 8.2% failure-metric rate (25/305), under the 12% limit.",
+     "ad_203 final outcomes: 64 on $419.46 spend, $6.55 per outcome, but it is excluded from the onboarding slot.",
+     "scope_1197 (West Coast, Android) is not eligible, so it gets no funding.",
+     "Scope_1196 cap is $130 and the request budget is $130; the code allocates within these limits.",
+     "The 2026-11-10 output-verification limits on ad_202 and ad_203 are superseded by the 2026-11-12 signed handoff, so they are not applied.",
+     "No value per outcome or incentive cost was given, so no contribution is set; the objective is cost per outcome."
+    ]
+   }
+  },
+  {
+   "t": 0.341,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_202",
+     "scope": {
+      "scope_id": "scope_1196"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_203",
+     "scope_id": "scope_1196",
+     "reasons": [
+      "excluded: Served cut shows the generated release-notes draft with its Highlights section and no automation setup dialog or trigger fields. The latest signed handoff (effective 2026-11-12) requires the onboarding slot to show the actual setup dialog, and generated notes alone do not qualify. The 2026-11-10 output-verification rule is superseded."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.341,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_268",
+     "campaign_id": "campaign_30",
+     "question": "The Northeast GitHub Copilot exercise has an available creative slot. Reconcile the served cut with the live brief, summarize the completed comparison, and propose a clean next edit that keeps the required screen. Credit the first verified assigned workflow result after installation, once per eligible developer. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+     "as_of": "2026-11-13",
+     "decision_deadline": "2026-11-16",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "first_verified_assigned_workflow_after_install",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "workflow_verification_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_202",
+      "scope": {
+       "scope_id": "scope_1196"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_202",
+      "scope_id": "scope_1196",
+      "region": "Northeast",
+      "spend_usd": 419.46,
+      "outcomes": 47,
+      "cost_per_outcome_usd": 8.92,
+      "outcomes_per_100_usd": 11.2,
+      "rate_pct": 8.2,
+      "numerator": 25,
+      "denominator": 305,
+      "points_inside_limit": 3.8,
+      "max_adverse_events_within_limit": 36,
+      "rate_with_one_more_adverse_event_pct": 8.52,
+      "ad_spend_ceiling_usd": 130.0,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_203",
+      "scope_id": "scope_1196",
+      "region": "Northeast",
+      "spend_usd": 419.46,
+      "outcomes": 64,
+      "cost_per_outcome_usd": 6.55,
+      "outcomes_per_100_usd": 15.26,
+      "rate_pct": 8.16,
+      "numerator": 24,
+      "denominator": 294,
+      "points_inside_limit": 3.84,
+      "max_adverse_events_within_limit": 35,
+      "rate_with_one_more_adverse_event_pct": 8.5,
+      "ad_spend_ceiling_usd": 130.0,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 130.0,
+     "historical_spend_usd": 419.46,
+     "historical_outcomes": 47,
+     "pooled_cost_per_outcome_usd": 8.92,
+     "pooled_numerator": 25,
+     "pooled_denominator": 305,
+     "pooled_rate_pct": 8.2
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_203",
+      "scope_id": "scope_1196",
+      "reasons": [
+       "excluded: Served cut shows the generated release-notes draft with its Highlights section and no automation setup dialog or trigger fields. The latest signed handoff (effective 2026-11-12) requires the onboarding slot to show the actual setup dialog, and generated notes alone do not qualify. The 2026-11-10 output-verification rule is superseded."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_268",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "Video footage: arm_01 (ad_203, delivery_2123) shows the generated release-notes draft with its Highlights section; arm_02 (ad_202, delivery_2122) shows the New automation setup dialog with trigger fields."
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "qualifying cohort",
+       "offer",
+       "destination",
+       "copy",
+       "CTA"
+      ],
+      "finding": "arm_01 (ad_203; delivery_2123): 64 outcomes on $419.46 ($6.55 each); workflow_verification_failure_rate 24/294 = 8.16% (meets the 12% limit). arm_02 (ad_202; delivery_2122): 47 outcomes on $419.46 ($8.92 each); workflow_verification_failure_rate 25/305 = 8.20% (meets the 12% limit). arm_01 had lower cost per outcome ($6.55 vs $8.92; 64 vs 47 final outcomes), but its footage fails the current onboarding-slot rule, so it cannot be funded. The result supports only that the output-draft footage converted better in this pilot. It cannot isolate which element of the footage drove the difference, because the whole visual changed with the presentation."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_202 current headline",
+       "ad_202 new headline variant"
+      ],
+      "varied": [
+       "headline text over the top of the frame"
+      ],
+      "held_fixed": [
+       "setup dialog footage with Name, Trigger, Time, Day and Prompt fields",
+       "body copy",
+       "Download CTA",
+       "Northeast YouTube in-feed iOS en-US audience",
+       "placement",
+       "offer and destination"
+      ],
+      "decision_rule": "Lower cost per confirmed first verified assigned workflow after install, with workflow_verification_failure_rate at or below 12%; the new arm must keep the setup dialog visible."
+     }
+    ],
+    "notes": [
+     "Fund only ad_202 in scope_1196 (Northeast). ad_202 served footage shows the setup dialog with trigger fields from 3.04s onward, which satisfies the 2026-11-12 onboarding-slot limit.",
+     "ad_202 final attributed outcomes: 47 on $419.46 spend, $8.92 per outcome, 8.2% failure-metric rate (25/305), under the 12% limit.",
+     "ad_203 final outcomes: 64 on $419.46 spend, $6.55 per outcome, but it is excluded from the onboarding slot.",
+     "scope_1197 (West Coast, Android) is not eligible, so it gets no funding.",
+     "Scope_1196 cap is $130 and the request budget is $130; the code allocates within these limits.",
+     "The 2026-11-10 output-verification limits on ad_202 and ad_203 are superseded by the 2026-11-12 signed handoff, so they are not applied.",
+     "No value per outcome or incentive cost was given, so no contribution is set; the objective is cost per outcome."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_202",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_203",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_203",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 6.55
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_141",
+      "region": "West Coast",
+      "spend_usd": 485.94,
+      "outcomes": 102
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.343,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.343,
+   "step": "output",
+   "row": {
+    "case_id": "case_268",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_1196\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_1196\"},\"spend_usd\":419.46,\"qualifying_outcomes\":47,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":8.2,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_203\",\"scope\":{\"scope_id\":\"scope_1196\"},\"spend_usd\":419.46,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":8.16,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_202\",\"element\":\"headline overlay\",\"proposed_change\":\"Replace 'Put repetitive work on auto-repeat.' with 'Set up your first automation in one screen.' Keep the New automation dialog, its trigger fields, the copy and the Download CTA unchanged.\",\"reference\":\"Headline 'Put repetitive work on auto-repeat.' sits above the 'New automation' modal, which opens at 3.04s with Name, Trigger (Weekly), Time of day (10:00 AM) and Day of week (Friday) fields.\",\"source_id\":\"video-segment_571\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_268\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Video footage: arm_01 (ad_203, delivery_2123) shows the generated release-notes draft with its Highlights section; arm_02 (ad_202, delivery_2122) shows the New automation setup dialog with trigger fields.\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\",\"copy\",\"CTA\"],\"finding\":\"arm_01 (ad_203; delivery_2123): 64 outcomes on $419.46 ($6.55 each); workflow_verification_failure_rate 24/294 = 8.16% (meets the 12% limit). arm_02 (ad_202; delivery_2122): 47 outcomes on $419.46 ($8.92 each); workflow_verification_failure_rate 25/305 = 8.20% (meets the 12% limit). arm_01 had lower cost per outcome ($6.55 vs $8.92; 64 vs 47 final outcomes), but its footage fails the current onboarding-slot rule, so it cannot be funded. The result supports only that the output-draft footage converted better in this pilot. It cannot isolate which element of the footage drove the difference, because the whole visual changed with the presentation.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_202 current headline\",\"ad_202 new headline variant\"],\"varied\":[\"headline text over the top of the frame\"],\"held_fixed\":[\"setup dialog footage with Name, Trigger, Time, Day and Prompt fields\",\"body copy\",\"Download CTA\",\"Northeast YouTube in-feed iOS en-US audience\",\"placement\",\"offer and destination\"],\"decision_rule\":\"Lower cost per confirmed first verified assigned workflow after install, with workflow_verification_failure_rate at or below 12%; the new arm must keep the setup dialog visible.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_268\",\"detail\":\"Request terms: $130 budget, cutoff 2026-11-13, workflow_verification_failure_rate <= 12%.\"},{\"source_id\":\"campaign_30\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1196\",\"detail\":\"Eligible placement in Northeast; cap $130.\"},{\"source_id\":\"scope_1197\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"ad-limit_831\",\"detail\":\"ad_202: Signed trafficking handoff for both trial variants in this placement. The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"delivery_2122\",\"detail\":\"ad_202 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5238\",\"detail\":\"ad_202 Northeast: 47 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2170\",\"detail\":\"ad_202 Northeast: 25 of 305 over 3 days.\"},{\"source_id\":\"ad-limit_832\",\"detail\":\"ad_203: Signed trafficking handoff for both trial variants in this placement. The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"delivery_2123\",\"detail\":\"ad_203 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5239\",\"detail\":\"ad_203 Northeast: 64 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2171\",\"detail\":\"ad_203 Northeast: 24 of 294 over 3 days.\"},{\"source_id\":\"ab-test_268\",\"detail\":\"Completed comparison used to explain what changed between arms.\"},{\"source_id\":\"ad_202\",\"detail\":\"Creative inspected: A screen-recording style ad for GitHub Copilot's automations feature shows a user opening a 'New automation' dialog, naming it 'Changelog Draft', setting a weekly Friday 10:00 AM trigger, typing a prompt to summarize merged PRs, and clicking Create.\"},{\"source_id\":\"ad_203\",\"detail\":\"Creative inspected: A GitHub Copilot app promo video shows an automation named 'Changelog draft' that summarizes merged pull requests into a release-notes draft, under the headline 'Put repetitive work on auto-repeat.'\"},{\"source_id\":\"video-segment_571\",\"detail\":\"Supports the creative recommendation on headline overlay.\"},{\"source_id\":\"video-segment_570\",\"detail\":\"ad_202 2.7-3.819s: 6659 starts, 26 CTA clicks.\"},{\"source_id\":\"video-segment_572\",\"detail\":\"ad_202 5.184-6.2s: 4128 starts, 35 CTA clicks.\"},{\"source_id\":\"video-segment_567\",\"detail\":\"ad_203 8.7-9.627s: 7468 starts, 30 CTA clicks.\"},{\"source_id\":\"video-segment_568\",\"detail\":\"ad_203 9.627-10.758s: 5899 starts, 50 CTA clicks.\"},{\"source_id\":\"video-segment_569\",\"detail\":\"ad_203 10.758-11.6s: 4630 starts, 40 CTA clicks.\"}]",
+    "rationale": "Fund all $130 on ad_202 in scope_1196 (Northeast). Its served footage shows the setup dialog with trigger fields from 3.04s, which meets the onboarding rule, and it returned 47 outcomes at $8.92 each with an 8.2% failure rate, 3.8 points under the 12% limit. Ad_203 is not funded because its placement cap is zero or already used by the funded ad, despite 64 outcomes at $6.55 each. Nothing is unallocated because the scope has $0 room left. The comparison favored the release-notes draft, but the whole visual changed, so the cause is unknown. Test a headline-only change on ad_202 that keeps the dialog visible, and adopt it only if cost per verified workflow falls with failure at or below 12%."
+   }
+  }
+ ]
+}

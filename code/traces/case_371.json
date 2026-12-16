@@ -1,0 +1,270 @@
+{
+ "case_id": "case_371",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_371",
+    "campaign_id": "campaign_17",
+    "question": "Can we use Ford Pro UK to set an engagement target for the next creative test? Which client spend still makes sense for attended eligible Kangoo E-Tech test drives? Use delivery_2211 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+    "as_of": "2026-04-26",
+    "decision_deadline": "2026-04-30",
+    "budget_usd": "155",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "dealer_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "18"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "renault.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1261",
+    "scope_1262"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_75",
+     "scope_id": "scope_1261",
+     "deliveries": [
+      "delivery_2208"
+     ],
+     "spend": 600.88,
+     "outcomes": 120,
+     "rate": 14.285714285714286,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4640",
+      "secondary-report_2239"
+     ]
+    },
+    {
+     "ad_id": "ad_76",
+     "scope_id": "scope_1261",
+     "deliveries": [
+      "delivery_2209"
+     ],
+     "spend": 600.88,
+     "outcomes": 88,
+     "rate": 14.0625,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4642",
+      "secondary-report_2240"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.004,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "dealer_no_show_rate",
+      "operator": "<=",
+      "limit_pct": 18
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": null,
+      "element": "headline/copy",
+      "proposed_change": "Test a Kangoo E-Tech copy line that mentions the £5,000 Gov Plug-in Van Grant, only if Renault confirms that the Kangoo E-Tech qualifies for the grant. Keep the Book Now call to action and the small-fleet framing.",
+      "reference": "\"Eligible for the £5,000 Gov Plug-in Van Grant. Find out more today\" (Ford Pro UK E-Transit Custom copy)",
+      "source_id": "delivery_2211"
+     }
+    ],
+    "notes": [
+     "Ford Pro UK is not a fair benchmark for an engagement target. It sells a different product (E-Transit Custom and Ranger, not Kangoo E-Tech), its outcome is a qualified E-Transit enquiry or a next step started, not an attended Kangoo test drive, and delivery_2211 reports outbound clicks over a 2026-04-09 to 2026-04-15 window.",
+     "Set the engagement target from this campaign's own results. ad_75 in scope_1261 shows 120 outcomes at a cost per outcome of 5.01 USD. ad_76 shows 88 outcomes at 6.83 USD. Both use the same scope and spend of 600.88 USD.",
+     "The outcome snapshots for ad_75 and ad_76 have a null definition. Confirm that they count attended, eligible Kangoo E-Tech test drives before using them as the attended-drive cost. The funnel counts are test_drive_booked events (175 and 192), not attended drives.",
+     "Only scope_1261 (Greater London, eligible) can be funded. scope_1262 (West Midlands) is marked ineligible, so no spend goes there.",
+     "The scope cap for scope_1261 is 155 USD, so the funding plan cannot exceed that amount for this review.",
+     "Dealer no-show rate must stay at or below 18%. This is a secondary gate and no no-show data is in the evidence yet.",
+     "No completed A/B tests are in the evidence, so no comparison details are given. The grant line is a peer idea only and should be tested as a single copy change against ad_76 if the eligibility is confirmed."
+    ]
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_75",
+     "scope": {
+      "scope_id": "scope_1261"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.004,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_371",
+     "campaign_id": "campaign_17",
+     "question": "Can we use Ford Pro UK to set an engagement target for the next creative test? Which client spend still makes sense for attended eligible Kangoo E-Tech test drives? Use delivery_2211 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+     "as_of": "2026-04-26",
+     "decision_deadline": "2026-04-30",
+     "budget_usd": "155",
+     "objective": "cost_per_outcome",
+     "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "dealer_no_show_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "18"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_75",
+      "scope": {
+       "scope_id": "scope_1261"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_75",
+      "scope_id": "scope_1261",
+      "region": "Greater London",
+      "spend_usd": 600.88,
+      "outcomes": 120,
+      "cost_per_outcome_usd": 5.01,
+      "outcomes_per_100_usd": 19.97,
+      "rate_pct": 14.29,
+      "numerator": 25,
+      "denominator": 175,
+      "points_inside_limit": 3.71,
+      "max_adverse_events_within_limit": 31,
+      "rate_with_one_more_adverse_event_pct": 14.86,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_76",
+      "scope_id": "scope_1261",
+      "region": "Greater London",
+      "spend_usd": 600.88,
+      "outcomes": 88,
+      "cost_per_outcome_usd": 6.83,
+      "outcomes_per_100_usd": 14.65,
+      "rate_pct": 14.06,
+      "numerator": 27,
+      "denominator": 192,
+      "points_inside_limit": 3.94,
+      "max_adverse_events_within_limit": 34,
+      "rate_with_one_more_adverse_event_pct": 14.58,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 155.0,
+     "historical_spend_usd": 600.88,
+     "historical_outcomes": 120,
+     "pooled_cost_per_outcome_usd": 5.01,
+     "pooled_numerator": 25,
+     "pooled_denominator": 175,
+     "pooled_rate_pct": 14.29
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Ford Pro UK is not a fair benchmark for an engagement target. It sells a different product (E-Transit Custom and Ranger, not Kangoo E-Tech), its outcome is a qualified E-Transit enquiry or a next step started, not an attended Kangoo test drive, and delivery_2211 reports outbound clicks over a 2026-04-09 to 2026-04-15 window.",
+     "Set the engagement target from this campaign's own results. ad_75 in scope_1261 shows 120 outcomes at a cost per outcome of 5.01 USD. ad_76 shows 88 outcomes at 6.83 USD. Both use the same scope and spend of 600.88 USD.",
+     "The outcome snapshots for ad_75 and ad_76 have a null definition. Confirm that they count attended, eligible Kangoo E-Tech test drives before using them as the attended-drive cost. The funnel counts are test_drive_booked events (175 and 192), not attended drives.",
+     "Only scope_1261 (Greater London, eligible) can be funded. scope_1262 (West Midlands) is marked ineligible, so no spend goes there.",
+     "The scope cap for scope_1261 is 155 USD, so the funding plan cannot exceed that amount for this review.",
+     "Dealer no-show rate must stay at or below 18%. This is a secondary gate and no no-show data is in the evidence yet.",
+     "No completed A/B tests are in the evidence, so no comparison details are given. The grant line is a peer idea only and should be tested as a single copy change against ad_76 if the eligibility is confirmed."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_75",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_76",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_76",
+      "region": "Greater London",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 6.83
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_76",
+      "region": "West Midlands",
+      "spend_usd": 707.68,
+      "outcomes": 200
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.005,
+   "step": "output",
+   "row": {
+    "case_id": "case_371",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1261\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1261\"},\"spend_usd\":600.88,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.01,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":14.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_1261\"},\"spend_usd\":600.88,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":14.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"headline/copy\",\"proposed_change\":\"Test a Kangoo E-Tech copy line that mentions the £5,000 Gov Plug-in Van Grant, only if Renault confirms that the Kangoo E-Tech qualifies for the grant. Keep the Book Now call to action and the small-fleet framing.\",\"reference\":\"\\\"Eligible for the £5,000 Gov Plug-in Van Grant. Find out more today\\\" (Ford Pro UK E-Transit Custom copy)\",\"source_id\":\"delivery_2211\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_371\",\"detail\":\"Request terms: $155 budget, cutoff 2026-04-26, dealer_no_show_rate <= 18%.\"},{\"source_id\":\"campaign_17\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1261\",\"detail\":\"Eligible placement in Greater London; cap $155.\"},{\"source_id\":\"scope_1262\",\"detail\":\"West Midlands placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2208\",\"detail\":\"ad_75 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4640\",\"detail\":\"ad_75 Greater London: 120 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2239\",\"detail\":\"ad_75 Greater London: 25 of 175 over 3 days.\"},{\"source_id\":\"delivery_2209\",\"detail\":\"ad_76 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4642\",\"detail\":\"ad_76 Greater London: 88 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2240\",\"detail\":\"ad_76 Greater London: 27 of 192 over 3 days.\"},{\"source_id\":\"delivery_2211\",\"detail\":\"Supports the creative recommendation on headline/copy.\"}]",
+    "rationale": "Ford Pro UK should not set the target because it sells different vehicles, its outcome is an enquiry rather than an attended Kangoo E-Tech test drive, and its window differs. Fund ad_75 in Greater London with the full 155 USD, since it has the lowest cost per outcome at 5.01 USD and a no-show rate of 14.29%, 3.71 points inside the 18% limit; one more adverse event would still leave it at 14.86%. Nothing is unallocated, and ad_76 is not funded because the scope cap is used. Confirm that the outcome definitions for ad_75 and ad_76 count attended eligible drives before 2026-04-30. The grant-line copy idea from the peer creative can be tested against ad_76 as a single change once eligibility is confirmed."
+   }
+  }
+ ]
+}

@@ -1,0 +1,272 @@
+{
+ "case_id": "case_468",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_468",
+    "campaign_id": "campaign_26",
+    "question": "Which additional spend can we actually use for net contribution from retained Coastal Collection orders before the next operating cutoff? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+    "as_of": "2026-06-18",
+    "decision_deadline": "2026-06-21",
+    "budget_usd": "155",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "outcome_value_usd": "42.0",
+    "incentive_cost_usd": "",
+    "secondary_metric": "coastal_collection_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "bose.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_947",
+    "scope_948"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_123",
+     "scope_id": "scope_947",
+     "deliveries": [
+      "delivery_1764"
+     ],
+     "spend": 804.1,
+     "outcomes": 253,
+     "rate": 4.761904761904762,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3707",
+      "secondary-report_1833"
+     ]
+    },
+    {
+     "ad_id": "ad_124",
+     "scope_id": "scope_948",
+     "deliveries": [
+      "delivery_1765"
+     ],
+     "spend": 804.1,
+     "outcomes": 187,
+     "rate": 4.3478260869565215,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3709",
+      "secondary-report_1834"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.004,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {
+     "ad_123": 42,
+     "ad_124": 42
+    },
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "coastal_collection_return_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "No peer or past report was cited in the request, so no benchmark is used.",
+    "notes": [
+     "Caps in force at the 2026-06-18 cutoff: ad_123 in scope_947 is capped at USD 155 by ad-limit_365 (effective 2026-06-17), which supersedes the provisional ad-limit_364. ad_124 in scope_948 is capped at USD 77 by ad-limit_367 (effective 2026-06-17), below the scope cap of USD 125.",
+     "ad-limit_366 (ad_123, scope_947, USD 155) takes effect 2026-06-22, after the 2026-06-21 decision deadline, so it is not applied.",
+     "Per-unit contribution is the USD 42.0 outcome value with no incentive cost stated. Returns are gated by the return-rate limit of 8%, not netted from the unit value.",
+     "Historical net value per USD: ad_123 is 12.21 and ad_124 is 8.77. Historical return rates are 4.76% for ad_123 (3.24 points of headroom under 8%) and 4.35% for ad_124 (3.65 points of headroom). One more adverse event would push ad_123 to 5.06% and ad_124 to 4.74%, both still under 8%.",
+     "Total budget for this decision is USD 155. No minimum outcome count, shared cap, exclusion or completed test was given in the request."
+    ]
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_947"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.004,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_468",
+     "campaign_id": "campaign_26",
+     "question": "Which additional spend can we actually use for net contribution from retained Coastal Collection orders before the next operating cutoff? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+     "as_of": "2026-06-18",
+     "decision_deadline": "2026-06-21",
+     "budget_usd": "155",
+     "objective": "net_value",
+     "success_event": "retained_eligible_coastal_collection_order",
+     "outcome_value_usd": "42.0",
+     "incentive_cost_usd": "",
+     "secondary_metric": "coastal_collection_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_123",
+      "scope": {
+       "scope_id": "scope_947"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_123",
+      "scope_id": "scope_947",
+      "region": "New York",
+      "spend_usd": 804.1,
+      "outcomes": 253,
+      "cost_per_outcome_usd": 3.18,
+      "outcomes_per_100_usd": 31.46,
+      "rate_pct": 4.76,
+      "numerator": 16,
+      "denominator": 336,
+      "points_inside_limit": 3.24,
+      "max_adverse_events_within_limit": 26,
+      "rate_with_one_more_adverse_event_pct": 5.06,
+      "net_value_usd": 9821.9,
+      "unit_value_usd": 42.0,
+      "gross_contribution_usd": 10626.0,
+      "net_value_per_usd": 12.21,
+      "net_value_with_one_outcome_reversed_usd": 9779.9,
+      "ad_spend_ceiling_usd": 155.0,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_124",
+      "scope_id": "scope_948",
+      "region": "Massachusetts",
+      "spend_usd": 804.1,
+      "outcomes": 187,
+      "cost_per_outcome_usd": 4.3,
+      "outcomes_per_100_usd": 23.26,
+      "rate_pct": 4.35,
+      "numerator": 11,
+      "denominator": 253,
+      "points_inside_limit": 3.65,
+      "max_adverse_events_within_limit": 20,
+      "rate_with_one_more_adverse_event_pct": 4.74,
+      "net_value_usd": 7049.9,
+      "unit_value_usd": 42.0,
+      "gross_contribution_usd": 7854.0,
+      "net_value_per_usd": 8.77,
+      "net_value_with_one_outcome_reversed_usd": 7007.9,
+      "ad_spend_ceiling_usd": 77.0,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 77.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 155.0,
+     "historical_spend_usd": 804.1,
+     "historical_outcomes": 253,
+     "pooled_cost_per_outcome_usd": 3.18,
+     "pooled_numerator": 16,
+     "pooled_denominator": 336,
+     "pooled_rate_pct": 4.76
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Caps in force at the 2026-06-18 cutoff: ad_123 in scope_947 is capped at USD 155 by ad-limit_365 (effective 2026-06-17), which supersedes the provisional ad-limit_364. ad_124 in scope_948 is capped at USD 77 by ad-limit_367 (effective 2026-06-17), below the scope cap of USD 125.",
+     "ad-limit_366 (ad_123, scope_947, USD 155) takes effect 2026-06-22, after the 2026-06-21 decision deadline, so it is not applied.",
+     "Per-unit contribution is the USD 42.0 outcome value with no incentive cost stated. Returns are gated by the return-rate limit of 8%, not netted from the unit value.",
+     "Historical net value per USD: ad_123 is 12.21 and ad_124 is 8.77. Historical return rates are 4.76% for ad_123 (3.24 points of headroom under 8%) and 4.35% for ad_124 (3.65 points of headroom). One more adverse event would push ad_123 to 5.06% and ad_124 to 4.74%, both still under 8%.",
+     "Total budget for this decision is USD 155. No minimum outcome count, shared cap, exclusion or completed test was given in the request."
+    ],
+    "reference_note": "No peer or past report was cited in the request, so no benchmark is used.",
+    "report_status": [
+     {
+      "ad_id": "ad_123",
+      "region": "New York",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_124",
+      "region": "Massachusetts",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_124",
+      "region": "Massachusetts",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 4.3
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.005,
+   "step": "output",
+   "row": {
+    "case_id": "case_468",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_947\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_947\"},\"spend_usd\":804.1,\"qualifying_outcomes\":253,\"primary\":{\"name\":\"net_value\",\"value\":9821.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_948\"},\"spend_usd\":804.1,\"qualifying_outcomes\":187,\"primary\":{\"name\":\"net_value\",\"value\":7049.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_468\",\"detail\":\"Request terms: $155 budget, cutoff 2026-06-18, coastal_collection_return_rate <= 8%.\"},{\"source_id\":\"campaign_26\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_947\",\"detail\":\"Eligible placement in New York; cap $155.\"},{\"source_id\":\"scope_948\",\"detail\":\"Eligible placement in Massachusetts; cap $125.\"},{\"source_id\":\"ad-limit_365\",\"detail\":\"ad_123: Updated operations approval for stock and contribution by Coastal Collection SKU. Availability is local and cannot be transferred.\"},{\"source_id\":\"delivery_1764\",\"detail\":\"ad_123 in New York: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3707\",\"detail\":\"ad_123 New York: 253 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1833\",\"detail\":\"ad_123 New York: 16 of 336 over 7 days.\"},{\"source_id\":\"ad-limit_367\",\"detail\":\"ad_124: Approved local backup capacity.\"},{\"source_id\":\"delivery_1765\",\"detail\":\"ad_124 in Massachusetts: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3709\",\"detail\":\"ad_124 Massachusetts: 187 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1834\",\"detail\":\"ad_124 Massachusetts: 11 of 253 over 7 days.\"}]",
+    "rationale": "We fund the full USD 155 on ad_123 in New York (scope_947) because it returns the highest net value per USD, 12.21 versus 8.77 for ad_124. Its historical return rate is 4.76%, 3.24 points inside the 8% limit, and one more adverse event would still leave it at 5.06%. Nothing is left unallocated. Ad_124 in Massachusetts has USD 77 of room under its cap, but it ranks below the funded ad and is not funded for this decision. Both metrics are confirmed, so the plan would change only with new settled data. Ad-limit_366 takes effect 2026-06-22, after the 2026-06-21 deadline, so it is not applied."
+   }
+  }
+ ]
+}

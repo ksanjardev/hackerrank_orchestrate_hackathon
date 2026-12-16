@@ -1,0 +1,257 @@
+{
+ "case_id": "case_116",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_116",
+    "campaign_id": "campaign_16",
+    "question": "Which creative earns the next $150 when the client is optimizing for receipt-verified eligible in-store purchases and caps the invalid campaign-code rate at 10%? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+    "as_of": "2026-05-23",
+    "decision_deadline": "2026-05-25",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "amul.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_373",
+    "scope_374",
+    "scope_375"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_72",
+     "scope_id": "scope_373",
+     "deliveries": [
+      "delivery_882"
+     ],
+     "spend": 586.98,
+     "outcomes": 90,
+     "rate": 10.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1785",
+      "secondary-report_951"
+     ]
+    },
+    {
+     "ad_id": "ad_71",
+     "scope_id": "scope_374",
+     "deliveries": [
+      "delivery_883"
+     ],
+     "spend": 586.98,
+     "outcomes": 60,
+     "rate": 8.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1787",
+      "secondary-report_952"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.005,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "extra_limits": [
+     {
+      "metric": "invalid_campaign_code_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "selection_mode": "fill",
+    "notes": [
+     "Objective is cost per verified eligible in-store purchase, with invalid campaign-code rate capped at 10%.",
+     "ad_72 on scope_373 (Parbhani) has $6.52 cost per outcome (90 outcomes on $586.98) but sits exactly at the 10.0% rate limit (60/600) with 0 points inside. One more adverse event would make it 10.17%, so the rate gate is the binding constraint for this option.",
+     "ad_71 on scope_374 (Nashik) has $9.78 cost per outcome (60 outcomes on $586.98) and an 8.0% rate (48/600), with 2.0 points inside the limit. Its scope cap is $150, which covers the full $150 next-spend.",
+     "scope_375 is marked eligible=0, so it is not funded.",
+     "No outcome value or incentive cost is given, so contribution is left unset and the ranking uses cost per outcome.",
+     "The brief sets a $450 total with up to $220 for testing. No test was requested, so no test block is included.",
+     "No peer records or completed tests were provided, so there is no benchmark or comparison."
+    ]
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_72",
+     "scope": {
+      "scope_id": "scope_373"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.005,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_116",
+     "campaign_id": "campaign_16",
+     "question": "Which creative earns the next $150 when the client is optimizing for receipt-verified eligible in-store purchases and caps the invalid campaign-code rate at 10%? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+     "as_of": "2026-05-23",
+     "decision_deadline": "2026-05-25",
+     "budget_usd": "150",
+     "objective": "cost_per_outcome",
+     "success_event": "verified_eligible_in_store_purchase",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "invalid_campaign_code_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_72",
+      "scope": {
+       "scope_id": "scope_373"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_72",
+      "scope_id": "scope_373",
+      "region": "Parbhani",
+      "spend_usd": 586.98,
+      "outcomes": 90,
+      "cost_per_outcome_usd": 6.52,
+      "outcomes_per_100_usd": 15.33,
+      "rate_pct": 10.0,
+      "numerator": 60,
+      "denominator": 600,
+      "points_inside_limit": 0.0,
+      "max_adverse_events_within_limit": 60,
+      "rate_with_one_more_adverse_event_pct": 10.17
+     },
+     {
+      "ad_id": "ad_71",
+      "scope_id": "scope_374",
+      "region": "Nashik",
+      "spend_usd": 586.98,
+      "outcomes": 60,
+      "cost_per_outcome_usd": 9.78,
+      "outcomes_per_100_usd": 10.22,
+      "rate_pct": 8.0,
+      "numerator": 48,
+      "denominator": 600,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 60,
+      "rate_with_one_more_adverse_event_pct": 8.17,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 150.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 150.0,
+     "historical_spend_usd": 586.98,
+     "historical_outcomes": 90,
+     "pooled_cost_per_outcome_usd": 6.52,
+     "pooled_numerator": 60,
+     "pooled_denominator": 600,
+     "pooled_rate_pct": 10.0
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Objective is cost per verified eligible in-store purchase, with invalid campaign-code rate capped at 10%.",
+     "ad_72 on scope_373 (Parbhani) has $6.52 cost per outcome (90 outcomes on $586.98) but sits exactly at the 10.0% rate limit (60/600) with 0 points inside. One more adverse event would make it 10.17%, so the rate gate is the binding constraint for this option.",
+     "ad_71 on scope_374 (Nashik) has $9.78 cost per outcome (60 outcomes on $586.98) and an 8.0% rate (48/600), with 2.0 points inside the limit. Its scope cap is $150, which covers the full $150 next-spend.",
+     "scope_375 is marked eligible=0, so it is not funded.",
+     "No outcome value or incentive cost is given, so contribution is left unset and the ranking uses cost per outcome.",
+     "The brief sets a $450 total with up to $220 for testing. No test was requested, so no test block is included.",
+     "No peer records or completed tests were provided, so there is no benchmark or comparison."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_72",
+      "region": "Parbhani",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_71",
+      "region": "Nashik",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_71",
+      "region": "Nashik",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 9.78
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_72",
+      "region": "Nashik",
+      "spend_usd": 733.68,
+      "outcomes": 126
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.006,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.006,
+   "step": "output",
+   "row": {
+    "case_id": "case_116",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_373\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_373\"},\"spend_usd\":586.98,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":10,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_374\"},\"spend_usd\":586.98,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_116\",\"detail\":\"Request terms: $150 budget, cutoff 2026-05-23, invalid_campaign_code_rate <= 10%.\"},{\"source_id\":\"campaign_16\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_373\",\"detail\":\"Eligible placement in Parbhani; cap none.\"},{\"source_id\":\"scope_374\",\"detail\":\"Eligible placement in Nashik; cap $150.\"},{\"source_id\":\"scope_375\",\"detail\":\"Nashik placement is not eligible for this buy.\"},{\"source_id\":\"delivery_882\",\"detail\":\"ad_72 in Parbhani: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1785\",\"detail\":\"ad_72 Parbhani: 90 qualifying outcomes.\"},{\"source_id\":\"secondary-report_951\",\"detail\":\"ad_72 Parbhani: 60 of 600 over 3 days.\"},{\"source_id\":\"delivery_883\",\"detail\":\"ad_71 in Nashik: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1787\",\"detail\":\"ad_71 Nashik: 60 qualifying outcomes.\"},{\"source_id\":\"secondary-report_952\",\"detail\":\"ad_71 Nashik: 48 of 600 over 3 days.\"}]",
+    "rationale": "ad_72 in Parbhani (scope_373) earns the full $150 because it has the lowest cost per verified eligible purchase at $6.52, against $9.78 for ad_71, and both results are confirmed. Its invalid campaign-code rate is exactly at the 10% limit (60 of 600), so one more invalid code would take it to 10.17% and break the cap. ad_71 in Nashik is not funded because it ranks below the funded ad, though it has 2.0 points inside the limit and would stay at 8.17% after one more adverse event. Nothing is left unallocated. If ad_72 records one more invalid code, the $150 should move to ad_71, which fits within its $150 scope cap."
+   }
+  }
+ ]
+}

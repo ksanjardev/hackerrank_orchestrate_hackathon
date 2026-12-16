@@ -1,0 +1,365 @@
+{
+ "case_id": "case_77",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_77",
+    "campaign_id": "campaign_10",
+    "question": "The account team credits a single creative edit for the improvement in unique confirmed AI factory guide downloads. What can we claim and where could we repeat it? Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+    "as_of": "2026-08-22",
+    "decision_deadline": "2026-08-25",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.011,
+   "step": "tool:get_brief",
+   "file": "nvidia.md"
+  },
+  {
+   "t": 0.012,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_167",
+    "scope_168"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_158",
+     "scope_id": "scope_167",
+     "deliveries": [
+      "delivery_585"
+     ],
+     "spend": 720.12,
+     "outcomes": 162,
+     "rate": 7.142857142857143,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1226",
+      "secondary-report_676"
+     ]
+    },
+    {
+     "ad_id": "ad_46",
+     "scope_id": "scope_167",
+     "deliveries": [
+      "delivery_584"
+     ],
+     "spend": 720.12,
+     "outcomes": 78,
+     "rate": 7.142857142857143,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1224",
+      "secondary-report_675"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.012,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_77"
+   ]
+  },
+  {
+   "t": 0.014,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "extra_limits": [
+     {
+      "metric": "failed_guide_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_46",
+      "ad_46_opening_line_only"
+     ],
+     "base_ad_id": "ad_46",
+     "varied": [
+      "opening line"
+     ],
+     "held_fixed": [
+      "CTA Learn more",
+      "audience",
+      "platform",
+      "placement",
+      "media asset",
+      "offer",
+      "original body copy",
+      "delivery dates",
+      "arm spend"
+     ],
+     "decision_rule": "Fund the new arm for scope_167 only if its cost per confirmed unique guide download is below the ad_46 baseline of $9.23 and failed_guide_delivery_rate stays at or below 8%.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-08-25"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_46",
+      "element": "opening line",
+      "proposed_change": "Prepend the opening line \"Start here if you are planning AI factory infrastructure.\" to the existing caption, keep the body copy and keep the CTA as \"Learn more\".",
+      "reference": "Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.",
+      "source_id": "outcome-report_1224"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_77": {
+      "varied": [
+       "opening line added to caption (\"Start here if you are planning AI factory infrastructure.\")",
+       "CTA changed from \"Learn more\" to \"See Details\""
+      ],
+      "held_fixed": [
+       "audience",
+       "platform",
+       "placement (Facebook feed, Northeast)",
+       "delivery dates (2026-03-30)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "total arm spend ($720.12)"
+      ],
+      "takeaway": "Arm B (ad_158) produced 162 confirmed outcomes at $4.45 each versus 78 at $9.23 for Arm A (ad_46). Both changes were made together, so this supports only that the combined edit was associated with more outcomes. It cannot isolate whether the opening line or the CTA drove the difference, and it cannot be claimed as caused by the edit alone because the outcome snapshot definitions are null and the funnel counts differ (787 vs 561 form submissions, 20.58% vs 13.9% qualifying share)."
+     }
+    },
+    "notes": [
+     "ad_158 vs ad_46 at equal spend ($720.12): 162 vs 78 confirmed outcomes; $4.45 vs $9.23 per outcome.",
+     "Both ads show a 7.14% failed-delivery rate, inside the 8% limit (ad_158 has 0.86 points of room).",
+     "The credited change bundles two edits (opening line and CTA), so the claim is confounded and cannot name the cause.",
+     "Outcome snapshots report definition null, so 'unique confirmed first delivery' cannot be verified from the evidence.",
+     "Repeat only in scope_167 (Northeast, Facebook feed, iOS, en-US); scope_168 (West Coast) is not eligible and has no evidence.",
+     "Planning scope cap is $120 for scope_167, with $120 room left after plan for each ad.",
+     "The request gives no outcome value or incentive cost, so no contribution figures are set."
+    ]
+   }
+  },
+  {
+   "t": 0.014,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_158",
+     "scope": {
+      "scope_id": "scope_167"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.015,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_77",
+     "campaign_id": "campaign_10",
+     "question": "The account team credits a single creative edit for the improvement in unique confirmed AI factory guide downloads. What can we claim and where could we repeat it? Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+     "as_of": "2026-08-22",
+     "decision_deadline": "2026-08-25",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "unique_confirmed_ai_factory_guide_download",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "failed_guide_delivery_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_158",
+      "scope": {
+       "scope_id": "scope_167"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_158",
+      "scope_id": "scope_167",
+      "region": "Northeast",
+      "spend_usd": 720.12,
+      "outcomes": 162,
+      "cost_per_outcome_usd": 4.45,
+      "outcomes_per_100_usd": 22.5,
+      "rate_pct": 7.14,
+      "numerator": 48,
+      "denominator": 672,
+      "points_inside_limit": 0.86,
+      "max_adverse_events_within_limit": 53,
+      "rate_with_one_more_adverse_event_pct": 7.29,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_46",
+      "scope_id": "scope_167",
+      "region": "Northeast",
+      "spend_usd": 720.12,
+      "outcomes": 78,
+      "cost_per_outcome_usd": 9.23,
+      "outcomes_per_100_usd": 10.83,
+      "rate_pct": 7.14,
+      "numerator": 36,
+      "denominator": 504,
+      "points_inside_limit": 0.86,
+      "max_adverse_events_within_limit": 40,
+      "rate_with_one_more_adverse_event_pct": 7.34,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 120.0,
+     "historical_spend_usd": 720.12,
+     "historical_outcomes": 162,
+     "pooled_cost_per_outcome_usd": 4.45,
+     "pooled_numerator": 48,
+     "pooled_denominator": 672,
+     "pooled_rate_pct": 7.14
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_77",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening line added to caption (\"Start here if you are planning AI factory infrastructure.\")",
+       "CTA changed from \"Learn more\" to \"See Details\""
+      ],
+      "held_fixed": [
+       "audience",
+       "platform",
+       "placement (Facebook feed, Northeast)",
+       "delivery dates (2026-03-30)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "total arm spend ($720.12)"
+      ],
+      "finding": "arm_01 (ad_46; delivery_584): 78 outcomes on $720.12 ($9.23 each); failed_guide_delivery_rate 36/504 = 7.14% (meets the 8% limit). arm_02 (ad_158; delivery_585): 162 outcomes on $720.12 ($4.45 each); failed_guide_delivery_rate 48/672 = 7.14% (meets the 8% limit). Arm B (ad_158) produced 162 confirmed outcomes at $4.45 each versus 78 at $9.23 for Arm A (ad_46). Both changes were made together, so this supports only that the combined edit was associated with more outcomes. It cannot isolate whether the opening line or the CTA drove the difference, and it cannot be claimed as caused by the edit alone because the outcome snapshot definitions are null and the funnel counts differ (787 vs 561 form submissions, 20.58% vs 13.9% qualifying share)."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_46",
+       "ad_46_opening_line_only"
+      ],
+      "varied": [
+       "opening line"
+      ],
+      "held_fixed": [
+       "CTA Learn more",
+       "audience",
+       "platform",
+       "placement",
+       "media asset",
+       "offer",
+       "original body copy",
+       "delivery dates",
+       "arm spend"
+      ],
+      "decision_rule": "Fund the new arm for scope_167 only if its cost per confirmed unique guide download is below the ad_46 baseline of $9.23 and failed_guide_delivery_rate stays at or below 8%."
+     }
+    ],
+    "notes": [
+     "ad_158 vs ad_46 at equal spend ($720.12): 162 vs 78 confirmed outcomes; $4.45 vs $9.23 per outcome.",
+     "Both ads show a 7.14% failed-delivery rate, inside the 8% limit (ad_158 has 0.86 points of room).",
+     "The credited change bundles two edits (opening line and CTA), so the claim is confounded and cannot name the cause.",
+     "Outcome snapshots report definition null, so 'unique confirmed first delivery' cannot be verified from the evidence.",
+     "Repeat only in scope_167 (Northeast, Facebook feed, iOS, en-US); scope_168 (West Coast) is not eligible and has no evidence.",
+     "Planning scope cap is $120 for scope_167, with $120 room left after plan for each ad.",
+     "The request gives no outcome value or incentive cost, so no contribution figures are set."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_158",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_46",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_46",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 9.23
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_47",
+      "region": "West Coast",
+      "spend_usd": 612.12,
+      "outcomes": 192
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.017,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.017,
+   "step": "output",
+   "row": {
+    "case_id": "case_77",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_158\",\"scope\":{\"scope_id\":\"scope_167\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_158\",\"scope\":{\"scope_id\":\"scope_167\"},\"spend_usd\":720.12,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_167\"},\"spend_usd\":720.12,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_46\",\"element\":\"opening line\",\"proposed_change\":\"Prepend the opening line \\\"Start here if you are planning AI factory infrastructure.\\\" to the existing caption, keep the body copy and keep the CTA as \\\"Learn more\\\".\",\"reference\":\"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\",\"source_id\":\"outcome-report_1224\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_77\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line added to caption (\\\"Start here if you are planning AI factory infrastructure.\\\")\",\"CTA changed from \\\"Learn more\\\" to \\\"See Details\\\"\"],\"held_fixed\":[\"audience\",\"platform\",\"placement (Facebook feed, Northeast)\",\"delivery dates (2026-03-30)\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend ($720.12)\"],\"finding\":\"arm_01 (ad_46; delivery_584): 78 outcomes on $720.12 ($9.23 each); failed_guide_delivery_rate 36/504 = 7.14% (meets the 8% limit). arm_02 (ad_158; delivery_585): 162 outcomes on $720.12 ($4.45 each); failed_guide_delivery_rate 48/672 = 7.14% (meets the 8% limit). Arm B (ad_158) produced 162 confirmed outcomes at $4.45 each versus 78 at $9.23 for Arm A (ad_46). Both changes were made together, so this supports only that the combined edit was associated with more outcomes. It cannot isolate whether the opening line or the CTA drove the difference, and it cannot be claimed as caused by the edit alone because the outcome snapshot definitions are null and the funnel counts differ (787 vs 561 form submissions, 20.58% vs 13.9% qualifying share).\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_46\",\"ad_46_opening_line_only\"],\"varied\":[\"opening line\"],\"held_fixed\":[\"CTA Learn more\",\"audience\",\"platform\",\"placement\",\"media asset\",\"offer\",\"original body copy\",\"delivery dates\",\"arm spend\"],\"decision_rule\":\"Fund the new arm for scope_167 only if its cost per confirmed unique guide download is below the ad_46 baseline of $9.23 and failed_guide_delivery_rate stays at or below 8%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_77\",\"detail\":\"Request terms: $120 budget, cutoff 2026-08-22, failed_guide_delivery_rate <= 8%.\"},{\"source_id\":\"campaign_10\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_167\",\"detail\":\"Eligible placement in Northeast; cap $120.\"},{\"source_id\":\"scope_168\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_585\",\"detail\":\"ad_158 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1226\",\"detail\":\"ad_158 Northeast: 162 qualifying outcomes.\"},{\"source_id\":\"secondary-report_676\",\"detail\":\"ad_158 Northeast: 48 of 672 over 3 days.\"},{\"source_id\":\"delivery_584\",\"detail\":\"ad_46 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1224\",\"detail\":\"ad_46 Northeast: 78 qualifying outcomes.\"},{\"source_id\":\"secondary-report_675\",\"detail\":\"ad_46 Northeast: 36 of 504 over 3 days.\"},{\"source_id\":\"ab-test_77\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "We fund the full $120 on ad_158 in scope_167 (Northeast) because it delivered 162 confirmed outcomes at $4.45 each versus $9.23 for ad_46, with failed delivery at 7.14%, inside the 8% limit. Nothing is left unallocated, and ad_46 is unfunded because the scope_167 cap is used up. We can claim the combined opening line and CTA edit was associated with more downloads, not that either change caused it, since the outcome definitions are null. Repeat only in scope_167; scope_168 is ineligible. The proposed opening-line-only test needs under $9.23 per outcome and failed delivery at or below 8%."
+   }
+  }
+ ]
+}

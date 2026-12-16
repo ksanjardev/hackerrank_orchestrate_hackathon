@@ -1,0 +1,531 @@
+{
+ "case_id": "case_442",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_442",
+    "campaign_id": "campaign_03",
+    "question": "Build tomorrow’s Starbucks rollout to maximize expected first fulfilled app orders with $120 available. The signed media plan offers three fixed booking options. Seattle video: spend $60 on ad_13 in Seattle for 12 qualifying orders from 20 installs with 3 expected uninstalls. Boston text: spend $60 on ad_12 in Boston for 8 qualifying orders from 20 installs with 1 expected uninstall. Two-market bundle: spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7. The bundle projects 1 uninstall from 12 Seattle installs and 1 from 18 Boston installs. Buy each option at most once. The bundle overlaps both standalone buys. The booking options and projected counts are fixed and cannot be prorated. Use the SQLite scope and current ad caps. Apply the 10% secondary limit to the rollout using its combined projected uninstall and install counts. There is also a 12% uninstall cap in every funded market. State the planned counts and which option you would book. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+    "as_of": "2026-06-02",
+    "decision_deadline": "2026-06-04",
+    "budget_usd": "120",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "tool:get_brief",
+   "file": "starbucks.md"
+  },
+  {
+   "t": 0.006,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_293",
+    "scope_294"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_12",
+     "scope_id": "scope_293",
+     "deliveries": [
+      "delivery_761"
+     ],
+     "spend": 105.0,
+     "outcomes": 30,
+     "rate": 12.068965517241379,
+     "meets_limit": false,
+     "sources": [
+      "outcome-report_1521",
+      "secondary-report_830"
+     ]
+    },
+    {
+     "ad_id": "ad_13",
+     "scope_id": "scope_293",
+     "deliveries": [
+      "delivery_759"
+     ],
+     "spend": 105.0,
+     "outcomes": 23,
+     "rate": 8.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1517",
+      "secondary-report_828"
+     ]
+    },
+    {
+     "ad_id": "ad_12",
+     "scope_id": "scope_294",
+     "deliveries": [
+      "delivery_760"
+     ],
+     "spend": 105.0,
+     "outcomes": 18,
+     "rate": 8.333333333333334,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1519",
+      "secondary-report_829"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.006,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.281,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_13",
+   "result": {
+    "ad_id": "ad_13",
+    "brand": "Starbucks",
+    "source": "campaign",
+    "copy": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+    "cta": "Install Now",
+    "media_path": "media/starbucks/scheduled-pickup-1094349916323568.mp4",
+    "served_windows_s": [
+     [
+      0.0,
+      3.0
+     ],
+     [
+      3.0,
+      4.0
+     ]
+    ],
+    "visual": {
+     "summary": "A vertical Starbucks Rewards ad shows a smiling woman holding up a green iced drink with a Starbucks logo, followed by a close-up of a hand holding a phone and keys while the text promotes ordering ahead in the app.",
+     "on_screen_text": [
+      "STARBUCKS® REWARDS",
+      "[FUNKY MUSIC]",
+      "Coffee",
+      "Coffee break?",
+      "We've got you.",
+      "Order ahead in the app"
+     ],
+     "scenes": [
+      {
+       "segment": "0-3s",
+       "shows": "A woman with reddish hair in a dark green knit sweater smiles and holds a green iced drink in a clear cup with a white Starbucks logo toward the camera, her nails painted green. Indoor background with dark tones. Text builds from 'Coffee' to 'Coffee break? We've got you.' Top bar reads STARBUCKS® REWARDS and [FUNKY MUSIC]."
+      },
+      {
+       "segment": "3-4s",
+       "shows": "Outdoor scene with a person in a denim jacket holding a gold phone in one hand and a set of keys with a dark key fob in the other, green-painted nails, blurred trees and grass behind. Text 'Order ahead in the app' remains on screen with the STARBUCKS® REWARDS bar at top."
+      }
+     ],
+     "details": [
+      "Drink is a green iced beverage in a clear plastic cup with a white Starbucks siren logo, filling the right side of the frame in the first scene.",
+      "The woman's green-painted nails appear on the cup hand and on the phone hand.",
+      "Setting shifts from an indoor/dark background to an outdoor park-like setting with a denim jacket.",
+      "Phone is gold/rose colored, held up in the frame's center-right; keys with a dark fob hang from the hand.",
+      "Text overlays occupy the upper-middle of frame in a white serif font; top bar is a small sans-serif label."
+     ]
+    },
+    "segment_engagement": [
+     {
+      "segment": "0-3s",
+      "segment_report_id": "video-segment_447",
+      "delivery_id": "delivery_759",
+      "playbacks_at_start": 651,
+      "playbacks_at_end": 377,
+      "cta_clicks": 10,
+      "cta_clicks_per_100_starts": 1.54
+     },
+     {
+      "segment": "3-4s",
+      "segment_report_id": "video-segment_448",
+      "delivery_id": "delivery_759",
+      "playbacks_at_start": 377,
+      "playbacks_at_end": 331,
+      "cta_clicks": 20,
+      "cta_clicks_per_100_starts": 5.31
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.282,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fixed_options",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [
+     {
+      "name": "Seattle video",
+      "lines": [
+       {
+        "ad_id": "ad_13",
+        "scope_id": "scope_293",
+        "amount_usd": 60,
+        "outcomes": 12,
+        "failures": 3,
+        "reviewed": 20
+       }
+      ]
+     },
+     {
+      "name": "Boston text",
+      "lines": [
+       {
+        "ad_id": "ad_12",
+        "scope_id": "scope_294",
+        "amount_usd": 60,
+        "outcomes": 8,
+        "failures": 1,
+        "reviewed": 20
+       }
+      ]
+     },
+     {
+      "name": "Two-market bundle",
+      "lines": [
+       {
+        "ad_id": "ad_13",
+        "scope_id": "scope_293",
+        "amount_usd": 42,
+        "outcomes": 10,
+        "failures": 1,
+        "reviewed": 12
+       },
+       {
+        "ad_id": "ad_12",
+        "scope_id": "scope_294",
+        "amount_usd": 58,
+        "outcomes": 7,
+        "failures": 1,
+        "reviewed": 18
+       }
+      ]
+     }
+    ],
+    "extra_limits": [
+     {
+      "metric": "seven_day_uninstall_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": null,
+    "notes": [
+     "Book the two-market bundle: $100 of $120 spent, 17 projected qualifying orders (10 Seattle + 7 Boston), the highest of the three options.",
+     "Seattle video option is infeasible: 3 uninstalls from 20 installs = 15%, above the 10% rollout limit and the 12% per-market cap.",
+     "Boston text option is feasible at $60 for 8 orders, with 1 uninstall from 20 installs = 5%, but it yields fewer orders than the bundle.",
+     "Bundle rollout uninstall rate: 2 uninstalls from 30 installs = 6.67%, within the 10% limit.",
+     "Bundle per-market uninstall rates: Seattle 1/12 = 8.33% and Boston 1/18 = 5.56%, both within the 12% cap.",
+     "Seattle ad_13 ceiling is $62 from ad-limit_19 (effective 2026-06-01, signed clearance). The older ad-limit_18 at $72 is superseded. The $42 Seattle line fits.",
+     "Boston ad_12 has no ad-specific limit; the scope cap is $64. The $58 Boston line fits.",
+     "No creative exclusion applies: the ad_13 asset shows no location or product variant that breaks the placement rule. No test was requested, and no completed tests exist in the evidence."
+    ]
+   }
+  },
+  {
+   "t": 0.282,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_13",
+     "scope": {
+      "scope_id": "scope_293"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_12",
+     "scope": {
+      "scope_id": "scope_294"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fixed_options",
+   "option_sets": [
+    {
+     "options": [
+      "Seattle video"
+     ],
+     "cost": 60.0,
+     "outcomes": 12.0,
+     "secondary_pct": 15.0,
+     "feasible": false
+    },
+    {
+     "options": [
+      "Boston text"
+     ],
+     "cost": 60.0,
+     "outcomes": 8.0,
+     "secondary_pct": 5.0,
+     "feasible": true
+    },
+    {
+     "options": [
+      "Seattle video",
+      "Boston text"
+     ],
+     "cost": 120.0,
+     "outcomes": 20.0,
+     "secondary_pct": 10.0,
+     "feasible": true
+    },
+    {
+     "options": [
+      "Two-market bundle"
+     ],
+     "cost": 100.0,
+     "outcomes": 17.0,
+     "secondary_pct": 6.666666666666667,
+     "feasible": true
+    }
+   ],
+   "not_fundable": [
+    {
+     "ad_id": "ad_12",
+     "scope_id": "scope_293",
+     "reasons": [
+      "secondary limit failed",
+      "extra limit on seven_day_uninstall_rate not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.282,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_442",
+     "campaign_id": "campaign_03",
+     "question": "Build tomorrow’s Starbucks rollout to maximize expected first fulfilled app orders with $120 available. The signed media plan offers three fixed booking options. Seattle video: spend $60 on ad_13 in Seattle for 12 qualifying orders from 20 installs with 3 expected uninstalls. Boston text: spend $60 on ad_12 in Boston for 8 qualifying orders from 20 installs with 1 expected uninstall. Two-market bundle: spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7. The bundle projects 1 uninstall from 12 Seattle installs and 1 from 18 Boston installs. Buy each option at most once. The bundle overlaps both standalone buys. The booking options and projected counts are fixed and cannot be prorated. Use the SQLite scope and current ad caps. Apply the 10% secondary limit to the rollout using its combined projected uninstall and install counts. There is also a 12% uninstall cap in every funded market. State the planned counts and which option you would book. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+     "as_of": "2026-06-02",
+     "decision_deadline": "2026-06-04",
+     "budget_usd": "120",
+     "objective": "max_confirmed_outcomes",
+     "success_event": "first_fulfilled_attributed_app_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "seven_day_uninstall_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_13",
+      "scope": {
+       "scope_id": "scope_293"
+      },
+      "allocation_usd": 60
+     },
+     {
+      "ad_variant_id": "ad_12",
+      "scope": {
+       "scope_id": "scope_294"
+      },
+      "allocation_usd": 60
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_12",
+      "scope_id": "scope_293",
+      "region": "Seattle",
+      "spend_usd": 105.0,
+      "outcomes": 30,
+      "cost_per_outcome_usd": 3.5,
+      "outcomes_per_100_usd": 28.57,
+      "rate_pct": 12.07,
+      "numerator": 7,
+      "denominator": 58,
+      "points_inside_limit": -2.07,
+      "max_adverse_events_within_limit": 5,
+      "rate_with_one_more_adverse_event_pct": 13.79,
+      "scope_cap_usd": 80.0,
+      "room_left_after_plan_usd": 20.0
+     },
+     {
+      "ad_id": "ad_13",
+      "scope_id": "scope_293",
+      "region": "Seattle",
+      "spend_usd": 105.0,
+      "outcomes": 23,
+      "cost_per_outcome_usd": 4.57,
+      "outcomes_per_100_usd": 21.9,
+      "rate_pct": 8.0,
+      "numerator": 4,
+      "denominator": 50,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 5,
+      "rate_with_one_more_adverse_event_pct": 10.0,
+      "ad_spend_ceiling_usd": 62.0,
+      "scope_cap_usd": 80.0,
+      "room_left_after_plan_usd": 2.0
+     },
+     {
+      "ad_id": "ad_12",
+      "scope_id": "scope_294",
+      "region": "Boston",
+      "spend_usd": 105.0,
+      "outcomes": 18,
+      "cost_per_outcome_usd": 5.83,
+      "outcomes_per_100_usd": 17.14,
+      "rate_pct": 8.33,
+      "numerator": 4,
+      "denominator": 48,
+      "points_inside_limit": 1.67,
+      "max_adverse_events_within_limit": 4,
+      "rate_with_one_more_adverse_event_pct": 10.42,
+      "scope_cap_usd": 64.0,
+      "room_left_after_plan_usd": 4.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 120.0,
+     "historical_spend_usd": 210.0,
+     "historical_outcomes": 41,
+     "pooled_cost_per_outcome_usd": 5.12,
+     "pooled_numerator": 8,
+     "pooled_denominator": 98,
+     "pooled_rate_pct": 8.16
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_12",
+      "scope_id": "scope_293",
+      "reasons": [
+       "secondary limit failed",
+       "extra limit on seven_day_uninstall_rate not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": [
+     {
+      "options": [
+       "Seattle video"
+      ],
+      "cost": 60.0,
+      "outcomes": 12.0,
+      "secondary_pct": 15.0,
+      "feasible": false
+     },
+     {
+      "options": [
+       "Boston text"
+      ],
+      "cost": 60.0,
+      "outcomes": 8.0,
+      "secondary_pct": 5.0,
+      "feasible": true
+     },
+     {
+      "options": [
+       "Seattle video",
+       "Boston text"
+      ],
+      "cost": 120.0,
+      "outcomes": 20.0,
+      "secondary_pct": 10.0,
+      "feasible": true
+     },
+     {
+      "options": [
+       "Two-market bundle"
+      ],
+      "cost": 100.0,
+      "outcomes": 17.0,
+      "secondary_pct": 6.666666666666667,
+      "feasible": true
+     }
+    ],
+    "comparisons": [],
+    "notes": [
+     "Book the two-market bundle: $100 of $120 spent, 17 projected qualifying orders (10 Seattle + 7 Boston), the highest of the three options.",
+     "Seattle video option is infeasible: 3 uninstalls from 20 installs = 15%, above the 10% rollout limit and the 12% per-market cap.",
+     "Boston text option is feasible at $60 for 8 orders, with 1 uninstall from 20 installs = 5%, but it yields fewer orders than the bundle.",
+     "Bundle rollout uninstall rate: 2 uninstalls from 30 installs = 6.67%, within the 10% limit.",
+     "Bundle per-market uninstall rates: Seattle 1/12 = 8.33% and Boston 1/18 = 5.56%, both within the 12% cap.",
+     "Seattle ad_13 ceiling is $62 from ad-limit_19 (effective 2026-06-01, signed clearance). The older ad-limit_18 at $72 is superseded. The $42 Seattle line fits.",
+     "Boston ad_12 has no ad-specific limit; the scope cap is $64. The $58 Boston line fits.",
+     "No creative exclusion applies: the ad_13 asset shows no location or product variant that breaks the placement rule. No test was requested, and no completed tests exist in the evidence."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_12",
+      "region": "Seattle",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_13",
+      "region": "Seattle",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_12",
+      "region": "Boston",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_12",
+      "region": "Seattle",
+      "reason": "fails the limit",
+      "cost_per_outcome_usd": 3.5
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.283,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.283,
+   "step": "output",
+   "row": {
+    "case_id": "case_442",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_293\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_294\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_293\"},\"spend_usd\":105,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":30,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":12.07,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_293\"},\"spend_usd\":105,\"qualifying_outcomes\":23,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":23,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_294\"},\"spend_usd\":105,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":18,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_442\",\"detail\":\"Request terms: $120 budget, cutoff 2026-06-02, seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"campaign_03\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_293\",\"detail\":\"Eligible placement in Seattle; cap $80.\"},{\"source_id\":\"scope_294\",\"detail\":\"Eligible placement in Boston; cap $64.\"},{\"source_id\":\"delivery_761\",\"detail\":\"ad_12 in Seattle: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1521\",\"detail\":\"ad_12 Seattle: 30 qualifying outcomes.\"},{\"source_id\":\"secondary-report_830\",\"detail\":\"ad_12 Seattle: 7 of 58 over 7 days.\"},{\"source_id\":\"ad-limit_19\",\"detail\":\"ad_13: Signed placement clearance for the current rollout.\"},{\"source_id\":\"delivery_759\",\"detail\":\"ad_13 in Seattle: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1517\",\"detail\":\"ad_13 Seattle: 23 qualifying outcomes.\"},{\"source_id\":\"secondary-report_828\",\"detail\":\"ad_13 Seattle: 4 of 50 over 7 days.\"},{\"source_id\":\"delivery_760\",\"detail\":\"ad_12 in Boston: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1519\",\"detail\":\"ad_12 Boston: 18 qualifying outcomes.\"},{\"source_id\":\"secondary-report_829\",\"detail\":\"ad_12 Boston: 4 of 48 over 7 days.\"},{\"source_id\":\"ad_13\",\"detail\":\"Creative inspected: A vertical Starbucks Rewards ad shows a smiling woman holding up a green iced drink with a Starbucks logo, followed by a close-up of a hand holding a phone and keys while the text promotes ordering ahead in the app.\"},{\"source_id\":\"video-segment_447\",\"detail\":\"ad_13 0-3s: 651 starts, 10 CTA clicks.\"},{\"source_id\":\"video-segment_448\",\"detail\":\"ad_13 3-4s: 377 starts, 20 CTA clicks.\"}]",
+    "rationale": "Book the two-market bundle: $100 of the $120 budget, projecting 17 qualifying orders (10 from ad_13 in Seattle and 7 from ad_12 in Boston), the most of any option within limits. The rollout uninstall rate is 6.67% (2 of 30 installs), under the 10% limit, and the market rates are 8.33% in Seattle and 5.56% in Boston, both under the 12% cap. Seattle video alone, and the Seattle-plus-Boston pair that includes it, would breach the 12% Seattle cap at 3 uninstalls from 20 installs (15%). No reason is recorded for the remaining $20. Both ads' counts are confirmed, so the plan can be booked before the 2026-06-04 deadline."
+   }
+  }
+ ]
+}

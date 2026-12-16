@@ -1,0 +1,277 @@
+{
+ "case_id": "case_372",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_372",
+    "campaign_id": "campaign_25",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for retained Soundgear Clips orders? Explain which breakdown matters. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+    "as_of": "2026-07-17",
+    "decision_deadline": "2026-07-20",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_soundgear_clips_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "jbl.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_885",
+    "scope_886",
+    "scope_887"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_117",
+     "scope_id": "scope_886",
+     "deliveries": [
+      "delivery_1672"
+     ],
+     "spend": 979.77,
+     "outcomes": 66,
+     "rate": 8.108108108108109,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3515",
+      "secondary-report_1741"
+     ]
+    },
+    {
+     "ad_id": "ad_118",
+     "scope_id": "scope_886",
+     "deliveries": [
+      "delivery_1673"
+     ],
+     "spend": 979.77,
+     "outcomes": 209,
+     "rate": 6.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3517",
+      "secondary-report_1742"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.004,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "eligible_soundgear_clips_return_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "notes": [
+     "Primary metric is cost per retained, paid, fulfilled Soundgear Clips order after the return window. Outcomes were 66 for ad_117 and 209 for ad_118 in scope_886. These equal the placed-order funnel counts times the qualifying share (407 x 16.22% and 550 x 38.0%), so they are treated as retained qualifying orders. The outcome snapshots have a null definition, so the definition should be confirmed.",
+     "Cost per retained order: ad_118 about USD 4.69 (209 outcomes on USD 979.77) vs ad_117 about USD 14.84 (66 outcomes on USD 979.77). Ad_118 is the more efficient option by a wide margin at the same spend.",
+     "Only scope_886 (California, Facebook feed, web, en-US) is eligible. scope_885 and scope_887 have eligible = 0, so they are not funded. The scope cap is USD 150, which is the request budget. The campaign brief states USD 570 total with up to USD 280 for testing, which conflicts with the request's USD 150 budget; the request figure was used for this decision.",
+     "Return-rate guardrail: ad_117 is 33/407 = 8.11% and ad_118 is 33/550 = 6.00%, both at or below the 10% limit. Ad_118 has about 4 points of headroom and ad_117 about 1.9 points.",
+     "Both historical deliveries are dated 2026-02-12 with outcomes reported 2026-02-19. Both are about five months before the 2026-07-17 as-of date, so the evidence is stale for a decision on 2026-07-20. Current delivery data would be needed for a stronger recommendation.",
+     "Peer records are not a fair benchmark. They are for Anker soundcore AeroClip 2, a different product and brand, with different outcome definitions (next_step_started, retained_aeroclip_order) and July 2026 windows. The Soundgear-fit audience peers (delivery_2014, delivery_2203) are a similar audience but a different product and campaign, so they cannot be used as a benchmark for Soundgear Clips."
+    ]
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_118",
+     "scope": {
+      "scope_id": "scope_886"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.004,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_372",
+     "campaign_id": "campaign_25",
+     "question": "Where would the next spend be backed by the most efficient qualified delivery for retained Soundgear Clips orders? Explain which breakdown matters. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+     "as_of": "2026-07-17",
+     "decision_deadline": "2026-07-20",
+     "budget_usd": "150",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_eligible_soundgear_clips_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "eligible_soundgear_clips_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_118",
+      "scope": {
+       "scope_id": "scope_886"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_117",
+      "scope_id": "scope_886",
+      "region": "California",
+      "spend_usd": 979.77,
+      "outcomes": 66,
+      "cost_per_outcome_usd": 14.84,
+      "outcomes_per_100_usd": 6.74,
+      "rate_pct": 8.11,
+      "numerator": 33,
+      "denominator": 407,
+      "points_inside_limit": 1.89,
+      "max_adverse_events_within_limit": 40,
+      "rate_with_one_more_adverse_event_pct": 8.35,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_118",
+      "scope_id": "scope_886",
+      "region": "California",
+      "spend_usd": 979.77,
+      "outcomes": 209,
+      "cost_per_outcome_usd": 4.69,
+      "outcomes_per_100_usd": 21.33,
+      "rate_pct": 6.0,
+      "numerator": 33,
+      "denominator": 550,
+      "points_inside_limit": 4.0,
+      "max_adverse_events_within_limit": 55,
+      "rate_with_one_more_adverse_event_pct": 6.18,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 150.0,
+     "historical_spend_usd": 979.77,
+     "historical_outcomes": 209,
+     "pooled_cost_per_outcome_usd": 4.69,
+     "pooled_numerator": 33,
+     "pooled_denominator": 550,
+     "pooled_rate_pct": 6.0
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Primary metric is cost per retained, paid, fulfilled Soundgear Clips order after the return window. Outcomes were 66 for ad_117 and 209 for ad_118 in scope_886. These equal the placed-order funnel counts times the qualifying share (407 x 16.22% and 550 x 38.0%), so they are treated as retained qualifying orders. The outcome snapshots have a null definition, so the definition should be confirmed.",
+     "Cost per retained order: ad_118 about USD 4.69 (209 outcomes on USD 979.77) vs ad_117 about USD 14.84 (66 outcomes on USD 979.77). Ad_118 is the more efficient option by a wide margin at the same spend.",
+     "Only scope_886 (California, Facebook feed, web, en-US) is eligible. scope_885 and scope_887 have eligible = 0, so they are not funded. The scope cap is USD 150, which is the request budget. The campaign brief states USD 570 total with up to USD 280 for testing, which conflicts with the request's USD 150 budget; the request figure was used for this decision.",
+     "Return-rate guardrail: ad_117 is 33/407 = 8.11% and ad_118 is 33/550 = 6.00%, both at or below the 10% limit. Ad_118 has about 4 points of headroom and ad_117 about 1.9 points.",
+     "Both historical deliveries are dated 2026-02-12 with outcomes reported 2026-02-19. Both are about five months before the 2026-07-17 as-of date, so the evidence is stale for a decision on 2026-07-20. Current delivery data would be needed for a stronger recommendation.",
+     "Peer records are not a fair benchmark. They are for Anker soundcore AeroClip 2, a different product and brand, with different outcome definitions (next_step_started, retained_aeroclip_order) and July 2026 windows. The Soundgear-fit audience peers (delivery_2014, delivery_2203) are a similar audience but a different product and campaign, so they cannot be used as a benchmark for Soundgear Clips."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_117",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_118",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_117",
+      "region": "California",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 14.84
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_117",
+      "region": "California",
+      "spend_usd": 979.77,
+      "outcomes": 165
+     },
+     {
+      "ad_id": "ad_118",
+      "region": "California",
+      "spend_usd": 979.77,
+      "outcomes": 77
+     },
+     {
+      "ad_id": "ad_117",
+      "region": "Florida",
+      "spend_usd": 2612.61,
+      "outcomes": 198
+     },
+     {
+      "ad_id": "ad_118",
+      "region": "Florida",
+      "spend_usd": 1850.64,
+      "outcomes": 297
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.005,
+   "step": "output",
+   "row": {
+    "case_id": "case_372",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_886\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_886\"},\"spend_usd\":979.77,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":14.84,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_886\"},\"spend_usd\":979.77,\"qualifying_outcomes\":209,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.69,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_372\",\"detail\":\"Request terms: $150 budget, cutoff 2026-07-17, eligible_soundgear_clips_return_rate <= 10%.\"},{\"source_id\":\"campaign_25\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_885\",\"detail\":\"California placement is not eligible for this buy.\"},{\"source_id\":\"scope_886\",\"detail\":\"Eligible placement in California; cap $150.\"},{\"source_id\":\"scope_887\",\"detail\":\"Florida placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1672\",\"detail\":\"ad_117 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3515\",\"detail\":\"ad_117 California: 66 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1741\",\"detail\":\"ad_117 California: 33 of 407 over 7 days.\"},{\"source_id\":\"delivery_1673\",\"detail\":\"ad_118 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3517\",\"detail\":\"ad_118 California: 209 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1742\",\"detail\":\"ad_118 California: 33 of 550 over 7 days.\"}]",
+    "rationale": "All USD 150 goes to ad_118 in California (scope_886), which returned USD 4.69 per retained order against USD 14.84 for ad_117 on the same spend, with a 6.00% return rate 4.0 points inside the 10% limit. Ad_117 is not funded because its placement cap is zero or already used by the funded ads. Nothing is left unallocated. The placement breakdown matters most, since only scope_886 is eligible. The plan would change with current delivery data, because the February 2026 evidence is about five months old against the 2026-07-20 deadline, or if the unconfirmed outcome definition differs."
+   }
+  }
+ ]
+}

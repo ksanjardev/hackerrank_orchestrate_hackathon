@@ -1,0 +1,313 @@
+{
+ "case_id": "case_424",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_424",
+    "campaign_id": "campaign_10",
+    "question": "The account team credits a single creative edit for the improvement in unique confirmed AI factory guide downloads. What can we claim and where could we repeat it? Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+    "as_of": "2026-08-22",
+    "decision_deadline": "2026-08-25",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "nvidia.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_165",
+    "scope_166"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_157",
+     "scope_id": "scope_165",
+     "deliveries": [
+      "delivery_582"
+     ],
+     "spend": 544.24,
+     "outcomes": 108,
+     "rate": 7.070707070707071,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1220",
+      "secondary-report_673"
+     ]
+    },
+    {
+     "ad_id": "ad_46",
+     "scope_id": "scope_165",
+     "deliveries": [
+      "delivery_581"
+     ],
+     "spend": 544.24,
+     "outcomes": 52,
+     "rate": 7.142857142857143,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1218",
+      "secondary-report_672"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_424"
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "extra_limits": [
+     {
+      "metric": "failed_guide_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "selection_mode": "fill",
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_157",
+      "element": "opening caption line",
+      "proposed_change": "Keep the opening line \"Start here if you are planning AI factory infrastructure.\" ahead of the existing body copy, as the variant that ran in the completed test.",
+      "reference": "Caption opens with \"Start here if you are planning AI factory infrastructure.\"",
+      "source_id": "outcome-report_1220"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_424": {
+      "varied": [
+       "opening line added to the caption: \"Start here if you are planning AI factory infrastructure.\" (arm_02, ad_157) versus no added opening line (arm_01, ad_46)"
+      ],
+      "held_fixed": [
+       "audience: Infrastructure leads planning their first AI factory build",
+       "platform and placement: Facebook feed",
+       "region: Northeast",
+       "delivery date: 2026-03-28",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label: Learn more",
+       "total arm spend: $544.24",
+       "language setting: en-US for both arms"
+      ],
+      "takeaway": "Supports that the added opening line was followed by more confirmed guide downloads in one Northeast Facebook feed run on one day: 108 outcomes (cost per outcome $5.04) versus 52 (cost per outcome $10.47) at equal spend, with failure rates of 7.07% and 7.14%, both within the 8% limit. It cannot isolate the edit from single-run variance, same-day delivery noise, or audience differences beyond the random split, and it says nothing about the West Coast, Android, or any other date."
+     }
+    },
+    "notes": [
+     "The claim is limited to one completed A/B test: one Northeast Facebook feed run on 2026-03-28, with the opening line as the only changed element. Both arms spent $544.24.",
+     "Confirmed downloads were 108 for ad_157 (opening line) versus 52 for ad_46 (control), so cost per outcome was $5.04 versus $10.47.",
+     "Failed guide delivery rate was 7.07% for ad_157 (28 of 396 reviewed) and 7.14% for ad_46 (24 of 336), both within the 8% limit.",
+     "Repeating the edit on the West Coast is not supported: scope_166 (West Coast, Android) is marked ineligible, and no test or performance evidence exists there.",
+     "scope_165 has a $120 cap and the campaign budget in the request is $120, so any repeat in scope_165 is limited by that budget.",
+     "No outcome value or incentive cost was given, so the evidence supports a cost-per-download claim only, not a return on investment claim."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_157",
+     "scope": {
+      "scope_id": "scope_165"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.004,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_424",
+     "campaign_id": "campaign_10",
+     "question": "The account team credits a single creative edit for the improvement in unique confirmed AI factory guide downloads. What can we claim and where could we repeat it? Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+     "as_of": "2026-08-22",
+     "decision_deadline": "2026-08-25",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "unique_confirmed_ai_factory_guide_download",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "failed_guide_delivery_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_157",
+      "scope": {
+       "scope_id": "scope_165"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_157",
+      "scope_id": "scope_165",
+      "region": "Northeast",
+      "spend_usd": 544.24,
+      "outcomes": 108,
+      "cost_per_outcome_usd": 5.04,
+      "outcomes_per_100_usd": 19.84,
+      "rate_pct": 7.07,
+      "numerator": 28,
+      "denominator": 396,
+      "points_inside_limit": 0.93,
+      "max_adverse_events_within_limit": 31,
+      "rate_with_one_more_adverse_event_pct": 7.32,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_46",
+      "scope_id": "scope_165",
+      "region": "Northeast",
+      "spend_usd": 544.24,
+      "outcomes": 52,
+      "cost_per_outcome_usd": 10.47,
+      "outcomes_per_100_usd": 9.55,
+      "rate_pct": 7.14,
+      "numerator": 24,
+      "denominator": 336,
+      "points_inside_limit": 0.86,
+      "max_adverse_events_within_limit": 26,
+      "rate_with_one_more_adverse_event_pct": 7.44,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 120.0,
+     "historical_spend_usd": 544.24,
+     "historical_outcomes": 108,
+     "pooled_cost_per_outcome_usd": 5.04,
+     "pooled_numerator": 28,
+     "pooled_denominator": 396,
+     "pooled_rate_pct": 7.07
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_424",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening line added to the caption: \"Start here if you are planning AI factory infrastructure.\" (arm_02, ad_157) versus no added opening line (arm_01, ad_46)"
+      ],
+      "held_fixed": [
+       "audience: Infrastructure leads planning their first AI factory build",
+       "platform and placement: Facebook feed",
+       "region: Northeast",
+       "delivery date: 2026-03-28",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label: Learn more",
+       "total arm spend: $544.24",
+       "language setting: en-US for both arms"
+      ],
+      "finding": "arm_01 (ad_46; delivery_581): 52 outcomes on $544.24 ($10.47 each); failed_guide_delivery_rate 24/336 = 7.14% (meets the 8% limit). arm_02 (ad_157; delivery_582): 108 outcomes on $544.24 ($5.04 each); failed_guide_delivery_rate 28/396 = 7.07% (meets the 8% limit). Supports that the added opening line was followed by more confirmed guide downloads in one Northeast Facebook feed run on one day: 108 outcomes (cost per outcome $5.04) versus 52 (cost per outcome $10.47) at equal spend, with failure rates of 7.07% and 7.14%, both within the 8% limit. It cannot isolate the edit from single-run variance, same-day delivery noise, or audience differences beyond the random split, and it says nothing about the West Coast, Android, or any other date."
+     }
+    ],
+    "notes": [
+     "The claim is limited to one completed A/B test: one Northeast Facebook feed run on 2026-03-28, with the opening line as the only changed element. Both arms spent $544.24.",
+     "Confirmed downloads were 108 for ad_157 (opening line) versus 52 for ad_46 (control), so cost per outcome was $5.04 versus $10.47.",
+     "Failed guide delivery rate was 7.07% for ad_157 (28 of 396 reviewed) and 7.14% for ad_46 (24 of 336), both within the 8% limit.",
+     "Repeating the edit on the West Coast is not supported: scope_166 (West Coast, Android) is marked ineligible, and no test or performance evidence exists there.",
+     "scope_165 has a $120 cap and the campaign budget in the request is $120, so any repeat in scope_165 is limited by that budget.",
+     "No outcome value or incentive cost was given, so the evidence supports a cost-per-download claim only, not a return on investment claim."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_157",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_46",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_46",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 10.47
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_47",
+      "region": "West Coast",
+      "spend_usd": 462.6,
+      "outcomes": 128
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.005,
+   "step": "output",
+   "row": {
+    "case_id": "case_424",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_157\",\"scope\":{\"scope_id\":\"scope_165\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_157\",\"scope\":{\"scope_id\":\"scope_165\"},\"spend_usd\":544.24,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.07,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_165\"},\"spend_usd\":544.24,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_157\",\"element\":\"opening caption line\",\"proposed_change\":\"Keep the opening line \\\"Start here if you are planning AI factory infrastructure.\\\" ahead of the existing body copy, as the variant that ran in the completed test.\",\"reference\":\"Caption opens with \\\"Start here if you are planning AI factory infrastructure.\\\"\",\"source_id\":\"outcome-report_1220\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_424\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line added to the caption: \\\"Start here if you are planning AI factory infrastructure.\\\" (arm_02, ad_157) versus no added opening line (arm_01, ad_46)\"],\"held_fixed\":[\"audience: Infrastructure leads planning their first AI factory build\",\"platform and placement: Facebook feed\",\"region: Northeast\",\"delivery date: 2026-03-28\",\"media asset\",\"offer\",\"original body copy\",\"CTA label: Learn more\",\"total arm spend: $544.24\",\"language setting: en-US for both arms\"],\"finding\":\"arm_01 (ad_46; delivery_581): 52 outcomes on $544.24 ($10.47 each); failed_guide_delivery_rate 24/336 = 7.14% (meets the 8% limit). arm_02 (ad_157; delivery_582): 108 outcomes on $544.24 ($5.04 each); failed_guide_delivery_rate 28/396 = 7.07% (meets the 8% limit). Supports that the added opening line was followed by more confirmed guide downloads in one Northeast Facebook feed run on one day: 108 outcomes (cost per outcome $5.04) versus 52 (cost per outcome $10.47) at equal spend, with failure rates of 7.07% and 7.14%, both within the 8% limit. It cannot isolate the edit from single-run variance, same-day delivery noise, or audience differences beyond the random split, and it says nothing about the West Coast, Android, or any other date.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_424\",\"detail\":\"Request terms: $120 budget, cutoff 2026-08-22, failed_guide_delivery_rate <= 8%.\"},{\"source_id\":\"campaign_10\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_165\",\"detail\":\"Eligible placement in Northeast; cap $120.\"},{\"source_id\":\"scope_166\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_582\",\"detail\":\"ad_157 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1220\",\"detail\":\"ad_157 Northeast: 108 qualifying outcomes.\"},{\"source_id\":\"secondary-report_673\",\"detail\":\"ad_157 Northeast: 28 of 396 over 3 days.\"},{\"source_id\":\"delivery_581\",\"detail\":\"ad_46 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1218\",\"detail\":\"ad_46 Northeast: 52 qualifying outcomes.\"},{\"source_id\":\"secondary-report_672\",\"detail\":\"ad_46 Northeast: 24 of 336 over 3 days.\"},{\"source_id\":\"ab-test_424\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "You can claim that the opening line in ad_157 produced confirmed guide downloads at $5.04 each versus $10.47 for ad_46, at equal $544.24 spend, with failed delivery rates of 7.07% and 7.14%, both within the 8% limit. This comes from one Northeast Facebook feed run on 2026-03-28 and cannot separate the edit from run variance, so it supports a cost-per-download claim only, not a return claim. Repeating it on the West Coast is not supported, since scope_166 is ineligible and has no evidence. Within scope_165, the full $120 goes to ad_157 with no room left, and ad_46 is not funded because its placement cap is used. Nothing is unallocated."
+   }
+  }
+ ]
+}

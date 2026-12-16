@@ -1,0 +1,275 @@
+{
+ "case_id": "case_510",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_510",
+    "campaign_id": "campaign_28",
+    "question": "Which creative earns the next $120 when the client is optimizing for verified first sandbox campaigns published and caps the first sandbox publish failure rate at 10%? Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+    "as_of": "2026-08-29",
+    "decision_deadline": "2026-09-01",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_sandbox_publish_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "linkedin.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_590",
+    "scope_591"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_131",
+     "scope_id": "scope_590",
+     "deliveries": [
+      "delivery_1212"
+     ],
+     "spend": 272.1,
+     "outcomes": 60,
+     "rate": 11.0,
+     "meets_limit": false,
+     "sources": [
+      "outcome-report_2536",
+      "secondary-report_1281"
+     ]
+    },
+    {
+     "ad_id": "ad_132",
+     "scope_id": "scope_590",
+     "deliveries": [
+      "delivery_1213"
+     ],
+     "spend": 272.1,
+     "outcomes": 45,
+     "rate": 8.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2538",
+      "secondary-report_1282"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.004,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "first_sandbox_publish_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "notes": [
+     "The objective is cost per verified first sandbox campaign published, so outcomes are counted only when published, not at draft creation.",
+     "ad_131 in scope_590 has 60 outcomes on $272.10 spend, which is $4.54 per outcome. Its failure rate is 11.0% (11/100), which exceeds the 10% limit, so it cannot be funded under the stated constraint.",
+     "ad_132 in scope_590 has 45 outcomes on $272.10 spend, which is $6.05 per outcome. Its failure rate is 8.0% (20/250), which is within the 10% limit, with room for 25 adverse events before the limit.",
+     "Scope_590 has a $120 max spend, which matches the $120 budget for this decision. Scope_591 is not eligible (eligible=0), so it is not funded.",
+     "No outcome value or incentive cost is given, so no contribution figure is set. The decision ranks by cost per outcome among options that meet the failure-rate limit.",
+     "No completed A/B tests or peer benchmarks are in the evidence, and no creative or placement rule restricts either ad."
+    ]
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_132",
+     "scope": {
+      "scope_id": "scope_590"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_131",
+     "scope_id": "scope_590",
+     "reasons": [
+      "secondary limit failed",
+      "extra limit on first_sandbox_publish_failure_rate not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.005,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_510",
+     "campaign_id": "campaign_28",
+     "question": "Which creative earns the next $120 when the client is optimizing for verified first sandbox campaigns published and caps the first sandbox publish failure rate at 10%? Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+     "as_of": "2026-08-29",
+     "decision_deadline": "2026-09-01",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "verified_first_sandbox_campaign_published",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "first_sandbox_publish_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_132",
+      "scope": {
+       "scope_id": "scope_590"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_131",
+      "scope_id": "scope_590",
+      "region": "Texas",
+      "spend_usd": 272.1,
+      "outcomes": 60,
+      "cost_per_outcome_usd": 4.54,
+      "outcomes_per_100_usd": 22.05,
+      "rate_pct": 11.0,
+      "numerator": 11,
+      "denominator": 100,
+      "points_inside_limit": -1.0,
+      "max_adverse_events_within_limit": 10,
+      "rate_with_one_more_adverse_event_pct": 12.0,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_132",
+      "scope_id": "scope_590",
+      "region": "Texas",
+      "spend_usd": 272.1,
+      "outcomes": 45,
+      "cost_per_outcome_usd": 6.05,
+      "outcomes_per_100_usd": 16.54,
+      "rate_pct": 8.0,
+      "numerator": 20,
+      "denominator": 250,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 25,
+      "rate_with_one_more_adverse_event_pct": 8.4,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 120.0,
+     "historical_spend_usd": 272.1,
+     "historical_outcomes": 45,
+     "pooled_cost_per_outcome_usd": 6.05,
+     "pooled_numerator": 20,
+     "pooled_denominator": 250,
+     "pooled_rate_pct": 8.0
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_131",
+      "scope_id": "scope_590",
+      "reasons": [
+       "secondary limit failed",
+       "extra limit on first_sandbox_publish_failure_rate not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "The objective is cost per verified first sandbox campaign published, so outcomes are counted only when published, not at draft creation.",
+     "ad_131 in scope_590 has 60 outcomes on $272.10 spend, which is $4.54 per outcome. Its failure rate is 11.0% (11/100), which exceeds the 10% limit, so it cannot be funded under the stated constraint.",
+     "ad_132 in scope_590 has 45 outcomes on $272.10 spend, which is $6.05 per outcome. Its failure rate is 8.0% (20/250), which is within the 10% limit, with room for 25 adverse events before the limit.",
+     "Scope_590 has a $120 max spend, which matches the $120 budget for this decision. Scope_591 is not eligible (eligible=0), so it is not funded.",
+     "No outcome value or incentive cost is given, so no contribution figure is set. The decision ranks by cost per outcome among options that meet the failure-rate limit.",
+     "No completed A/B tests or peer benchmarks are in the evidence, and no creative or placement rule restricts either ad."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_131",
+      "region": "Texas",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_132",
+      "region": "Texas",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_131",
+      "region": "Texas",
+      "reason": "fails the limit",
+      "cost_per_outcome_usd": 4.54
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_131",
+      "region": "New York",
+      "spend_usd": 340.14,
+      "outcomes": 78
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.006,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.006,
+   "step": "output",
+   "row": {
+    "case_id": "case_510",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_590\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_590\"},\"spend_usd\":272.1,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_590\"},\"spend_usd\":272.1,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.05,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_510\",\"detail\":\"Request terms: $120 budget, cutoff 2026-08-29, first_sandbox_publish_failure_rate <= 10%.\"},{\"source_id\":\"campaign_28\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_590\",\"detail\":\"Eligible placement in Texas; cap $120.\"},{\"source_id\":\"scope_591\",\"detail\":\"New York placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1212\",\"detail\":\"ad_131 in Texas: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2536\",\"detail\":\"ad_131 Texas: 60 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1281\",\"detail\":\"ad_131 Texas: 11 of 100 over 3 days.\"},{\"source_id\":\"delivery_1213\",\"detail\":\"ad_132 in Texas: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2538\",\"detail\":\"ad_132 Texas: 45 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1282\",\"detail\":\"ad_132 Texas: 20 of 250 over 3 days.\"}]",
+    "rationale": "ad_132 earns the next $120, and the full $120 is allocated with nothing left over. ad_131 is cheaper at $4.54 per outcome against $6.05, but its 11.0% failure rate breaks the 10% limit, so it cannot be funded. ad_132's 8.0% rate is inside the limit with room for 25 adverse events before it would breach, and both ads' figures are confirmed. The plan would change only if ad_132's failure rate rose above 10%, which the current evidence does not show."
+   }
+  }
+ ]
+}

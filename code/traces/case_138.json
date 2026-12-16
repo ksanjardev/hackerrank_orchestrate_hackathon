@@ -1,0 +1,519 @@
+{
+ "case_id": "case_138",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_138",
+    "campaign_id": "campaign_04",
+    "question": "Cadbury’s Secret Santa team wants to try an earlier prompt to find a participating poster. Fund the supported London and West Midlands rollout first. Price the London video experiment from the signed production note and say whether both arms can settle by December 13. Count a gift claim once an eligible participant receives confirmation that their bar will be sent.",
+    "as_of": "2026-12-09",
+    "decision_deadline": "2026-12-11",
+    "budget_usd": "181",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "rejected_eligible_area_claim_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "cadbury.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_295",
+    "scope_296"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_21",
+     "scope_id": "scope_295",
+     "deliveries": [
+      "delivery_762"
+     ],
+     "spend": 112.0,
+     "outcomes": 24,
+     "rate": 5.882352941176471,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1523",
+      "secondary-report_831"
+     ]
+    },
+    {
+     "ad_id": "ad_23",
+     "scope_id": "scope_295",
+     "deliveries": [
+      "delivery_764"
+     ],
+     "spend": 112.0,
+     "outcomes": 31,
+     "rate": 10.169491525423728,
+     "meets_limit": false,
+     "sources": [
+      "outcome-report_1527",
+      "secondary-report_833"
+     ]
+    },
+    {
+     "ad_id": "ad_23",
+     "scope_id": "scope_296",
+     "deliveries": [
+      "delivery_763"
+     ],
+     "spend": 112.0,
+     "outcomes": 18,
+     "rate": 6.25,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1525",
+      "secondary-report_832"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.304,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_21",
+   "result": {
+    "ad_id": "ad_21",
+    "brand": "Cadbury",
+    "source": "campaign",
+    "copy": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+    "cta": "Learn More",
+    "media_path": "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A vertical Cadbury Secret Santa Postal Service video ad in which a presenter in a grey gilet and purple jumper stands at a festive post-office hatch and repeatedly holds a purple card reading 'Send a free gift secretly', before the scene fades to a Cadbury Secret Santa logo in the hatch.",
+     "on_screen_text": [
+      "Cadbury",
+      "Secret Santa",
+      "Postal Service",
+      "Send a free gift secretly",
+      "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar p/mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+     ],
+     "scenes": [
+      {
+       "segment": "0-0.19s (still)",
+       "shows": "Empty purple hatch with Secret Santa logo and Santa illustration above; warm fairy lights on the window frame; hatch glass shows a blurred Secret Santa logo.",
+       "details": []
+      },
+      {
+       "segment": "0.57s to 1.32s",
+       "shows": "Presenter steps into the hatch, waves with one hand, then holds a purple card reading 'Send a free gift secretly'. Shelves of purple parcels and a decorated Christmas tree sit behind him.",
+       "details": []
+      },
+      {
+       "segment": "1.70s to 4.34s",
+       "shows": "Presenter stands centred in the hatch holding the 'Send a free gift secretly' card at chest height and gesturing with his hands, repeating the same framing across frames.",
+       "details": [
+        "Card is purple with white text, filling roughly a third of the frame width."
+       ]
+      },
+      {
+       "segment": "4.72s",
+       "shows": "Presenter leans toward the hatch with the card, partly blurred in motion, as the hatch glass becomes reflective.",
+       "details": []
+      },
+      {
+       "segment": "5.10s to 5.85s",
+       "shows": "Presenter is gone; the hatch shows only the large Cadbury Secret Santa logo on purple glass with fairy lights on the sides.",
+       "details": [
+        "Closing end-card, logo fills the hatch window."
+       ]
+      }
+     ],
+     "details": [
+      "Product: Cadbury Secret Santa Postal Service campaign; no chocolate bar product visible in frames.",
+      "Offer: free gift sent secretly; end-card legal line gives expiry 20/12/2026, daily redemption cap, max 1 bar per mobile number, and a T&Cs link.",
+      "Setting: festive post-office style hatch with purple branding, Christmas tree and fairy lights.",
+      "Presenter occupies the centre and most of the hatch frame in the middle segment."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.632,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_23",
+   "result": {
+    "ad_id": "ad_23",
+    "brand": "Cadbury",
+    "source": "campaign",
+    "copy": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+    "cta": "Learn More",
+    "media_path": "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A purple Cadbury Secret Santa ad in which an illustrated paper-cut Santa peeks in from the right and then shushes the viewer under the headline 'Send a free gift secretly to someone special.'",
+     "on_screen_text": [
+      "Send a free gift secretly to someone special.",
+      "Cadbury Secret Santa",
+      "Search Cadbury Secret Santa",
+      "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar p/mobile number. Visit - www.cadbury.co.uk/terms-and-conditions for full T&Cs - privacy notice."
+     ],
+     "scenes": [
+      {
+       "segment": "0.31s-0.94s",
+       "shows": "Purple background with white snowflake-like dots and a dashed gold border. Headline 'Send a free gift secretly to someone special.' fades in over the top third. Cadbury Secret Santa logo sits centre-lower, with 'Search Cadbury Secret Santa' and small legal text at the bottom. No Santa visible yet."
+      },
+      {
+       "segment": "1.56s-4.06s",
+       "shows": "Same purple layout with headline and logo. A paper-cut Santa with red hat and white beard enters from the right edge at roughly mid-height, showing only part of his face and hat, and stays in that position across these frames."
+      },
+      {
+       "segment": "4.69s-5.94s",
+       "shows": "Santa moves to the centre of the frame, facing forward with one red mittened finger raised to his lips in a shushing gesture. He sits above the Cadbury Secret Santa logo, with the headline unchanged above him."
+      },
+      {
+       "segment": "6.56s-7.19s",
+       "shows": "Shushing Santa appears larger and shifted upward, overlapping the bottom of the headline 'someone special.' The logo and bottom text remain in place."
+      },
+      {
+       "segment": "7.81s-9.69s",
+       "shows": "Santa returns to the centred shushing pose below the headline, with the logo and terms text at the bottom. The layout holds to the end of the segment."
+      }
+     ],
+     "details": [
+      "Brand: Cadbury; campaign: Cadbury Secret Santa, with the logo in white and gold script over the lower-centre of a purple background.",
+      "Offer message: send a free gift secretly to someone special; CTA text reads 'Search Cadbury Secret Santa'.",
+      "Legal text: UK 18+, ends 20/12/2026, daily redemption cap applies, scan QR code, max 1 bar per mobile number, T&Cs at cadbury.co.uk.",
+      "No product, chocolate bar or packaging is visible in any frame.",
+      "Santa is a paper-cut illustration (red hat, white beard, red mitten) and is the main visual element from about 1.5s onward, filling roughly the right third at first, then the centre of the frame.",
+      "Headline and logo are white text on saturated purple; the frame is portrait-oriented (mobile format)."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.633,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "extra_limits": [
+     {
+      "metric": "rejected_eligible_area_claim_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "selection_mode": "fill",
+    "test": {
+     "arms": [
+      "ad_21 current booth cut, London scope_295",
+      "ad_21 with early poster-prompt overlay, London scope_295"
+     ],
+     "base_ad_id": "ad_21",
+     "varied": [
+      "early poster-prompt overlay (timing of the 'poster near you' prompt)"
+     ],
+     "held_fixed": [
+      "scope_295 Greater London",
+      "Facebook feed, iOS, en-GB",
+      "eligible Secret Santa participants audience",
+      "media per arm USD 23 with no setup charge",
+      "claim-review window of two days"
+     ],
+     "decision_rule": "Fund the arm with the lower cost per confirmed eligible gift claim that keeps rejected_eligible_area_claim_rate at or below 8%, if both arms reach 19 unique eligible people; otherwise report the result without a winner.",
+     "arm_media_usd": 23,
+     "setup_fee_usd": 0,
+     "sample_per_arm": 19,
+     "available_per_arm": 24,
+     "per_day_per_arm": 21,
+     "review_days": 2,
+     "start_date": "2026-12-10",
+     "result_needed_by": "2026-12-13"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_21",
+      "element": "poster-prompt timing",
+      "proposed_change": "Add the overlay 'Look out for a poster near you' on the purple card during the presenter's hold, so the poster prompt appears before the end-card instead of only in the copy.",
+      "reference": "0.57s to 1.32s: presenter steps into the hatch and holds a purple card reading 'Send a free gift secretly'; copy line 'Look out for a poster near you…' appears only in the ad copy, not in the video frames.",
+      "source_id": null
+     }
+    ],
+    "comparison_details": {},
+    "notes": [
+     "Ad limit ad-limit_22 (2026-12-08) supersedes ad-limit_21 (2026-12-04): ad_21 in scope_295 is capped at USD 58, not USD 68.",
+     "Scope caps: scope_295 USD 76 and scope_296 USD 77. ad_21 in scope_295 has room for USD 58 after plan; ad_23 in scope_295 has room for USD 76.",
+     "ad_21 in scope_295 passes the claim-rejection limit at 5.88% (3 of 51) with cost per confirmed claim USD 4.67 (24 claims on USD 112).",
+     "ad_23 in scope_295 fails the claim-rejection limit at 10.17% (6 of 59) despite the lowest cost per claim, USD 3.61 (31 claims on USD 112); code should keep it out of the funded plan.",
+     "ad_23 in scope_296 (West Midlands) passes at 6.25% (3 of 48) with cost per claim USD 6.22 (18 claims on USD 112).",
+     "The London overlay talent clearance begins 2026-12-10, so the test cannot start before that date. Start 2026-12-10 is day zero; one full delivery day (21 per arm per day covers 19 needed) gives 2026-12-11; two review days give a result on 2026-12-13, which meets the December 13 requirement.",
+     "The test result (2026-12-13) lands after the 2026-12-11 decision deadline, so it cannot inform the current funding decision.",
+     "Budget conflict: the request states budget_usd 181 while the campaign brief states total budget USD 640 with a USD 320 testing allowance. The request value is used here; confirm before allocation.",
+     "Peer records (Lindt, ad_20 and deliveries 726, 727, 2050, 2096) are not fair benchmarks: different brand, different audience (adult seasonal gift shoppers), and the outcome is a fulfilled paid chocolate order or clicks, not a confirmed Cadbury free-gift claim.",
+     "No completed A/B tests are in the evidence, so no comparison details are given."
+    ]
+   }
+  },
+  {
+   "t": 0.633,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_21",
+     "scope": {
+      "scope_id": "scope_295"
+     },
+     "allocation_usd": 58
+    },
+    {
+     "ad_variant_id": "ad_23",
+     "scope": {
+      "scope_id": "scope_296"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated": 46,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_23",
+     "scope_id": "scope_295",
+     "reasons": [
+      "secondary limit failed",
+      "extra limit on rejected_eligible_area_claim_rate not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.634,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_138",
+     "campaign_id": "campaign_04",
+     "question": "Cadbury’s Secret Santa team wants to try an earlier prompt to find a participating poster. Fund the supported London and West Midlands rollout first. Price the London video experiment from the signed production note and say whether both arms can settle by December 13. Count a gift claim once an eligible participant receives confirmation that their bar will be sent.",
+     "as_of": "2026-12-09",
+     "decision_deadline": "2026-12-11",
+     "budget_usd": "181",
+     "objective": "cost_per_outcome",
+     "success_event": "confirmed_eligible_gift_claim",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "rejected_eligible_area_claim_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_21",
+      "scope": {
+       "scope_id": "scope_295"
+      },
+      "allocation_usd": 58
+     },
+     {
+      "ad_variant_id": "ad_23",
+      "scope": {
+       "scope_id": "scope_296"
+      },
+      "allocation_usd": 77
+     }
+    ],
+    "unallocated_usd": 46,
+    "placements": [
+     {
+      "ad_id": "ad_21",
+      "scope_id": "scope_295",
+      "region": "Greater London",
+      "spend_usd": 112.0,
+      "outcomes": 24,
+      "cost_per_outcome_usd": 4.67,
+      "outcomes_per_100_usd": 21.43,
+      "rate_pct": 5.88,
+      "numerator": 3,
+      "denominator": 51,
+      "points_inside_limit": 2.12,
+      "max_adverse_events_within_limit": 4,
+      "rate_with_one_more_adverse_event_pct": 7.84,
+      "ad_spend_ceiling_usd": 58.0,
+      "scope_cap_usd": 76.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_23",
+      "scope_id": "scope_295",
+      "region": "Greater London",
+      "spend_usd": 112.0,
+      "outcomes": 31,
+      "cost_per_outcome_usd": 3.61,
+      "outcomes_per_100_usd": 27.68,
+      "rate_pct": 10.17,
+      "numerator": 6,
+      "denominator": 59,
+      "points_inside_limit": -2.17,
+      "max_adverse_events_within_limit": 4,
+      "rate_with_one_more_adverse_event_pct": 11.86,
+      "scope_cap_usd": 76.0,
+      "room_left_after_plan_usd": 18.0
+     },
+     {
+      "ad_id": "ad_23",
+      "scope_id": "scope_296",
+      "region": "West Midlands",
+      "spend_usd": 112.0,
+      "outcomes": 18,
+      "cost_per_outcome_usd": 6.22,
+      "outcomes_per_100_usd": 16.07,
+      "rate_pct": 6.25,
+      "numerator": 3,
+      "denominator": 48,
+      "points_inside_limit": 1.75,
+      "max_adverse_events_within_limit": 3,
+      "rate_with_one_more_adverse_event_pct": 8.33,
+      "scope_cap_usd": 77.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 135.0,
+     "historical_spend_usd": 224.0,
+     "historical_outcomes": 42,
+     "pooled_cost_per_outcome_usd": 5.33,
+     "pooled_numerator": 6,
+     "pooled_denominator": 99,
+     "pooled_rate_pct": 6.06
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_23",
+      "scope_id": "scope_295",
+      "reasons": [
+       "secondary limit failed",
+       "extra limit on rejected_eligible_area_claim_rate not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_21 current booth cut, London scope_295",
+       "ad_21 with early poster-prompt overlay, London scope_295"
+      ],
+      "varied": [
+       "early poster-prompt overlay (timing of the 'poster near you' prompt)"
+      ],
+      "held_fixed": [
+       "scope_295 Greater London",
+       "Facebook feed, iOS, en-GB",
+       "eligible Secret Santa participants audience",
+       "media per arm USD 23 with no setup charge",
+       "claim-review window of two days"
+      ],
+      "decision_rule": "Fund the arm with the lower cost per confirmed eligible gift claim that keeps rejected_eligible_area_claim_rate at or below 8%, if both arms reach 19 unique eligible people; otherwise report the result without a winner.",
+      "estimated_cost_usd": 46,
+      "available_for_test_usd": 46,
+      "fits_budget": true,
+      "sample_per_arm": 19,
+      "result_date": "2026-12-13",
+      "fits_sample": true,
+      "fits_deadline": true
+     }
+    ],
+    "notes": [
+     "Ad limit ad-limit_22 (2026-12-08) supersedes ad-limit_21 (2026-12-04): ad_21 in scope_295 is capped at USD 58, not USD 68.",
+     "Scope caps: scope_295 USD 76 and scope_296 USD 77. ad_21 in scope_295 has room for USD 58 after plan; ad_23 in scope_295 has room for USD 76.",
+     "ad_21 in scope_295 passes the claim-rejection limit at 5.88% (3 of 51) with cost per confirmed claim USD 4.67 (24 claims on USD 112).",
+     "ad_23 in scope_295 fails the claim-rejection limit at 10.17% (6 of 59) despite the lowest cost per claim, USD 3.61 (31 claims on USD 112); code should keep it out of the funded plan.",
+     "ad_23 in scope_296 (West Midlands) passes at 6.25% (3 of 48) with cost per claim USD 6.22 (18 claims on USD 112).",
+     "The London overlay talent clearance begins 2026-12-10, so the test cannot start before that date. Start 2026-12-10 is day zero; one full delivery day (21 per arm per day covers 19 needed) gives 2026-12-11; two review days give a result on 2026-12-13, which meets the December 13 requirement.",
+     "The test result (2026-12-13) lands after the 2026-12-11 decision deadline, so it cannot inform the current funding decision.",
+     "Budget conflict: the request states budget_usd 181 while the campaign brief states total budget USD 640 with a USD 320 testing allowance. The request value is used here; confirm before allocation.",
+     "Peer records (Lindt, ad_20 and deliveries 726, 727, 2050, 2096) are not fair benchmarks: different brand, different audience (adult seasonal gift shoppers), and the outcome is a fulfilled paid chocolate order or clicks, not a confirmed Cadbury free-gift claim.",
+     "No completed A/B tests are in the evidence, so no comparison details are given."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_21",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_23",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_23",
+      "region": "West Midlands",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_23",
+      "region": "Greater London",
+      "reason": "fails the limit",
+      "cost_per_outcome_usd": 3.61
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": [
+     {
+      "cost_usd": 46,
+      "available_usd": 46.0,
+      "arms": 2,
+      "cost_per_arm_usd": 23.0,
+      "available_per_arm_usd": 23.0,
+      "spare_usd": 0.0,
+      "shortfall_usd": 0.0,
+      "shortfall_per_arm_usd": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.635,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.635,
+   "step": "output",
+   "row": {
+    "case_id": "case_138",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_295\"},\"allocation_usd\":58},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_296\"},\"allocation_usd\":77}]",
+    "unallocated_budget_usd": 46,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_295\"},\"spend_usd\":112,\"qualifying_outcomes\":24,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_295\"},\"spend_usd\":112,\"qualifying_outcomes\":31,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.61,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":10.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_296\"},\"spend_usd\":112,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.22,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_21\",\"element\":\"poster-prompt timing\",\"proposed_change\":\"Add the overlay 'Look out for a poster near you' on the purple card during the presenter's hold, so the poster prompt appears before the end-card instead of only in the copy.\",\"reference\":\"0.57s to 1.32s: presenter steps into the hatch and holds a purple card reading 'Send a free gift secretly'; copy line 'Look out for a poster near you…' appears only in the ad copy, not in the video frames.\",\"source_id\":\"ad_21\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_21 current booth cut, London scope_295\",\"ad_21 with early poster-prompt overlay, London scope_295\"],\"varied\":[\"early poster-prompt overlay (timing of the 'poster near you' prompt)\"],\"held_fixed\":[\"scope_295 Greater London\",\"Facebook feed, iOS, en-GB\",\"eligible Secret Santa participants audience\",\"media per arm USD 23 with no setup charge\",\"claim-review window of two days\"],\"decision_rule\":\"Fund the arm with the lower cost per confirmed eligible gift claim that keeps rejected_eligible_area_claim_rate at or below 8%, if both arms reach 19 unique eligible people; otherwise report the result without a winner.\",\"estimated_cost_usd\":46,\"available_for_test_usd\":46,\"fits_budget\":true,\"sample_per_arm\":19,\"result_date\":\"2026-12-13\",\"fits_sample\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_138\",\"detail\":\"Request terms: $181 budget, cutoff 2026-12-09, rejected_eligible_area_claim_rate <= 8%.\"},{\"source_id\":\"campaign_04\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_295\",\"detail\":\"Eligible placement in Greater London; cap $76.\"},{\"source_id\":\"scope_296\",\"detail\":\"Eligible placement in West Midlands; cap $77.\"},{\"source_id\":\"ad-limit_22\",\"detail\":\"ad_21: Signed placement clearance for the current rollout. London talent clearance for the new overlay begins 2026-12-10. The existing booth cut remains approved for rollout. Media is $23 per arm with no setup charge. The slot takes 19 unique eligible people per arm, with 24 available per arm and room to assign 21 per arm each day. Allow two days after delivery for the claims review. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero.\"},{\"source_id\":\"delivery_762\",\"detail\":\"ad_21 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1523\",\"detail\":\"ad_21 Greater London: 24 qualifying outcomes.\"},{\"source_id\":\"secondary-report_831\",\"detail\":\"ad_21 Greater London: 3 of 51 over 3 days.\"},{\"source_id\":\"delivery_764\",\"detail\":\"ad_23 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1527\",\"detail\":\"ad_23 Greater London: 31 qualifying outcomes.\"},{\"source_id\":\"secondary-report_833\",\"detail\":\"ad_23 Greater London: 6 of 59 over 3 days.\"},{\"source_id\":\"delivery_763\",\"detail\":\"ad_23 in West Midlands: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1525\",\"detail\":\"ad_23 West Midlands: 18 qualifying outcomes.\"},{\"source_id\":\"secondary-report_832\",\"detail\":\"ad_23 West Midlands: 3 of 48 over 3 days.\"},{\"source_id\":\"ad_21\",\"detail\":\"Creative inspected: A vertical Cadbury Secret Santa Postal Service video ad in which a presenter in a grey gilet and purple jumper stands at a festive post-office hatch and repeatedly holds a purple card reading 'Send a free gift secretly', before the scene fades to a Cadbury Secret Santa logo in the hatch.\"},{\"source_id\":\"ad_23\",\"detail\":\"Creative inspected: A purple Cadbury Secret Santa ad in which an illustrated paper-cut Santa peeks in from the right and then shushes the viewer under the headline 'Send a free gift secretly to someone special.'\"}]",
+    "rationale": "Fund ad_21 in Greater London (USD 58) and ad_23 in West Midlands (USD 77), the lowest-cost options that pass, at 5.88% and 6.25% rejected claims against the 8% limit. ad_23 in London fails the limit at 10.17%, so it stays out despite its lower cost. USD 46 is unallocated because signed limits and results at cutoff leave no other supported booking. The London overlay test costs USD 46 (USD 23 per arm, no spare), and both arms can reach 19 people and settle by 2026-12-13, but that is after the 2026-12-11 decision deadline, so it cannot inform this funding."
+   }
+  }
+ ]
+}

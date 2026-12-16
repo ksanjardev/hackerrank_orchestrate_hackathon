@@ -1,0 +1,256 @@
+{
+ "case_id": "case_499",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_499",
+    "campaign_id": "campaign_09",
+    "question": "Which additional spend can we actually use for retained Fold8 switcher orders before the next operating cutoff? Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+    "as_of": "2026-03-25",
+    "decision_deadline": "2026-03-28",
+    "budget_usd": "160",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_fold8_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_brief",
+   "file": "samsung.md"
+  },
+  {
+   "t": 0.004,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_970",
+    "scope_971"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_41",
+     "scope_id": "scope_970",
+     "deliveries": [
+      "delivery_1792"
+     ],
+     "spend": 1212.64,
+     "outcomes": 273,
+     "rate": 7.936507936507937,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3765",
+      "secondary-report_1861"
+     ]
+    },
+    {
+     "ad_id": "ad_42",
+     "scope_id": "scope_971",
+     "deliveries": [
+      "delivery_1793"
+     ],
+     "spend": 1212.64,
+     "outcomes": 195,
+     "rate": 4.878048780487805,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3767",
+      "secondary-report_1862"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.005,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "eligible_fold8_return_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "notes": [
+     "Qualifying outcome is the qualifying share of placed Fold8 orders: ad_41 had 273 outcomes from 819 placed orders (33.33%), and ad_42 had 195 from 533 (36.59%). Both outcome counts are confirmed.",
+     "Return-rate gate: ad_41 is at 65/819 = 7.94% against the 10% limit, leaving room for about 81 adverse events within the limit. ad_42 is at 26/533 = 4.88%, with about 53 adverse events within the limit.",
+     "Cost per outcome to date: ad_41 is USD 4.44 (1212.64 / 273) and ad_42 is USD 6.22 (1212.64 / 195). Both are from one delivery each, so the comparison is weak.",
+     "Spend caps in force at the 2026-03-25 cutoff: ad_41 in scope_970 is capped at USD 160 by ad-limit_393 (effective 2026-03-24). The later ad-limit_394 (effective 2026-03-29) is not yet in effect and is ignored. ad_42 in scope_971 is capped at USD 80 by ad-limit_395 (effective 2026-03-24).",
+     "Inventory limits are local to each scope and cannot be transferred. The ad_41 cap of USD 160 does not apply to scope_971, and the ad_42 cap of USD 80 does not apply to scope_970.",
+     "No contribution value or incentive cost was provided, so the decision is on cost per retained outcome only, with no net-value calculation.",
+     "The Google Pixel peer records are not a fair benchmark: they are a different brand and product, with different goals (next-step starts, demo completions, engagement and outbound clicks) and different windows. They are not used for the decision.",
+     "No completed A/B tests are in the evidence, and no creative placement or clearance rule was raised, so no exclusions or creative changes apply."
+    ],
+    "reference_note": "The Google Pixel peer records (ad_44) are not comparable: different brand, goal (demo completions and clicks rather than retained Fold8 switcher orders), audience (Android feature explorers and Fold8 shoppers rather than phone switchers), and reporting windows. They are excluded as benchmarks."
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_41",
+     "scope": {
+      "scope_id": "scope_970"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.006,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_499",
+     "campaign_id": "campaign_09",
+     "question": "Which additional spend can we actually use for retained Fold8 switcher orders before the next operating cutoff? Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+     "as_of": "2026-03-25",
+     "decision_deadline": "2026-03-28",
+     "budget_usd": "160",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_eligible_fold8_switcher_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "eligible_fold8_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_41",
+      "scope": {
+       "scope_id": "scope_970"
+      },
+      "allocation_usd": 160
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_41",
+      "scope_id": "scope_970",
+      "region": "California",
+      "spend_usd": 1212.64,
+      "outcomes": 273,
+      "cost_per_outcome_usd": 4.44,
+      "outcomes_per_100_usd": 22.51,
+      "rate_pct": 7.94,
+      "numerator": 65,
+      "denominator": 819,
+      "points_inside_limit": 2.06,
+      "max_adverse_events_within_limit": 81,
+      "rate_with_one_more_adverse_event_pct": 8.06,
+      "ad_spend_ceiling_usd": 160.0,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_42",
+      "scope_id": "scope_971",
+      "region": "Texas",
+      "spend_usd": 1212.64,
+      "outcomes": 195,
+      "cost_per_outcome_usd": 6.22,
+      "outcomes_per_100_usd": 16.08,
+      "rate_pct": 4.88,
+      "numerator": 26,
+      "denominator": 533,
+      "points_inside_limit": 5.12,
+      "max_adverse_events_within_limit": 53,
+      "rate_with_one_more_adverse_event_pct": 5.07,
+      "ad_spend_ceiling_usd": 80.0,
+      "room_left_after_plan_usd": 80.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 160.0,
+     "historical_spend_usd": 1212.64,
+     "historical_outcomes": 273,
+     "pooled_cost_per_outcome_usd": 4.44,
+     "pooled_numerator": 65,
+     "pooled_denominator": 819,
+     "pooled_rate_pct": 7.94
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Qualifying outcome is the qualifying share of placed Fold8 orders: ad_41 had 273 outcomes from 819 placed orders (33.33%), and ad_42 had 195 from 533 (36.59%). Both outcome counts are confirmed.",
+     "Return-rate gate: ad_41 is at 65/819 = 7.94% against the 10% limit, leaving room for about 81 adverse events within the limit. ad_42 is at 26/533 = 4.88%, with about 53 adverse events within the limit.",
+     "Cost per outcome to date: ad_41 is USD 4.44 (1212.64 / 273) and ad_42 is USD 6.22 (1212.64 / 195). Both are from one delivery each, so the comparison is weak.",
+     "Spend caps in force at the 2026-03-25 cutoff: ad_41 in scope_970 is capped at USD 160 by ad-limit_393 (effective 2026-03-24). The later ad-limit_394 (effective 2026-03-29) is not yet in effect and is ignored. ad_42 in scope_971 is capped at USD 80 by ad-limit_395 (effective 2026-03-24).",
+     "Inventory limits are local to each scope and cannot be transferred. The ad_41 cap of USD 160 does not apply to scope_971, and the ad_42 cap of USD 80 does not apply to scope_970.",
+     "No contribution value or incentive cost was provided, so the decision is on cost per retained outcome only, with no net-value calculation.",
+     "The Google Pixel peer records are not a fair benchmark: they are a different brand and product, with different goals (next-step starts, demo completions, engagement and outbound clicks) and different windows. They are not used for the decision.",
+     "No completed A/B tests are in the evidence, and no creative placement or clearance rule was raised, so no exclusions or creative changes apply."
+    ],
+    "reference_note": "The Google Pixel peer records (ad_44) are not comparable: different brand, goal (demo completions and clicks rather than retained Fold8 switcher orders), audience (Android feature explorers and Fold8 shoppers rather than phone switchers), and reporting windows. They are excluded as benchmarks.",
+    "report_status": [
+     {
+      "ad_id": "ad_41",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_42",
+      "region": "Texas",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_42",
+      "region": "Texas",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 6.22
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.007,
+   "step": "output",
+   "row": {
+    "case_id": "case_499",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_970\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_970\"},\"spend_usd\":1212.64,\"qualifying_outcomes\":273,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_971\"},\"spend_usd\":1212.64,\"qualifying_outcomes\":195,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.22,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":4.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_499\",\"detail\":\"Request terms: $160 budget, cutoff 2026-03-25, eligible_fold8_return_rate <= 10%.\"},{\"source_id\":\"campaign_09\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_970\",\"detail\":\"Eligible placement in California; cap $160.\"},{\"source_id\":\"scope_971\",\"detail\":\"Eligible placement in Texas; cap none.\"},{\"source_id\":\"ad-limit_393\",\"detail\":\"ad_41: Updated operations approval for inventory for eligible Fold8 switchers. Availability is local and cannot be transferred.\"},{\"source_id\":\"delivery_1792\",\"detail\":\"ad_41 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3765\",\"detail\":\"ad_41 California: 273 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1861\",\"detail\":\"ad_41 California: 65 of 819 over 7 days.\"},{\"source_id\":\"ad-limit_395\",\"detail\":\"ad_42: Approved local backup capacity.\"},{\"source_id\":\"delivery_1793\",\"detail\":\"ad_42 in Texas: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3767\",\"detail\":\"ad_42 Texas: 195 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1862\",\"detail\":\"ad_42 Texas: 26 of 533 over 7 days.\"}]",
+    "rationale": "Only the USD 160 for ad_41 in California (scope_970) is usable before the 2026-03-28 deadline, and all of it is allocated. It has the lowest cost per retained outcome at USD 4.44, versus USD 6.22 for ad_42, and its eligible Fold8 return rate of 7.94% sits inside the 10% limit with room for about 81 more adverse events. ad_42 is unfunded because it ranked below the funded ad or was blocked by another signed limit, and Texas's USD 80 cap cannot move to California. Both outcome counts and return rates are confirmed, so the plan changes only if a new limit or report settles before the deadline; ad-limit_394 starts 2026-03-29, too late to matter."
+   }
+  }
+ ]
+}

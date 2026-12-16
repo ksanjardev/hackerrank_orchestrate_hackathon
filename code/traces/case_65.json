@@ -1,0 +1,266 @@
+{
+ "case_id": "case_65",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_65",
+    "campaign_id": "campaign_13",
+    "question": "The client asks why announcements scheduled and the final result disagree. Where should the next $135 go? A workspace counts once its first announcement is confirmed live on both assigned channels.",
+    "as_of": "2026-04-09",
+    "decision_deadline": "2026-04-12",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "two_channel_publication_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "tool:get_brief",
+   "file": "fanout.md"
+  },
+  {
+   "t": 0.007,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_347",
+    "scope_348"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_58",
+     "scope_id": "scope_347",
+     "deliveries": [
+      "delivery_840"
+     ],
+     "spend": 300.72,
+     "outcomes": 69,
+     "rate": 9.375,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1686",
+      "secondary-report_909"
+     ]
+    },
+    {
+     "ad_id": "ad_61",
+     "scope_id": "scope_347",
+     "deliveries": [
+      "delivery_841"
+     ],
+     "spend": 300.72,
+     "outcomes": 51,
+     "rate": 9.30232558139535,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1688",
+      "secondary-report_910"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.008,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.009,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "two_channel_publication_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "No peer, past report or extract was cited in the request, so no benchmark comparison applies.",
+    "notes": [
+     "Scheduled announcements are a funnel stage, not the outcome. ad_58 had 288 announcements_scheduled but 69 confirmed cross-posts (23.96%), and ad_61 had 258 scheduled but 51 confirmed (19.77%). The result counts only confirmed two-channel publication, so the scheduled totals overstate it.",
+     "Only scope_347 (US Eastern) is eligible for funding, with a max spend of $135, so the full $135 can go to that scope. scope_348 (Sydney) is ineligible and must receive no spend.",
+     "Cost per confirmed cross-post: ad_58 $4.36 (69 outcomes on $300.72 spend) versus ad_61 $5.90 (51 outcomes on $300.72 spend).",
+     "The two-channel publication failure rate is 9.38% for ad_58 (27/288) and 9.30% for ad_61 (24/258). Both are within the 12% limit, and ad_58 stays within it with one more adverse event (9.72%).",
+     "The outcome snapshot definition field is null in the records, so the confirmation rule behind the 69 and 51 counts is not documented in the evidence. Its report date is 2026-04-01, one week before the 2026-04-09 cutoff.",
+     "No outcome value or incentive cost is given, so the contribution calculation is not set. The request does not give a minimum outcome count."
+    ]
+   }
+  },
+  {
+   "t": 0.009,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_58",
+     "scope": {
+      "scope_id": "scope_347"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.009,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_65",
+     "campaign_id": "campaign_13",
+     "question": "The client asks why announcements scheduled and the final result disagree. Where should the next $135 go? A workspace counts once its first announcement is confirmed live on both assigned channels.",
+     "as_of": "2026-04-09",
+     "decision_deadline": "2026-04-12",
+     "budget_usd": "135",
+     "objective": "cost_per_outcome",
+     "success_event": "first_confirmed_two_channel_cross_post",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "two_channel_publication_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_58",
+      "scope": {
+       "scope_id": "scope_347"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_58",
+      "scope_id": "scope_347",
+      "region": "US Eastern",
+      "spend_usd": 300.72,
+      "outcomes": 69,
+      "cost_per_outcome_usd": 4.36,
+      "outcomes_per_100_usd": 22.94,
+      "rate_pct": 9.38,
+      "numerator": 27,
+      "denominator": 288,
+      "points_inside_limit": 2.62,
+      "max_adverse_events_within_limit": 34,
+      "rate_with_one_more_adverse_event_pct": 9.72,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_61",
+      "scope_id": "scope_347",
+      "region": "US Eastern",
+      "spend_usd": 300.72,
+      "outcomes": 51,
+      "cost_per_outcome_usd": 5.9,
+      "outcomes_per_100_usd": 16.96,
+      "rate_pct": 9.3,
+      "numerator": 24,
+      "denominator": 258,
+      "points_inside_limit": 2.7,
+      "max_adverse_events_within_limit": 30,
+      "rate_with_one_more_adverse_event_pct": 9.69,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 135.0,
+     "historical_spend_usd": 300.72,
+     "historical_outcomes": 69,
+     "pooled_cost_per_outcome_usd": 4.36,
+     "pooled_numerator": 27,
+     "pooled_denominator": 288,
+     "pooled_rate_pct": 9.38
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Scheduled announcements are a funnel stage, not the outcome. ad_58 had 288 announcements_scheduled but 69 confirmed cross-posts (23.96%), and ad_61 had 258 scheduled but 51 confirmed (19.77%). The result counts only confirmed two-channel publication, so the scheduled totals overstate it.",
+     "Only scope_347 (US Eastern) is eligible for funding, with a max spend of $135, so the full $135 can go to that scope. scope_348 (Sydney) is ineligible and must receive no spend.",
+     "Cost per confirmed cross-post: ad_58 $4.36 (69 outcomes on $300.72 spend) versus ad_61 $5.90 (51 outcomes on $300.72 spend).",
+     "The two-channel publication failure rate is 9.38% for ad_58 (27/288) and 9.30% for ad_61 (24/258). Both are within the 12% limit, and ad_58 stays within it with one more adverse event (9.72%).",
+     "The outcome snapshot definition field is null in the records, so the confirmation rule behind the 69 and 51 counts is not documented in the evidence. Its report date is 2026-04-01, one week before the 2026-04-09 cutoff.",
+     "No outcome value or incentive cost is given, so the contribution calculation is not set. The request does not give a minimum outcome count."
+    ],
+    "reference_note": "No peer, past report or extract was cited in the request, so no benchmark comparison applies.",
+    "report_status": [
+     {
+      "ad_id": "ad_58",
+      "region": "US Eastern",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_61",
+      "region": "US Eastern",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_61",
+      "region": "US Eastern",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 5.9
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_58",
+      "region": "Sydney",
+      "spend_usd": 300.72,
+      "outcomes": 84
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.011,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.011,
+   "step": "output",
+   "row": {
+    "case_id": "case_65",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_347\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_347\"},\"spend_usd\":300.72,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.36,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_347\"},\"spend_usd\":300.72,\"qualifying_outcomes\":51,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.3,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_65\",\"detail\":\"Request terms: $135 budget, cutoff 2026-04-09, two_channel_publication_failure_rate <= 12%.\"},{\"source_id\":\"campaign_13\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_347\",\"detail\":\"Eligible placement in US Eastern; cap $135.\"},{\"source_id\":\"scope_348\",\"detail\":\"Sydney placement is not eligible for this buy.\"},{\"source_id\":\"delivery_840\",\"detail\":\"ad_58 in US Eastern: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1686\",\"detail\":\"ad_58 US Eastern: 69 qualifying outcomes.\"},{\"source_id\":\"secondary-report_909\",\"detail\":\"ad_58 US Eastern: 27 of 288 over 3 days.\"},{\"source_id\":\"delivery_841\",\"detail\":\"ad_61 in US Eastern: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1688\",\"detail\":\"ad_61 US Eastern: 51 qualifying outcomes.\"},{\"source_id\":\"secondary-report_910\",\"detail\":\"ad_61 US Eastern: 24 of 258 over 3 days.\"}]",
+    "rationale": "The full $135 goes to ad_58 in US Eastern (scope_347), which has the lowest cost per confirmed cross-post at $4.36 versus $5.90 for ad_61. Its 9.38% failure rate sits 2.62 points inside the 12% limit and stays within it with one more adverse event. Nothing is left unallocated, and ad_61 gets no money because its placement cap is zero or already used by the funded ads. The mismatch exists because scheduled announcements are only a funnel stage: ad_58 had 288 scheduled but just 69 confirmed live on both channels (23.96%). Sydney (scope_348) is ineligible and receives nothing."
+   }
+  }
+ ]
+}

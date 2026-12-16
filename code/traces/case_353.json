@@ -1,0 +1,311 @@
+{
+ "case_id": "case_353",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_353",
+    "campaign_id": "campaign_23",
+    "question": "The latest performance deck credits one creative for first completed assigned test-mode checkouts. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+    "as_of": "2026-10-22",
+    "decision_deadline": "2026-10-25",
+    "budget_usd": "140",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "live_mode_misrouting_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "2"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "stripe.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_867",
+    "scope_868"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_107",
+     "scope_id": "scope_867",
+     "deliveries": [
+      "delivery_1645"
+     ],
+     "spend": 305.07,
+     "outcomes": 48,
+     "rate": 0.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3460",
+      "secondary-report_1714"
+     ]
+    },
+    {
+     "ad_id": "ad_108",
+     "scope_id": "scope_867",
+     "deliveries": [
+      "delivery_1646"
+     ],
+     "spend": 305.07,
+     "outcomes": 30,
+     "rate": 0.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3462",
+      "secondary-report_1715"
+     ]
+    },
+    {
+     "ad_id": "ad_108",
+     "scope_id": "scope_868",
+     "deliveries": [
+      "delivery_1647"
+     ],
+     "spend": 324.12,
+     "outcomes": 21,
+     "rate": 0.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3464",
+      "secondary-report_1716"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.004,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "live_mode_misrouting_rate",
+      "operator": "<=",
+      "limit_pct": 2
+     }
+    ],
+    "reference_note": "The Square peer records are not a fair benchmark. Their goal is verified first merchant payments or invoice payments, not first completed assigned Payment Link test-mode checkouts, and their audiences and windows differ. The 48 'planning_deck_credited_outcomes' on ad_108 / scope_867 are a deck credit at a 62.5% qualifying share, not confirmed outcomes, so they are not used as the success count.",
+    "notes": [
+     "Success event is first completed assigned test-mode checkout. Confirmed outcomes: ad_107 / scope_867 = 48 on $305.07 (cost per outcome $6.36). ad_108 / scope_867 = 30 on $305.07 ($10.17). ad_108 / scope_868 = 21 on $324.12 ($15.43).",
+     "ad_107 has no delivery data in scope_868, so it cannot be benchmarked there and is not funded in scope_868 by this policy.",
+     "Among the scored placements, ad_107 in scope_867 has the lowest cost per confirmed outcome ($6.36) and the most outcomes per $100 (15.73), versus 9.83 for ad_108 in the same scope.",
+     "Scope caps are $70 for scope_867 and $35 for scope_868, totaling $105. The request budget is $140, so the scope caps bind before the total budget does.",
+     "Both ad-level limits (ad-limit_290 and ad-limit_291) allow up to $70 in scope_867 with no remaining-capacity restriction. Neither limit excludes an ad.",
+     "Secondary gate: live_mode_misrouting_rate must be at or below 2%. The reported rate numerator is 0 for all three placements (denominator 216 or 198), so all pass the gate today.",
+     "The request's $140 budget conflicts with the campaign brief's $620 total and $310 testing allowance. The policy follows the request's $140 budget as stated.",
+     "No completed A/B tests are in the evidence, and the request does not ask for a new test or creative change, so no test or creative recommendation is included."
+    ]
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_107",
+     "scope": {
+      "scope_id": "scope_867"
+     },
+     "allocation_usd": 70
+    },
+    {
+     "ad_variant_id": "ad_108",
+     "scope": {
+      "scope_id": "scope_868"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 35,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.004,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_353",
+     "campaign_id": "campaign_23",
+     "question": "The latest performance deck credits one creative for first completed assigned test-mode checkouts. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+     "as_of": "2026-10-22",
+     "decision_deadline": "2026-10-25",
+     "budget_usd": "140",
+     "objective": "cost_per_outcome",
+     "success_event": "first_completed_assigned_test_mode_checkout",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "live_mode_misrouting_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "2"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_107",
+      "scope": {
+       "scope_id": "scope_867"
+      },
+      "allocation_usd": 70
+     },
+     {
+      "ad_variant_id": "ad_108",
+      "scope": {
+       "scope_id": "scope_868"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated_usd": 35,
+    "placements": [
+     {
+      "ad_id": "ad_107",
+      "scope_id": "scope_867",
+      "region": "US Eastern",
+      "spend_usd": 305.07,
+      "outcomes": 48,
+      "cost_per_outcome_usd": 6.36,
+      "outcomes_per_100_usd": 15.73,
+      "rate_pct": 0.0,
+      "numerator": 0,
+      "denominator": 216,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 4,
+      "rate_with_one_more_adverse_event_pct": 0.46,
+      "ad_spend_ceiling_usd": 70.0,
+      "scope_cap_usd": 70.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_108",
+      "scope_id": "scope_867",
+      "region": "US Eastern",
+      "spend_usd": 305.07,
+      "outcomes": 30,
+      "cost_per_outcome_usd": 10.17,
+      "outcomes_per_100_usd": 9.83,
+      "rate_pct": 0.0,
+      "numerator": 0,
+      "denominator": 198,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 3,
+      "rate_with_one_more_adverse_event_pct": 0.51,
+      "ad_spend_ceiling_usd": 70.0,
+      "scope_cap_usd": 70.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_108",
+      "scope_id": "scope_868",
+      "region": "US Pacific",
+      "spend_usd": 324.12,
+      "outcomes": 21,
+      "cost_per_outcome_usd": 15.43,
+      "outcomes_per_100_usd": 6.48,
+      "rate_pct": 0.0,
+      "numerator": 0,
+      "denominator": 198,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 3,
+      "rate_with_one_more_adverse_event_pct": 0.51,
+      "scope_cap_usd": 35.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 105.0,
+     "historical_spend_usd": 629.19,
+     "historical_outcomes": 69,
+     "pooled_cost_per_outcome_usd": 9.12,
+     "pooled_numerator": 0,
+     "pooled_denominator": 414,
+     "pooled_rate_pct": 0.0
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Success event is first completed assigned test-mode checkout. Confirmed outcomes: ad_107 / scope_867 = 48 on $305.07 (cost per outcome $6.36). ad_108 / scope_867 = 30 on $305.07 ($10.17). ad_108 / scope_868 = 21 on $324.12 ($15.43).",
+     "ad_107 has no delivery data in scope_868, so it cannot be benchmarked there and is not funded in scope_868 by this policy.",
+     "Among the scored placements, ad_107 in scope_867 has the lowest cost per confirmed outcome ($6.36) and the most outcomes per $100 (15.73), versus 9.83 for ad_108 in the same scope.",
+     "Scope caps are $70 for scope_867 and $35 for scope_868, totaling $105. The request budget is $140, so the scope caps bind before the total budget does.",
+     "Both ad-level limits (ad-limit_290 and ad-limit_291) allow up to $70 in scope_867 with no remaining-capacity restriction. Neither limit excludes an ad.",
+     "Secondary gate: live_mode_misrouting_rate must be at or below 2%. The reported rate numerator is 0 for all three placements (denominator 216 or 198), so all pass the gate today.",
+     "The request's $140 budget conflicts with the campaign brief's $620 total and $310 testing allowance. The policy follows the request's $140 budget as stated.",
+     "No completed A/B tests are in the evidence, and the request does not ask for a new test or creative change, so no test or creative recommendation is included."
+    ],
+    "reference_note": "The Square peer records are not a fair benchmark. Their goal is verified first merchant payments or invoice payments, not first completed assigned Payment Link test-mode checkouts, and their audiences and windows differ. The 48 'planning_deck_credited_outcomes' on ad_108 / scope_867 are a deck credit at a 62.5% qualifying share, not confirmed outcomes, so they are not used as the success count.",
+    "report_status": [
+     {
+      "ad_id": "ad_107",
+      "region": "US Eastern",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_108",
+      "region": "US Eastern",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_108",
+      "region": "US Pacific",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_108",
+      "region": "US Eastern",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 10.17
+     }
+    ],
+    "why_unallocated": "every eligible placement is at its cap, so even passing ads have no room",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.005,
+   "step": "output",
+   "row": {
+    "case_id": "case_353",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_867\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_868\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 35,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_867\"},\"spend_usd\":305.07,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.36,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_867\"},\"spend_usd\":305.07,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_868\"},\"spend_usd\":324.12,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":15.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_353\",\"detail\":\"Request terms: $140 budget, cutoff 2026-10-22, live_mode_misrouting_rate <= 2%.\"},{\"source_id\":\"campaign_23\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_867\",\"detail\":\"Eligible placement in US Eastern; cap $70.\"},{\"source_id\":\"scope_868\",\"detail\":\"Eligible placement in US Pacific; cap $35.\"},{\"source_id\":\"ad-limit_290\",\"detail\":\"ad_107: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1645\",\"detail\":\"ad_107 in US Eastern: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3460\",\"detail\":\"ad_107 US Eastern: 48 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1714\",\"detail\":\"ad_107 US Eastern: 0 of 216 over 3 days.\"},{\"source_id\":\"ad-limit_291\",\"detail\":\"ad_108: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1646\",\"detail\":\"ad_108 in US Eastern: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3462\",\"detail\":\"ad_108 US Eastern: 30 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1715\",\"detail\":\"ad_108 US Eastern: 0 of 198 over 3 days.\"},{\"source_id\":\"delivery_1647\",\"detail\":\"ad_108 in US Pacific: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3464\",\"detail\":\"ad_108 US Pacific: 21 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1716\",\"detail\":\"ad_108 US Pacific: 0 of 198 over 3 days.\"}]",
+    "rationale": "Fund ad_107 in scope_867 (US Eastern) at $70, which has the lowest confirmed cost per first completed assigned test-mode checkout at $6.36. Fund ad_108 in scope_868 (US Pacific) at $35, at $15.43 per outcome, which passes the misrouting gate. ad_108 in scope_867 is not funded because its $10.17 cost is higher than ad_107's in that market and its placement cap is used. The remaining $35 is unallocated because every eligible placement is at its cap, and ad_107 has no delivery data in scope_868. The deck's 48 credited outcomes for ad_108 are a planning estimate, so they are not used. Live-mode misrouting is 0% in all funded placements, within the 2% limit."
+   }
+  }
+ ]
+}

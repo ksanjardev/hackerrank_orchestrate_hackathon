@@ -1,0 +1,261 @@
+{
+ "case_id": "case_290",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_290",
+    "campaign_id": "campaign_27",
+    "question": "Which additional spend can we actually use for retained orders containing a featured Creme Bar before the next operating cutoff? Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+    "as_of": "2026-05-06",
+    "decision_deadline": "2026-05-10",
+    "budget_usd": "160",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "featured_bar_substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "hersheys.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_824",
+    "scope_825"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_127",
+     "scope_id": "scope_824",
+     "deliveries": [
+      "delivery_1582"
+     ],
+     "spend": 1167.48,
+     "outcomes": 216,
+     "rate": 6.382978723404255,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3329",
+      "secondary-report_1651"
+     ]
+    },
+    {
+     "ad_id": "ad_128",
+     "scope_id": "scope_825",
+     "deliveries": [
+      "delivery_1583"
+     ],
+     "spend": 1167.48,
+     "outcomes": 162,
+     "rate": 7.586206896551724,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3331",
+      "secondary-report_1652"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "featured_bar_substitution_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "No peer records or past reports were cited in the request, so no benchmark comparison applies.",
+    "notes": [
+     "Qualifying outcome is a paid, fulfilled order that still contains a featured Creme Bar after returns and substitutions. The evidence reports 216 outcomes for ad_127 and 162 for ad_128, but these are not confirmed to use that retained-bar definition, and outcome_snapshots show definition null.",
+     "ad_127 in scope_824 (Northeast): the 2026-05-05 limit (ad-limit_253) sets max spend to 0 with remaining capacity 0, and availability cannot be transferred. The next release (ad-limit_254) is effective 2026-05-11, one day after the 2026-05-10 decision deadline, so no additional spend is usable for ad_127 before the cutoff.",
+     "ad_128 in scope_825 (Midwest): the approved local backup capacity (ad-limit_255, effective 2026-05-05) caps spend at 80 USD. The derived record shows ad_spend_ceiling_usd 80 and room_left_after_plan_usd 80, which is the only additional spend available before the deadline.",
+     "The request's total budget of 160 USD is above the 80 USD usable before the deadline; the campaign brief's 620 USD total and 310 USD testing allowance do not change the scope-level limits.",
+     "Substitution-rate gate: ad_128 has a 7.59% rate (88 of 1160) and ad_127 has 6.38% (27 of 423). Both are under the 10% limit. ad_128 could absorb up to 116 adverse events before breaching the limit, and ad_127 up to 42.",
+     "No completed A/B tests are in the evidence, and no creative edits or placement rules were requested or found to need review."
+    ]
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_128",
+     "scope": {
+      "scope_id": "scope_825"
+     },
+     "allocation_usd": 80
+    }
+   ],
+   "unallocated": 80,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_290",
+     "campaign_id": "campaign_27",
+     "question": "Which additional spend can we actually use for retained orders containing a featured Creme Bar before the next operating cutoff? Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+     "as_of": "2026-05-06",
+     "decision_deadline": "2026-05-10",
+     "budget_usd": "160",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_order_with_featured_creme_bar",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "featured_bar_substitution_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_128",
+      "scope": {
+       "scope_id": "scope_825"
+      },
+      "allocation_usd": 80
+     }
+    ],
+    "unallocated_usd": 80,
+    "placements": [
+     {
+      "ad_id": "ad_127",
+      "scope_id": "scope_824",
+      "region": "Northeast",
+      "spend_usd": 1167.48,
+      "outcomes": 216,
+      "cost_per_outcome_usd": 5.41,
+      "outcomes_per_100_usd": 18.5,
+      "rate_pct": 6.38,
+      "numerator": 27,
+      "denominator": 423,
+      "points_inside_limit": 3.62,
+      "max_adverse_events_within_limit": 42,
+      "rate_with_one_more_adverse_event_pct": 6.62,
+      "ad_spend_ceiling_usd": 0.0,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_128",
+      "scope_id": "scope_825",
+      "region": "Midwest",
+      "spend_usd": 1167.48,
+      "outcomes": 162,
+      "cost_per_outcome_usd": 7.21,
+      "outcomes_per_100_usd": 13.88,
+      "rate_pct": 7.59,
+      "numerator": 88,
+      "denominator": 1160,
+      "points_inside_limit": 2.41,
+      "max_adverse_events_within_limit": 116,
+      "rate_with_one_more_adverse_event_pct": 7.67,
+      "ad_spend_ceiling_usd": 80.0,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 80.0,
+     "historical_spend_usd": 1167.48,
+     "historical_outcomes": 162,
+     "pooled_cost_per_outcome_usd": 7.21,
+     "pooled_numerator": 88,
+     "pooled_denominator": 1160,
+     "pooled_rate_pct": 7.59
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Qualifying outcome is a paid, fulfilled order that still contains a featured Creme Bar after returns and substitutions. The evidence reports 216 outcomes for ad_127 and 162 for ad_128, but these are not confirmed to use that retained-bar definition, and outcome_snapshots show definition null.",
+     "ad_127 in scope_824 (Northeast): the 2026-05-05 limit (ad-limit_253) sets max spend to 0 with remaining capacity 0, and availability cannot be transferred. The next release (ad-limit_254) is effective 2026-05-11, one day after the 2026-05-10 decision deadline, so no additional spend is usable for ad_127 before the cutoff.",
+     "ad_128 in scope_825 (Midwest): the approved local backup capacity (ad-limit_255, effective 2026-05-05) caps spend at 80 USD. The derived record shows ad_spend_ceiling_usd 80 and room_left_after_plan_usd 80, which is the only additional spend available before the deadline.",
+     "The request's total budget of 160 USD is above the 80 USD usable before the deadline; the campaign brief's 620 USD total and 310 USD testing allowance do not change the scope-level limits.",
+     "Substitution-rate gate: ad_128 has a 7.59% rate (88 of 1160) and ad_127 has 6.38% (27 of 423). Both are under the 10% limit. ad_128 could absorb up to 116 adverse events before breaching the limit, and ad_127 up to 42.",
+     "No completed A/B tests are in the evidence, and no creative edits or placement rules were requested or found to need review."
+    ],
+    "reference_note": "No peer records or past reports were cited in the request, so no benchmark comparison applies.",
+    "report_status": [
+     {
+      "ad_id": "ad_127",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_128",
+      "region": "Midwest",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_127",
+      "region": "Northeast",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 5.41
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_290",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_825\"},\"allocation_usd\":80}]",
+    "unallocated_budget_usd": 80,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_824\"},\"spend_usd\":1167.48,\"qualifying_outcomes\":216,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.41,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":6.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_825\"},\"spend_usd\":1167.48,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.59,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_290\",\"detail\":\"Request terms: $160 budget, cutoff 2026-05-06, featured_bar_substitution_rate <= 10%.\"},{\"source_id\":\"campaign_27\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_824\",\"detail\":\"Eligible placement in Northeast; cap $160.\"},{\"source_id\":\"scope_825\",\"detail\":\"Eligible placement in Midwest; cap $160.\"},{\"source_id\":\"ad-limit_253\",\"detail\":\"ad_127: Updated operations approval for participating retailer stock for featured flavors. Availability is local and cannot be transferred.\"},{\"source_id\":\"delivery_1582\",\"detail\":\"ad_127 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3329\",\"detail\":\"ad_127 Northeast: 216 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1651\",\"detail\":\"ad_127 Northeast: 27 of 423 over 3 days.\"},{\"source_id\":\"ad-limit_255\",\"detail\":\"ad_128: Approved local backup capacity.\"},{\"source_id\":\"delivery_1583\",\"detail\":\"ad_128 in Midwest: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3331\",\"detail\":\"ad_128 Midwest: 162 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1652\",\"detail\":\"ad_128 Midwest: 88 of 1160 over 3 days.\"}]",
+    "rationale": "Only $80 of the $160 request can be used for retained featured Creme Bar orders before the 2026-05-10 deadline, and it goes to ad_128 in the Midwest (scope_825), at $7.21 per outcome and a 7.59% substitution rate, under the 10% limit with room for 116 more adverse events. The other $80 stays unallocated because ad_127 in the Northeast has a zero spend ceiling under ad-limit_253, and its next release takes effect 2026-05-11, one day after the deadline. The 162 outcomes for ad_128 are not confirmed to use the retained-bar definition, so that count should be checked before the cutoff. A substitution rate above 10% or an earlier release for ad_127 would change this plan."
+   }
+  }
+ ]
+}

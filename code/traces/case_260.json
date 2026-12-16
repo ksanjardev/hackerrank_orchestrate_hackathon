@@ -1,0 +1,283 @@
+{
+ "case_id": "case_260",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_260",
+    "campaign_id": "campaign_10",
+    "question": "The client asks whether to revise the next creative after a disappointing launch for unique confirmed AI factory guide downloads. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+    "as_of": "2026-08-19",
+    "decision_deadline": "2026-08-22",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "tool:get_brief",
+   "file": "nvidia.md"
+  },
+  {
+   "t": 0.007,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_457",
+    "scope_458"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_46",
+     "scope_id": "scope_457",
+     "deliveries": [
+      "delivery_1010"
+     ],
+     "spend": 160.35,
+     "outcomes": null,
+     "rate": 5.517241379310345,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2082",
+      "secondary-report_1079"
+     ]
+    },
+    {
+     "ad_id": "ad_47",
+     "scope_id": "scope_457",
+     "deliveries": [
+      "delivery_1011"
+     ],
+     "spend": 190.41,
+     "outcomes": 36,
+     "rate": 5.3097345132743365,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2081",
+      "secondary-report_1080"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.007,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.009,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "failed_guide_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "notes": [
+     "ad_47 in scope_457 has 36 confirmed unique guide downloads on $190.41 spend, a cost per outcome of $5.29, and a failed guide delivery rate of 5.31% (12 of 226), inside the 8% limit.",
+     "ad_47 is capped at $60 in scope_457 by the current approved ceiling effective 2026-08-18, which the derived figures show leaves $60 of room after the plan.",
+     "ad_46 in scope_457 has $160.35 spend and a pending primary status: the outcome snapshot is null, and qualification review was still open for the cohort as of 2026-08-16.",
+     "ad_46 has a failed guide delivery rate of 5.52% (16 of 290), inside the 8% limit, but its outcome count is not settled at zero, so the account rule does not trigger a follow-up creative test for ad_46.",
+     "ad_46 shows 0 dashboard displays in its funnel, but this is not a settled outcome count and cannot be used to trigger the test rule.",
+     "scope_458 (West Coast, Android) is marked eligible = 0 and has no spend cap, so it cannot be funded.",
+     "No completed A/B tests, peer records or contribution values were provided; the outcome value and incentive cost fields are blank, so no contribution-based allocation is set."
+    ],
+    "reference_note": "No peer or past report was cited in the request, so no benchmark comparison is made."
+   }
+  },
+  {
+   "t": 0.009,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_47",
+     "scope": {
+      "scope_id": "scope_457"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated": 60,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_46",
+     "scope_id": "scope_457",
+     "reasons": [
+      "primary metric pending"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.009,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_260",
+     "campaign_id": "campaign_10",
+     "question": "The client asks whether to revise the next creative after a disappointing launch for unique confirmed AI factory guide downloads. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+     "as_of": "2026-08-19",
+     "decision_deadline": "2026-08-22",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "unique_confirmed_ai_factory_guide_download",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "failed_guide_delivery_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_47",
+      "scope": {
+       "scope_id": "scope_457"
+      },
+      "allocation_usd": 60
+     }
+    ],
+    "unallocated_usd": 60,
+    "placements": [
+     {
+      "ad_id": "ad_46",
+      "scope_id": "scope_457",
+      "region": "Northeast",
+      "spend_usd": 160.35,
+      "outcomes": null,
+      "rate_pct": 5.52,
+      "numerator": 16,
+      "denominator": 290,
+      "points_inside_limit": 2.48,
+      "max_adverse_events_within_limit": 23,
+      "rate_with_one_more_adverse_event_pct": 5.86,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 60.0
+     },
+     {
+      "ad_id": "ad_47",
+      "scope_id": "scope_457",
+      "region": "Northeast",
+      "spend_usd": 190.41,
+      "outcomes": 36,
+      "cost_per_outcome_usd": 5.29,
+      "outcomes_per_100_usd": 18.91,
+      "rate_pct": 5.31,
+      "numerator": 12,
+      "denominator": 226,
+      "points_inside_limit": 2.69,
+      "max_adverse_events_within_limit": 18,
+      "rate_with_one_more_adverse_event_pct": 5.75,
+      "ad_spend_ceiling_usd": 60.0,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 60.0,
+     "historical_spend_usd": 190.41,
+     "historical_outcomes": 36,
+     "pooled_cost_per_outcome_usd": 5.29,
+     "pooled_numerator": 12,
+     "pooled_denominator": 226,
+     "pooled_rate_pct": 5.31
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_46",
+      "scope_id": "scope_457",
+      "reasons": [
+       "primary metric pending"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "ad_47 in scope_457 has 36 confirmed unique guide downloads on $190.41 spend, a cost per outcome of $5.29, and a failed guide delivery rate of 5.31% (12 of 226), inside the 8% limit.",
+     "ad_47 is capped at $60 in scope_457 by the current approved ceiling effective 2026-08-18, which the derived figures show leaves $60 of room after the plan.",
+     "ad_46 in scope_457 has $160.35 spend and a pending primary status: the outcome snapshot is null, and qualification review was still open for the cohort as of 2026-08-16.",
+     "ad_46 has a failed guide delivery rate of 5.52% (16 of 290), inside the 8% limit, but its outcome count is not settled at zero, so the account rule does not trigger a follow-up creative test for ad_46.",
+     "ad_46 shows 0 dashboard displays in its funnel, but this is not a settled outcome count and cannot be used to trigger the test rule.",
+     "scope_458 (West Coast, Android) is marked eligible = 0 and has no spend cap, so it cannot be funded.",
+     "No completed A/B tests, peer records or contribution values were provided; the outcome value and incentive cost fields are blank, so no contribution-based allocation is set."
+    ],
+    "reference_note": "No peer or past report was cited in the request, so no benchmark comparison is made.",
+    "report_status": [
+     {
+      "ad_id": "ad_46",
+      "region": "Northeast",
+      "outcome_count": "pending",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": [
+       {
+        "report_id": "outcome-report_2082",
+        "kind": "outcome",
+        "settles_on": "2026-08-23"
+       }
+      ]
+     },
+     {
+      "ad_id": "ad_47",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_46",
+      "region": "Northeast",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": null
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_46",
+      "region": "West Coast",
+      "spend_usd": 80.16,
+      "outcomes": 6
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.011,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.011,
+   "step": "output",
+   "row": {
+    "case_id": "case_260",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_457\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": 60,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_457\"},\"spend_usd\":160.35,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_457\"},\"spend_usd\":190.41,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.31,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_260\",\"detail\":\"Request terms: $120 budget, cutoff 2026-08-19, failed_guide_delivery_rate <= 8%.\"},{\"source_id\":\"campaign_10\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_457\",\"detail\":\"Eligible placement in Northeast; cap $120.\"},{\"source_id\":\"scope_458\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1010\",\"detail\":\"ad_46 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2082\",\"detail\":\"ad_46 Northeast: outcome not settled.\"},{\"source_id\":\"secondary-report_1079\",\"detail\":\"ad_46 Northeast: 16 of 290 over 3 days.\"},{\"source_id\":\"ad-limit_98\",\"detail\":\"ad_47: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1011\",\"detail\":\"ad_47 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2081\",\"detail\":\"ad_47 Northeast: 36 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1080\",\"detail\":\"ad_47 Northeast: 12 of 226 over 3 days.\"}]",
+    "rationale": "We can commit $60 now to ad_47 in scope_457, which has 36 confirmed guide downloads at $5.29 each and a failed guide delivery rate of 5.31%, inside the 8% limit with 2.69 points to spare and still inside after one more adverse event. The remaining $60 stays unallocated because signed limits and results at cutoff leave no other supported booking. No follow-up creative test for ad_46 should be recommended yet: its outcome count is pending and settles on 2026-08-23, after the 2026-08-22 decision deadline, so the account rule cannot be met in time, and no test room is available to fund one. Revising the next creative should wait until that outcome report settles."
+   }
+  }
+ ]
+}

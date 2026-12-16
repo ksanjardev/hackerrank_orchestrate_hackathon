@@ -1,0 +1,304 @@
+{
+ "case_id": "case_613",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_613",
+    "campaign_id": "campaign_24",
+    "question": "The account team credits a single creative edit for the improvement in verified first published working projects. What can we claim and where could we repeat it? Count one first published project per builder after its URL and prescribed workflow are verified.",
+    "as_of": "2026-02-07",
+    "decision_deadline": "2026-02-10",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "post_publish_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "lovable.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_225",
+    "scope_226"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_113",
+     "scope_id": "scope_225",
+     "deliveries": [
+      "delivery_672"
+     ],
+     "spend": 783.37,
+     "outcomes": 77,
+     "rate": 8.8,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1400",
+      "secondary-report_767"
+     ]
+    },
+    {
+     "ad_id": "ad_180",
+     "scope_id": "scope_225",
+     "deliveries": [
+      "delivery_673"
+     ],
+     "spend": 783.37,
+     "outcomes": 175,
+     "rate": 9.375,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1402",
+      "secondary-report_768"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_613"
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "post_publish_verification_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_180",
+      "element": "opening line",
+      "proposed_change": "Keep only the opening line 'Run the required workflow before publishing your first project.' and remove the 'Learn More' CTA, in a new variant that is otherwise identical to ad_180, to isolate the copy change.",
+      "reference": "Opening line: 'Run the required workflow before publishing your first project.' CTA: 'Learn More'",
+      "source_id": "outcome-report_1401"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_613": {
+      "varied": [
+       "added opening line 'Run the required workflow before publishing your first project.' (treatment only)",
+       "CTA changed from no label to 'Learn More' (treatment only)"
+      ],
+      "held_fixed": [
+       "audience eligibility (New builders working from the supplied Lovable brief)",
+       "platform (YouTube)",
+       "placement (in feed)",
+       "region (Northeast)",
+       "delivery date (2025-12-11)",
+       "media asset (tools-that-fit-15s-2671352843267916.mp4)",
+       "offer",
+       "original body copy",
+       "total arm spend (USD 783.37)"
+      ],
+      "takeaway": "Supports that the treatment (ad_180) produced more confirmed outcomes (175 vs 77) at lower cost per outcome (USD 4.48 vs USD 10.17) and a higher qualifying share of starter projects created (10.67% vs 4.79%) in Northeast on the same day. It cannot isolate the creative edit: the opening line and the CTA changed together, so the lift cannot be credited to either one alone. It also says nothing about the West Coast or Android, since scope_226 is not eligible."
+     }
+    }
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_180",
+     "scope": {
+      "scope_id": "scope_225"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_613",
+     "campaign_id": "campaign_24",
+     "question": "The account team credits a single creative edit for the improvement in verified first published working projects. What can we claim and where could we repeat it? Count one first published project per builder after its URL and prescribed workflow are verified.",
+     "as_of": "2026-02-07",
+     "decision_deadline": "2026-02-10",
+     "budget_usd": "145",
+     "objective": "cost_per_outcome",
+     "success_event": "verified_first_published_working_project",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "post_publish_verification_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_180",
+      "scope": {
+       "scope_id": "scope_225"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_113",
+      "scope_id": "scope_225",
+      "region": "Northeast",
+      "spend_usd": 783.37,
+      "outcomes": 77,
+      "cost_per_outcome_usd": 10.17,
+      "outcomes_per_100_usd": 9.83,
+      "rate_pct": 8.8,
+      "numerator": 77,
+      "denominator": 875,
+      "points_inside_limit": 1.2,
+      "max_adverse_events_within_limit": 87,
+      "rate_with_one_more_adverse_event_pct": 8.91,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_180",
+      "scope_id": "scope_225",
+      "region": "Northeast",
+      "spend_usd": 783.37,
+      "outcomes": 175,
+      "cost_per_outcome_usd": 4.48,
+      "outcomes_per_100_usd": 22.34,
+      "rate_pct": 9.38,
+      "numerator": 84,
+      "denominator": 896,
+      "points_inside_limit": 0.62,
+      "max_adverse_events_within_limit": 89,
+      "rate_with_one_more_adverse_event_pct": 9.49,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 145.0,
+     "historical_spend_usd": 783.37,
+     "historical_outcomes": 175,
+     "pooled_cost_per_outcome_usd": 4.48,
+     "pooled_numerator": 84,
+     "pooled_denominator": 896,
+     "pooled_rate_pct": 9.38
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_613",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "added opening line 'Run the required workflow before publishing your first project.' (treatment only)",
+       "CTA changed from no label to 'Learn More' (treatment only)"
+      ],
+      "held_fixed": [
+       "audience eligibility (New builders working from the supplied Lovable brief)",
+       "platform (YouTube)",
+       "placement (in feed)",
+       "region (Northeast)",
+       "delivery date (2025-12-11)",
+       "media asset (tools-that-fit-15s-2671352843267916.mp4)",
+       "offer",
+       "original body copy",
+       "total arm spend (USD 783.37)"
+      ],
+      "finding": "arm_01 (ad_113; delivery_672): 77 outcomes on $783.37 ($10.17 each); post_publish_verification_failure_rate 77/875 = 8.80% (meets the 10% limit). arm_02 (ad_180; delivery_673): 175 outcomes on $783.37 ($4.48 each); post_publish_verification_failure_rate 84/896 = 9.38% (meets the 10% limit). Supports that the treatment (ad_180) produced more confirmed outcomes (175 vs 77) at lower cost per outcome (USD 4.48 vs USD 10.17) and a higher qualifying share of starter projects created (10.67% vs 4.79%) in Northeast on the same day. It cannot isolate the creative edit: the opening line and the CTA changed together, so the lift cannot be credited to either one alone. It also says nothing about the West Coast or Android, since scope_226 is not eligible."
+     }
+    ],
+    "notes": null,
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_113",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_180",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_113",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 10.17
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_114",
+      "region": "West Coast",
+      "spend_usd": 665.84,
+      "outcomes": 210
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_613",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_180\",\"scope\":{\"scope_id\":\"scope_225\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_225\"},\"spend_usd\":783.37,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":8.8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_180\",\"scope\":{\"scope_id\":\"scope_225\"},\"spend_usd\":783.37,\"qualifying_outcomes\":175,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.48,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":9.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_180\",\"element\":\"opening line\",\"proposed_change\":\"Keep only the opening line 'Run the required workflow before publishing your first project.' and remove the 'Learn More' CTA, in a new variant that is otherwise identical to ad_180, to isolate the copy change.\",\"reference\":\"Opening line: 'Run the required workflow before publishing your first project.' CTA: 'Learn More'\",\"source_id\":\"outcome-report_1401\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_613\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"added opening line 'Run the required workflow before publishing your first project.' (treatment only)\",\"CTA changed from no label to 'Learn More' (treatment only)\"],\"held_fixed\":[\"audience eligibility (New builders working from the supplied Lovable brief)\",\"platform (YouTube)\",\"placement (in feed)\",\"region (Northeast)\",\"delivery date (2025-12-11)\",\"media asset (tools-that-fit-15s-2671352843267916.mp4)\",\"offer\",\"original body copy\",\"total arm spend (USD 783.37)\"],\"finding\":\"arm_01 (ad_113; delivery_672): 77 outcomes on $783.37 ($10.17 each); post_publish_verification_failure_rate 77/875 = 8.80% (meets the 10% limit). arm_02 (ad_180; delivery_673): 175 outcomes on $783.37 ($4.48 each); post_publish_verification_failure_rate 84/896 = 9.38% (meets the 10% limit). Supports that the treatment (ad_180) produced more confirmed outcomes (175 vs 77) at lower cost per outcome (USD 4.48 vs USD 10.17) and a higher qualifying share of starter projects created (10.67% vs 4.79%) in Northeast on the same day. It cannot isolate the creative edit: the opening line and the CTA changed together, so the lift cannot be credited to either one alone. It also says nothing about the West Coast or Android, since scope_226 is not eligible.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_613\",\"detail\":\"Request terms: $145 budget, cutoff 2026-02-07, post_publish_verification_failure_rate <= 10%.\"},{\"source_id\":\"campaign_24\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_225\",\"detail\":\"Eligible placement in Northeast; cap $145.\"},{\"source_id\":\"scope_226\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_672\",\"detail\":\"ad_113 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1400\",\"detail\":\"ad_113 Northeast: 77 qualifying outcomes.\"},{\"source_id\":\"secondary-report_767\",\"detail\":\"ad_113 Northeast: 77 of 875 over 3 days.\"},{\"source_id\":\"delivery_673\",\"detail\":\"ad_180 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1402\",\"detail\":\"ad_180 Northeast: 175 qualifying outcomes.\"},{\"source_id\":\"secondary-report_768\",\"detail\":\"ad_180 Northeast: 84 of 896 over 3 days.\"},{\"source_id\":\"ab-test_613\",\"detail\":\"Completed comparison used to explain what changed between arms.\"},{\"source_id\":\"outcome-report_1401\",\"detail\":\"Supports the creative recommendation on opening line.\"}]",
+    "rationale": "We fund $145 of ad_180 in scope_225 (Northeast) because it yielded 175 verified first published projects at $4.48 each, versus 77 at $10.17 for ad_113, and its 9.38% post-publish verification failure rate stays 0.62 points inside the 10% limit. Nothing is left unallocated because the scope cap is fully used. We cannot credit the single creative edit, since the opening line and CTA changed together in the test. The evidence covers only Northeast YouTube in-feed for new builders, so repeating it on the West Coast or Android (scope_226, not eligible) has no support and would need a new test."
+   }
+  }
+ ]
+}

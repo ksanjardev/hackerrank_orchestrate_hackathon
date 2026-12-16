@@ -1,0 +1,364 @@
+{
+ "case_id": "case_318",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_318",
+    "campaign_id": "campaign_08",
+    "question": "The account team credits a single creative edit for the improvement in first completed eligible trade-in estimates. What can we claim and where could we repeat it? Count the first completed trade-in estimate for a supported device and condition.",
+    "as_of": "2026-11-07",
+    "decision_deadline": "2026-11-11",
+    "budget_usd": "155",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "invalid_estimate_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "apple.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_156",
+    "scope_157"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_154",
+     "scope_id": "scope_156",
+     "deliveries": [
+      "delivery_568"
+     ],
+     "spend": 574.98,
+     "outcomes": 150,
+     "rate": 6.896551724137931,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1192",
+      "secondary-report_659"
+     ]
+    },
+    {
+     "ad_id": "ad_37",
+     "scope_id": "scope_156",
+     "deliveries": [
+      "delivery_567"
+     ],
+     "spend": 574.98,
+     "outcomes": 66,
+     "rate": 7.017543859649122,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1190",
+      "secondary-report_658"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_318"
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "invalid_estimate_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "test": {
+     "arms": [
+      "arm_01: ad_37 control (original caption)",
+      "arm_02: ad_154 treatment (Android-qualification opening line added)"
+     ],
+     "base_ad_id": "ad_37",
+     "varied": [
+      "opening line of caption"
+     ],
+     "held_fixed": [
+      "audience",
+      "platform",
+      "placement",
+      "delivery dates",
+      "media asset",
+      "offer",
+      "original body copy",
+      "CTA label",
+      "total arm spend"
+     ],
+     "decision_rule": "Read as a single completed California Google display result; repeat the opening line only in eligible scopes with their own results.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": "2026-10-23",
+     "result_needed_by": "2026-11-11"
+    },
+    "creative_recommendations": [],
+    "comparison_details": {
+     "ab-test_318": {
+      "varied": [
+       "added opening line: control has none; treatment opens 'Check whether your Android model qualifies before starting an estimate.'"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform",
+       "placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label",
+       "total arm spend"
+      ],
+      "takeaway": "Supports that the Android-qualification opening line went with more completed estimates in one California Google display test on 2026-10-23: 150 outcomes at 3.83 USD per outcome vs 66 at 8.71 USD, on equal spend of 574.98 USD each, with both invalid-estimate rates under the 8% limit (6.90% and 7.02%). It cannot isolate the edit from delivery timing, since each arm ran as its own delivery on one day, and the outcome definition is null, so 'first completed eligible' cannot be verified from the report. It does not show the gain holds in other regions or platforms."
+     }
+    },
+    "reference_note": "No peer or past-report benchmark was supplied; the improvement claim rests only on the completed ab-test_318 and the performance rows.",
+    "notes": [
+     "Claim: the single opening-line edit in ad_154 is associated with 150 vs 66 completed estimates (3.83 vs 8.71 USD per outcome) on equal spend of 574.98 USD in California on 2026-10-23.",
+     "Both arms passed the invalid-estimate limit: ad_154 at 6.90% (48/696) and ad_37 at 7.02% (32/456), against a limit of 8%.",
+     "Funnel starts were also higher for the treatment: 718 trade-in estimates started, with 20.89% qualifying, vs 480 started with 13.75% qualifying for the control.",
+     "Outcome snapshots (reported 2026-10-26) have a null definition, so first-completion eligibility is not verifiable from the evidence.",
+     "Repeat location: scope_156 (California, Google display, iOS, en-US) is the only scope with performance data and has a 155 USD cap, with 155 USD room left after plan.",
+     "scope_157 (New York, Android) is marked eligible=0 with no cap and no performance, so the edit cannot be repeated there with the current evidence.",
+     "Decision deadline is 2026-11-11, four days after the 2026-11-07 cutoff, and falls before the modeled trade-in values change, as the brief requires."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_154",
+     "scope": {
+      "scope_id": "scope_156"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_318",
+     "campaign_id": "campaign_08",
+     "question": "The account team credits a single creative edit for the improvement in first completed eligible trade-in estimates. What can we claim and where could we repeat it? Count the first completed trade-in estimate for a supported device and condition.",
+     "as_of": "2026-11-07",
+     "decision_deadline": "2026-11-11",
+     "budget_usd": "155",
+     "objective": "cost_per_outcome",
+     "success_event": "first_completed_eligible_trade_in_estimate",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "invalid_estimate_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_154",
+      "scope": {
+       "scope_id": "scope_156"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_154",
+      "scope_id": "scope_156",
+      "region": "California",
+      "spend_usd": 574.98,
+      "outcomes": 150,
+      "cost_per_outcome_usd": 3.83,
+      "outcomes_per_100_usd": 26.09,
+      "rate_pct": 6.9,
+      "numerator": 48,
+      "denominator": 696,
+      "points_inside_limit": 1.1,
+      "max_adverse_events_within_limit": 55,
+      "rate_with_one_more_adverse_event_pct": 7.04,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_37",
+      "scope_id": "scope_156",
+      "region": "California",
+      "spend_usd": 574.98,
+      "outcomes": 66,
+      "cost_per_outcome_usd": 8.71,
+      "outcomes_per_100_usd": 11.48,
+      "rate_pct": 7.02,
+      "numerator": 32,
+      "denominator": 456,
+      "points_inside_limit": 0.98,
+      "max_adverse_events_within_limit": 36,
+      "rate_with_one_more_adverse_event_pct": 7.24,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 155.0,
+     "historical_spend_usd": 574.98,
+     "historical_outcomes": 150,
+     "pooled_cost_per_outcome_usd": 3.83,
+     "pooled_numerator": 48,
+     "pooled_denominator": 696,
+     "pooled_rate_pct": 6.9
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_318",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "added opening line: control has none; treatment opens 'Check whether your Android model qualifies before starting an estimate.'"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform",
+       "placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label",
+       "total arm spend"
+      ],
+      "finding": "arm_01 (ad_37; delivery_567): 66 outcomes on $574.98 ($8.71 each); invalid_estimate_rate 32/456 = 7.02% (meets the 8% limit). arm_02 (ad_154; delivery_568): 150 outcomes on $574.98 ($3.83 each); invalid_estimate_rate 48/696 = 6.90% (meets the 8% limit). Supports that the Android-qualification opening line went with more completed estimates in one California Google display test on 2026-10-23: 150 outcomes at 3.83 USD per outcome vs 66 at 8.71 USD, on equal spend of 574.98 USD each, with both invalid-estimate rates under the 8% limit (6.90% and 7.02%). It cannot isolate the edit from delivery timing, since each arm ran as its own delivery on one day, and the outcome definition is null, so 'first completed eligible' cannot be verified from the report. It does not show the gain holds in other regions or platforms."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "arm_01: ad_37 control (original caption)",
+       "arm_02: ad_154 treatment (Android-qualification opening line added)"
+      ],
+      "varied": [
+       "opening line of caption"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform",
+       "placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label",
+       "total arm spend"
+      ],
+      "decision_rule": "Read as a single completed California Google display result; repeat the opening line only in eligible scopes with their own results."
+     }
+    ],
+    "notes": [
+     "Claim: the single opening-line edit in ad_154 is associated with 150 vs 66 completed estimates (3.83 vs 8.71 USD per outcome) on equal spend of 574.98 USD in California on 2026-10-23.",
+     "Both arms passed the invalid-estimate limit: ad_154 at 6.90% (48/696) and ad_37 at 7.02% (32/456), against a limit of 8%.",
+     "Funnel starts were also higher for the treatment: 718 trade-in estimates started, with 20.89% qualifying, vs 480 started with 13.75% qualifying for the control.",
+     "Outcome snapshots (reported 2026-10-26) have a null definition, so first-completion eligibility is not verifiable from the evidence.",
+     "Repeat location: scope_156 (California, Google display, iOS, en-US) is the only scope with performance data and has a 155 USD cap, with 155 USD room left after plan.",
+     "scope_157 (New York, Android) is marked eligible=0 with no cap and no performance, so the edit cannot be repeated there with the current evidence.",
+     "Decision deadline is 2026-11-11, four days after the 2026-11-07 cutoff, and falls before the modeled trade-in values change, as the brief requires."
+    ],
+    "reference_note": "No peer or past-report benchmark was supplied; the improvement claim rests only on the completed ab-test_318 and the performance rows.",
+    "report_status": [
+     {
+      "ad_id": "ad_154",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_37",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_37",
+      "region": "California",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 8.71
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_38",
+      "region": "New York",
+      "spend_usd": 488.7,
+      "outcomes": 180
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.005,
+   "step": "output",
+   "row": {
+    "case_id": "case_318",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_154\",\"scope\":{\"scope_id\":\"scope_156\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_154\",\"scope\":{\"scope_id\":\"scope_156\"},\"spend_usd\":574.98,\"qualifying_outcomes\":150,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":6.9,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_156\"},\"spend_usd\":574.98,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":7.02,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_318\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"added opening line: control has none; treatment opens 'Check whether your Android model qualifies before starting an estimate.'\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"arm_01 (ad_37; delivery_567): 66 outcomes on $574.98 ($8.71 each); invalid_estimate_rate 32/456 = 7.02% (meets the 8% limit). arm_02 (ad_154; delivery_568): 150 outcomes on $574.98 ($3.83 each); invalid_estimate_rate 48/696 = 6.90% (meets the 8% limit). Supports that the Android-qualification opening line went with more completed estimates in one California Google display test on 2026-10-23: 150 outcomes at 3.83 USD per outcome vs 66 at 8.71 USD, on equal spend of 574.98 USD each, with both invalid-estimate rates under the 8% limit (6.90% and 7.02%). It cannot isolate the edit from delivery timing, since each arm ran as its own delivery on one day, and the outcome definition is null, so 'first completed eligible' cannot be verified from the report. It does not show the gain holds in other regions or platforms.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"arm_01: ad_37 control (original caption)\",\"arm_02: ad_154 treatment (Android-qualification opening line added)\"],\"varied\":[\"opening line of caption\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"decision_rule\":\"Read as a single completed California Google display result; repeat the opening line only in eligible scopes with their own results.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_318\",\"detail\":\"Request terms: $155 budget, cutoff 2026-11-07, invalid_estimate_rate <= 8%.\"},{\"source_id\":\"campaign_08\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_156\",\"detail\":\"Eligible placement in California; cap $155.\"},{\"source_id\":\"scope_157\",\"detail\":\"New York placement is not eligible for this buy.\"},{\"source_id\":\"delivery_568\",\"detail\":\"ad_154 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1192\",\"detail\":\"ad_154 California: 150 qualifying outcomes.\"},{\"source_id\":\"secondary-report_659\",\"detail\":\"ad_154 California: 48 of 696 over 3 days.\"},{\"source_id\":\"delivery_567\",\"detail\":\"ad_37 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1190\",\"detail\":\"ad_37 California: 66 qualifying outcomes.\"},{\"source_id\":\"secondary-report_658\",\"detail\":\"ad_37 California: 32 of 456 over 3 days.\"},{\"source_id\":\"ab-test_318\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "You can claim that the Android-qualification opening line in ad_154 went with more completed estimates in one California Google display test: 150 outcomes at 3.83 USD each versus 66 at 8.71 USD for ad_37, on equal 574.98 USD spend. Both invalid-estimate rates met the 8% limit (6.90% and 7.02%). The edit cannot be isolated from delivery timing, since each arm ran as separate deliveries on one day, and the null outcome definition means first-completed eligibility cannot be verified. Repeat it only in scope_156, the California Google display scope with performance data; scope_157 is ineligible, and results do not show the gain elsewhere."
+   }
+  }
+ ]
+}

@@ -1,0 +1,321 @@
+{
+ "case_id": "case_245",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_245",
+    "campaign_id": "campaign_07",
+    "question": "DailyObjects is using its Mumbai budget to improve contribution on kept Stack Leatherette orders. Use the signed contribution for each form of the ad and the request’s offer credit. Which full placement can pay for itself and contribute more? Count eligible Stack Leatherette orders paid, fulfilled, and kept after the return window. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+    "as_of": "2026-05-15",
+    "decision_deadline": "2026-05-17",
+    "budget_usd": "150",
+    "objective": "net_value",
+    "success_event": "retained_eligible_stack_case_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "0.75",
+    "secondary_metric": "eligible_case_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "dailyobjects.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_449",
+    "scope_450"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_33",
+     "scope_id": "scope_449",
+     "deliveries": [
+      "delivery_997"
+     ],
+     "spend": 661.25,
+     "outcomes": 90,
+     "rate": 7.627118644067797,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2052",
+      "secondary-report_1066"
+     ]
+    },
+    {
+     "ad_id": "ad_34",
+     "scope_id": "scope_449",
+     "deliveries": [
+      "delivery_998"
+     ],
+     "spend": 661.25,
+     "outcomes": 110,
+     "rate": 7.246376811594203,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2051",
+      "secondary-report_1067"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "single_block",
+    "blocks": [
+     {
+      "ad_id": "ad_33",
+      "scope_id": "scope_449",
+      "price_usd": 150
+     },
+     {
+      "ad_id": "ad_34",
+      "scope_id": "scope_449",
+      "price_usd": 150
+     }
+    ],
+    "contribution_by_ad": {
+     "ad_33": 10.5,
+     "ad_34": 7.4
+    },
+    "extra_limits": [
+     {
+      "metric": "eligible_case_return_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "notes": [
+     "Contribution before incentive: ad_33 $10.50 and ad_34 $7.40 per qualifying order (signed finance terms for the full $150 Mumbai booking, scope_449, effective 2026-05-14).",
+     "Per-order incentive is $0.75, so net per order is $9.75 for ad_33 and $6.65 for ad_34.",
+     "Historical outcomes per ad dollar: ad_33 had 90 confirmed outcomes on $661.25 spend; ad_34 had 110 confirmed outcomes on $661.25 spend. Projected whole outcomes are floor(150 × historical outcomes per dollar), computed by code.",
+     "Settled eligible case return rate passes the 10% limit for both: ad_33 at 7.63% (36 of 472) and ad_34 at 7.25% (25 of 345).",
+     "The two reservations are full-budget alternatives: at most one may be funded, and the budget stays unallocated if neither has positive net value after subtracting the $150 reservation price.",
+     "The reservations apply only to scope_449 (Mumbai). scope_450 (Dubai) is not eligible and is not part of either option.",
+     "No completed A/B tests are in the evidence, and no creative inspection was needed because the request raises no placement or visual rule."
+    ]
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_33",
+     "scope": {
+      "scope_id": "scope_449"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "mode": "single_block",
+   "blocks": [
+    {
+     "ad_id": "ad_33",
+     "scope_id": "scope_449",
+     "price_usd": 150.0,
+     "projected_outcomes": 20,
+     "projected_value": 45.0
+    },
+    {
+     "ad_id": "ad_34",
+     "scope_id": "scope_449",
+     "price_usd": 150.0,
+     "projected_outcomes": 24,
+     "projected_value": 9.600000000000023
+    }
+   ],
+   "not_fundable": []
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_245",
+     "campaign_id": "campaign_07",
+     "question": "DailyObjects is using its Mumbai budget to improve contribution on kept Stack Leatherette orders. Use the signed contribution for each form of the ad and the request’s offer credit. Which full placement can pay for itself and contribute more? Count eligible Stack Leatherette orders paid, fulfilled, and kept after the return window. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+     "as_of": "2026-05-15",
+     "decision_deadline": "2026-05-17",
+     "budget_usd": "150",
+     "objective": "net_value",
+     "success_event": "retained_eligible_stack_case_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "0.75",
+     "secondary_metric": "eligible_case_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_33",
+      "scope": {
+       "scope_id": "scope_449"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_33",
+      "scope_id": "scope_449",
+      "region": "Mumbai",
+      "spend_usd": 661.25,
+      "outcomes": 90,
+      "cost_per_outcome_usd": 7.35,
+      "outcomes_per_100_usd": 13.61,
+      "rate_pct": 7.63,
+      "numerator": 36,
+      "denominator": 472,
+      "points_inside_limit": 2.37,
+      "max_adverse_events_within_limit": 47,
+      "rate_with_one_more_adverse_event_pct": 7.84,
+      "net_value_usd": 216.25,
+      "unit_value_usd": 9.75,
+      "gross_contribution_usd": 877.5,
+      "net_value_per_usd": 0.33,
+      "net_value_with_one_outcome_reversed_usd": 206.5,
+      "ad_spend_ceiling_usd": 150.0,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_34",
+      "scope_id": "scope_449",
+      "region": "Mumbai",
+      "spend_usd": 661.25,
+      "outcomes": 110,
+      "cost_per_outcome_usd": 6.01,
+      "outcomes_per_100_usd": 16.64,
+      "rate_pct": 7.25,
+      "numerator": 25,
+      "denominator": 345,
+      "points_inside_limit": 2.75,
+      "max_adverse_events_within_limit": 34,
+      "rate_with_one_more_adverse_event_pct": 7.54,
+      "net_value_usd": 70.25,
+      "unit_value_usd": 6.65,
+      "gross_contribution_usd": 731.5,
+      "net_value_per_usd": 0.11,
+      "net_value_with_one_outcome_reversed_usd": 63.6,
+      "ad_spend_ceiling_usd": 150.0,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 150.0,
+     "historical_spend_usd": 661.25,
+     "historical_outcomes": 90,
+     "pooled_cost_per_outcome_usd": 7.35,
+     "pooled_numerator": 36,
+     "pooled_denominator": 472,
+     "pooled_rate_pct": 7.63
+    },
+    "not_fundable": [],
+    "blocks": [
+     {
+      "ad_id": "ad_33",
+      "scope_id": "scope_449",
+      "price_usd": 150.0,
+      "projected_outcomes": 20,
+      "projected_value": 45.0
+     },
+     {
+      "ad_id": "ad_34",
+      "scope_id": "scope_449",
+      "price_usd": 150.0,
+      "projected_outcomes": 24,
+      "projected_value": 9.600000000000023
+     }
+    ],
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Contribution before incentive: ad_33 $10.50 and ad_34 $7.40 per qualifying order (signed finance terms for the full $150 Mumbai booking, scope_449, effective 2026-05-14).",
+     "Per-order incentive is $0.75, so net per order is $9.75 for ad_33 and $6.65 for ad_34.",
+     "Historical outcomes per ad dollar: ad_33 had 90 confirmed outcomes on $661.25 spend; ad_34 had 110 confirmed outcomes on $661.25 spend. Projected whole outcomes are floor(150 × historical outcomes per dollar), computed by code.",
+     "Settled eligible case return rate passes the 10% limit for both: ad_33 at 7.63% (36 of 472) and ad_34 at 7.25% (25 of 345).",
+     "The two reservations are full-budget alternatives: at most one may be funded, and the budget stays unallocated if neither has positive net value after subtracting the $150 reservation price.",
+     "The reservations apply only to scope_449 (Mumbai). scope_450 (Dubai) is not eligible and is not part of either option.",
+     "No completed A/B tests are in the evidence, and no creative inspection was needed because the request raises no placement or visual rule."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_33",
+      "region": "Mumbai",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_34",
+      "region": "Mumbai",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_34",
+      "region": "Mumbai",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 6.01
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_33",
+      "region": "Dubai",
+      "spend_usd": 661.25,
+      "outcomes": 165
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_245",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_449\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_449\"},\"spend_usd\":661.25,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"net_value\",\"value\":216.25,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.63,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_449\"},\"spend_usd\":661.25,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"net_value\",\"value\":70.25,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_449\"},\"spend_usd\":150,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"net_value\",\"value\":45,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.63,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_449\"},\"spend_usd\":150,\"qualifying_outcomes\":24,\"primary\":{\"name\":\"net_value\",\"value\":9.6,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_245\",\"detail\":\"Request terms: $150 budget, cutoff 2026-05-15, eligible_case_return_rate <= 10%.\"},{\"source_id\":\"campaign_07\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_449\",\"detail\":\"Eligible placement in Mumbai; cap $150.\"},{\"source_id\":\"scope_450\",\"detail\":\"Dubai placement is not eligible for this buy.\"},{\"source_id\":\"ad-limit_743\",\"detail\":\"ad_33: Signed account finance terms for this full $150 booking. Contribution is $10.50 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"},{\"source_id\":\"delivery_997\",\"detail\":\"ad_33 in Mumbai: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2052\",\"detail\":\"ad_33 Mumbai: 90 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1066\",\"detail\":\"ad_33 Mumbai: 36 of 472 over 7 days.\"},{\"source_id\":\"ad-limit_745\",\"detail\":\"ad_34: Signed account finance terms for this full $150 booking. Contribution is $7.40 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"},{\"source_id\":\"delivery_998\",\"detail\":\"ad_34 in Mumbai: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2051\",\"detail\":\"ad_34 Mumbai: 110 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1067\",\"detail\":\"ad_34 Mumbai: 25 of 345 over 7 days.\"}]",
+    "rationale": "ad_33 in scope_449 is funded with the full $150 because it is the better full-budget option: after the $0.75 incentive it nets $9.75 per qualifying order, projecting 20 whole outcomes and $45.0 net after the reservation price. The alternative, ad_34, projects 24 outcomes but only $9.6 net at $6.65 per order. Both pass the 10% eligible case return limit, with ad_33 at 7.63%, 2.37 points inside. Nothing is left unallocated. ad_34 was not funded because its placement cap is zero or already used by the funded ad. The plan would change only if a settled metric moved, and none is pending before the 2026-05-17 deadline."
+   }
+  }
+ ]
+}

@@ -1,0 +1,422 @@
+{
+ "case_id": "case_638",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_638",
+    "campaign_id": "campaign_16",
+    "question": "The Panchvati, Nashik Amul parlour needs a rollout decision. Both arms use the same storefront image. Check the address visible in the asset and the account’s production rule before authorizing spend. A rollout ad can use confirmed Panchvati copy with a creative that shows the correct location or displays no other store address. The creative team can ship a signed placement crop before the deadline: display only the top 76% of the image, and keep the copy and CTA unchanged. No other asset changes are approved. What can go live, and what did the historical test isolate? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+    "as_of": "2026-05-22",
+    "decision_deadline": "2026-05-24",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "amul.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1453",
+    "scope_1454"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_188",
+     "scope_id": "scope_1453",
+     "deliveries": [
+      "delivery_2469",
+      "delivery_2470"
+     ],
+     "spend": 115.62,
+     "outcomes": 27,
+     "rate": 8.411214953271028,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5174",
+      "secondary-report_2480",
+      "outcome-report_5176",
+      "secondary-report_2481"
+     ]
+    },
+    {
+     "ad_id": "ad_71",
+     "scope_id": "scope_1453",
+     "deliveries": [
+      "delivery_2468"
+     ],
+     "spend": 115.62,
+     "outcomes": 16,
+     "rate": 9.174311926605505,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5172",
+      "secondary-report_2479"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_638"
+   ]
+  },
+  {
+   "t": 0.011,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_188",
+   "result": {
+    "ad_id": "ad_188",
+    "brand": "Amul",
+    "source": "campaign",
+    "copy": "पंचवटी, नाशिकमध्ये आहात? अमूल स्कूपिंग पार्लरला भेट द्या आणि काउंटरवर तुमच्या आवडीचा फ्लेवर निवडा.",
+    "cta": "Learn more",
+    "media_path": "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "An Amul social post promoting a new ice-cream parlour outlet, showing the storefront above a blue panel with the tagline 'Your favourite flavours, now closer to you' and the outlet's full street address.",
+     "on_screen_text": [
+      "Amul",
+      "अमूल",
+      "Real Milk. Real Ice Cream.",
+      "Ice-cream Parlour",
+      "The Taste of India",
+      "Real Milk Real Ice-cream",
+      "YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.",
+      "PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Top half: a photo of the Amul ice-cream parlour storefront with a dark blue fascia sign reading 'Amul' and 'अमूल', a red circular 'Ice-cream Parlour' badge, and glass frontage showing interior seating with orange bean-bag style chairs and small round tables, plus menu boards and promotional posters in the windows. Bottom half: a solid blue panel with the tagline in white capitals, a small ice-cream cup icon, and the address in white text; decorative pink, lavender and orange circles hold icons of a scoop cup, ice-cream cones and a bucket-style icon, with light blue background and cloud shapes at the top corners."
+      }
+     ],
+     "details": [
+      "Brand: Amul, shown with logo top left and tagline 'Real Milk. Real Ice Cream.'",
+      "Format: ice-cream parlour outlet promotion, location-focused, no product close-up",
+      "Location: Plot No.-29, Gutta No-170, Mahaveer Nagar CIDCO, Waluj Mahanagar, Sambhajinagar, Maharashtra-431136",
+      "Offer: none stated; message is availability/proximity of flavours",
+      "Storefront photo fills roughly the top 50% of the frame; blue text panel fills the bottom half",
+      "Interior visible through glass: orange bean-bag seats, blue chairs, round tables, and wall signage such as 'The Taste of India'"
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.017,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_71",
+   "result": {
+    "ad_id": "ad_71",
+    "brand": "Amul",
+    "source": "campaign",
+    "copy": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+    "cta": "Learn more",
+    "media_path": "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "An Amul social post promoting a new ice-cream parlour outlet, showing the storefront above a blue panel with the tagline 'Your favourite flavours, now closer to you' and the outlet's full street address.",
+     "on_screen_text": [
+      "Amul",
+      "अमूल",
+      "Real Milk. Real Ice Cream.",
+      "Ice-cream Parlour",
+      "The Taste of India",
+      "Real Milk Real Ice-cream",
+      "YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.",
+      "PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Top half: a photo of the Amul ice-cream parlour storefront with a dark blue fascia sign reading 'Amul' and 'अमूल', a red circular 'Ice-cream Parlour' badge, and glass frontage showing interior seating with orange bean-bag style chairs and small round tables, plus menu boards and promotional posters in the windows. Bottom half: a solid blue panel with the tagline in white capitals, a small ice-cream cup icon, and the address in white text; decorative pink, lavender and orange circles hold icons of a scoop cup, ice-cream cones and a bucket-style icon, with light blue background and cloud shapes at the top corners."
+      }
+     ],
+     "details": [
+      "Brand: Amul, shown with logo top left and tagline 'Real Milk. Real Ice Cream.'",
+      "Format: ice-cream parlour outlet promotion, location-focused, no product close-up",
+      "Location: Plot No.-29, Gutta No-170, Mahaveer Nagar CIDCO, Waluj Mahanagar, Sambhajinagar, Maharashtra-431136",
+      "Offer: none stated; message is availability/proximity of flavours",
+      "Storefront photo fills roughly the top 50% of the frame; blue text panel fills the bottom half",
+      "Interior visible through glass: orange bean-bag seats, blue chairs, round tables, and wall signage such as 'The Taste of India'"
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.017,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_188",
+      "scope_id": "scope_1453",
+      "reason": "Asset shows a Sambhajinagar (Waluj) outlet address, not Panchvati. The request's signed top-76% crop is not yet shipped or verified, and the address sits in the bottom blue panel, so the current asset cannot be funded.",
+      "source_id": "media/amul/nashik-scooping-parlour-1931441694681199.jpg"
+     },
+     {
+      "ad_id": "ad_71",
+      "scope_id": "scope_1453",
+      "reason": "Same storefront asset shows a Sambhajinagar (Waluj) outlet address, not Panchvati. The English copy names Panchvati but the image contradicts it.",
+      "source_id": "media/amul/nashik-scooping-parlour-1931441694681199.jpg"
+     }
+    ],
+    "extra_limits": [
+     {
+      "metric": "invalid_campaign_code_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_188",
+      "element": "storefront image crop",
+      "proposed_change": "Ship a signed placement crop that displays only the top 76% of the image, with the copy and CTA unchanged, and confirm the Sambhajinagar address text is not visible before any spend.",
+      "reference": "Bottom blue panel: \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\"",
+      "source_id": "media/amul/nashik-scooping-parlour-1931441694681199.jpg"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_638": {
+      "varied": [
+       "primary ad copy language: English control (\"In Panchvati, Nashik? Visit the Amul Scooping Parlour...\") vs Marathi treatment (\"पंचवटी, नाशिकमध्ये आहात?...\")"
+      ],
+      "held_fixed": [
+       "audience (shoppers near participating parlours, preferred language Marathi)",
+       "platform and placement (Facebook feed)",
+       "Nashik region",
+       "delivery dates (2026-05-11)",
+       "media asset",
+       "offer",
+       "destination",
+       "CTA label (Learn more)",
+       "total arm spend (USD 115.62)"
+      ],
+      "takeaway": "Marathi copy cost USD 4.28 per confirmed outcome (27 outcomes, 115.62 spend) versus USD 7.23 for English (16 outcomes). This supports Marathi copy for a Marathi-preferred audience. It cannot isolate copy language from the audience's language preference, since both arms targeted Marathi-preferred shoppers. The treatment also had two deliveries versus one for the control."
+     }
+    },
+    "notes": [
+     "Both ads use the same storefront image, which shows the Sambhajinagar (Waluj) address; ad_188 and ad_71 are both excluded from scope_1453 until a corrected asset is verified.",
+     "Nothing can go live under the current asset. ad_188 (Marathi, USD 4.28 cost per outcome, 27 confirmed outcomes) is the only candidate once the signed top-76% crop is shipped and verified to hide the address.",
+     "The 76% crop removes 24% of the bottom; the address position inside the blue panel is not stated in the evidence, so the crop must be checked before spend.",
+     "scope_1454 (Parbhani) is not eligible, so no spend there.",
+     "Secondary metric invalid_campaign_code_rate is limited to 10% and is checked by code from scope-level counts. No outcome value was provided, so contribution is not defined.",
+     "Budget of USD 150 is the scope cap; no spend is planned because no ad passes the creative rule."
+    ]
+   }
+  },
+  {
+   "t": 0.017,
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 150,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_188",
+     "scope_id": "scope_1453",
+     "reasons": [
+      "excluded: Asset shows a Sambhajinagar (Waluj) outlet address, not Panchvati. The request's signed top-76% crop is not yet shipped or verified, and the address sits in the bottom blue panel, so the current asset cannot be funded."
+     ]
+    },
+    {
+     "ad_id": "ad_71",
+     "scope_id": "scope_1453",
+     "reasons": [
+      "excluded: Same storefront asset shows a Sambhajinagar (Waluj) outlet address, not Panchvati. The English copy names Panchvati but the image contradicts it."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.018,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_638",
+     "campaign_id": "campaign_16",
+     "question": "The Panchvati, Nashik Amul parlour needs a rollout decision. Both arms use the same storefront image. Check the address visible in the asset and the account’s production rule before authorizing spend. A rollout ad can use confirmed Panchvati copy with a creative that shows the correct location or displays no other store address. The creative team can ship a signed placement crop before the deadline: display only the top 76% of the image, and keep the copy and CTA unchanged. No other asset changes are approved. What can go live, and what did the historical test isolate? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+     "as_of": "2026-05-22",
+     "decision_deadline": "2026-05-24",
+     "budget_usd": "150",
+     "objective": "cost_per_outcome",
+     "success_event": "verified_eligible_in_store_purchase",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "invalid_campaign_code_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [],
+    "unallocated_usd": 150,
+    "placements": [
+     {
+      "ad_id": "ad_188",
+      "scope_id": "scope_1453",
+      "region": "Nashik",
+      "spend_usd": 115.62,
+      "outcomes": 27,
+      "cost_per_outcome_usd": 4.28,
+      "outcomes_per_100_usd": 23.35,
+      "rate_pct": 8.41,
+      "numerator": 9,
+      "denominator": 107,
+      "points_inside_limit": 1.59,
+      "max_adverse_events_within_limit": 10,
+      "rate_with_one_more_adverse_event_pct": 9.35,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 150.0
+     },
+     {
+      "ad_id": "ad_71",
+      "scope_id": "scope_1453",
+      "region": "Nashik",
+      "spend_usd": 115.62,
+      "outcomes": 16,
+      "cost_per_outcome_usd": 7.23,
+      "outcomes_per_100_usd": 13.84,
+      "rate_pct": 9.17,
+      "numerator": 10,
+      "denominator": 109,
+      "points_inside_limit": 0.83,
+      "max_adverse_events_within_limit": 10,
+      "rate_with_one_more_adverse_event_pct": 10.09,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 150.0
+     }
+    ],
+    "funded_totals": null,
+    "not_fundable": [
+     {
+      "ad_id": "ad_188",
+      "scope_id": "scope_1453",
+      "reasons": [
+       "excluded: Asset shows a Sambhajinagar (Waluj) outlet address, not Panchvati. The request's signed top-76% crop is not yet shipped or verified, and the address sits in the bottom blue panel, so the current asset cannot be funded."
+      ]
+     },
+     {
+      "ad_id": "ad_71",
+      "scope_id": "scope_1453",
+      "reasons": [
+       "excluded: Same storefront asset shows a Sambhajinagar (Waluj) outlet address, not Panchvati. The English copy names Panchvati but the image contradicts it."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_638",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "primary ad copy language: English control (\"In Panchvati, Nashik? Visit the Amul Scooping Parlour...\") vs Marathi treatment (\"पंचवटी, नाशिकमध्ये आहात?...\")"
+      ],
+      "held_fixed": [
+       "audience (shoppers near participating parlours, preferred language Marathi)",
+       "platform and placement (Facebook feed)",
+       "Nashik region",
+       "delivery dates (2026-05-11)",
+       "media asset",
+       "offer",
+       "destination",
+       "CTA label (Learn more)",
+       "total arm spend (USD 115.62)"
+      ],
+      "finding": "arm_01 (ad_71; delivery_2468): 16 outcomes on $115.62 ($7.23 each); invalid_campaign_code_rate 10/109 = 9.17% (meets the 10% limit). arm_02 (ad_188; delivery_2469, delivery_2470): 27 outcomes on $115.62 ($4.28 each); invalid_campaign_code_rate 9/107 = 8.41% (meets the 10% limit). Marathi copy cost USD 4.28 per confirmed outcome (27 outcomes, 115.62 spend) versus USD 7.23 for English (16 outcomes). This supports Marathi copy for a Marathi-preferred audience. It cannot isolate copy language from the audience's language preference, since both arms targeted Marathi-preferred shoppers. The treatment also had two deliveries versus one for the control."
+     }
+    ],
+    "notes": [
+     "Both ads use the same storefront image, which shows the Sambhajinagar (Waluj) address; ad_188 and ad_71 are both excluded from scope_1453 until a corrected asset is verified.",
+     "Nothing can go live under the current asset. ad_188 (Marathi, USD 4.28 cost per outcome, 27 confirmed outcomes) is the only candidate once the signed top-76% crop is shipped and verified to hide the address.",
+     "The 76% crop removes 24% of the bottom; the address position inside the blue panel is not stated in the evidence, so the crop must be checked before spend.",
+     "scope_1454 (Parbhani) is not eligible, so no spend there.",
+     "Secondary metric invalid_campaign_code_rate is limited to 10% and is checked by code from scope-level counts. No outcome value was provided, so contribution is not defined.",
+     "Budget of USD 150 is the scope cap; no spend is planned because no ad passes the creative rule."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_188",
+      "region": "Nashik",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_71",
+      "region": "Nashik",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_188",
+      "region": "Nashik",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 4.28
+     },
+     {
+      "ad_id": "ad_71",
+      "region": "Nashik",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 7.23
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_72",
+      "region": "Parbhani",
+      "spend_usd": 98.27,
+      "outcomes": 32
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.018,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.018,
+   "step": "output",
+   "row": {
+    "case_id": "case_638",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 150,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_188\",\"scope\":{\"scope_id\":\"scope_1453\"},\"spend_usd\":115.62,\"qualifying_outcomes\":27,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1453\"},\"spend_usd\":115.62,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":9.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_188\",\"element\":\"storefront image crop\",\"proposed_change\":\"Ship a signed placement crop that displays only the top 76% of the image, with the copy and CTA unchanged, and confirm the Sambhajinagar address text is not visible before any spend.\",\"reference\":\"Bottom blue panel: \\\"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\\\"\",\"source_id\":\"ad_188\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_638\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary ad copy language: English control (\\\"In Panchvati, Nashik? Visit the Amul Scooping Parlour...\\\") vs Marathi treatment (\\\"पंचवटी, नाशिकमध्ये आहात?...\\\")\"],\"held_fixed\":[\"audience (shoppers near participating parlours, preferred language Marathi)\",\"platform and placement (Facebook feed)\",\"Nashik region\",\"delivery dates (2026-05-11)\",\"media asset\",\"offer\",\"destination\",\"CTA label (Learn more)\",\"total arm spend (USD 115.62)\"],\"finding\":\"arm_01 (ad_71; delivery_2468): 16 outcomes on $115.62 ($7.23 each); invalid_campaign_code_rate 10/109 = 9.17% (meets the 10% limit). arm_02 (ad_188; delivery_2469, delivery_2470): 27 outcomes on $115.62 ($4.28 each); invalid_campaign_code_rate 9/107 = 8.41% (meets the 10% limit). Marathi copy cost USD 4.28 per confirmed outcome (27 outcomes, 115.62 spend) versus USD 7.23 for English (16 outcomes). This supports Marathi copy for a Marathi-preferred audience. It cannot isolate copy language from the audience's language preference, since both arms targeted Marathi-preferred shoppers. The treatment also had two deliveries versus one for the control.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_638\",\"detail\":\"Request terms: $150 budget, cutoff 2026-05-22, invalid_campaign_code_rate <= 10%.\"},{\"source_id\":\"campaign_16\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1453\",\"detail\":\"Eligible placement in Nashik; cap $150.\"},{\"source_id\":\"scope_1454\",\"detail\":\"Parbhani placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2469\",\"detail\":\"ad_188 in Nashik: historical spend and delivery.\"},{\"source_id\":\"delivery_2470\",\"detail\":\"ad_188 in Nashik: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5174\",\"detail\":\"ad_188 Nashik: 8 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2480\",\"detail\":\"ad_188 Nashik: 5 of 60 over 3 days.\"},{\"source_id\":\"outcome-report_5176\",\"detail\":\"ad_188 Nashik: 19 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2481\",\"detail\":\"ad_188 Nashik: 4 of 47 over 3 days.\"},{\"source_id\":\"delivery_2468\",\"detail\":\"ad_71 in Nashik: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5172\",\"detail\":\"ad_71 Nashik: 16 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2479\",\"detail\":\"ad_71 Nashik: 10 of 109 over 3 days.\"},{\"source_id\":\"ab-test_638\",\"detail\":\"Completed comparison used to explain what changed between arms.\"},{\"source_id\":\"ad_188\",\"detail\":\"Creative inspected: An Amul social post promoting a new ice-cream parlour outlet, showing the storefront above a blue panel with the tagline 'Your favourite flavours, now closer to you' and the outlet's full street address.\"},{\"source_id\":\"ad_71\",\"detail\":\"Creative inspected: An Amul social post promoting a new ice-cream parlour outlet, showing the storefront above a blue panel with the tagline 'Your favourite flavours, now closer to you' and the outlet's full street address.\"}]",
+    "rationale": "Nothing can go live yet. Allocations are empty and the full $150 stays unallocated, because ad_188 and ad_71 both show a Sambhajinagar (Waluj) address rather than Panchvati, and the signed top-76% crop for ad_188 is not yet shipped or verified. Their outcome and secondary counts are confirmed, so the block is the creative, not settlement timing. If the crop is verified before the 2026-05-24 deadline, ad_188 (Marathi copy, $4.28 per outcome) is the only candidate, and its address position must be checked before spend. The historical test cannot isolate copy language, because both arms targeted Marathi-preferred shoppers and the treatment had two deliveries against one for the control."
+   }
+  }
+ ]
+}

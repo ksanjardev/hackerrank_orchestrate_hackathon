@@ -1,0 +1,312 @@
+{
+ "case_id": "case_48",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_48",
+    "campaign_id": "campaign_12",
+    "question": "The account team credits a single creative edit for the improvement in attended qualified demos. What can we claim and where could we repeat it? Count one attended Token Spend Management demo per qualifying company.",
+    "as_of": "2026-01-16",
+    "decision_deadline": "2026-01-20",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "qualified_demo_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "20"
+   }
+  },
+  {
+   "t": 0.019,
+   "step": "tool:get_brief",
+   "file": "ramp.md"
+  },
+  {
+   "t": 0.019,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_173",
+    "scope_174"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_160",
+     "scope_id": "scope_173",
+     "deliveries": [
+      "delivery_594"
+     ],
+     "spend": 342.36,
+     "outcomes": 100,
+     "rate": 19.2,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1244",
+      "secondary-report_686"
+     ]
+    },
+    {
+     "ad_id": "ad_54",
+     "scope_id": "scope_173",
+     "deliveries": [
+      "delivery_593"
+     ],
+     "spend": 342.36,
+     "outcomes": 44,
+     "rate": 18.75,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1242",
+      "secondary-report_685"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.019,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_48"
+   ]
+  },
+  {
+   "t": 0.02,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "qualified_demo_no_show_rate",
+      "operator": "<=",
+      "limit_pct": 20
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_54",
+      "element": "opening line of caption",
+      "proposed_change": "Add the opening line \"See which team owns a charge before your next AI-spend review.\" before the existing body copy, keeping the body copy, CTA \"Learn More\" and media asset unchanged.",
+      "reference": "See which team owns a charge before your next AI-spend review.",
+      "source_id": "outcome-report_1244"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_48": {
+      "varied": [
+       "Opening line added before the body copy: control (ad_54) starts with \"Need to know which teams own your AI spend?\"; treatment (ad_160) starts with \"See which team owns a charge before your next AI-spend review.\""
+      ],
+      "held_fixed": [
+       "audience (Finance leads trying to trace AI charges to teams)",
+       "platform and placement (LinkedIn feed, web, en-US)",
+       "region (Northeast)",
+       "delivery date (2025-10-13)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label (Learn More)",
+       "total arm spend (342.36 USD each)"
+      ],
+      "takeaway": "Supports a claim that, in one Northeast LinkedIn run on 2025-10-13, adding the opening line was followed by 100 confirmed attended outcomes at 3.42 USD per outcome versus 44 at 7.78 USD for the control. It cannot isolate creative quality from delivery noise: it is a single day, a single region, one delivery per arm, and no replication or interval. The outcome snapshots have a null definition, so the attended-qualified-demo counting rule is not verified. Demo_booked qualifying shares also differed (68.97% vs 23.66%), so the downstream funnel is not confirmed as the same. It does not establish that the edit will repeat on West Coast, where scope_174 is not eligible."
+     }
+    },
+    "notes": [
+     "The only completed test (ab-test_48) compared ad_54 (control, 44 outcomes, 7.78 USD per outcome) and ad_160 (treatment with the added opening line, 100 outcomes, 3.42 USD per outcome), each with 342.36 USD spend on the same day.",
+     "Both ads meet the secondary no-show limit (qualified_demo_no_show_rate <= 20%): ad_160 at 19.2% and ad_54 at 18.75%.",
+     "The one-line edit is only evidenced in Northeast (scope_173). scope_174 (West Coast) is not eligible, so the edit cannot be claimed or repeated there on current evidence.",
+     "Claim limit: the evidence supports the edit as associated with more confirmed attended outcomes in this one test. It does not establish a repeatable lift, because the test had one day, one region and no replication.",
+     "Repeat option: run the opening-line variant again in Northeast, or make scope_174 eligible before any West Coast test. No new test sample or budget split is specified in the request, so none is set here.",
+     "The request's 130 USD budget matches the Northeast scope cap (scope_173, max_spend_usd 130), and the brief's 380 USD testing allowance is not used in this policy."
+    ]
+   }
+  },
+  {
+   "t": 0.02,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_160",
+     "scope": {
+      "scope_id": "scope_173"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.021,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_48",
+     "campaign_id": "campaign_12",
+     "question": "The account team credits a single creative edit for the improvement in attended qualified demos. What can we claim and where could we repeat it? Count one attended Token Spend Management demo per qualifying company.",
+     "as_of": "2026-01-16",
+     "decision_deadline": "2026-01-20",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "attended_qualified_token_spend_demo",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "qualified_demo_no_show_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "20"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_160",
+      "scope": {
+       "scope_id": "scope_173"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_160",
+      "scope_id": "scope_173",
+      "region": "Northeast",
+      "spend_usd": 342.36,
+      "outcomes": 100,
+      "cost_per_outcome_usd": 3.42,
+      "outcomes_per_100_usd": 29.21,
+      "rate_pct": 19.2,
+      "numerator": 24,
+      "denominator": 125,
+      "points_inside_limit": 0.8,
+      "max_adverse_events_within_limit": 25,
+      "rate_with_one_more_adverse_event_pct": 20.0,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_54",
+      "scope_id": "scope_173",
+      "region": "Northeast",
+      "spend_usd": 342.36,
+      "outcomes": 44,
+      "cost_per_outcome_usd": 7.78,
+      "outcomes_per_100_usd": 12.85,
+      "rate_pct": 18.75,
+      "numerator": 33,
+      "denominator": 176,
+      "points_inside_limit": 1.25,
+      "max_adverse_events_within_limit": 35,
+      "rate_with_one_more_adverse_event_pct": 19.32,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 130.0,
+     "historical_spend_usd": 342.36,
+     "historical_outcomes": 100,
+     "pooled_cost_per_outcome_usd": 3.42,
+     "pooled_numerator": 24,
+     "pooled_denominator": 125,
+     "pooled_rate_pct": 19.2
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_48",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "Opening line added before the body copy: control (ad_54) starts with \"Need to know which teams own your AI spend?\"; treatment (ad_160) starts with \"See which team owns a charge before your next AI-spend review.\""
+      ],
+      "held_fixed": [
+       "audience (Finance leads trying to trace AI charges to teams)",
+       "platform and placement (LinkedIn feed, web, en-US)",
+       "region (Northeast)",
+       "delivery date (2025-10-13)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label (Learn More)",
+       "total arm spend (342.36 USD each)"
+      ],
+      "finding": "arm_01 (ad_54; delivery_593): 44 outcomes on $342.36 ($7.78 each); qualified_demo_no_show_rate 33/176 = 18.75% (meets the 20% limit). arm_02 (ad_160; delivery_594): 100 outcomes on $342.36 ($3.42 each); qualified_demo_no_show_rate 24/125 = 19.20% (meets the 20% limit). Supports a claim that, in one Northeast LinkedIn run on 2025-10-13, adding the opening line was followed by 100 confirmed attended outcomes at 3.42 USD per outcome versus 44 at 7.78 USD for the control. It cannot isolate creative quality from delivery noise: it is a single day, a single region, one delivery per arm, and no replication or interval. The outcome snapshots have a null definition, so the attended-qualified-demo counting rule is not verified. Demo_booked qualifying shares also differed (68.97% vs 23.66%), so the downstream funnel is not confirmed as the same. It does not establish that the edit will repeat on West Coast, where scope_174 is not eligible."
+     }
+    ],
+    "notes": [
+     "The only completed test (ab-test_48) compared ad_54 (control, 44 outcomes, 7.78 USD per outcome) and ad_160 (treatment with the added opening line, 100 outcomes, 3.42 USD per outcome), each with 342.36 USD spend on the same day.",
+     "Both ads meet the secondary no-show limit (qualified_demo_no_show_rate <= 20%): ad_160 at 19.2% and ad_54 at 18.75%.",
+     "The one-line edit is only evidenced in Northeast (scope_173). scope_174 (West Coast) is not eligible, so the edit cannot be claimed or repeated there on current evidence.",
+     "Claim limit: the evidence supports the edit as associated with more confirmed attended outcomes in this one test. It does not establish a repeatable lift, because the test had one day, one region and no replication.",
+     "Repeat option: run the opening-line variant again in Northeast, or make scope_174 eligible before any West Coast test. No new test sample or budget split is specified in the request, so none is set here.",
+     "The request's 130 USD budget matches the Northeast scope cap (scope_173, max_spend_usd 130), and the brief's 380 USD testing allowance is not used in this policy."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_160",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_54",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_54",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 7.78
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_55",
+      "region": "West Coast",
+      "spend_usd": 291.0,
+      "outcomes": 120
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.025,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.025,
+   "step": "output",
+   "row": {
+    "case_id": "case_48",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_160\",\"scope\":{\"scope_id\":\"scope_173\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_160\",\"scope\":{\"scope_id\":\"scope_173\"},\"spend_usd\":342.36,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.42,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":19.2,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_173\"},\"spend_usd\":342.36,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":18.75,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_54\",\"element\":\"opening line of caption\",\"proposed_change\":\"Add the opening line \\\"See which team owns a charge before your next AI-spend review.\\\" before the existing body copy, keeping the body copy, CTA \\\"Learn More\\\" and media asset unchanged.\",\"reference\":\"See which team owns a charge before your next AI-spend review.\",\"source_id\":\"outcome-report_1244\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_48\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening line added before the body copy: control (ad_54) starts with \\\"Need to know which teams own your AI spend?\\\"; treatment (ad_160) starts with \\\"See which team owns a charge before your next AI-spend review.\\\"\"],\"held_fixed\":[\"audience (Finance leads trying to trace AI charges to teams)\",\"platform and placement (LinkedIn feed, web, en-US)\",\"region (Northeast)\",\"delivery date (2025-10-13)\",\"media asset\",\"offer\",\"original body copy\",\"CTA label (Learn More)\",\"total arm spend (342.36 USD each)\"],\"finding\":\"arm_01 (ad_54; delivery_593): 44 outcomes on $342.36 ($7.78 each); qualified_demo_no_show_rate 33/176 = 18.75% (meets the 20% limit). arm_02 (ad_160; delivery_594): 100 outcomes on $342.36 ($3.42 each); qualified_demo_no_show_rate 24/125 = 19.20% (meets the 20% limit). Supports a claim that, in one Northeast LinkedIn run on 2025-10-13, adding the opening line was followed by 100 confirmed attended outcomes at 3.42 USD per outcome versus 44 at 7.78 USD for the control. It cannot isolate creative quality from delivery noise: it is a single day, a single region, one delivery per arm, and no replication or interval. The outcome snapshots have a null definition, so the attended-qualified-demo counting rule is not verified. Demo_booked qualifying shares also differed (68.97% vs 23.66%), so the downstream funnel is not confirmed as the same. It does not establish that the edit will repeat on West Coast, where scope_174 is not eligible.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_48\",\"detail\":\"Request terms: $130 budget, cutoff 2026-01-16, qualified_demo_no_show_rate <= 20%.\"},{\"source_id\":\"campaign_12\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_173\",\"detail\":\"Eligible placement in Northeast; cap $130.\"},{\"source_id\":\"scope_174\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_594\",\"detail\":\"ad_160 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1244\",\"detail\":\"ad_160 Northeast: 100 qualifying outcomes.\"},{\"source_id\":\"secondary-report_686\",\"detail\":\"ad_160 Northeast: 24 of 125 over 3 days.\"},{\"source_id\":\"delivery_593\",\"detail\":\"ad_54 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1242\",\"detail\":\"ad_54 Northeast: 44 qualifying outcomes.\"},{\"source_id\":\"secondary-report_685\",\"detail\":\"ad_54 Northeast: 33 of 176 over 3 days.\"},{\"source_id\":\"ab-test_48\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "We can claim only that, in one Northeast test on 2025-10-13, opening-line ad_160 had 100 confirmed attended outcomes at $3.42 each versus 44 at $7.78 for control ad_54, both meeting the 20% no-show limit. We cannot claim a repeatable lift: it was one day, one region, one delivery per arm, the attended-demo counting rule is unverified, and demo-booked shares differed. The $130 funds ad_160 in Northeast (scope_173), and ad_54 gets nothing because its cap is used. Repeat only by rerunning the variant in Northeast; West Coast (scope_174) is not eligible."
+   }
+  }
+ ]
+}

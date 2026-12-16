@@ -1,0 +1,437 @@
+{
+ "case_id": "case_561",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_561",
+    "campaign_id": "campaign_15",
+    "question": "Review the A/B report for fulfilled featured multipack orders. Can the team apply the proposed creative edit in Greater London before the next flight? Count each paid order for the featured multipack once it is fulfilled.",
+    "as_of": "2026-12-19",
+    "decision_deadline": "2026-12-22",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "stock_related_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "red-bull.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_187",
+    "scope_188"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_166",
+     "scope_id": "scope_187",
+     "deliveries": [
+      "delivery_615"
+     ],
+     "spend": 641.41,
+     "outcomes": 161,
+     "rate": null,
+     "meets_limit": null,
+     "sources": [
+      "outcome-report_1286",
+      "secondary-report_707"
+     ]
+    },
+    {
+     "ad_id": "ad_67",
+     "scope_id": "scope_187",
+     "deliveries": [
+      "delivery_614"
+     ],
+     "spend": 641.41,
+     "outcomes": 98,
+     "rate": 7.291666666666667,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1284",
+      "secondary-report_706"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_561"
+   ]
+  },
+  {
+   "t": 11.724,
+   "step": "self_check",
+   "missing": [
+    "test"
+   ],
+   "added": {
+    "test": {
+     "arms": [
+      "control: caption opens 'Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.'",
+      "treatment: caption opens 'Check participating retailers for the featured multipack before the holidays.'"
+     ],
+     "base_ad_id": "ad_67",
+     "varied": [
+      "opening caption line"
+     ],
+     "held_fixed": [
+      "audience (Shoppers adding drinks to a festive grocery order)",
+      "platform (Instagram)",
+      "placement (instagram_feed)",
+      "region (Greater London)",
+      "delivery date (2026-12-05)",
+      "media asset",
+      "offer",
+      "original body copy",
+      "CTA label (Learn more)",
+      "total arm spend (641.41 USD each)"
+     ],
+     "decision_rule": "Prefer the arm with lower cost per fulfilled featured-multipack order only if its stock_related_cancellation_rate is within 8% and the outcome definition confirms fulfilment counting; the completed single-day test is directional only.",
+     "arm_media_usd": 641.41,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": "2026-12-05",
+     "result_needed_by": "2026-12-22"
+    }
+   }
+  },
+  {
+   "t": 11.724,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "extra_limits": [
+     {
+      "metric": "stock_related_cancellation_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_166",
+      "element": "caption opening line",
+      "proposed_change": "Apply the tested opening line to the Greater London featured multipack ad: \"Check participating retailers for the featured multipack before the holidays.\" Keep the existing body copy and \"Learn more\" CTA unchanged.",
+      "reference": "Check participating retailers for the featured multipack before the holidays.",
+      "source_id": "outcome-report_1286"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_561": {
+      "varied": [
+       "opening caption line: control opens \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\" vs treatment opens \"Check participating retailers for the featured multipack before the holidays.\""
+      ],
+      "held_fixed": [
+       "audience (Shoppers adding drinks to a festive grocery order)",
+       "platform (Instagram)",
+       "placement (instagram_feed)",
+       "Greater London",
+       "delivery date (2026-12-05)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label (Learn more)",
+       "total arm spend (641.41 each)"
+      ],
+      "takeaway": "Supports that the treatment opening line (ad_166) had lower cost per outcome in this single-day, one-delivery-per-arm test: 3.98 vs 6.54 USD, 161 vs 98 outcomes. It cannot isolate the effect from day-to-day variation or randomization noise, since each arm ran as one delivery with no significance test. The secondary stock-related cancellation rate is reported for the control (7.29%, within the 8% limit) but not for the treatment, so the treatment's compliance with the limit is unverified. The outcome definition is null in both snapshots, so fulfilment counting cannot be confirmed from these records."
+     }
+    },
+    "notes": [
+     "ad_166 (treatment) cost per outcome was 3.98 USD on 161 outcomes; ad_67 (control) was 6.54 USD on 98 outcomes, both on 641.41 USD spend in scope_187.",
+     "ad_67 stock-related cancellation rate was 7.29% (49/672), inside the 8% limit with 0.71 points of headroom; one more adverse event would make it 7.44%, still inside.",
+     "ad_166 has no stock-related cancellation rate in the performance record, so it cannot be confirmed as meeting the 8% limit before funding.",
+     "The outcome definition for both snapshots is null, so the request's rule of counting each fulfilled paid featured-pack order once cannot be verified from these records.",
+     "scope_187 (Greater London) has a 145 USD cap; scope_188 (West Midlands) is not eligible and is not part of this decision."
+    ],
+    "test": {
+     "arms": [
+      "control: caption opens 'Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.'",
+      "treatment: caption opens 'Check participating retailers for the featured multipack before the holidays.'"
+     ],
+     "base_ad_id": "ad_67",
+     "varied": [
+      "opening caption line"
+     ],
+     "held_fixed": [
+      "audience (Shoppers adding drinks to a festive grocery order)",
+      "platform (Instagram)",
+      "placement (instagram_feed)",
+      "region (Greater London)",
+      "delivery date (2026-12-05)",
+      "media asset",
+      "offer",
+      "original body copy",
+      "CTA label (Learn more)",
+      "total arm spend (641.41 USD each)"
+     ],
+     "decision_rule": "Prefer the arm with lower cost per fulfilled featured-multipack order only if its stock_related_cancellation_rate is within 8% and the outcome definition confirms fulfilment counting; the completed single-day test is directional only.",
+     "arm_media_usd": 641.41,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": "2026-12-05",
+     "result_needed_by": "2026-12-22"
+    }
+   }
+  },
+  {
+   "t": 11.725,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_67",
+     "scope": {
+      "scope_id": "scope_187"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_166",
+     "scope_id": "scope_187",
+     "reasons": [
+      "secondary pending",
+      "extra limit on stock_related_cancellation_rate not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 11.725,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_561",
+     "campaign_id": "campaign_15",
+     "question": "Review the A/B report for fulfilled featured multipack orders. Can the team apply the proposed creative edit in Greater London before the next flight? Count each paid order for the featured multipack once it is fulfilled.",
+     "as_of": "2026-12-19",
+     "decision_deadline": "2026-12-22",
+     "budget_usd": "145",
+     "objective": "cost_per_outcome",
+     "success_event": "fulfilled_featured_multipack_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "stock_related_cancellation_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_67",
+      "scope": {
+       "scope_id": "scope_187"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_166",
+      "scope_id": "scope_187",
+      "region": "Greater London",
+      "spend_usd": 641.41,
+      "outcomes": 161,
+      "cost_per_outcome_usd": 3.98,
+      "outcomes_per_100_usd": 25.1,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_67",
+      "scope_id": "scope_187",
+      "region": "Greater London",
+      "spend_usd": 641.41,
+      "outcomes": 98,
+      "cost_per_outcome_usd": 6.54,
+      "outcomes_per_100_usd": 15.28,
+      "rate_pct": 7.29,
+      "numerator": 49,
+      "denominator": 672,
+      "points_inside_limit": 0.71,
+      "max_adverse_events_within_limit": 53,
+      "rate_with_one_more_adverse_event_pct": 7.44,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 145.0,
+     "historical_spend_usd": 641.41,
+     "historical_outcomes": 98,
+     "pooled_cost_per_outcome_usd": 6.54,
+     "pooled_numerator": 49,
+     "pooled_denominator": 672,
+     "pooled_rate_pct": 7.29
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_166",
+      "scope_id": "scope_187",
+      "reasons": [
+       "secondary pending",
+       "extra limit on stock_related_cancellation_rate not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_561",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening caption line: control opens \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\" vs treatment opens \"Check participating retailers for the featured multipack before the holidays.\""
+      ],
+      "held_fixed": [
+       "audience (Shoppers adding drinks to a festive grocery order)",
+       "platform (Instagram)",
+       "placement (instagram_feed)",
+       "Greater London",
+       "delivery date (2026-12-05)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label (Learn more)",
+       "total arm spend (641.41 each)"
+      ],
+      "finding": "arm_01 (ad_67; delivery_614): 98 outcomes on $641.41 ($6.54 each); stock_related_cancellation_rate 49/672 = 7.29% (meets the 8% limit). arm_02 (ad_166; delivery_615): 161 outcomes on $641.41 ($3.98 each); stock_related_cancellation_rate pending. Supports that the treatment opening line (ad_166) had lower cost per outcome in this single-day, one-delivery-per-arm test: 3.98 vs 6.54 USD, 161 vs 98 outcomes. It cannot isolate the effect from day-to-day variation or randomization noise, since each arm ran as one delivery with no significance test. The secondary stock-related cancellation rate is reported for the control (7.29%, within the 8% limit) but not for the treatment, so the treatment's compliance with the limit is unverified. The outcome definition is null in both snapshots, so fulfilment counting cannot be confirmed from these records."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "control: caption opens 'Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.'",
+       "treatment: caption opens 'Check participating retailers for the featured multipack before the holidays.'"
+      ],
+      "varied": [
+       "opening caption line"
+      ],
+      "held_fixed": [
+       "audience (Shoppers adding drinks to a festive grocery order)",
+       "platform (Instagram)",
+       "placement (instagram_feed)",
+       "region (Greater London)",
+       "delivery date (2026-12-05)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label (Learn more)",
+       "total arm spend (641.41 USD each)"
+      ],
+      "decision_rule": "Prefer the arm with lower cost per fulfilled featured-multipack order only if its stock_related_cancellation_rate is within 8% and the outcome definition confirms fulfilment counting; the completed single-day test is directional only.",
+      "estimated_cost_usd": 1282.82,
+      "available_for_test_usd": 0,
+      "fits_budget": false
+     }
+    ],
+    "notes": [
+     "ad_166 (treatment) cost per outcome was 3.98 USD on 161 outcomes; ad_67 (control) was 6.54 USD on 98 outcomes, both on 641.41 USD spend in scope_187.",
+     "ad_67 stock-related cancellation rate was 7.29% (49/672), inside the 8% limit with 0.71 points of headroom; one more adverse event would make it 7.44%, still inside.",
+     "ad_166 has no stock-related cancellation rate in the performance record, so it cannot be confirmed as meeting the 8% limit before funding.",
+     "The outcome definition for both snapshots is null, so the request's rule of counting each fulfilled paid featured-pack order once cannot be verified from these records.",
+     "scope_187 (Greater London) has a 145 USD cap; scope_188 (West Midlands) is not eligible and is not part of this decision."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_166",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "pending",
+      "unsettled_reports": [
+       {
+        "report_id": "secondary-report_707",
+        "kind": "secondary",
+        "settles_on": "2026-12-23"
+       }
+      ]
+     },
+     {
+      "ad_id": "ad_67",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_166",
+      "region": "Greater London",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": 3.98
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_68",
+      "region": "West Midlands",
+      "spend_usd": 545.16,
+      "outcomes": 196
+     }
+    ],
+    "test_room": [
+     {
+      "cost_usd": 1282.82,
+      "available_usd": 0.0,
+      "arms": 2,
+      "cost_per_arm_usd": 641.41,
+      "available_per_arm_usd": 0.0,
+      "spare_usd": 0.0,
+      "shortfall_usd": 1282.82,
+      "shortfall_per_arm_usd": 641.41
+     }
+    ]
+   }
+  },
+  {
+   "t": 18.837,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 18.838,
+   "step": "output",
+   "row": {
+    "case_id": "case_561",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_187\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_166\",\"scope\":{\"scope_id\":\"scope_187\"},\"spend_usd\":641.41,\"qualifying_outcomes\":161,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.98,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_187\"},\"spend_usd\":641.41,\"qualifying_outcomes\":98,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":7.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_166\",\"element\":\"caption opening line\",\"proposed_change\":\"Apply the tested opening line to the Greater London featured multipack ad: \\\"Check participating retailers for the featured multipack before the holidays.\\\" Keep the existing body copy and \\\"Learn more\\\" CTA unchanged.\",\"reference\":\"Check participating retailers for the featured multipack before the holidays.\",\"source_id\":\"outcome-report_1286\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_561\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening caption line: control opens \\\"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\\\" vs treatment opens \\\"Check participating retailers for the featured multipack before the holidays.\\\"\"],\"held_fixed\":[\"audience (Shoppers adding drinks to a festive grocery order)\",\"platform (Instagram)\",\"placement (instagram_feed)\",\"Greater London\",\"delivery date (2026-12-05)\",\"media asset\",\"offer\",\"original body copy\",\"CTA label (Learn more)\",\"total arm spend (641.41 each)\"],\"finding\":\"arm_01 (ad_67; delivery_614): 98 outcomes on $641.41 ($6.54 each); stock_related_cancellation_rate 49/672 = 7.29% (meets the 8% limit). arm_02 (ad_166; delivery_615): 161 outcomes on $641.41 ($3.98 each); stock_related_cancellation_rate pending. Supports that the treatment opening line (ad_166) had lower cost per outcome in this single-day, one-delivery-per-arm test: 3.98 vs 6.54 USD, 161 vs 98 outcomes. It cannot isolate the effect from day-to-day variation or randomization noise, since each arm ran as one delivery with no significance test. The secondary stock-related cancellation rate is reported for the control (7.29%, within the 8% limit) but not for the treatment, so the treatment's compliance with the limit is unverified. The outcome definition is null in both snapshots, so fulfilment counting cannot be confirmed from these records.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"control: caption opens 'Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.'\",\"treatment: caption opens 'Check participating retailers for the featured multipack before the holidays.'\"],\"varied\":[\"opening caption line\"],\"held_fixed\":[\"audience (Shoppers adding drinks to a festive grocery order)\",\"platform (Instagram)\",\"placement (instagram_feed)\",\"region (Greater London)\",\"delivery date (2026-12-05)\",\"media asset\",\"offer\",\"original body copy\",\"CTA label (Learn more)\",\"total arm spend (641.41 USD each)\"],\"decision_rule\":\"Prefer the arm with lower cost per fulfilled featured-multipack order only if its stock_related_cancellation_rate is within 8% and the outcome definition confirms fulfilment counting; the completed single-day test is directional only.\",\"estimated_cost_usd\":1282.82,\"available_for_test_usd\":0,\"fits_budget\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_561\",\"detail\":\"Request terms: $145 budget, cutoff 2026-12-19, stock_related_cancellation_rate <= 8%.\"},{\"source_id\":\"campaign_15\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_187\",\"detail\":\"Eligible placement in Greater London; cap $145.\"},{\"source_id\":\"scope_188\",\"detail\":\"West Midlands placement is not eligible for this buy.\"},{\"source_id\":\"delivery_615\",\"detail\":\"ad_166 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1286\",\"detail\":\"ad_166 Greater London: 161 qualifying outcomes.\"},{\"source_id\":\"secondary-report_707\",\"detail\":\"ad_166 Greater London: secondary count pending until 2026-12-23.\"},{\"source_id\":\"delivery_614\",\"detail\":\"ad_67 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1284\",\"detail\":\"ad_67 Greater London: 98 qualifying outcomes.\"},{\"source_id\":\"secondary-report_706\",\"detail\":\"ad_67 Greater London: 49 of 672 over 3 days.\"},{\"source_id\":\"ab-test_561\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "ad_67 receives the full $145 in Greater London (scope_187), at $6.54 per outcome and a 7.29% stock-related cancellation rate, 0.71 points inside the 8% limit (7.44% if one more adverse event occurs). ad_166 is not funded because its stock_related_cancellation_rate is pending in secondary-report_707, which settles on 2026-12-23, after the 2026-12-22 decision deadline, so the creative edit cannot be applied before the next flight. Nothing is left unallocated. The one-day, one-delivery A/B test is directional only, and the proposed follow-up test costs $1,282.82 against $0 available."
+   }
+  }
+ ]
+}

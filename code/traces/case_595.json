@@ -1,0 +1,382 @@
+{
+ "case_id": "case_595",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_595",
+    "campaign_id": "campaign_16",
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would showing the correct parlour name first reduce location errors? Placement approval requires the shipped creative to use Panchvati, Nashik parlour wording and storefront creative. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+    "as_of": "2026-05-21",
+    "decision_deadline": "2026-05-23",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "amul.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1355",
+    "scope_1356",
+    "scope_1357"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_71",
+     "scope_id": "scope_1355",
+     "deliveries": [
+      "delivery_2339"
+     ],
+     "spend": 249.36,
+     "outcomes": 48,
+     "rate": 7.6923076923076925,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4912",
+      "secondary-report_2353"
+     ]
+    },
+    {
+     "ad_id": "ad_72",
+     "scope_id": "scope_1356",
+     "deliveries": [
+      "delivery_2340"
+     ],
+     "spend": 249.36,
+     "outcomes": 48,
+     "rate": 8.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4914",
+      "secondary-report_2354"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.006,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_71",
+   "result": {
+    "ad_id": "ad_71",
+    "brand": "Amul",
+    "source": "campaign",
+    "copy": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+    "cta": "Learn more",
+    "media_path": "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "An Amul social post promoting a new ice-cream parlour outlet, showing the storefront above a blue panel with the tagline 'Your favourite flavours, now closer to you' and the outlet's full street address.",
+     "on_screen_text": [
+      "Amul",
+      "अमूल",
+      "Real Milk. Real Ice Cream.",
+      "Ice-cream Parlour",
+      "The Taste of India",
+      "Real Milk Real Ice-cream",
+      "YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.",
+      "PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Top half: a photo of the Amul ice-cream parlour storefront with a dark blue fascia sign reading 'Amul' and 'अमूल', a red circular 'Ice-cream Parlour' badge, and glass frontage showing interior seating with orange bean-bag style chairs and small round tables, plus menu boards and promotional posters in the windows. Bottom half: a solid blue panel with the tagline in white capitals, a small ice-cream cup icon, and the address in white text; decorative pink, lavender and orange circles hold icons of a scoop cup, ice-cream cones and a bucket-style icon, with light blue background and cloud shapes at the top corners."
+      }
+     ],
+     "details": [
+      "Brand: Amul, shown with logo top left and tagline 'Real Milk. Real Ice Cream.'",
+      "Format: ice-cream parlour outlet promotion, location-focused, no product close-up",
+      "Location: Plot No.-29, Gutta No-170, Mahaveer Nagar CIDCO, Waluj Mahanagar, Sambhajinagar, Maharashtra-431136",
+      "Offer: none stated; message is availability/proximity of flavours",
+      "Storefront photo fills roughly the top 50% of the frame; blue text panel fills the bottom half",
+      "Interior visible through glass: orange bean-bag seats, blue chairs, round tables, and wall signage such as 'The Taste of India'"
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.012,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_72",
+   "result": {
+    "ad_id": "ad_72",
+    "brand": "Amul",
+    "source": "campaign",
+    "copy": "Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.",
+    "cta": "Learn more",
+    "media_path": "media/amul/parbhani-parlour-1705825387657865.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A square promotional graphic announcing a new Amul parlour outlet in Parbhani, Maharashtra, showing a red kiosk storefront with two staff in red uniforms beside a cartoon mascot.",
+     "on_screen_text": [
+      "ALL OF AMUL.",
+      "ALL IN ONE PLACE.",
+      "Amul",
+      "Amul Milk",
+      "AMUL PARLOUR NOW OPEN AT",
+      "VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Blue sky background with white clouds and a white curved base. A red Amul parlour kiosk with a red-and-white striped awning fills the centre. The sign reads 'Amul' with a cartoon girl in a polka-dot dress holding an ice cream cone. Two 'Amul Milk' banners hang on either side of the counter. Inside, two staff in red shirts and caps stand behind the counter, with shelves of packaged products and Amul milk cartons visible. A red location pin sits above the address text. A band of red polka dots runs along the bottom edge.",
+       "text": [
+        "ALL OF AMUL.",
+        "ALL IN ONE PLACE.",
+        "AMUL PARLOUR NOW OPEN AT",
+        "VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401"
+       ]
+      }
+     ],
+     "details": [
+      "Location: Vidya Nagar, Nandkheda Road, Parbhani, Maharashtra -431401.",
+      "Outlet type: Amul Parlour, a red kiosk storefront with striped awning.",
+      "Branding: red and white Amul logo with mascot; 'Amul Milk' banners on the front.",
+      "Colours: sky blue background, red kiosk and polka-dot band, white lower panel.",
+      "Kiosk fills roughly the central 60% of the frame width; two staff visible behind the counter.",
+      "No offer, price, or discount is shown."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.013,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_71",
+      "scope_id": "scope_1355",
+      "reason": "Creative shows a Sambhajinagar (Waluj) outlet address in the asset, not Panchvati, Nashik. It fails the Nashik placement approval requirement for correct location in the asset.",
+      "source_id": "media/amul/nashik-scooping-parlour-1931441694681199.jpg"
+     },
+     {
+      "ad_id": "ad_72",
+      "scope_id": "scope_1356",
+      "reason": "Creative does not use the required Panchvati, Nashik parlour wording or storefront creative for placement approval. It shows a Parbhani kiosk and Vidya Nagar address instead.",
+      "source_id": "media/amul/parbhani-parlour-1705825387657865.jpg"
+     }
+    ],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "invalid_campaign_code_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_71",
+      "element": "Location text in the bottom blue panel",
+      "proposed_change": "Replace the Sambhajinagar address with the verified Panchvati, Nashik outlet address before re-review. Keep the Amul storefront photo, the 'Amul Scooping Parlour' wording and the copy 'In Panchvati, Nashik?'. Do not ship until the corrected asset is approved.",
+      "reference": "Bottom blue panel address: 'PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136'",
+      "source_id": "media/amul/nashik-scooping-parlour-1931441694681199.jpg"
+     }
+    ],
+    "notes": [
+     "No existing ad is fundable under the Nashik placement review as shipped. ad_71 has the required Panchvati, Nashik copy and storefront, but its asset address is in Sambhajinagar.",
+     "ad_72 has 48 outcomes at USD 5.20 cost per outcome, but its copy and visual are Parbhani wording, not the required Panchvati, Nashik wording.",
+     "ad_71 also has 48 outcomes at USD 5.20 cost per outcome, but it is excluded because the location in the asset is wrong.",
+     "Keep visible in the corrected ad_71: the Amul storefront photo, the 'Amul' and 'अमूल' fascia, the 'Ice-cream Parlour' badge, and the copy 'In Panchvati, Nashik? Visit the Amul Scooping Parlour'. Replace only the address.",
+     "The evidence does not show whether putting the parlour name first reduces location errors. No error-rate data by copy order exists, so this cannot be claimed and no test is proposed.",
+     "The invalid_campaign_code_rate gate (<=10%) has no reported value in the performance data, so it cannot be checked yet.",
+     "No completed tests or peer benchmarks are in the evidence. The outcome value and incentive cost were not provided, so no contribution figures are set."
+    ]
+   }
+  },
+  {
+   "t": 0.013,
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 150,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_71",
+     "scope_id": "scope_1355",
+     "reasons": [
+      "excluded: Creative shows a Sambhajinagar (Waluj) outlet address in the asset, not Panchvati, Nashik. It fails the Nashik placement approval requirement for correct location in the asset."
+     ]
+    },
+    {
+     "ad_id": "ad_72",
+     "scope_id": "scope_1356",
+     "reasons": [
+      "excluded: Creative does not use the required Panchvati, Nashik parlour wording or storefront creative for placement approval. It shows a Parbhani kiosk and Vidya Nagar address instead."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.013,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_595",
+     "campaign_id": "campaign_16",
+     "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would showing the correct parlour name first reduce location errors? Placement approval requires the shipped creative to use Panchvati, Nashik parlour wording and storefront creative. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+     "as_of": "2026-05-21",
+     "decision_deadline": "2026-05-23",
+     "budget_usd": "150",
+     "objective": "cost_per_outcome",
+     "success_event": "verified_eligible_in_store_purchase",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "invalid_campaign_code_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [],
+    "unallocated_usd": 150,
+    "placements": [
+     {
+      "ad_id": "ad_71",
+      "scope_id": "scope_1355",
+      "region": "Nashik",
+      "spend_usd": 249.36,
+      "outcomes": 48,
+      "cost_per_outcome_usd": 5.2,
+      "outcomes_per_100_usd": 19.25,
+      "rate_pct": 7.69,
+      "numerator": 12,
+      "denominator": 156,
+      "points_inside_limit": 2.31,
+      "max_adverse_events_within_limit": 15,
+      "rate_with_one_more_adverse_event_pct": 8.33,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 150.0
+     },
+     {
+      "ad_id": "ad_72",
+      "scope_id": "scope_1356",
+      "region": "Parbhani",
+      "spend_usd": 249.36,
+      "outcomes": 48,
+      "cost_per_outcome_usd": 5.2,
+      "outcomes_per_100_usd": 19.25,
+      "rate_pct": 8.0,
+      "numerator": 12,
+      "denominator": 150,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 15,
+      "rate_with_one_more_adverse_event_pct": 8.67,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 150.0
+     }
+    ],
+    "funded_totals": null,
+    "not_fundable": [
+     {
+      "ad_id": "ad_71",
+      "scope_id": "scope_1355",
+      "reasons": [
+       "excluded: Creative shows a Sambhajinagar (Waluj) outlet address in the asset, not Panchvati, Nashik. It fails the Nashik placement approval requirement for correct location in the asset."
+      ]
+     },
+     {
+      "ad_id": "ad_72",
+      "scope_id": "scope_1356",
+      "reasons": [
+       "excluded: Creative does not use the required Panchvati, Nashik parlour wording or storefront creative for placement approval. It shows a Parbhani kiosk and Vidya Nagar address instead."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "No existing ad is fundable under the Nashik placement review as shipped. ad_71 has the required Panchvati, Nashik copy and storefront, but its asset address is in Sambhajinagar.",
+     "ad_72 has 48 outcomes at USD 5.20 cost per outcome, but its copy and visual are Parbhani wording, not the required Panchvati, Nashik wording.",
+     "ad_71 also has 48 outcomes at USD 5.20 cost per outcome, but it is excluded because the location in the asset is wrong.",
+     "Keep visible in the corrected ad_71: the Amul storefront photo, the 'Amul' and 'अमूल' fascia, the 'Ice-cream Parlour' badge, and the copy 'In Panchvati, Nashik? Visit the Amul Scooping Parlour'. Replace only the address.",
+     "The evidence does not show whether putting the parlour name first reduces location errors. No error-rate data by copy order exists, so this cannot be claimed and no test is proposed.",
+     "The invalid_campaign_code_rate gate (<=10%) has no reported value in the performance data, so it cannot be checked yet.",
+     "No completed tests or peer benchmarks are in the evidence. The outcome value and incentive cost were not provided, so no contribution figures are set."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_71",
+      "region": "Nashik",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_72",
+      "region": "Parbhani",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_71",
+      "region": "Nashik",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 5.2
+     },
+     {
+      "ad_id": "ad_72",
+      "region": "Parbhani",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 5.2
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_73",
+      "region": "Nashik",
+      "spend_usd": 288.9,
+      "outcomes": 66
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.014,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.014,
+   "step": "output",
+   "row": {
+    "case_id": "case_595",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 150,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1355\"},\"spend_usd\":249.36,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1356\"},\"spend_usd\":249.36,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_71\",\"element\":\"Location text in the bottom blue panel\",\"proposed_change\":\"Replace the Sambhajinagar address with the verified Panchvati, Nashik outlet address before re-review. Keep the Amul storefront photo, the 'Amul Scooping Parlour' wording and the copy 'In Panchvati, Nashik?'. Do not ship until the corrected asset is approved.\",\"reference\":\"Bottom blue panel address: 'PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136'\",\"source_id\":\"ad_71\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_595\",\"detail\":\"Request terms: $150 budget, cutoff 2026-05-21, invalid_campaign_code_rate <= 10%.\"},{\"source_id\":\"campaign_16\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1355\",\"detail\":\"Eligible placement in Nashik; cap $150.\"},{\"source_id\":\"scope_1356\",\"detail\":\"Eligible placement in Parbhani; cap $150.\"},{\"source_id\":\"scope_1357\",\"detail\":\"Nashik placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2339\",\"detail\":\"ad_71 in Nashik: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4912\",\"detail\":\"ad_71 Nashik: 48 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2353\",\"detail\":\"ad_71 Nashik: 12 of 156 over 3 days.\"},{\"source_id\":\"delivery_2340\",\"detail\":\"ad_72 in Parbhani: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4914\",\"detail\":\"ad_72 Parbhani: 48 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2354\",\"detail\":\"ad_72 Parbhani: 12 of 150 over 3 days.\"},{\"source_id\":\"ad_71\",\"detail\":\"Creative inspected: An Amul social post promoting a new ice-cream parlour outlet, showing the storefront above a blue panel with the tagline 'Your favourite flavours, now closer to you' and the outlet's full street address.\"},{\"source_id\":\"ad_72\",\"detail\":\"Creative inspected: A square promotional graphic announcing a new Amul parlour outlet in Parbhani, Maharashtra, showing a red kiosk storefront with two staff in red uniforms beside a cartoon mascot.\"}]",
+    "rationale": "No existing ad is fundable under the Nashik placement review, so the full USD 150 stays unallocated because signed limits and results at cutoff leave no other supported booking. ad_71 has the Panchvati copy and storefront but shows a Sambhajinagar address, and ad_72 uses Parbhani wording. Keep the Amul storefront, fascia, Ice-cream Parlour badge and 'In Panchvati, Nashik?' copy in a corrected ad_71, replacing only the address. The evidence does not show that parlour-name-first copy reduces location errors, so that cannot be claimed. A corrected ad_71 with the Panchvati address, plus an invalid_campaign_code_rate reading under 10%, would change this."
+   }
+  }
+ ]
+}

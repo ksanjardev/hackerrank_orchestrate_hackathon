@@ -1,0 +1,320 @@
+{
+ "case_id": "case_438",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_438",
+    "campaign_id": "campaign_13",
+    "question": "The account team credits a single creative edit for the improvement in first verified two-channel cross-posts. What can we claim and where could we repeat it? A workspace counts once its first announcement is confirmed live on both assigned channels.",
+    "as_of": "2026-04-10",
+    "decision_deadline": "2026-04-13",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "two_channel_publication_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_brief",
+   "file": "fanout.md"
+  },
+  {
+   "t": 0.004,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_179",
+    "scope_180"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_163",
+     "scope_id": "scope_179",
+     "deliveries": [
+      "delivery_603"
+     ],
+     "spend": 597.9,
+     "outcomes": 156,
+     "rate": 10.81081081081081,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1262",
+      "secondary-report_695"
+     ]
+    },
+    {
+     "ad_id": "ad_58",
+     "scope_id": "scope_179",
+     "deliveries": [
+      "delivery_602"
+     ],
+     "spend": 597.9,
+     "outcomes": 72,
+     "rate": 11.235955056179776,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1260",
+      "secondary-report_694"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_438"
+   ]
+  },
+  {
+   "t": 0.005,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "two_channel_publication_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_163",
+      "element": "Opening line and CTA changed together, so the edit cannot be credited to either one alone",
+      "proposed_change": "Run a follow-up in scope_179 that changes only one element against ad_58, for example keep the original CTA \"Schedule a test post\" and add only the opening line \"Open the preview and check both publishing destinations.\" Or keep the opening line and change only the CTA. Decide which element to test before the 2026-04-13 deadline.",
+      "reference": "ad_163 copy opens \"Open the preview and check both publishing destinations.\" and its CTA is \"Learn More\"; ad_58 copy opens \"Schedule a test post\" with CTA \"Schedule a test post\".",
+      "source_id": "ab-test_438"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_438": {
+      "varied": [
+       "Opening caption line: \"Schedule a test post\" (control) vs \"Open the preview and check both publishing destinations.\" (treatment)",
+       "CTA/button: \"Schedule a test post\" (control) vs \"Learn More\" (treatment)"
+      ],
+      "held_fixed": [
+       "audience eligibility",
+       "platform",
+       "placement (workspace home prompt)",
+       "delivery date 2025-09-29",
+       "media asset",
+       "offer",
+       "original body copy",
+       "total arm spend (597.9 each)"
+      ],
+      "takeaway": "The treatment (ad_163, delivery_603) recorded 156 confirmed outcomes at 3.83 per outcome, against 72 outcomes at 8.30 for the control (ad_58, delivery_602), in US Eastern only. This supports a gap in this single run, but the test changed two elements at once, so it cannot isolate the opening line from the CTA. It also cannot show that the improvement holds in other scopes, and it cannot be attributed to a single creative edit."
+     }
+    },
+    "reference_note": "The ab-test_438 arms and the performance records both come from one delivery date (2025-09-29) in one scope, so they are a fair comparison only with each other. They are not a benchmark for other regions or windows.",
+    "notes": [
+     "The account team's 'single creative edit' is actually two changes: a new opening line and a CTA change from \"Schedule a test post\" to \"Learn More\". The claim must name both.",
+     "Only scope_179 (US Eastern, eligible 1, max spend 135) can be funded. scope_180 (US Pacific) is eligible 0, so the improvement cannot be repeated there under this campaign.",
+     "The improvement is in cost per outcome: ad_163 at 3.83 (156 outcomes on 597.9 spend) vs ad_58 at 8.30 (72 outcomes on 597.9 spend). Spend was equal, so the gap comes from outcome count.",
+     "The outcome snapshots have definition null, so the 156 and 72 counts are not verified as the two-channel confirmed cross-post event. The primary_status is confirmed, but the definition should be checked before the claim is made.",
+     "Publication failure rate: ad_163 is 10.81% (72/666) and ad_58 is 11.24% (60/534). Both are within the 12% limit, but ad_58 has only 0.76 points of headroom and ad_163 has 1.19.",
+     "The request budget is 135, while the campaign brief states a total of USD 560 with a USD 280 testing allowance. The 135 figure matches the scope_179 cap, so funding is limited to that scope cap.",
+     "The funnel counts show more announcements scheduled for ad_163 (945) than ad_58 (595), with qualifying shares of 16.51% and 12.1%. This may explain part of the gap, but it is not a confirmed cross-post count."
+    ]
+   }
+  },
+  {
+   "t": 0.006,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_163",
+     "scope": {
+      "scope_id": "scope_179"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.006,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_438",
+     "campaign_id": "campaign_13",
+     "question": "The account team credits a single creative edit for the improvement in first verified two-channel cross-posts. What can we claim and where could we repeat it? A workspace counts once its first announcement is confirmed live on both assigned channels.",
+     "as_of": "2026-04-10",
+     "decision_deadline": "2026-04-13",
+     "budget_usd": "135",
+     "objective": "cost_per_outcome",
+     "success_event": "first_confirmed_two_channel_cross_post",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "two_channel_publication_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_163",
+      "scope": {
+       "scope_id": "scope_179"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_163",
+      "scope_id": "scope_179",
+      "region": "US Eastern",
+      "spend_usd": 597.9,
+      "outcomes": 156,
+      "cost_per_outcome_usd": 3.83,
+      "outcomes_per_100_usd": 26.09,
+      "rate_pct": 10.81,
+      "numerator": 72,
+      "denominator": 666,
+      "points_inside_limit": 1.19,
+      "max_adverse_events_within_limit": 79,
+      "rate_with_one_more_adverse_event_pct": 10.96,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_58",
+      "scope_id": "scope_179",
+      "region": "US Eastern",
+      "spend_usd": 597.9,
+      "outcomes": 72,
+      "cost_per_outcome_usd": 8.3,
+      "outcomes_per_100_usd": 12.04,
+      "rate_pct": 11.24,
+      "numerator": 60,
+      "denominator": 534,
+      "points_inside_limit": 0.76,
+      "max_adverse_events_within_limit": 64,
+      "rate_with_one_more_adverse_event_pct": 11.42,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 135.0,
+     "historical_spend_usd": 597.9,
+     "historical_outcomes": 156,
+     "pooled_cost_per_outcome_usd": 3.83,
+     "pooled_numerator": 72,
+     "pooled_denominator": 666,
+     "pooled_rate_pct": 10.81
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_438",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "Opening caption line: \"Schedule a test post\" (control) vs \"Open the preview and check both publishing destinations.\" (treatment)",
+       "CTA/button: \"Schedule a test post\" (control) vs \"Learn More\" (treatment)"
+      ],
+      "held_fixed": [
+       "audience eligibility",
+       "platform",
+       "placement (workspace home prompt)",
+       "delivery date 2025-09-29",
+       "media asset",
+       "offer",
+       "original body copy",
+       "total arm spend (597.9 each)"
+      ],
+      "finding": "arm_01 (ad_58; delivery_602): 72 outcomes on $597.9 ($8.30 each); two_channel_publication_failure_rate 60/534 = 11.24% (meets the 12% limit). arm_02 (ad_163; delivery_603): 156 outcomes on $597.9 ($3.83 each); two_channel_publication_failure_rate 72/666 = 10.81% (meets the 12% limit). The treatment (ad_163, delivery_603) recorded 156 confirmed outcomes at 3.83 per outcome, against 72 outcomes at 8.30 for the control (ad_58, delivery_602), in US Eastern only. This supports a gap in this single run, but the test changed two elements at once, so it cannot isolate the opening line from the CTA. It also cannot show that the improvement holds in other scopes, and it cannot be attributed to a single creative edit."
+     }
+    ],
+    "notes": [
+     "The account team's 'single creative edit' is actually two changes: a new opening line and a CTA change from \"Schedule a test post\" to \"Learn More\". The claim must name both.",
+     "Only scope_179 (US Eastern, eligible 1, max spend 135) can be funded. scope_180 (US Pacific) is eligible 0, so the improvement cannot be repeated there under this campaign.",
+     "The improvement is in cost per outcome: ad_163 at 3.83 (156 outcomes on 597.9 spend) vs ad_58 at 8.30 (72 outcomes on 597.9 spend). Spend was equal, so the gap comes from outcome count.",
+     "The outcome snapshots have definition null, so the 156 and 72 counts are not verified as the two-channel confirmed cross-post event. The primary_status is confirmed, but the definition should be checked before the claim is made.",
+     "Publication failure rate: ad_163 is 10.81% (72/666) and ad_58 is 11.24% (60/534). Both are within the 12% limit, but ad_58 has only 0.76 points of headroom and ad_163 has 1.19.",
+     "The request budget is 135, while the campaign brief states a total of USD 560 with a USD 280 testing allowance. The 135 figure matches the scope_179 cap, so funding is limited to that scope cap.",
+     "The funnel counts show more announcements scheduled for ad_163 (945) than ad_58 (595), with qualifying shares of 16.51% and 12.1%. This may explain part of the gap, but it is not a confirmed cross-post count."
+    ],
+    "reference_note": "The ab-test_438 arms and the performance records both come from one delivery date (2025-09-29) in one scope, so they are a fair comparison only with each other. They are not a benchmark for other regions or windows.",
+    "report_status": [
+     {
+      "ad_id": "ad_163",
+      "region": "US Eastern",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_58",
+      "region": "US Eastern",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_58",
+      "region": "US Eastern",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 8.3
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_61",
+      "region": "US Pacific",
+      "spend_usd": 508.2,
+      "outcomes": 186
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.008,
+   "step": "output",
+   "row": {
+    "case_id": "case_438",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_163\",\"scope\":{\"scope_id\":\"scope_179\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_163\",\"scope\":{\"scope_id\":\"scope_179\"},\"spend_usd\":597.9,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.81,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_179\"},\"spend_usd\":597.9,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":11.24,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_163\",\"element\":\"Opening line and CTA changed together, so the edit cannot be credited to either one alone\",\"proposed_change\":\"Run a follow-up in scope_179 that changes only one element against ad_58, for example keep the original CTA \\\"Schedule a test post\\\" and add only the opening line \\\"Open the preview and check both publishing destinations.\\\" Or keep the opening line and change only the CTA. Decide which element to test before the 2026-04-13 deadline.\",\"reference\":\"ad_163 copy opens \\\"Open the preview and check both publishing destinations.\\\" and its CTA is \\\"Learn More\\\"; ad_58 copy opens \\\"Schedule a test post\\\" with CTA \\\"Schedule a test post\\\".\",\"source_id\":\"ab-test_438\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_438\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening caption line: \\\"Schedule a test post\\\" (control) vs \\\"Open the preview and check both publishing destinations.\\\" (treatment)\",\"CTA/button: \\\"Schedule a test post\\\" (control) vs \\\"Learn More\\\" (treatment)\"],\"held_fixed\":[\"audience eligibility\",\"platform\",\"placement (workspace home prompt)\",\"delivery date 2025-09-29\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend (597.9 each)\"],\"finding\":\"arm_01 (ad_58; delivery_602): 72 outcomes on $597.9 ($8.30 each); two_channel_publication_failure_rate 60/534 = 11.24% (meets the 12% limit). arm_02 (ad_163; delivery_603): 156 outcomes on $597.9 ($3.83 each); two_channel_publication_failure_rate 72/666 = 10.81% (meets the 12% limit). The treatment (ad_163, delivery_603) recorded 156 confirmed outcomes at 3.83 per outcome, against 72 outcomes at 8.30 for the control (ad_58, delivery_602), in US Eastern only. This supports a gap in this single run, but the test changed two elements at once, so it cannot isolate the opening line from the CTA. It also cannot show that the improvement holds in other scopes, and it cannot be attributed to a single creative edit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_438\",\"detail\":\"Request terms: $135 budget, cutoff 2026-04-10, two_channel_publication_failure_rate <= 12%.\"},{\"source_id\":\"campaign_13\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_179\",\"detail\":\"Eligible placement in US Eastern; cap $135.\"},{\"source_id\":\"scope_180\",\"detail\":\"US Pacific placement is not eligible for this buy.\"},{\"source_id\":\"delivery_603\",\"detail\":\"ad_163 in US Eastern: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1262\",\"detail\":\"ad_163 US Eastern: 156 qualifying outcomes.\"},{\"source_id\":\"secondary-report_695\",\"detail\":\"ad_163 US Eastern: 72 of 666 over 3 days.\"},{\"source_id\":\"delivery_602\",\"detail\":\"ad_58 in US Eastern: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1260\",\"detail\":\"ad_58 US Eastern: 72 qualifying outcomes.\"},{\"source_id\":\"secondary-report_694\",\"detail\":\"ad_58 US Eastern: 60 of 534 over 3 days.\"},{\"source_id\":\"ab-test_438\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "Claim only the two edits together: a new opening line and a CTA change from \"Schedule a test post\" to \"Learn More\". In one US Eastern run, ad_163 reached 3.83 per outcome against 8.30 for ad_58 on equal $597.9 spend. That single run cannot separate the two edits or show the gain holds elsewhere, so repeat only in US Eastern, since US Pacific is ineligible under this campaign. The full $135 goes to ad_163 on scope_179, keeping its publication failure rate at 10.81%, within the 12% limit. ad_58 is not funded because its placement cap is zero or already used by the funded ads. Verify the outcome definition, which is currently null, before making the claim, since a failed check would change the plan."
+   }
+  }
+ ]
+}

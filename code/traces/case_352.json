@@ -1,0 +1,524 @@
+{
+ "case_id": "case_352",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_352",
+    "campaign_id": "campaign_06",
+    "question": "AT&T is seeing interest from households that may have fewer than four eligible phones. Recommend a test that could qualify them earlier. Use the mature evidence to fund the approved rollout placements in Dallas–Fort Worth and Houston up to their applicable caps. Assess a separate test slot in Dallas–Fort Worth using the balance after those rollout allocations. A useful comparison requires at least $32 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+    "as_of": "2026-03-11",
+    "decision_deadline": "2026-03-15",
+    "budget_usd": "215",
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "number_transfer_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "att.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_299",
+    "scope_300"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_28",
+     "scope_id": "scope_299",
+     "deliveries": [
+      "delivery_768"
+     ],
+     "spend": 93.0,
+     "outcomes": 26,
+     "rate": 7.547169811320755,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1535",
+      "secondary-report_837"
+     ]
+    },
+    {
+     "ad_id": "ad_29",
+     "scope_id": "scope_299",
+     "deliveries": [
+      "delivery_770"
+     ],
+     "spend": 93.0,
+     "outcomes": 33,
+     "rate": 13.114754098360656,
+     "meets_limit": false,
+     "sources": [
+      "outcome-report_1539",
+      "secondary-report_839"
+     ]
+    },
+    {
+     "ad_id": "ad_29",
+     "scope_id": "scope_300",
+     "deliveries": [
+      "delivery_769"
+     ],
+     "spend": 93.0,
+     "outcomes": 21,
+     "rate": 7.8431372549019605,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1537",
+      "secondary-report_838"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.008,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_28",
+   "result": {
+    "ad_id": "ad_28",
+    "brand": "AT&T",
+    "source": "campaign",
+    "copy": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.",
+    "cta": "Shop Now",
+    "media_path": "media/att/bring-your-phone-still-1448495016928983.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A blue AT&T ad promoting AT&T unlimited plans starting at $25 per month per line for 4 lines, with multiple hands holding smartphones at the bottom.",
+     "on_screen_text": [
+      "AT&T",
+      "Learn how to get",
+      "AT&T unlimited",
+      "starting at",
+      "$25 mo",
+      "per line",
+      "for 4 lines",
+      "AT&T may temporarily slow data speeds if the network is busy.",
+      "Taxes & fees extra. Terms & rest's apply."
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Blue background with the AT&T logo at top and offer copy in the upper two-thirds. At the bottom, about a third of the frame, several hands hold phones: a yellow-green phone held by a hand at left, a white phone with a dark camera module held by a hand at upper right, a teal/green phone in the centre, and an orange phone held at lower left. A hand wearing a watch and a ring-like accessory are visible, and one hand near the bottom centre holds a small white earbud-style object. Figures are cropped at the edges, with no faces shown."
+      }
+     ],
+     "details": [
+      "Offer: AT&T unlimited starting at $25 per month per line for 4 lines; taxes and fees extra; terms apply.",
+      "Disclaimer notes AT&T may temporarily slow data speeds when the network is busy.",
+      "Phones shown in colours: yellow-green, white, teal, and orange; no carrier-specific phone model names are legible.",
+      "Phone imagery occupies roughly the bottom third of the frame; the offer copy dominates the upper two-thirds.",
+      "No location or address is shown."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.136,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_29",
+   "result": {
+    "ad_id": "ad_29",
+    "brand": "AT&T",
+    "source": "campaign",
+    "copy": "Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.",
+    "cta": "Learn More",
+    "media_path": "media/att/bring-your-phone-video-1001434886017838.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A square AT&T video ad on a solid blue background moves from the AT&T globe logo to the message 'Same phones. New plan.', then to a phone-case shot and a closing offer of AT&T unlimited starting at $25 mo per line for 4 lines.",
+     "on_screen_text": [
+      "Same phones.",
+      "New plan.",
+      "AT&T",
+      "Learn how to get",
+      "AT&T unlimited",
+      "starting at",
+      "$25",
+      "mo",
+      "per line",
+      "for 4 lines",
+      "AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra. Terms & restrictions apply."
+     ],
+     "scenes": [
+      {
+       "segment": "0.38s",
+       "shows": "Solid bright blue background with a small white striped AT&T globe logo at center, filling a small part of the frame.",
+       "details_placeholder": null
+      },
+      {
+       "segment": "1.12s",
+       "shows": "Extreme close-up of the white striped AT&T globe logo on blue, cropped so the stripes fill most of the frame.",
+       "on_screen_text": []
+      },
+      {
+       "segment": "1.88s to 3.38s",
+       "shows": "Blue background with white then navy headline 'Same phones. New plan.' centered; the 'New plan.' line transitions from white-blue to solid dark navy.",
+       "on_screen_text": [
+        "Same phones.",
+        "New plan."
+       ]
+      },
+      {
+       "segment": "4.12s to 5.62s",
+       "shows": "A hand fanning out four colored smartphone cases (orange, teal, navy, white) with the headline partly covered and a motion blur transition; the headline fades out as the phones sweep across.",
+       "on_screen_text": [
+        "Same phones.",
+        "New plan."
+       ]
+      },
+      {
+       "segment": "6.38s to 7.12s",
+       "shows": "Blank blue background with a faint AT&T logo at top, then the logo, 'Learn how to get' and faded 'AT&T unlimited starting at' text fade in.",
+       "on_screen_text": [
+        "AT&T",
+        "Learn how to get",
+        "AT&T unlimited",
+        "starting at"
+       ]
+      },
+      {
+       "segment": "7.88s to 11.62s",
+       "shows": "Closing offer card: AT&T logo at top, offer text centered, and at the bottom four hands from the lower frame edge holding phones in colored cases (checkered, teal, orange) on a blue background with a light swoosh; the hands and phones shift slightly across frames and exit by the final frame.",
+       "on_screen_text": [
+        "AT&T",
+        "Learn how to get",
+        "AT&T unlimited",
+        "starting at",
+        "$25",
+        "mo",
+        "per line",
+        "for 4 lines",
+        "AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra. Terms & restrictions apply."
+       ]
+      }
+     ],
+     "details": [
+      "Brand: AT&T, globe logo in white on blue.",
+      "Offer: AT&T unlimited starting at $25 mo per line for 4 lines.",
+      "Phone cases shown in orange, teal, navy and white, and a checkered case; hands are visible holding them.",
+      "Background is solid blue throughout, with a white or navy headline.",
+      "Offer text and disclaimer appear in the lower half of the closing frames; the logo sits at the top.",
+      "No address or location is shown."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.136,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "extra_limits": [],
+    "test": {
+     "arms": [
+      "ad_28 current copy",
+      "ad_28 variant: unlocked-phone check opener"
+     ],
+     "base_ad_id": "ad_28",
+     "varied": [
+      "opening sentence of ad copy"
+     ],
+     "held_fixed": [
+      "scope_299 Dallas–Fort Worth placement",
+      "Facebook feed",
+      "iOS",
+      "en-US",
+      "eligible four-line audience",
+      "image media/att/bring-your-phone-still-1448495016928983.jpg",
+      "CTA Shop Now",
+      "budget per arm"
+     ],
+     "decision_rule": "Switch to the variant only if it has a lower cost per confirmed four-line household, with the transfer-failure rate at or below 10%, after both arms reach the 7-day activation window close.",
+     "arm_media_usd": 32,
+     "setup_fee_usd": 0.0,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-03-15"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_28",
+      "element": "opening sentence of ad copy",
+      "proposed_change": "Replace the opening sentence with: \"Check which of your household's four unlocked phones work with the offer before you switch.\" Keep the rest of the copy, the image and the Shop Now CTA unchanged.",
+      "reference": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.",
+      "source_id": ""
+     }
+    ],
+    "comparison_details": {},
+    "notes": [
+     "Rollout caps: ad_28 in scope_299 is capped at $69 by the latest clearance (ad-limit_28, effective 2026-03-10), which supersedes the provisional $106 limit (ad-limit_27). The scope_299 cap is $114 and scope_300 is $75.",
+     "Rollout placements total at most $189 of the $215 budget (scope_299 $114 plus scope_300 $75), leaving at most $26 for a Dallas–Fort Worth test slot.",
+     "Two arms at the required minimum of $32 each need $64, which exceeds the balance of at most $26, so the test is not funded within budget.",
+     "The 7-day activation window means any test spend starting on or after 2026-03-11 cannot close its cohort window by the 2026-03-15 decision deadline, so no test result can inform the decision in time.",
+     "ad_29 in scope_299 has a failing transfer-failure rate of 13.11% against the 10% limit, so it is not eligible on the secondary metric. Code will handle this gate."
+    ]
+   }
+  },
+  {
+   "t": 0.136,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_28",
+     "scope": {
+      "scope_id": "scope_299"
+     },
+     "allocation_usd": 69
+    },
+    {
+     "ad_variant_id": "ad_29",
+     "scope": {
+      "scope_id": "scope_300"
+     },
+     "allocation_usd": 75
+    }
+   ],
+   "unallocated": 71,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_29",
+     "scope_id": "scope_299",
+     "reasons": [
+      "secondary limit failed"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.137,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_352",
+     "campaign_id": "campaign_06",
+     "question": "AT&T is seeing interest from households that may have fewer than four eligible phones. Recommend a test that could qualify them earlier. Use the mature evidence to fund the approved rollout placements in Dallas–Fort Worth and Houston up to their applicable caps. Assess a separate test slot in Dallas–Fort Worth using the balance after those rollout allocations. A useful comparison requires at least $32 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+     "as_of": "2026-03-11",
+     "decision_deadline": "2026-03-15",
+     "budget_usd": "215",
+     "objective": "cost_per_outcome",
+     "success_event": "four_distinct_lines_active_and_ports_complete",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "number_transfer_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_28",
+      "scope": {
+       "scope_id": "scope_299"
+      },
+      "allocation_usd": 69
+     },
+     {
+      "ad_variant_id": "ad_29",
+      "scope": {
+       "scope_id": "scope_300"
+      },
+      "allocation_usd": 75
+     }
+    ],
+    "unallocated_usd": 71,
+    "placements": [
+     {
+      "ad_id": "ad_28",
+      "scope_id": "scope_299",
+      "region": "Dallas–Fort Worth",
+      "spend_usd": 93.0,
+      "outcomes": 26,
+      "cost_per_outcome_usd": 3.58,
+      "outcomes_per_100_usd": 27.96,
+      "rate_pct": 7.55,
+      "numerator": 4,
+      "denominator": 53,
+      "points_inside_limit": 2.45,
+      "max_adverse_events_within_limit": 5,
+      "rate_with_one_more_adverse_event_pct": 9.43,
+      "ad_spend_ceiling_usd": 69.0,
+      "scope_cap_usd": 114.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_29",
+      "scope_id": "scope_299",
+      "region": "Dallas–Fort Worth",
+      "spend_usd": 93.0,
+      "outcomes": 33,
+      "cost_per_outcome_usd": 2.82,
+      "outcomes_per_100_usd": 35.48,
+      "rate_pct": 13.11,
+      "numerator": 8,
+      "denominator": 61,
+      "points_inside_limit": -3.11,
+      "max_adverse_events_within_limit": 6,
+      "rate_with_one_more_adverse_event_pct": 14.75,
+      "scope_cap_usd": 114.0,
+      "room_left_after_plan_usd": 45.0
+     },
+     {
+      "ad_id": "ad_29",
+      "scope_id": "scope_300",
+      "region": "Houston",
+      "spend_usd": 93.0,
+      "outcomes": 21,
+      "cost_per_outcome_usd": 4.43,
+      "outcomes_per_100_usd": 22.58,
+      "rate_pct": 7.84,
+      "numerator": 4,
+      "denominator": 51,
+      "points_inside_limit": 2.16,
+      "max_adverse_events_within_limit": 5,
+      "rate_with_one_more_adverse_event_pct": 9.8,
+      "scope_cap_usd": 75.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 144.0,
+     "historical_spend_usd": 186.0,
+     "historical_outcomes": 47,
+     "pooled_cost_per_outcome_usd": 3.96,
+     "pooled_numerator": 8,
+     "pooled_denominator": 104,
+     "pooled_rate_pct": 7.69
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_29",
+      "scope_id": "scope_299",
+      "reasons": [
+       "secondary limit failed"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_28 current copy",
+       "ad_28 variant: unlocked-phone check opener"
+      ],
+      "varied": [
+       "opening sentence of ad copy"
+      ],
+      "held_fixed": [
+       "scope_299 Dallas–Fort Worth placement",
+       "Facebook feed",
+       "iOS",
+       "en-US",
+       "eligible four-line audience",
+       "image media/att/bring-your-phone-still-1448495016928983.jpg",
+       "CTA Shop Now",
+       "budget per arm"
+      ],
+      "decision_rule": "Switch to the variant only if it has a lower cost per confirmed four-line household, with the transfer-failure rate at or below 10%, after both arms reach the 7-day activation window close.",
+      "estimated_cost_usd": 64,
+      "available_for_test_usd": 71,
+      "fits_budget": true
+     }
+    ],
+    "notes": [
+     "Rollout caps: ad_28 in scope_299 is capped at $69 by the latest clearance (ad-limit_28, effective 2026-03-10), which supersedes the provisional $106 limit (ad-limit_27). The scope_299 cap is $114 and scope_300 is $75.",
+     "Rollout placements total at most $189 of the $215 budget (scope_299 $114 plus scope_300 $75), leaving at most $26 for a Dallas–Fort Worth test slot.",
+     "Two arms at the required minimum of $32 each need $64, which exceeds the balance of at most $26, so the test is not funded within budget.",
+     "The 7-day activation window means any test spend starting on or after 2026-03-11 cannot close its cohort window by the 2026-03-15 decision deadline, so no test result can inform the decision in time.",
+     "ad_29 in scope_299 has a failing transfer-failure rate of 13.11% against the 10% limit, so it is not eligible on the secondary metric. Code will handle this gate."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_28",
+      "region": "Dallas–Fort Worth",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_29",
+      "region": "Dallas–Fort Worth",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_29",
+      "region": "Houston",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_29",
+      "region": "Dallas–Fort Worth",
+      "reason": "fails the limit",
+      "cost_per_outcome_usd": 2.82
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": [
+     {
+      "cost_usd": 64,
+      "available_usd": 71.0,
+      "arms": 2,
+      "cost_per_arm_usd": 32.0,
+      "available_per_arm_usd": 35.5,
+      "spare_usd": 7.0,
+      "shortfall_usd": 0.0,
+      "shortfall_per_arm_usd": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.138,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.138,
+   "step": "output",
+   "row": {
+    "case_id": "case_352",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_299\"},\"allocation_usd\":69},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_300\"},\"allocation_usd\":75}]",
+    "unallocated_budget_usd": 71,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_299\"},\"spend_usd\":93,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_299\"},\"spend_usd\":93,\"qualifying_outcomes\":33,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.82,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":13.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_300\"},\"spend_usd\":93,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_28\",\"element\":\"opening sentence of ad copy\",\"proposed_change\":\"Replace the opening sentence with: \\\"Check which of your household's four unlocked phones work with the offer before you switch.\\\" Keep the rest of the copy, the image and the Shop Now CTA unchanged.\",\"reference\":\"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.\",\"source_id\":\"ad_28\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_28 current copy\",\"ad_28 variant: unlocked-phone check opener\"],\"varied\":[\"opening sentence of ad copy\"],\"held_fixed\":[\"scope_299 Dallas–Fort Worth placement\",\"Facebook feed\",\"iOS\",\"en-US\",\"eligible four-line audience\",\"image media/att/bring-your-phone-still-1448495016928983.jpg\",\"CTA Shop Now\",\"budget per arm\"],\"decision_rule\":\"Switch to the variant only if it has a lower cost per confirmed four-line household, with the transfer-failure rate at or below 10%, after both arms reach the 7-day activation window close.\",\"estimated_cost_usd\":64,\"available_for_test_usd\":71,\"fits_budget\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_352\",\"detail\":\"Request terms: $215 budget, cutoff 2026-03-11, number_transfer_failure_rate <= 10%.\"},{\"source_id\":\"campaign_06\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_299\",\"detail\":\"Eligible placement in Dallas–Fort Worth; cap $114.\"},{\"source_id\":\"scope_300\",\"detail\":\"Eligible placement in Houston; cap $75.\"},{\"source_id\":\"ad-limit_28\",\"detail\":\"ad_28: Signed placement clearance for the current rollout.\"},{\"source_id\":\"delivery_768\",\"detail\":\"ad_28 in Dallas–Fort Worth: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1535\",\"detail\":\"ad_28 Dallas–Fort Worth: 26 qualifying outcomes.\"},{\"source_id\":\"secondary-report_837\",\"detail\":\"ad_28 Dallas–Fort Worth: 4 of 53 over 8 days.\"},{\"source_id\":\"delivery_770\",\"detail\":\"ad_29 in Dallas–Fort Worth: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1539\",\"detail\":\"ad_29 Dallas–Fort Worth: 33 qualifying outcomes.\"},{\"source_id\":\"secondary-report_839\",\"detail\":\"ad_29 Dallas–Fort Worth: 8 of 61 over 8 days.\"},{\"source_id\":\"delivery_769\",\"detail\":\"ad_29 in Houston: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1537\",\"detail\":\"ad_29 Houston: 21 qualifying outcomes.\"},{\"source_id\":\"secondary-report_838\",\"detail\":\"ad_29 Houston: 4 of 51 over 8 days.\"},{\"source_id\":\"ad_28\",\"detail\":\"Creative inspected: A blue AT&T ad promoting AT&T unlimited plans starting at $25 per month per line for 4 lines, with multiple hands holding smartphones at the bottom.\"},{\"source_id\":\"ad_29\",\"detail\":\"Creative inspected: A square AT&T video ad on a solid blue background moves from the AT&T globe logo to the message 'Same phones. New plan.', then to a phone-case shot and a closing offer of AT&T unlimited starting at $25 mo per line for 4 lines.\"}]",
+    "rationale": "Ad_28 in Dallas–Fort Worth receives $69, its cap, at $3.58 per outcome with a 7.55% transfer-failure rate inside the 10% limit. Ad_29 in Houston receives $75 at $4.43 per outcome. Ad_29 in Dallas–Fort Worth is not funded because it fails the limit at 13.11%. The remaining $71 has no other supported booking. The proposed test costs $64 at $32 per arm, which fits the $71 with $7 spare, but it cannot inform the 2026-03-15 decision because its 7-day window closes later. Run it afterward, and switch only if the opener has a lower cost per confirmed four-line household with transfer failure at or below 10%."
+   }
+  }
+ ]
+}

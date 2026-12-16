@@ -1,0 +1,252 @@
+{
+ "case_id": "case_462",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_462",
+    "campaign_id": "campaign_02",
+    "question": "Which additional spend can we actually use for net fulfilled featured Apple units before the next operating cutoff? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+    "as_of": "2026-12-17",
+    "decision_deadline": "2026-12-20",
+    "budget_usd": "125",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "late_gift_fulfillment_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "6"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "target.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_938",
+    "scope_939"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_09",
+     "scope_id": "scope_938",
+     "deliveries": [
+      "delivery_1751"
+     ],
+     "spend": 994.18,
+     "outcomes": 176,
+     "rate": 1.9607843137254901,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3680",
+      "secondary-report_1820"
+     ]
+    },
+    {
+     "ad_id": "ad_11",
+     "scope_id": "scope_939",
+     "deliveries": [
+      "delivery_1752"
+     ],
+     "spend": 994.18,
+     "outcomes": 110,
+     "rate": 2.5316455696202533,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3682",
+      "secondary-report_1821"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "late_gift_fulfillment_rate",
+      "operator": "<=",
+      "limit_pct": 6
+     }
+    ],
+    "comparison_details": {},
+    "reference_note": "The Best Buy Garmin peer (ad_10) is not a fair benchmark. It sells a different brand and product, and its outcome is a fulfilled Garmin unit, not a featured Apple unit. Its Apple-audience deliveries (delivery_2024, delivery_2290) share the audience wording but not the product or outcome definition, so their counts cannot be compared with ad_09 or ad_11.",
+    "notes": [
+     "Success is net fulfilled featured Apple units (paid, fulfilled, cancellations and returns deducted). The ad_09 and ad_11 outcome snapshots (176 and 110) are marked confirmed, but their definition field is null, so the evidence does not show they are net of cancellations and returns. The featured_units_ordered funnel counts (561 and 711) are orders, not fulfilled units.",
+     "ad_09 in scope_938 has a current spend ceiling of $0: ad-limit_355, effective 2026-12-16, sets max_spend $0 and remaining_capacity 0, and availability cannot be transferred. The next release (ad-limit_356, $125) takes effect 2026-12-21, after the 2026-12-20 decision deadline. The earlier $125 provisional limit (ad-limit_354, 2026-12-11) is superseded.",
+     "ad_11 in scope_939 has a $62 spend ceiling from ad-limit_357, effective 2026-12-16, with no prior ad_11 limit. Its spend so far is $994.18 in the reporting window, and the scope has no max_spend_usd.",
+     "The ad_09 and ad_11 copy and media do not show a city or pickup location, so no creative exclusion applies. No creative inspection was needed for this spend question.",
+     "No test was requested and no completed tests exist. The late_gift_fulfillment_rate gate (<= 6%) is an extra limit; no value for that metric appears in the evidence."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_11",
+     "scope": {
+      "scope_id": "scope_939"
+     },
+     "allocation_usd": 62
+    }
+   ],
+   "unallocated": 63,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.004,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_462",
+     "campaign_id": "campaign_02",
+     "question": "Which additional spend can we actually use for net fulfilled featured Apple units before the next operating cutoff? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+     "as_of": "2026-12-17",
+     "decision_deadline": "2026-12-20",
+     "budget_usd": "125",
+     "objective": "max_confirmed_outcomes",
+     "success_event": "net_fulfilled_featured_apple_unit",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "late_gift_fulfillment_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "6"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_11",
+      "scope": {
+       "scope_id": "scope_939"
+      },
+      "allocation_usd": 62
+     }
+    ],
+    "unallocated_usd": 63,
+    "placements": [
+     {
+      "ad_id": "ad_09",
+      "scope_id": "scope_938",
+      "region": "Twin Cities",
+      "spend_usd": 994.18,
+      "outcomes": 176,
+      "cost_per_outcome_usd": 5.65,
+      "outcomes_per_100_usd": 17.7,
+      "rate_pct": 1.96,
+      "numerator": 11,
+      "denominator": 561,
+      "points_inside_limit": 4.04,
+      "max_adverse_events_within_limit": 33,
+      "rate_with_one_more_adverse_event_pct": 2.14,
+      "ad_spend_ceiling_usd": 0.0,
+      "scope_cap_usd": 10.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_11",
+      "scope_id": "scope_939",
+      "region": "Chicago",
+      "spend_usd": 994.18,
+      "outcomes": 110,
+      "cost_per_outcome_usd": 9.04,
+      "outcomes_per_100_usd": 11.06,
+      "rate_pct": 2.53,
+      "numerator": 18,
+      "denominator": 711,
+      "points_inside_limit": 3.47,
+      "max_adverse_events_within_limit": 42,
+      "rate_with_one_more_adverse_event_pct": 2.67,
+      "ad_spend_ceiling_usd": 62.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 62.0,
+     "historical_spend_usd": 994.18,
+     "historical_outcomes": 110,
+     "pooled_cost_per_outcome_usd": 9.04,
+     "pooled_numerator": 18,
+     "pooled_denominator": 711,
+     "pooled_rate_pct": 2.53
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Success is net fulfilled featured Apple units (paid, fulfilled, cancellations and returns deducted). The ad_09 and ad_11 outcome snapshots (176 and 110) are marked confirmed, but their definition field is null, so the evidence does not show they are net of cancellations and returns. The featured_units_ordered funnel counts (561 and 711) are orders, not fulfilled units.",
+     "ad_09 in scope_938 has a current spend ceiling of $0: ad-limit_355, effective 2026-12-16, sets max_spend $0 and remaining_capacity 0, and availability cannot be transferred. The next release (ad-limit_356, $125) takes effect 2026-12-21, after the 2026-12-20 decision deadline. The earlier $125 provisional limit (ad-limit_354, 2026-12-11) is superseded.",
+     "ad_11 in scope_939 has a $62 spend ceiling from ad-limit_357, effective 2026-12-16, with no prior ad_11 limit. Its spend so far is $994.18 in the reporting window, and the scope has no max_spend_usd.",
+     "The ad_09 and ad_11 copy and media do not show a city or pickup location, so no creative exclusion applies. No creative inspection was needed for this spend question.",
+     "No test was requested and no completed tests exist. The late_gift_fulfillment_rate gate (<= 6%) is an extra limit; no value for that metric appears in the evidence."
+    ],
+    "reference_note": "The Best Buy Garmin peer (ad_10) is not a fair benchmark. It sells a different brand and product, and its outcome is a fulfilled Garmin unit, not a featured Apple unit. Its Apple-audience deliveries (delivery_2024, delivery_2290) share the audience wording but not the product or outcome definition, so their counts cannot be compared with ad_09 or ad_11.",
+    "report_status": [
+     {
+      "ad_id": "ad_09",
+      "region": "Twin Cities",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_11",
+      "region": "Chicago",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_09",
+      "region": "Twin Cities",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 5.65
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_462",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_939\"},\"allocation_usd\":62}]",
+    "unallocated_budget_usd": 63,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_938\"},\"spend_usd\":994.18,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":176,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":1.96,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_939\"},\"spend_usd\":994.18,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":110,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":2.53,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_462\",\"detail\":\"Request terms: $125 budget, cutoff 2026-12-17, late_gift_fulfillment_rate <= 6%.\"},{\"source_id\":\"campaign_02\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_938\",\"detail\":\"Eligible placement in Twin Cities; cap $10.\"},{\"source_id\":\"scope_939\",\"detail\":\"Eligible placement in Chicago; cap none.\"},{\"source_id\":\"ad-limit_355\",\"detail\":\"ad_09: Updated operations approval for eligible SKU units with a holiday pickup promise. Availability is local and cannot be transferred.\"},{\"source_id\":\"delivery_1751\",\"detail\":\"ad_09 in Twin Cities: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3680\",\"detail\":\"ad_09 Twin Cities: 176 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1820\",\"detail\":\"ad_09 Twin Cities: 11 of 561 over 3 days.\"},{\"source_id\":\"ad-limit_357\",\"detail\":\"ad_11: Approved local backup capacity.\"},{\"source_id\":\"delivery_1752\",\"detail\":\"ad_11 in Chicago: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3682\",\"detail\":\"ad_11 Chicago: 110 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1821\",\"detail\":\"ad_11 Chicago: 18 of 711 over 3 days.\"}]",
+    "rationale": "We fund $62 on ad_11 in Chicago, the full ceiling from ad-limit_357, as the only ad with usable room before the 2026-12-20 cutoff. Its 2.53% rate sits 3.47 points inside the 6% limit and stays under it even with one more adverse event, at $9.04 per outcome. The other $63 stays unallocated because signed limits and results at cutoff leave no other supported booking. ad_09 is capped at $0 until its 2026-12-21 release, after the deadline, so it cannot take this money. The evidence also does not show the outcome counts are net of cancellations and returns."
+   }
+  }
+ ]
+}

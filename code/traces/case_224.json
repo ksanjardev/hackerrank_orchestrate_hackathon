@@ -1,0 +1,378 @@
+{
+ "case_id": "case_224",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_224",
+    "campaign_id": "campaign_21",
+    "question": "How should we split $130 across the two approved markets for fulfilled first app orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘does moving the first-order cue earlier reduce low-intent installs?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+    "as_of": "2026-10-14",
+    "decision_deadline": "2026-10-18",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "puma.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1398",
+    "scope_1399"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_97",
+     "scope_id": "scope_1398",
+     "deliveries": [
+      "delivery_2397"
+     ],
+     "spend": 880.64,
+     "outcomes": 160,
+     "rate": 7.6923076923076925,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5030",
+      "secondary-report_2408"
+     ]
+    },
+    {
+     "ad_id": "ad_99",
+     "scope_id": "scope_1398",
+     "deliveries": [
+      "delivery_2399"
+     ],
+     "spend": 880.64,
+     "outcomes": 224,
+     "rate": 15.0,
+     "meets_limit": false,
+     "sources": [
+      "outcome-report_5034",
+      "secondary-report_2410"
+     ]
+    },
+    {
+     "ad_id": "ad_98",
+     "scope_id": "scope_1399",
+     "deliveries": [
+      "delivery_2398"
+     ],
+     "spend": 880.64,
+     "outcomes": 104,
+     "rate": 6.756756756756757,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5032",
+      "secondary-report_2409"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.004,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "seven_day_uninstall_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_97",
+      "ad_97_cue_early"
+     ],
+     "base_ad_id": "ad_97",
+     "varied": [
+      "position of the first-order cue in the ad copy"
+     ],
+     "held_fixed": [
+      "scope_1398 (Colorado, Instagram feed, iOS, en-US)",
+      "audience",
+      "CTA Install Now",
+      "image media/puma/app-early-access-1829335934289583.jpg",
+      "budget and schedule"
+     ],
+     "decision_rule": "Approve only after the test is approved. Compare cost per fulfilled first app order and seven-day uninstall rate (must be <=10%). This does not measure low-intent installs directly, so it cannot fully answer the draft question; treat the result as a proxy only.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": null
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_97",
+      "element": "ad copy, position of the first-order cue",
+      "proposed_change": "Move the first-order cue to the opening line, e.g. \"Place your first PUMA app order for early-access drops: check what's available in the PUMA app.\" Keep the image, CTA and audience unchanged.",
+      "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+      "source_id": "ad_97"
+     }
+    ],
+    "comparison_details": {},
+    "reference_note": "No peer records or past reports were cited, so no external benchmark is used.",
+    "notes": [
+     "The $130 budget is split by the current signed clearances: ad_97 in scope_1398 (Colorado) is capped at $45 (ad-limit_522, effective 2026-10-13), and ad_98 in scope_1399 (Texas) is capped at $75 (ad-limit_523). Scope_1399's cap is $110, so the ad limit of $75 binds. Total allocable is $120, leaving $10 unallocated.",
+     "The $130 limit on ad_97 (ad-limit_524) takes effect 2026-10-19, after the 2026-10-18 decision deadline, so it is not used.",
+     "ad_99 is excluded by the metric gate: its seven-day uninstall rate is 15.0% against the 10% limit, so it cannot be funded.",
+     "Observed cost per fulfilled first app order: ad_97 $5.50 (160 outcomes on $880.64), ad_98 $8.47 (104 outcomes on $880.64), ad_99 $3.93 but failing the uninstall gate.",
+     "The proposed cue-position test does not change today's spend. It is awaiting approval and should not delay the current allocation.",
+     "The draft question about low-intent installs is not directly measured by the success event (fulfilled first order); the proxy is the seven-day uninstall rate."
+    ]
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_97",
+     "scope": {
+      "scope_id": "scope_1398"
+     },
+     "allocation_usd": 45
+    },
+    {
+     "ad_variant_id": "ad_98",
+     "scope": {
+      "scope_id": "scope_1399"
+     },
+     "allocation_usd": 75
+    }
+   ],
+   "unallocated": 10,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_99",
+     "scope_id": "scope_1398",
+     "reasons": [
+      "secondary limit failed",
+      "extra limit on seven_day_uninstall_rate not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.005,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_224",
+     "campaign_id": "campaign_21",
+     "question": "How should we split $130 across the two approved markets for fulfilled first app orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘does moving the first-order cue earlier reduce low-intent installs?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+     "as_of": "2026-10-14",
+     "decision_deadline": "2026-10-18",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "fulfilled_first_app_order_from_new_install",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "seven_day_uninstall_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_97",
+      "scope": {
+       "scope_id": "scope_1398"
+      },
+      "allocation_usd": 45
+     },
+     {
+      "ad_variant_id": "ad_98",
+      "scope": {
+       "scope_id": "scope_1399"
+      },
+      "allocation_usd": 75
+     }
+    ],
+    "unallocated_usd": 10,
+    "placements": [
+     {
+      "ad_id": "ad_97",
+      "scope_id": "scope_1398",
+      "region": "Colorado",
+      "spend_usd": 880.64,
+      "outcomes": 160,
+      "cost_per_outcome_usd": 5.5,
+      "outcomes_per_100_usd": 18.17,
+      "rate_pct": 7.69,
+      "numerator": 24,
+      "denominator": 312,
+      "points_inside_limit": 2.31,
+      "max_adverse_events_within_limit": 31,
+      "rate_with_one_more_adverse_event_pct": 8.01,
+      "ad_spend_ceiling_usd": 45.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_99",
+      "scope_id": "scope_1398",
+      "region": "Colorado",
+      "spend_usd": 880.64,
+      "outcomes": 224,
+      "cost_per_outcome_usd": 3.93,
+      "outcomes_per_100_usd": 25.44,
+      "rate_pct": 15.0,
+      "numerator": 48,
+      "denominator": 320,
+      "points_inside_limit": -5.0,
+      "max_adverse_events_within_limit": 32,
+      "rate_with_one_more_adverse_event_pct": 15.31
+     },
+     {
+      "ad_id": "ad_98",
+      "scope_id": "scope_1399",
+      "region": "Texas",
+      "spend_usd": 880.64,
+      "outcomes": 104,
+      "cost_per_outcome_usd": 8.47,
+      "outcomes_per_100_usd": 11.81,
+      "rate_pct": 6.76,
+      "numerator": 35,
+      "denominator": 518,
+      "points_inside_limit": 3.24,
+      "max_adverse_events_within_limit": 51,
+      "rate_with_one_more_adverse_event_pct": 6.95,
+      "ad_spend_ceiling_usd": 75.0,
+      "scope_cap_usd": 110.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 120.0,
+     "historical_spend_usd": 1761.28,
+     "historical_outcomes": 264,
+     "pooled_cost_per_outcome_usd": 6.67,
+     "pooled_numerator": 59,
+     "pooled_denominator": 830,
+     "pooled_rate_pct": 7.11
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_99",
+      "scope_id": "scope_1398",
+      "reasons": [
+       "secondary limit failed",
+       "extra limit on seven_day_uninstall_rate not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_97",
+       "ad_97_cue_early"
+      ],
+      "varied": [
+       "position of the first-order cue in the ad copy"
+      ],
+      "held_fixed": [
+       "scope_1398 (Colorado, Instagram feed, iOS, en-US)",
+       "audience",
+       "CTA Install Now",
+       "image media/puma/app-early-access-1829335934289583.jpg",
+       "budget and schedule"
+      ],
+      "decision_rule": "Approve only after the test is approved. Compare cost per fulfilled first app order and seven-day uninstall rate (must be <=10%). This does not measure low-intent installs directly, so it cannot fully answer the draft question; treat the result as a proxy only."
+     }
+    ],
+    "notes": [
+     "The $130 budget is split by the current signed clearances: ad_97 in scope_1398 (Colorado) is capped at $45 (ad-limit_522, effective 2026-10-13), and ad_98 in scope_1399 (Texas) is capped at $75 (ad-limit_523). Scope_1399's cap is $110, so the ad limit of $75 binds. Total allocable is $120, leaving $10 unallocated.",
+     "The $130 limit on ad_97 (ad-limit_524) takes effect 2026-10-19, after the 2026-10-18 decision deadline, so it is not used.",
+     "ad_99 is excluded by the metric gate: its seven-day uninstall rate is 15.0% against the 10% limit, so it cannot be funded.",
+     "Observed cost per fulfilled first app order: ad_97 $5.50 (160 outcomes on $880.64), ad_98 $8.47 (104 outcomes on $880.64), ad_99 $3.93 but failing the uninstall gate.",
+     "The proposed cue-position test does not change today's spend. It is awaiting approval and should not delay the current allocation.",
+     "The draft question about low-intent installs is not directly measured by the success event (fulfilled first order); the proxy is the seven-day uninstall rate."
+    ],
+    "reference_note": "No peer records or past reports were cited, so no external benchmark is used.",
+    "report_status": [
+     {
+      "ad_id": "ad_97",
+      "region": "Colorado",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_99",
+      "region": "Colorado",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_98",
+      "region": "Texas",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_99",
+      "region": "Colorado",
+      "reason": "fails the limit",
+      "cost_per_outcome_usd": 3.93
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.006,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.006,
+   "step": "output",
+   "row": {
+    "case_id": "case_224",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1398\"},\"allocation_usd\":45},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_1399\"},\"allocation_usd\":75}]",
+    "unallocated_budget_usd": 10,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1398\"},\"spend_usd\":880.64,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_99\",\"scope\":{\"scope_id\":\"scope_1398\"},\"spend_usd\":880.64,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":15,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_1399\"},\"spend_usd\":880.64,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_97\",\"element\":\"ad copy, position of the first-order cue\",\"proposed_change\":\"Move the first-order cue to the opening line, e.g. \\\"Place your first PUMA app order for early-access drops: check what's available in the PUMA app.\\\" Keep the image, CTA and audience unchanged.\",\"reference\":\"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\",\"source_id\":\"ad_97\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_97\",\"ad_97_cue_early\"],\"varied\":[\"position of the first-order cue in the ad copy\"],\"held_fixed\":[\"scope_1398 (Colorado, Instagram feed, iOS, en-US)\",\"audience\",\"CTA Install Now\",\"image media/puma/app-early-access-1829335934289583.jpg\",\"budget and schedule\"],\"decision_rule\":\"Approve only after the test is approved. Compare cost per fulfilled first app order and seven-day uninstall rate (must be <=10%). This does not measure low-intent installs directly, so it cannot fully answer the draft question; treat the result as a proxy only.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_224\",\"detail\":\"Request terms: $130 budget, cutoff 2026-10-14, seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"campaign_21\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1398\",\"detail\":\"Eligible placement in Colorado; cap none.\"},{\"source_id\":\"scope_1399\",\"detail\":\"Eligible placement in Texas; cap $110.\"},{\"source_id\":\"ad-limit_522\",\"detail\":\"ad_97: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2397\",\"detail\":\"ad_97 in Colorado: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5030\",\"detail\":\"ad_97 Colorado: 160 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2408\",\"detail\":\"ad_97 Colorado: 24 of 312 over 7 days.\"},{\"source_id\":\"delivery_2399\",\"detail\":\"ad_99 in Colorado: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5034\",\"detail\":\"ad_99 Colorado: 224 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2410\",\"detail\":\"ad_99 Colorado: 48 of 320 over 7 days.\"},{\"source_id\":\"ad-limit_523\",\"detail\":\"ad_98: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2398\",\"detail\":\"ad_98 in Texas: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5032\",\"detail\":\"ad_98 Texas: 104 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2409\",\"detail\":\"ad_98 Texas: 35 of 518 over 7 days.\"},{\"source_id\":\"ad_97\",\"detail\":\"Supports the creative recommendation on ad copy, position of the first-order cue.\"}]",
+    "rationale": "Fund $45 to ad_97 in Colorado ($5.50 per fulfilled first order, 7.69% seven-day uninstalls) and $75 to ad_98 in Texas ($8.47, 6.76%), both under the 10% limit. The $10 left over stays unallocated because no other supported booking exists, and ad_97's $130 limit starts 2026-10-19, after the 2026-10-18 deadline, so it is not used. ad_99 is cheaper at $3.93 but is not funded because its 15.0% uninstall rate fails the 10% limit. The cue-position comparison does not change today's spend while it awaits approval, and it only proxies low-intent installs through cost and uninstall rate."
+   }
+  }
+ ]
+}

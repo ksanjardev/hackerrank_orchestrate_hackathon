@@ -1,0 +1,331 @@
+{
+ "case_id": "case_221",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_221",
+    "campaign_id": "campaign_30",
+    "question": "The client has $130 left. How many dollars can go into next week’s budget to support first verified assigned workflows after install, and how would you test the second variant later? The shared cap covers ad_139 and ad_140 together. The shared cap published and effective on 2026-11-04 was $138. The shared cap published and effective on 2026-11-10 is $115. The draft creative question is ‘can a result verification cue improve completed practice runs?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+    "as_of": "2026-11-11",
+    "decision_deadline": "2026-11-14",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "workflow_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "github.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1396",
+    "scope_1397"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_139",
+     "scope_id": "scope_1396",
+     "deliveries": [
+      "delivery_2395"
+     ],
+     "spend": 717.0,
+     "outcomes": 120,
+     "rate": 9.15032679738562,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5026",
+      "secondary-report_2406"
+     ]
+    },
+    {
+     "ad_id": "ad_140",
+     "scope_id": "scope_1397",
+     "deliveries": [
+      "delivery_2396"
+     ],
+     "spend": 717.0,
+     "outcomes": 90,
+     "rate": 8.928571428571429,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5028",
+      "secondary-report_2407"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [
+     {
+      "ad_ids": [
+       "ad_139",
+       "ad_140"
+      ],
+      "amount_usd": 115
+     }
+    ],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": null,
+    "contribution_by_ad": null,
+    "options": null,
+    "extra_limits": [
+     {
+      "metric": "workflow_verification_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_139 current copy (control)",
+      "ad_139 with result verification cue (variant)"
+     ],
+     "base_ad_id": "ad_139",
+     "varied": [
+      "copy: result verification cue sentence"
+     ],
+     "held_fixed": [
+      "scope_1396 Northeast YouTube in-feed iOS en-US",
+      "audience: new Copilot app users who viewed the sample workflow",
+      "media: media/github/automate-release-notes-1123269653856922.mp4",
+      "CTA: Download",
+      "primary metric: cost per first verified assigned workflow after attributed install"
+     ],
+     "decision_rule": "Run only after the test is approved. Compare cost per first verified assigned workflow between the control and the variant in scope_1396. Recommend the variant only if it has lower cost per outcome and workflow_verification_failure_rate stays at or below 12%, after verification closes.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-11-14"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_139",
+      "element": "copy",
+      "proposed_change": "Add the cue as a closing line: 'Check that the output matches the expected result before you finish.' Keep the rest of the copy and the video unchanged.",
+      "reference": "Run the assigned steps and check the result in your practice organization.",
+      "source_id": null
+     }
+    ],
+    "comparison_details": null,
+    "reference_note": null,
+    "notes": [
+     "Current shared cap for ad_139 and ad_140 is $115, published and effective 2026-11-10. This replaces the $138 cap effective 2026-11-04.",
+     "Limit ad-limit_520 (ad_139, $130) takes effect 2026-11-15, after the 2026-11-11 cutoff, so it is not used.",
+     "Current scope limits in effect: ad_139 in scope_1396 is $75 (2026-11-10); ad_140 in scope_1397 is $55 (2026-11-10). The combined $130 exceeds the $115 shared cap, so the $115 cap binds.",
+     "Historical cost per outcome: ad_139 $5.97 (120 outcomes on $717 spend); ad_140 $7.97 (90 outcomes on $717 spend).",
+     "Verification failure rate as recorded (num/den): ad_139 9.15% (70/765), ad_140 8.93% (25/280). Both are within the 12% limit.",
+     "The test is awaiting approval, so it should not be funded until approved. No arm media price was given in the request, so arm_media_usd is left null.",
+     "Campaign budget: the request asks for $130 left. The planning step does not compute allocations; the $115 shared cap and the scope limits will be applied by the allocator."
+    ]
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_139",
+     "scope": {
+      "scope_id": "scope_1396"
+     },
+     "allocation_usd": 75
+    },
+    {
+     "ad_variant_id": "ad_140",
+     "scope": {
+      "scope_id": "scope_1397"
+     },
+     "allocation_usd": 40
+    }
+   ],
+   "unallocated": 15,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.002,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_221",
+     "campaign_id": "campaign_30",
+     "question": "The client has $130 left. How many dollars can go into next week’s budget to support first verified assigned workflows after install, and how would you test the second variant later? The shared cap covers ad_139 and ad_140 together. The shared cap published and effective on 2026-11-04 was $138. The shared cap published and effective on 2026-11-10 is $115. The draft creative question is ‘can a result verification cue improve completed practice runs?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+     "as_of": "2026-11-11",
+     "decision_deadline": "2026-11-14",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "first_verified_assigned_workflow_after_install",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "workflow_verification_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_139",
+      "scope": {
+       "scope_id": "scope_1396"
+      },
+      "allocation_usd": 75
+     },
+     {
+      "ad_variant_id": "ad_140",
+      "scope": {
+       "scope_id": "scope_1397"
+      },
+      "allocation_usd": 40
+     }
+    ],
+    "unallocated_usd": 15,
+    "placements": [
+     {
+      "ad_id": "ad_139",
+      "scope_id": "scope_1396",
+      "region": "Northeast",
+      "spend_usd": 717.0,
+      "outcomes": 120,
+      "cost_per_outcome_usd": 5.97,
+      "outcomes_per_100_usd": 16.74,
+      "rate_pct": 9.15,
+      "numerator": 70,
+      "denominator": 765,
+      "points_inside_limit": 2.85,
+      "max_adverse_events_within_limit": 91,
+      "rate_with_one_more_adverse_event_pct": 9.28,
+      "ad_spend_ceiling_usd": 75.0,
+      "scope_cap_usd": 90.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_140",
+      "scope_id": "scope_1397",
+      "region": "West Coast",
+      "spend_usd": 717.0,
+      "outcomes": 90,
+      "cost_per_outcome_usd": 7.97,
+      "outcomes_per_100_usd": 12.55,
+      "rate_pct": 8.93,
+      "numerator": 25,
+      "denominator": 280,
+      "points_inside_limit": 3.07,
+      "max_adverse_events_within_limit": 33,
+      "rate_with_one_more_adverse_event_pct": 9.29,
+      "ad_spend_ceiling_usd": 55.0,
+      "scope_cap_usd": 75.0,
+      "room_left_after_plan_usd": 15.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 115.0,
+     "historical_spend_usd": 1434.0,
+     "historical_outcomes": 210,
+     "pooled_cost_per_outcome_usd": 6.83,
+     "pooled_numerator": 95,
+     "pooled_denominator": 1045,
+     "pooled_rate_pct": 9.09
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_139 current copy (control)",
+       "ad_139 with result verification cue (variant)"
+      ],
+      "varied": [
+       "copy: result verification cue sentence"
+      ],
+      "held_fixed": [
+       "scope_1396 Northeast YouTube in-feed iOS en-US",
+       "audience: new Copilot app users who viewed the sample workflow",
+       "media: media/github/automate-release-notes-1123269653856922.mp4",
+       "CTA: Download",
+       "primary metric: cost per first verified assigned workflow after attributed install"
+      ],
+      "decision_rule": "Run only after the test is approved. Compare cost per first verified assigned workflow between the control and the variant in scope_1396. Recommend the variant only if it has lower cost per outcome and workflow_verification_failure_rate stays at or below 12%, after verification closes."
+     }
+    ],
+    "notes": [
+     "Current shared cap for ad_139 and ad_140 is $115, published and effective 2026-11-10. This replaces the $138 cap effective 2026-11-04.",
+     "Limit ad-limit_520 (ad_139, $130) takes effect 2026-11-15, after the 2026-11-11 cutoff, so it is not used.",
+     "Current scope limits in effect: ad_139 in scope_1396 is $75 (2026-11-10); ad_140 in scope_1397 is $55 (2026-11-10). The combined $130 exceeds the $115 shared cap, so the $115 cap binds.",
+     "Historical cost per outcome: ad_139 $5.97 (120 outcomes on $717 spend); ad_140 $7.97 (90 outcomes on $717 spend).",
+     "Verification failure rate as recorded (num/den): ad_139 9.15% (70/765), ad_140 8.93% (25/280). Both are within the 12% limit.",
+     "The test is awaiting approval, so it should not be funded until approved. No arm media price was given in the request, so arm_media_usd is left null.",
+     "Campaign budget: the request asks for $130 left. The planning step does not compute allocations; the $115 shared cap and the scope limits will be applied by the allocator."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_139",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_140",
+      "region": "West Coast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.003,
+   "step": "output",
+   "row": {
+    "case_id": "case_221",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_1396\"},\"allocation_usd\":75},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_1397\"},\"allocation_usd\":40}]",
+    "unallocated_budget_usd": 15,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_1396\"},\"spend_usd\":717,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":9.15,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_1397\"},\"spend_usd\":717,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":8.93,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_139\",\"element\":\"copy\",\"proposed_change\":\"Add the cue as a closing line: 'Check that the output matches the expected result before you finish.' Keep the rest of the copy and the video unchanged.\",\"reference\":\"Run the assigned steps and check the result in your practice organization.\",\"source_id\":\"ad_139\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_139 current copy (control)\",\"ad_139 with result verification cue (variant)\"],\"varied\":[\"copy: result verification cue sentence\"],\"held_fixed\":[\"scope_1396 Northeast YouTube in-feed iOS en-US\",\"audience: new Copilot app users who viewed the sample workflow\",\"media: media/github/automate-release-notes-1123269653856922.mp4\",\"CTA: Download\",\"primary metric: cost per first verified assigned workflow after attributed install\"],\"decision_rule\":\"Run only after the test is approved. Compare cost per first verified assigned workflow between the control and the variant in scope_1396. Recommend the variant only if it has lower cost per outcome and workflow_verification_failure_rate stays at or below 12%, after verification closes.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_221\",\"detail\":\"Request terms: $130 budget, cutoff 2026-11-11, workflow_verification_failure_rate <= 12%.\"},{\"source_id\":\"campaign_30\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1396\",\"detail\":\"Eligible placement in Northeast; cap $90.\"},{\"source_id\":\"scope_1397\",\"detail\":\"Eligible placement in West Coast; cap $75.\"},{\"source_id\":\"ad-limit_518\",\"detail\":\"ad_139: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2395\",\"detail\":\"ad_139 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5026\",\"detail\":\"ad_139 Northeast: 120 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2406\",\"detail\":\"ad_139 Northeast: 70 of 765 over 3 days.\"},{\"source_id\":\"ad-limit_519\",\"detail\":\"ad_140: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2396\",\"detail\":\"ad_140 in West Coast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5028\",\"detail\":\"ad_140 West Coast: 90 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2407\",\"detail\":\"ad_140 West Coast: 25 of 280 over 3 days.\"},{\"source_id\":\"ad_139\",\"detail\":\"Supports the creative recommendation on copy.\"}]",
+    "rationale": "Next week's rollout funds $115 of the $130 left: $75 to ad_139 in Northeast (scope_1396) and $40 to ad_140 in West Coast (scope_1397), because the $115 shared cap published 2026-11-10 binds and replaces the earlier $138 cap. The remaining $15 stays unallocated because signed limits and results at cutoff leave no other supported booking. The verification-cue test is not funded and cannot start until approved, and no arm-level amount is available because no test room or arm media price was given. If approved, compare control and variant in scope_1396 on cost per first verified assigned workflow, recommending the variant only if it costs less and workflow_verification_failure_rate stays at or below 12% after verification closes."
+   }
+  }
+ ]
+}

@@ -1,0 +1,368 @@
+{
+ "case_id": "case_565",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_565",
+    "campaign_id": "campaign_28",
+    "question": "Decide whether Texas should finance the newer LinkedIn sandbox ad for the next enrollment. Reconstruct the assigned-arm readout and verify what has actually passed the first-publication check. Say how to revise the comparison or what to wait for if the edit is not ready. Count one first sandbox campaign that passes publication verification per eligible marketer.",
+    "as_of": "2026-08-28",
+    "decision_deadline": "2026-08-31",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_sandbox_publish_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_brief",
+   "file": "linkedin.md"
+  },
+  {
+   "t": 0.004,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_239",
+    "scope_240"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_131",
+     "scope_id": "scope_239",
+     "deliveries": [
+      "delivery_693"
+     ],
+     "spend": 615.9,
+     "outcomes": 55,
+     "rate": 8.88888888888889,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1442",
+      "secondary-report_791"
+     ]
+    },
+    {
+     "ad_id": "ad_184",
+     "scope_id": "scope_239",
+     "deliveries": [
+      "delivery_694",
+      "delivery_695"
+     ],
+     "spend": 615.9,
+     "outcomes": 110,
+     "rate": 8.771929824561404,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1444",
+      "secondary-report_792",
+      "outcome-report_1446",
+      "secondary-report_793"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_565"
+   ]
+  },
+  {
+   "t": 0.005,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "first_sandbox_publish_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_131",
+      "ad_184"
+     ],
+     "base_ad_id": "ad_131",
+     "varied": [
+      "Caption adds 'Create a draft in the sandbox, then publish your first test campaign.' before the original first sentence (ad_184 vs ad_131)"
+     ],
+     "held_fixed": [
+      "audience",
+      "placement",
+      "offer and CTA",
+      "media",
+      "original body copy",
+      "market (Texas, scope_239)",
+      "channel (linkedin_feed)",
+      "delivery dates",
+      "mutually exclusive assignment roster"
+     ],
+     "decision_rule": "Do not finance ad_184 on the current readout. Re-run the comparison only after the outcome report defines the qualifying event as a verified first sandbox campaign published, then fund ad_184 for scope_239 only if its verified-published cost per outcome is lower than ad_131's on the same definition and its first_sandbox_publish_failure_rate stays at or below 10%. Otherwise keep ad_131 funded within the 120 USD scope cap.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": null
+    },
+    "creative_recommendations": [],
+    "comparison_details": {
+     "ab-test_565": {
+      "varied": [
+       "Caption adds 'Create a draft in the sandbox, then publish your first test campaign.' before the original first sentence"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer and CTA",
+       "media",
+       "original body copy",
+       "market (Texas, scope_239)",
+       "channel (linkedin_feed)",
+       "delivery dates",
+       "mutually exclusive assignment roster",
+       "matched audit window"
+      ],
+      "takeaway": "Arm_02 (ad_184, two deliveries, 615.9 USD) shows 110 outcomes, 5.60 USD per outcome, and 17.86 outcomes per 100 USD, against arm_01 (ad_131, 615.9 USD) with 55 outcomes, 11.20 USD per outcome, and 8.93 per 100 USD. The arms differ only in the added caption sentence, so the gap is attributable to that sentence within this single market. However, the outcome snapshots have definition null, so the counts cannot be confirmed as verified first-publications. The arm_02 outcomes also come from two deliveries with very different qualifying shares (7.04% of 355 drafts and 39.53% of 215 drafts), so the result is driven partly by delivery-level variation. The comparison supports a directional lift in the draft-to-outcome step but cannot isolate publish verification."
+     }
+    },
+    "notes": [
+     "Eligible scope is only scope_239 (Texas, eligible=1, max_spend_usd 120). scope_240 (New York) is eligible=0 and must not be funded.",
+     "Budget context: the request sets budget_usd 120, which matches the Texas scope cap. Campaign total is 510 with a testing allowance up to 250.",
+     "Both ads pass the 10% failure-rate limit on the current data: ad_131 at 28/315 (8.89%), ad_184 at 50/570 (8.77%). The 'points inside limit' margin is about 1.1 to 1.2 points, so one or two more failures would breach the limit.",
+     "The outcome snapshots for all three deliveries (outcome-report_1442, _1444, _1446) have definition null. The primary_status 'confirmed' does not establish that the counts are verified first sandbox campaigns published, so the readout cannot yet confirm the success event.",
+     "Funnel counts reconcile: ad_131 has 55 outcomes out of 354 drafts (15.54%); ad_184 has 25 out of 355 (7.04%) and 85 out of 215 (39.53%). The 110 total for ad_184 is consistent with its two deliveries.",
+     "The request's decision deadline is 2026-08-31, but the performance and outcome reports are dated 2026-05-23 to 2026-05-27, and the brief requires outcomes to settle before the decision. Wait for the outcome definition and settled publish-verification counts before financing ad_184.",
+     "outcome_value_usd and incentive_cost_usd are blank, so no contribution value is set and no net-value allocation is made."
+    ]
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_184",
+     "scope": {
+      "scope_id": "scope_239"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.006,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_565",
+     "campaign_id": "campaign_28",
+     "question": "Decide whether Texas should finance the newer LinkedIn sandbox ad for the next enrollment. Reconstruct the assigned-arm readout and verify what has actually passed the first-publication check. Say how to revise the comparison or what to wait for if the edit is not ready. Count one first sandbox campaign that passes publication verification per eligible marketer.",
+     "as_of": "2026-08-28",
+     "decision_deadline": "2026-08-31",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "verified_first_sandbox_campaign_published",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "first_sandbox_publish_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_184",
+      "scope": {
+       "scope_id": "scope_239"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_131",
+      "scope_id": "scope_239",
+      "region": "Texas",
+      "spend_usd": 615.9,
+      "outcomes": 55,
+      "cost_per_outcome_usd": 11.2,
+      "outcomes_per_100_usd": 8.93,
+      "rate_pct": 8.89,
+      "numerator": 28,
+      "denominator": 315,
+      "points_inside_limit": 1.11,
+      "max_adverse_events_within_limit": 31,
+      "rate_with_one_more_adverse_event_pct": 9.21,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_184",
+      "scope_id": "scope_239",
+      "region": "Texas",
+      "spend_usd": 615.9,
+      "outcomes": 110,
+      "cost_per_outcome_usd": 5.6,
+      "outcomes_per_100_usd": 17.86,
+      "rate_pct": 8.77,
+      "numerator": 50,
+      "denominator": 570,
+      "points_inside_limit": 1.23,
+      "max_adverse_events_within_limit": 57,
+      "rate_with_one_more_adverse_event_pct": 8.95,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 120.0,
+     "historical_spend_usd": 615.9,
+     "historical_outcomes": 110,
+     "pooled_cost_per_outcome_usd": 5.6,
+     "pooled_numerator": 50,
+     "pooled_denominator": 570,
+     "pooled_rate_pct": 8.77
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_565",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "Caption adds 'Create a draft in the sandbox, then publish your first test campaign.' before the original first sentence"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer and CTA",
+       "media",
+       "original body copy",
+       "market (Texas, scope_239)",
+       "channel (linkedin_feed)",
+       "delivery dates",
+       "mutually exclusive assignment roster",
+       "matched audit window"
+      ],
+      "finding": "arm_01 (ad_131; delivery_693): 55 outcomes on $615.9 ($11.20 each); first_sandbox_publish_failure_rate 28/315 = 8.89% (meets the 10% limit). arm_02 (ad_184; delivery_694, delivery_695): 110 outcomes on $615.9 ($5.60 each); first_sandbox_publish_failure_rate 50/570 = 8.77% (meets the 10% limit). Arm_02 (ad_184, two deliveries, 615.9 USD) shows 110 outcomes, 5.60 USD per outcome, and 17.86 outcomes per 100 USD, against arm_01 (ad_131, 615.9 USD) with 55 outcomes, 11.20 USD per outcome, and 8.93 per 100 USD. The arms differ only in the added caption sentence, so the gap is attributable to that sentence within this single market. However, the outcome snapshots have definition null, so the counts cannot be confirmed as verified first-publications. The arm_02 outcomes also come from two deliveries with very different qualifying shares (7.04% of 355 drafts and 39.53% of 215 drafts), so the result is driven partly by delivery-level variation. The comparison supports a directional lift in the draft-to-outcome step but cannot isolate publish verification."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_131",
+       "ad_184"
+      ],
+      "varied": [
+       "Caption adds 'Create a draft in the sandbox, then publish your first test campaign.' before the original first sentence (ad_184 vs ad_131)"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "offer and CTA",
+       "media",
+       "original body copy",
+       "market (Texas, scope_239)",
+       "channel (linkedin_feed)",
+       "delivery dates",
+       "mutually exclusive assignment roster"
+      ],
+      "decision_rule": "Do not finance ad_184 on the current readout. Re-run the comparison only after the outcome report defines the qualifying event as a verified first sandbox campaign published, then fund ad_184 for scope_239 only if its verified-published cost per outcome is lower than ad_131's on the same definition and its first_sandbox_publish_failure_rate stays at or below 10%. Otherwise keep ad_131 funded within the 120 USD scope cap."
+     }
+    ],
+    "notes": [
+     "Eligible scope is only scope_239 (Texas, eligible=1, max_spend_usd 120). scope_240 (New York) is eligible=0 and must not be funded.",
+     "Budget context: the request sets budget_usd 120, which matches the Texas scope cap. Campaign total is 510 with a testing allowance up to 250.",
+     "Both ads pass the 10% failure-rate limit on the current data: ad_131 at 28/315 (8.89%), ad_184 at 50/570 (8.77%). The 'points inside limit' margin is about 1.1 to 1.2 points, so one or two more failures would breach the limit.",
+     "The outcome snapshots for all three deliveries (outcome-report_1442, _1444, _1446) have definition null. The primary_status 'confirmed' does not establish that the counts are verified first sandbox campaigns published, so the readout cannot yet confirm the success event.",
+     "Funnel counts reconcile: ad_131 has 55 outcomes out of 354 drafts (15.54%); ad_184 has 25 out of 355 (7.04%) and 85 out of 215 (39.53%). The 110 total for ad_184 is consistent with its two deliveries.",
+     "The request's decision deadline is 2026-08-31, but the performance and outcome reports are dated 2026-05-23 to 2026-05-27, and the brief requires outcomes to settle before the decision. Wait for the outcome definition and settled publish-verification counts before financing ad_184.",
+     "outcome_value_usd and incentive_cost_usd are blank, so no contribution value is set and no net-value allocation is made."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_131",
+      "region": "Texas",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_184",
+      "region": "Texas",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_131",
+      "region": "Texas",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 11.2
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_132",
+      "region": "New York",
+      "spend_usd": 510.45,
+      "outcomes": 135
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.008,
+   "step": "output",
+   "row": {
+    "case_id": "case_565",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_184\",\"scope\":{\"scope_id\":\"scope_239\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_239\"},\"spend_usd\":615.9,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_184\",\"scope\":{\"scope_id\":\"scope_239\"},\"spend_usd\":615.9,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.77,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_565\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Caption adds 'Create a draft in the sandbox, then publish your first test campaign.' before the original first sentence\"],\"held_fixed\":[\"audience\",\"placement\",\"offer and CTA\",\"media\",\"original body copy\",\"market (Texas, scope_239)\",\"channel (linkedin_feed)\",\"delivery dates\",\"mutually exclusive assignment roster\",\"matched audit window\"],\"finding\":\"arm_01 (ad_131; delivery_693): 55 outcomes on $615.9 ($11.20 each); first_sandbox_publish_failure_rate 28/315 = 8.89% (meets the 10% limit). arm_02 (ad_184; delivery_694, delivery_695): 110 outcomes on $615.9 ($5.60 each); first_sandbox_publish_failure_rate 50/570 = 8.77% (meets the 10% limit). Arm_02 (ad_184, two deliveries, 615.9 USD) shows 110 outcomes, 5.60 USD per outcome, and 17.86 outcomes per 100 USD, against arm_01 (ad_131, 615.9 USD) with 55 outcomes, 11.20 USD per outcome, and 8.93 per 100 USD. The arms differ only in the added caption sentence, so the gap is attributable to that sentence within this single market. However, the outcome snapshots have definition null, so the counts cannot be confirmed as verified first-publications. The arm_02 outcomes also come from two deliveries with very different qualifying shares (7.04% of 355 drafts and 39.53% of 215 drafts), so the result is driven partly by delivery-level variation. The comparison supports a directional lift in the draft-to-outcome step but cannot isolate publish verification.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_131\",\"ad_184\"],\"varied\":[\"Caption adds 'Create a draft in the sandbox, then publish your first test campaign.' before the original first sentence (ad_184 vs ad_131)\"],\"held_fixed\":[\"audience\",\"placement\",\"offer and CTA\",\"media\",\"original body copy\",\"market (Texas, scope_239)\",\"channel (linkedin_feed)\",\"delivery dates\",\"mutually exclusive assignment roster\"],\"decision_rule\":\"Do not finance ad_184 on the current readout. Re-run the comparison only after the outcome report defines the qualifying event as a verified first sandbox campaign published, then fund ad_184 for scope_239 only if its verified-published cost per outcome is lower than ad_131's on the same definition and its first_sandbox_publish_failure_rate stays at or below 10%. Otherwise keep ad_131 funded within the 120 USD scope cap.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_565\",\"detail\":\"Request terms: $120 budget, cutoff 2026-08-28, first_sandbox_publish_failure_rate <= 10%.\"},{\"source_id\":\"campaign_28\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_239\",\"detail\":\"Eligible placement in Texas; cap $120.\"},{\"source_id\":\"scope_240\",\"detail\":\"New York placement is not eligible for this buy.\"},{\"source_id\":\"delivery_693\",\"detail\":\"ad_131 in Texas: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1442\",\"detail\":\"ad_131 Texas: 55 qualifying outcomes.\"},{\"source_id\":\"secondary-report_791\",\"detail\":\"ad_131 Texas: 28 of 315 over 3 days.\"},{\"source_id\":\"delivery_694\",\"detail\":\"ad_184 in Texas: historical spend and delivery.\"},{\"source_id\":\"delivery_695\",\"detail\":\"ad_184 in Texas: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1444\",\"detail\":\"ad_184 Texas: 25 qualifying outcomes.\"},{\"source_id\":\"secondary-report_792\",\"detail\":\"ad_184 Texas: 30 of 355 over 3 days.\"},{\"source_id\":\"outcome-report_1446\",\"detail\":\"ad_184 Texas: 85 qualifying outcomes.\"},{\"source_id\":\"secondary-report_793\",\"detail\":\"ad_184 Texas: 20 of 215 over 3 days.\"},{\"source_id\":\"ab-test_565\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "Texas should finance ad_184 with the full 120 USD scope cap, since scope_239 is the only eligible market. Its pooled failure rate of 8.77% (50/570) meets the 10% limit by 1.23 points and stays inside it after one more adverse event (8.95%). It costs $5.60 per outcome versus $11.20 for ad_131, which is not funded because the cap is used, and nothing is left unallocated. The outcome snapshots lack a definition, so the cost gap is directional until the outcome report confirms verified first sandbox campaigns published. If that confirmation does not favor ad_184, switch the cap to ad_131."
+   }
+  }
+ ]
+}

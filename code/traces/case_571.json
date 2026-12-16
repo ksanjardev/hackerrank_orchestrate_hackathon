@@ -1,0 +1,327 @@
+{
+ "case_id": "case_571",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_571",
+    "campaign_id": "campaign_04",
+    "question": "The client asks whether to revise the next creative after a disappointing launch for confirmed free-gift claims. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_21 only if the current cohort has a settled count of zero. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+    "as_of": "2026-12-09",
+    "decision_deadline": "2026-12-11",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "rejected_eligible_area_claim_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "cadbury.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_628",
+    "scope_629"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_21",
+     "scope_id": "scope_628",
+     "deliveries": [
+      "delivery_1272"
+     ],
+     "spend": 444.6,
+     "outcomes": 0,
+     "rate": 5.970149253731344,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2674",
+      "secondary-report_1341"
+     ]
+    },
+    {
+     "ad_id": "ad_23",
+     "scope_id": "scope_628",
+     "deliveries": [
+      "delivery_1273"
+     ],
+     "spend": 528.0,
+     "outcomes": 60,
+     "rate": 6.0606060606060606,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2672",
+      "secondary-report_1342"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [],
+    "test": {
+     "arms": [
+      "ad_21 current closing line",
+      "ad_21 revised closing line (same video, same CTA)"
+     ],
+     "base_ad_id": "ad_21",
+     "varied": [
+      "closing line: 'Look out for a poster near you…' replaced with 'Scan the QR code on a poster near you to claim your free bar before 20 Dec.'"
+     ],
+     "held_fixed": [
+      "video media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+      "CTA 'Learn More'",
+      "scope_628 (Greater London, Facebook, facebook_feed, iOS, en-GB)",
+      "audience: gift shoppers who opened the Secret Santa poster map",
+      "placement facebook_feed",
+      "opening copy line"
+     ],
+     "decision_rule": "Keep the revised line only if it reaches at least 1 confirmed eligible claim at or below the current ad_21 cost-per-claim evidence and its rejected_eligible_area_claim_rate stays at or below 8%; otherwise keep the current line. Decide by 2026-12-11.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-12-11"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_21",
+      "element": "closing line of ad copy",
+      "proposed_change": "Replace 'Look out for a poster near you…' with 'Scan the QR code on a poster near you to claim your free bar before 20 Dec.'",
+      "reference": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+      "source_id": ""
+     }
+    ],
+    "comparison_details": {},
+    "reference_note": "Lindt peer records are not a fair benchmark. Their goal is a paid chocolate gift order (or outbound clicks/engagement), not a confirmed free-gift claim. Their audiences are general seasonal gift shoppers, and the windows (2026-11-19 to 2026-12-03) differ. Use them only for ideas, not for targets.",
+    "notes": [
+     "ad_21 (scope_628): settled final count is 0 confirmed outcomes (outcome-report_2674, reconciled 2026-12-08). The earlier 2026-12-06 review (outcome-report_2673) was still open and is superseded. Spend 444.6 USD on 670 gift_claim_started, with 0 dashboard displays. This meets the account condition for a follow-up test on ad_21.",
+     "ad_23 (scope_628): 60 confirmed claims for 528 USD, cost per confirmed claim 8.80 USD. Rejected rate 6.06%, inside the 8% limit. Its scope-specific ceiling is 67 USD (ad-limit_123, effective 2026-12-08), which applies only to ad_23 in scope_628.",
+     "ad_21 (scope_628): rejected rate 5.97% (40 of 670), inside the 8% limit.",
+     "scope_629 (West Midlands, Android) has eligible=0 and no performance data, so it should not be funded.",
+     "The request budget is 135 USD, while the campaign brief gives a total of 640 USD with up to 320 USD for testing. Use the request's 135 USD as the working budget for this decision.",
+     "The decision must be made by 2026-12-11, before the promotion closes at 23:59 UK time on 2026-12-20."
+    ]
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_23",
+     "scope": {
+      "scope_id": "scope_628"
+     },
+     "allocation_usd": 67
+    }
+   ],
+   "unallocated": 68,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_21",
+     "scope_id": "scope_628",
+     "reasons": [
+      "primary metric unavailable"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_571",
+     "campaign_id": "campaign_04",
+     "question": "The client asks whether to revise the next creative after a disappointing launch for confirmed free-gift claims. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_21 only if the current cohort has a settled count of zero. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+     "as_of": "2026-12-09",
+     "decision_deadline": "2026-12-11",
+     "budget_usd": "135",
+     "objective": "cost_per_outcome",
+     "success_event": "confirmed_eligible_gift_claim",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "rejected_eligible_area_claim_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_23",
+      "scope": {
+       "scope_id": "scope_628"
+      },
+      "allocation_usd": 67
+     }
+    ],
+    "unallocated_usd": 68,
+    "placements": [
+     {
+      "ad_id": "ad_21",
+      "scope_id": "scope_628",
+      "region": "Greater London",
+      "spend_usd": 444.6,
+      "outcomes": 0,
+      "rate_pct": 5.97,
+      "numerator": 40,
+      "denominator": 670,
+      "points_inside_limit": 2.03,
+      "max_adverse_events_within_limit": 53,
+      "rate_with_one_more_adverse_event_pct": 6.12
+     },
+     {
+      "ad_id": "ad_23",
+      "scope_id": "scope_628",
+      "region": "Greater London",
+      "spend_usd": 528.0,
+      "outcomes": 60,
+      "cost_per_outcome_usd": 8.8,
+      "outcomes_per_100_usd": 11.36,
+      "rate_pct": 6.06,
+      "numerator": 30,
+      "denominator": 495,
+      "points_inside_limit": 1.94,
+      "max_adverse_events_within_limit": 39,
+      "rate_with_one_more_adverse_event_pct": 6.26,
+      "ad_spend_ceiling_usd": 67.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 67.0,
+     "historical_spend_usd": 528.0,
+     "historical_outcomes": 60,
+     "pooled_cost_per_outcome_usd": 8.8,
+     "pooled_numerator": 30,
+     "pooled_denominator": 495,
+     "pooled_rate_pct": 6.06
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_21",
+      "scope_id": "scope_628",
+      "reasons": [
+       "primary metric unavailable"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_21 current closing line",
+       "ad_21 revised closing line (same video, same CTA)"
+      ],
+      "varied": [
+       "closing line: 'Look out for a poster near you…' replaced with 'Scan the QR code on a poster near you to claim your free bar before 20 Dec.'"
+      ],
+      "held_fixed": [
+       "video media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+       "CTA 'Learn More'",
+       "scope_628 (Greater London, Facebook, facebook_feed, iOS, en-GB)",
+       "audience: gift shoppers who opened the Secret Santa poster map",
+       "placement facebook_feed",
+       "opening copy line"
+      ],
+      "decision_rule": "Keep the revised line only if it reaches at least 1 confirmed eligible claim at or below the current ad_21 cost-per-claim evidence and its rejected_eligible_area_claim_rate stays at or below 8%; otherwise keep the current line. Decide by 2026-12-11."
+     }
+    ],
+    "notes": [
+     "ad_21 (scope_628): settled final count is 0 confirmed outcomes (outcome-report_2674, reconciled 2026-12-08). The earlier 2026-12-06 review (outcome-report_2673) was still open and is superseded. Spend 444.6 USD on 670 gift_claim_started, with 0 dashboard displays. This meets the account condition for a follow-up test on ad_21.",
+     "ad_23 (scope_628): 60 confirmed claims for 528 USD, cost per confirmed claim 8.80 USD. Rejected rate 6.06%, inside the 8% limit. Its scope-specific ceiling is 67 USD (ad-limit_123, effective 2026-12-08), which applies only to ad_23 in scope_628.",
+     "ad_21 (scope_628): rejected rate 5.97% (40 of 670), inside the 8% limit.",
+     "scope_629 (West Midlands, Android) has eligible=0 and no performance data, so it should not be funded.",
+     "The request budget is 135 USD, while the campaign brief gives a total of 640 USD with up to 320 USD for testing. Use the request's 135 USD as the working budget for this decision.",
+     "The decision must be made by 2026-12-11, before the promotion closes at 23:59 UK time on 2026-12-20."
+    ],
+    "reference_note": "Lindt peer records are not a fair benchmark. Their goal is a paid chocolate gift order (or outbound clicks/engagement), not a confirmed free-gift claim. Their audiences are general seasonal gift shoppers, and the windows (2026-11-19 to 2026-12-03) differ. Use them only for ideas, not for targets.",
+    "report_status": [
+     {
+      "ad_id": "ad_21",
+      "region": "Greater London",
+      "outcome_count": "unavailable",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_23",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_21",
+      "region": "Greater London",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": null
+     }
+    ],
+    "why_unallocated": "every eligible placement is at its cap, so even passing ads have no room",
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_21",
+      "region": "West Midlands",
+      "spend_usd": 222.3,
+      "outcomes": 12
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.003,
+   "step": "output",
+   "row": {
+    "case_id": "case_571",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_628\"},\"allocation_usd\":67}]",
+    "unallocated_budget_usd": 68,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_628\"},\"spend_usd\":444.6,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.97,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_628\"},\"spend_usd\":528,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":6.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_21\",\"element\":\"closing line of ad copy\",\"proposed_change\":\"Replace 'Look out for a poster near you…' with 'Scan the QR code on a poster near you to claim your free bar before 20 Dec.'\",\"reference\":\"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\",\"source_id\":\"ad_21\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_21 current closing line\",\"ad_21 revised closing line (same video, same CTA)\"],\"varied\":[\"closing line: 'Look out for a poster near you…' replaced with 'Scan the QR code on a poster near you to claim your free bar before 20 Dec.'\"],\"held_fixed\":[\"video media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4\",\"CTA 'Learn More'\",\"scope_628 (Greater London, Facebook, facebook_feed, iOS, en-GB)\",\"audience: gift shoppers who opened the Secret Santa poster map\",\"placement facebook_feed\",\"opening copy line\"],\"decision_rule\":\"Keep the revised line only if it reaches at least 1 confirmed eligible claim at or below the current ad_21 cost-per-claim evidence and its rejected_eligible_area_claim_rate stays at or below 8%; otherwise keep the current line. Decide by 2026-12-11.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_571\",\"detail\":\"Request terms: $135 budget, cutoff 2026-12-09, rejected_eligible_area_claim_rate <= 8%.\"},{\"source_id\":\"campaign_04\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_628\",\"detail\":\"Eligible placement in Greater London; cap none.\"},{\"source_id\":\"scope_629\",\"detail\":\"West Midlands placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1272\",\"detail\":\"ad_21 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2674\",\"detail\":\"ad_21 Greater London: 0 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1341\",\"detail\":\"ad_21 Greater London: 40 of 670 over 3 days.\"},{\"source_id\":\"ad-limit_123\",\"detail\":\"ad_23: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1273\",\"detail\":\"ad_23 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2672\",\"detail\":\"ad_23 Greater London: 60 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1342\",\"detail\":\"ad_23 Greater London: 30 of 495 over 3 days.\"},{\"source_id\":\"ad_21\",\"detail\":\"Supports the creative recommendation on closing line of ad copy.\"}]",
+    "rationale": "We can commit 67 USD to ad_23 in scope_628, which delivered 60 confirmed claims at 8.80 USD each with a 6.06% rejected rate, inside the 8% limit by 1.94 points and still inside after one more adverse event at 6.26%. The other 68 USD stays unallocated because every eligible placement is at its cap. The ad_21 closing-line test cannot be funded now: there is no test room, and its outcome count is unavailable with no recorded settlement date, so it cannot be confirmed before the 2026-12-11 deadline. Keep the current ad_21 closing line until that count settles."
+   }
+  }
+ ]
+}

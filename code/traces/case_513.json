@@ -1,0 +1,363 @@
+{
+ "case_id": "case_513",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_513",
+    "campaign_id": "campaign_22",
+    "question": "LA wants to fill a CHAGEE pickup slot with the inventory-approved product card. Identify the matching image, check the latest closed cancellation cohort, and say what we can actually reserve today. If the placement is blocked, tell the designer what to preserve for a later approved run. Credit each paid featured-drink order once after fulfillment.",
+    "as_of": "2026-07-24",
+    "decision_deadline": "2026-07-26",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "paid_pickup_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "chagee.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1323",
+    "scope_1324"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_101",
+     "scope_id": "scope_1323",
+     "deliveries": [
+      "delivery_2296"
+     ],
+     "spend": 736.08,
+     "outcomes": 138,
+     "rate": 8.908045977011493,
+     "meets_limit": false,
+     "sources": [
+      "outcome-report_4823",
+      "secondary-report_2499"
+     ]
+    },
+    {
+     "ad_id": "ad_102",
+     "scope_id": "scope_1323",
+     "deliveries": [
+      "delivery_2295"
+     ],
+     "spend": 736.08,
+     "outcomes": 138,
+     "rate": 5.882352941176471,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4821",
+      "secondary-report_2314"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.009,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_101",
+   "result": {
+    "ad_id": "ad_101",
+    "brand": "CHAGEE",
+    "source": "campaign",
+    "copy": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+    "cta": null,
+    "media_path": "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A single static Chagee ad image comparing two tea'ramisu Matcha Latte variants, one without a cap and one with a silky cap, shown as labelled cups in a polaroid-style frame.",
+     "on_screen_text": [
+      "CHAGEE",
+      "tea'ramisu Matcha Latte",
+      "(earthy, creamy, smooth)",
+      "1",
+      "tiramisu base",
+      "Matcha tea base",
+      "2",
+      "Silky cap",
+      "tea'ramisu Matcha Latte with Cap",
+      "(layered, creamy, indulgent)"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Beige background with a brown polaroid-style photo panel. Inside the panel, two drink cups sit on a dark brown backdrop. Left: a clear plastic cup with a green matcha layer on top, a cream lower layer, and a green foam top, labelled 'CHAGEE', with the callout '1' and 'Matcha tea base'. Right: an opaque green-and-cream cup with a brown cocoa-style lid or cap, labelled 'CHAGEE', with the callout '2', 'tiramisu base' pointing to the cream layer, and 'Silky cap' pointing to the brown cap. Headline above reads 'tea'ramisu Matcha Latte' with the subline '(earthy, creamy, smooth)'; footer reads 'tea'ramisu Matcha Latte with Cap' with '(layered, creamy, indulgent)'. No people, no price, no offer, no address, no call to action visible."
+      }
+     ],
+     "details": [
+      "Two variants shown: tea'ramisu Matcha Latte (variant 1, clear cup, green foam top) and tea'ramisu Matcha Latte with Cap (variant 2, opaque cup, brown silky cap).",
+      "Colour cues: green matcha layers, cream/beige tiramisu-style layer, brown cap.",
+      "No location, address, offer, or price visible.",
+      "Drinks are not worn or held; they are shown as product cups. The cups fill the central photo panel, and the panel occupies most of the central portion of the square frame."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.015,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_102",
+   "result": {
+    "ad_id": "ad_102",
+    "brand": "CHAGEE",
+    "source": "campaign",
+    "copy": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+    "cta": null,
+    "media_path": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A static CHAGEE ad shows a tall clear cup of iced milk tea topped with a cocoa-dusted cream cap, annotated with handwritten callouts for a 'tea'ramisu Da Hong Pao Milk tea with Cap' product.",
+     "on_screen_text": [
+      "CHAGEE",
+      "layered, creamy, indulgent",
+      "silky cap & cocoa dusting",
+      "tiramisu base",
+      "Da Hong Pao tea",
+      "tea'ramisu Da Hong Pao",
+      "Milk tea with Cap"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Top: red CHAGEE logo. Centre: a Polaroid-style framed photo of a clear plastic cup of beige milk tea with ice cubes visible near the top, a dark brown cocoa-dusted cream cap on the lid, and the white 'CHAGEE' wordmark printed on the cup. The cup sits on a dark brown fabric backdrop. A second, smaller Polaroid-style frame overlaps at lower right, showing a close-up of smooth orange-amber liquid with swirl patterns, labelled Da Hong Pao tea. Handwritten annotations with arrows point to the cap, the cup base, and the tea frame. Beige textured background; large script product name at bottom."
+      }
+     ],
+     "details": [
+      "Product: tea'ramisu Da Hong Pao Milk tea with Cap, from CHAGEE",
+      "Cup is clear with a beige milk-tea body, ice visible, and a dark cocoa-dusted cream cap",
+      "Tiramisu base is labelled at the bottom of the cup",
+      "Da Hong Pao tea is shown as a smaller inset photo of amber-orange liquid",
+      "Product fills the central frame roughly half the image height; no location, address, or price is shown",
+      "No person is shown holding or drinking the product"
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.015,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_102",
+      "scope_id": "scope_1323",
+      "reason": "Single-serve Da Hong Pao oolong artwork is excluded from the LA pickup placement. The current card must show both matcha presentations, including the green-topped cup. ad_102 shows only the Da Hong Pao milk tea.",
+      "source_id": "ad-limit_659"
+     }
+    ],
+    "selection_mode": "fill",
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_101",
+      "element": "product artwork",
+      "proposed_change": "Preserve for a later approved run: keep both matcha presentations together on one card, including the green-topped matcha cup (variant 1). Do not use single-serve oolong-only artwork in this placement.",
+      "reference": "Left cup: clear plastic cup with a green matcha layer on top and green foam top, labelled 'CHAGEE', callout '1' 'Matcha tea base'. Right cup: opaque green-and-cream cup with brown cap, callout '2' 'Silky cap', headline 'tea'ramisu Matcha Latte with Cap'.",
+      "source_id": "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg"
+     }
+    ],
+    "notes": [
+     "ad_101 matches the approved placement: its image shows both matcha presentations, including the green-topped cup. ad_102 is excluded here because it shows only the Da Hong Pao oolong milk tea.",
+     "ad_101 has 138 fulfilled paid orders at USD 5.33 cost per outcome, but its paid pickup cancellation rate is 8.91% (31 of 348). That is above the 8% limit, and it would worsen with one more cancellation. It cannot be reserved today.",
+     "ad_102 has a 5.88% cancellation rate (18 of 306), inside the limit, but it cannot be funded in the LA pickup placement because of the placement rule.",
+     "Result: no ad can be reserved in the LA pickup slot today. ad_101 fails the cancellation limit, and ad_102 is excluded by the placement rule.",
+     "The outcome value and incentive cost are blank, so no contribution per order is set. The ad_101 copy mentions Da Hong Pao oolong, which is not in the matcha-only card; the designer should review this against the placement sign-off.",
+     "The Orange County scope (scope_1324) is not eligible, so it is not funded."
+    ]
+   }
+  },
+  {
+   "t": 0.015,
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 135,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_101",
+     "scope_id": "scope_1323",
+     "reasons": [
+      "secondary limit failed"
+     ]
+    },
+    {
+     "ad_id": "ad_102",
+     "scope_id": "scope_1323",
+     "reasons": [
+      "excluded: Single-serve Da Hong Pao oolong artwork is excluded from the LA pickup placement. The current card must show both matcha presentations, including the green-topped cup. ad_102 shows only the Da Hong Pao milk tea."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.015,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_513",
+     "campaign_id": "campaign_22",
+     "question": "LA wants to fill a CHAGEE pickup slot with the inventory-approved product card. Identify the matching image, check the latest closed cancellation cohort, and say what we can actually reserve today. If the placement is blocked, tell the designer what to preserve for a later approved run. Credit each paid featured-drink order once after fulfillment.",
+     "as_of": "2026-07-24",
+     "decision_deadline": "2026-07-26",
+     "budget_usd": "135",
+     "objective": "cost_per_outcome",
+     "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "paid_pickup_cancellation_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [],
+    "unallocated_usd": 135,
+    "placements": [
+     {
+      "ad_id": "ad_101",
+      "scope_id": "scope_1323",
+      "region": "Los Angeles",
+      "spend_usd": 736.08,
+      "outcomes": 138,
+      "cost_per_outcome_usd": 5.33,
+      "outcomes_per_100_usd": 18.75,
+      "rate_pct": 8.91,
+      "numerator": 31,
+      "denominator": 348,
+      "points_inside_limit": -0.91,
+      "max_adverse_events_within_limit": 27,
+      "rate_with_one_more_adverse_event_pct": 9.2,
+      "ad_spend_ceiling_usd": 135.0,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 135.0
+     },
+     {
+      "ad_id": "ad_102",
+      "scope_id": "scope_1323",
+      "region": "Los Angeles",
+      "spend_usd": 736.08,
+      "outcomes": 138,
+      "cost_per_outcome_usd": 5.33,
+      "outcomes_per_100_usd": 18.75,
+      "rate_pct": 5.88,
+      "numerator": 18,
+      "denominator": 306,
+      "points_inside_limit": 2.12,
+      "max_adverse_events_within_limit": 24,
+      "rate_with_one_more_adverse_event_pct": 6.21,
+      "ad_spend_ceiling_usd": 135.0,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 135.0
+     }
+    ],
+    "funded_totals": null,
+    "not_fundable": [
+     {
+      "ad_id": "ad_101",
+      "scope_id": "scope_1323",
+      "reasons": [
+       "secondary limit failed"
+      ]
+     },
+     {
+      "ad_id": "ad_102",
+      "scope_id": "scope_1323",
+      "reasons": [
+       "excluded: Single-serve Da Hong Pao oolong artwork is excluded from the LA pickup placement. The current card must show both matcha presentations, including the green-topped cup. ad_102 shows only the Da Hong Pao milk tea."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "ad_101 matches the approved placement: its image shows both matcha presentations, including the green-topped cup. ad_102 is excluded here because it shows only the Da Hong Pao oolong milk tea.",
+     "ad_101 has 138 fulfilled paid orders at USD 5.33 cost per outcome, but its paid pickup cancellation rate is 8.91% (31 of 348). That is above the 8% limit, and it would worsen with one more cancellation. It cannot be reserved today.",
+     "ad_102 has a 5.88% cancellation rate (18 of 306), inside the limit, but it cannot be funded in the LA pickup placement because of the placement rule.",
+     "Result: no ad can be reserved in the LA pickup slot today. ad_101 fails the cancellation limit, and ad_102 is excluded by the placement rule.",
+     "The outcome value and incentive cost are blank, so no contribution per order is set. The ad_101 copy mentions Da Hong Pao oolong, which is not in the matcha-only card; the designer should review this against the placement sign-off.",
+     "The Orange County scope (scope_1324) is not eligible, so it is not funded."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_101",
+      "region": "Los Angeles",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_102",
+      "region": "Los Angeles",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_101",
+      "region": "Los Angeles",
+      "reason": "fails the limit",
+      "cost_per_outcome_usd": 5.33
+     },
+     {
+      "ad_id": "ad_102",
+      "region": "Los Angeles",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 5.33
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_106",
+      "region": "Orange County",
+      "spend_usd": 874.14,
+      "outcomes": 174
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.016,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.016,
+   "step": "output",
+   "row": {
+    "case_id": "case_513",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 135,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_1323\"},\"spend_usd\":736.08,\"qualifying_outcomes\":138,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":8.91,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1323\"},\"spend_usd\":736.08,\"qualifying_outcomes\":138,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_101\",\"element\":\"product artwork\",\"proposed_change\":\"Preserve for a later approved run: keep both matcha presentations together on one card, including the green-topped matcha cup (variant 1). Do not use single-serve oolong-only artwork in this placement.\",\"reference\":\"Left cup: clear plastic cup with a green matcha layer on top and green foam top, labelled 'CHAGEE', callout '1' 'Matcha tea base'. Right cup: opaque green-and-cream cup with brown cap, callout '2' 'Silky cap', headline 'tea'ramisu Matcha Latte with Cap'.\",\"source_id\":\"ad_101\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_513\",\"detail\":\"Request terms: $135 budget, cutoff 2026-07-24, paid_pickup_cancellation_rate <= 8%.\"},{\"source_id\":\"campaign_22\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1323\",\"detail\":\"Eligible placement in Los Angeles; cap $135.\"},{\"source_id\":\"scope_1324\",\"detail\":\"Orange County placement is not eligible for this buy.\"},{\"source_id\":\"ad-limit_656\",\"detail\":\"ad_101: The current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placement.\"},{\"source_id\":\"delivery_2296\",\"detail\":\"ad_101 in Los Angeles: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4823\",\"detail\":\"ad_101 Los Angeles: 138 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2499\",\"detail\":\"ad_101 Los Angeles: 31 of 348 over 3 days.\"},{\"source_id\":\"ad-limit_659\",\"detail\":\"ad_102: Cross-check this unit against the same placement sign-off. The current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placement.\"},{\"source_id\":\"delivery_2295\",\"detail\":\"ad_102 in Los Angeles: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4821\",\"detail\":\"ad_102 Los Angeles: 138 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2314\",\"detail\":\"ad_102 Los Angeles: 18 of 306 over 3 days.\"},{\"source_id\":\"ad_101\",\"detail\":\"Creative inspected: A single static Chagee ad image comparing two tea'ramisu Matcha Latte variants, one without a cap and one with a silky cap, shown as labelled cups in a polaroid-style frame.\"},{\"source_id\":\"ad_102\",\"detail\":\"Creative inspected: A static CHAGEE ad shows a tall clear cup of iced milk tea topped with a cocoa-dusted cream cap, annotated with handwritten callouts for a 'tea'ramisu Da Hong Pao Milk tea with Cap' product.\"}]",
+    "rationale": "Nothing is funded, and the full 135 USD stays unallocated because signed limits and results at cutoff leave no other supported booking. ad_101 matches the approved image but has an 8.91% paid pickup cancellation rate (31 of 348), above the 8% limit, so it cannot be reserved today. ad_102 is within the limit at 5.88% but is excluded because its card shows only Da Hong Pao milk tea. For a later run, the designer should preserve ad_101's both-matcha card and review its Da Hong Pao oolong copy against sign-off. The plan changes only if ad_101 returns within 8%."
+   }
+  }
+ ]
+}

@@ -1,0 +1,584 @@
+{
+ "case_id": "case_618",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_618",
+    "campaign_id": "campaign_09",
+    "question": "How should we split $160 across the two approved markets for retained Fold8 switcher orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘would showing the exact workflow earlier change qualified orders?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+    "as_of": "2026-03-24",
+    "decision_deadline": "2026-03-27",
+    "budget_usd": "160",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_fold8_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "tool:get_brief",
+   "file": "samsung.md"
+  },
+  {
+   "t": 0.006,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1447",
+    "scope_1448"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_41",
+     "scope_id": "scope_1447",
+     "deliveries": [
+      "delivery_2459"
+     ],
+     "spend": 1671.74,
+     "outcomes": 308,
+     "rate": 5.555555555555555,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5154",
+      "secondary-report_2470"
+     ]
+    },
+    {
+     "ad_id": "ad_45",
+     "scope_id": "scope_1447",
+     "deliveries": [
+      "delivery_2461"
+     ],
+     "spend": 1671.74,
+     "outcomes": 420,
+     "rate": 15.0,
+     "meets_limit": false,
+     "sources": [
+      "outcome-report_5158",
+      "secondary-report_2472"
+     ]
+    },
+    {
+     "ad_id": "ad_42",
+     "scope_id": "scope_1448",
+     "deliveries": [
+      "delivery_2460"
+     ],
+     "spend": 1671.74,
+     "outcomes": 210,
+     "rate": 6.666666666666667,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5156",
+      "secondary-report_2471"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.006,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.203,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_41",
+   "result": {
+    "ad_id": "ad_41",
+    "brand": "Samsung",
+    "source": "campaign",
+    "copy": "Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.",
+    "cta": "Learn More",
+    "media_path": "media/samsung/fold8-keep-group-chats-1127073049896464.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A vertical Samsung video, presented by Samsung, shows four people talking on a blue sofa and in an armchair, with 'witcher'/'switchers' wordmarks, then closes on a Galaxy Z Fold8 Ultra | Fold8 'with RCS Messaging' product shot and a Samsung logo.",
+     "on_screen_text": [
+      "SAMSUNG",
+      "presents",
+      "witcher",
+      "switchers",
+      "The all-new",
+      "Galaxy Z Fold8 Ultra | Fold8",
+      "with RCS Messaging",
+      "Availability of RCS and features may vary by device model, region and carrier. All members of a group chat must have RCS enabled. High-resolution transfers are limited to files of up to 100MB per transfer. For Android, requires latest version of Google Messages. For iPhone, requires iOS 26.5 or later with supported carrier. Image quality may vary. Within Google Messages, select the HD option in the image preview and choose \"Original quality\" to send higher resolution images. (small disclaimer, partly legible in frames)"
+     ],
+     "scenes": [
+      {
+       "segment": "0.47s",
+       "shows": "A woman with long brown hair, dark knit top, seated in a cream armchair in a living room with bookshelves; gesturing with one hand. 'SAMSUNG presents' logo overlay centred."
+      },
+      {
+       "segment": "1.41s",
+       "shows": "Two men on a blue sofa in a room with wood cabinet and gold decor. Blond man in grey jacket on left with hand on the other's shoulder; man in grey half-zip on right holding a dark device. Partly formed 'witcher' wordmark animating over the frame."
+      },
+      {
+       "segment": "2.35s",
+       "shows": "Same two men on the blue sofa. 'witcher' wordmark fully shown, centred over the image."
+      },
+      {
+       "segment": "3.28s",
+       "shows": "Blond man in grey jacket seated on blue sofa, hands clasped, another man's arm on his shoulder at right edge. 'switchers' wordmark centred."
+      },
+      {
+       "segment": "4.22s",
+       "shows": "Woman with long hair in dark knit top in the cream armchair, looking to her left; blurred foreground of a person's arm and blue sofa. No text."
+      },
+      {
+       "segment": "5.16s",
+       "shows": "Man in grey half-zip top speaking, seated in front of framed artwork, bookshelf and vase. No text."
+      },
+      {
+       "segment": "6.10s",
+       "shows": "Same man gesturing with one hand while holding a dark phone in the other. No text."
+      },
+      {
+       "segment": "7.04s",
+       "shows": "Blond man in grey jacket on blue sofa gesturing with both hands; another person's hand holding a phone at right edge. Small disclaimer text across bottom."
+      },
+      {
+       "segment": "7.98s",
+       "shows": "Half-zip man giving a thumbs-up while holding a dark phone. Small disclaimer text at bottom."
+      },
+      {
+       "segment": "8.92s",
+       "shows": "Blond man in grey jacket pointing; a person's hand holding a phone at right. Small disclaimer text at bottom."
+      },
+      {
+       "segment": "9.85s",
+       "shows": "Half-zip man holding a dark phone in both hands, looking to the side. Small disclaimer text at bottom."
+      },
+      {
+       "segment": "10.79s",
+       "shows": "Half-zip man in close framing holding a dark phone. Small disclaimer text at bottom."
+      },
+      {
+       "segment": "11.73s",
+       "shows": "Two men on blue sofa: blond man in grey jacket holding a white item, other man in dark top at right with hand on his shoulder. Small disclaimer text at bottom."
+      },
+      {
+       "segment": "12.67s",
+       "shows": "Product shot on a wooden table in front of a blurred bookshelf: black Galaxy Z Fold8 Ultra (triple rear camera) standing at left, white Fold8 (dual rear camera) standing in front at centre-right, and a dark phone lying flat at lower right. Headline text 'The all-new Galaxy Z Fold8 Ultra | Fold8 with RCS Messaging' above."
+      },
+      {
+       "segment": "13.61s",
+       "shows": "Same product shot, black Fold8 Ultra and white Fold8 on wooden table with the dark phone at lower right. Same headline text."
+      },
+      {
+       "segment": "14.55s",
+       "shows": "Solid black end card with white 'SAMSUNG' wordmark centred. No product or people visible."
+      }
+     ],
+     "details": [
+      "Brand: Samsung. Product: Galaxy Z Fold8 Ultra and Galaxy Z Fold8, promoted 'with RCS Messaging'.",
+      "Fold8 Ultra shown in black with a three-lens rear camera array; Fold8 shown in white/cream with a two-lens rear camera array; a dark phone lies flat at lower right of the product frame.",
+      "Product shots show both devices standing closed on a wooden table, filling roughly the central 60-70% of the frame width and the lower-middle of the frame.",
+      "People are shown holding a dark phone in several talking-head frames, but no device colour is named on screen.",
+      "A 'witcher'/'switchers' wordmark appears in the early talking-head frames; the people themselves are not named on screen.",
+      "Small disclaimer text runs along the bottom of roughly frames 7.04s to 11.73s, covering RCS availability, group chat requirements, file size limits and Android/iPhone OS requirements.",
+      "No location address, offer, price or purchase call-to-action is visible on screen.",
+      "Format is vertical portrait (approx. 4:5 aspect, 360x450 frames), with the talking-head scenes filling the full frame."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.362,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_42",
+   "result": {
+    "ad_id": "ad_42",
+    "brand": "Samsung",
+    "source": "campaign",
+    "copy": "Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.",
+    "cta": "Learn More",
+    "media_path": "media/samsung/fold8-quick-share-2640137879781161.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A 15-second Samsung ad, titled 'switchers', shows people in a living room passing content between Galaxy Z Fold8 devices with Quick Share, ending with a Fold8 Ultra and Fold8 product shot and a Samsung end card.",
+     "on_screen_text": [
+      "SAMSUNG",
+      "presents",
+      "switchers",
+      "12:45",
+      "Quick Share",
+      "Quick Share available between select Galaxy devices and compatible Apple devices, subj. to change without notice, and provided by Google. Requires Bluetooth connection. AirDrop is a registered trademark of Apple Inc.",
+      "The all-new Galaxy Z Fold8 Ultra | Fold8 with Quick Share"
+     ],
+     "scenes": [
+      {
+       "segment": "0-15.015s, frame at 0.47s",
+       "shows": "Woman with long curly dark hair in a yellow cardigan sits on a navy blue sofa holding a phone, with a man in brown trousers and an olive jacket beside her. Samsung logo and 'presents' overlaid in white at centre. Framed artwork on the wall behind."
+      },
+      {
+       "segment": "0-15.015s, frame at 1.41s",
+       "shows": "Same sofa scene with the woman holding a phone. The word 'switchers' is overlaid in white across the centre of the frame."
+      },
+      {
+       "segment": "0-15.015s, frame at 2.35s",
+       "shows": "Close-up of a man with short dark hair in an olive textured cardigan over a white tank top, speaking, in a room with a blurred background."
+      },
+      {
+       "segment": "0-15.015s, frame at 3.28s",
+       "shows": "Close-up of the woman with curly hair in a yellow cardigan looking down, with a navy blue cushion in the lower right."
+      },
+      {
+       "segment": "0-15.015s, frame at 4.22s",
+       "shows": "Close-up of a woman with long highlighted brown hair in a dark textured knit top and black turtleneck, seated on a light cream chair."
+      },
+      {
+       "segment": "0-15.015s, frame at 5.16s",
+       "shows": "Woman with curly hair in a yellow cardigan holds a phone on the left. Man with short hair in a white tank top and olive jacket, wearing brown trousers, gestures on the right, seated on a navy sofa."
+      },
+      {
+       "segment": "0-15.015s, frame at 6.10s",
+       "shows": "Close-up of the woman with long highlighted brown hair in a dark textured knit top, with a ring on her finger. A blurred hand is in the foreground."
+      },
+      {
+       "segment": "0-15.015s, frame at 7.04s",
+       "shows": "Profile of the man with short dark hair in a white tank top and thin necklace, leaning forward, with a navy blue cushion at the bottom edge."
+      },
+      {
+       "segment": "0-15.015s, frame at 7.98s",
+       "shows": "Close-up of a lavender-coloured Galaxy Z Fold8 held open in the woman's hands, showing the cover screen with '12:45' and the dual rear camera lenses. Her hand gestures on the left. Caption text at the bottom about Quick Share and AirDrop."
+      },
+      {
+       "segment": "0-15.015s, frame at 8.92s",
+       "shows": "Same close-up: lavender Fold8 with dual rear cameras and '12:45' on the cover screen, held by the woman wearing a ring. Legal caption text at the bottom."
+      },
+      {
+       "segment": "0-15.015s, frame at 9.85s",
+       "shows": "A hand holds a large open foldable phone showing a home screen with app icons and a Quick Share pop-up. 'Quick Share' is overlaid in white at upper left. A second hand's finger taps the screen. A book sits on a wooden table in the background."
+      },
+      {
+       "segment": "0-15.015s, frame at 10.79s",
+       "shows": "A hand holds the open foldable showing a photo of a smiling woman with curly hair and a man in an olive jacket, with a Quick Share action bar at the bottom. A finger taps the screen. 'Quick Share' overlaid at upper left. Legal caption at the bottom."
+      },
+      {
+       "segment": "0-15.015s, frame at 11.73s",
+       "shows": "Shirtless man with short dark hair and a thin gold chain necklace, seated on a navy sofa, speaking. Shelving and framed art in the background."
+      },
+      {
+       "segment": "0-15.015s, frame at 12.67s",
+       "shows": "Product shot on a wooden table: a dark burgundy Galaxy Z Fold8 Ultra with a triple rear camera on the left and a lavender Galaxy Z Fold8 with a dual rear camera on the right, both closed. A dark phone lies at the lower right. Headline 'The all-new Galaxy Z Fold8 Ultra | Fold8 with Quick Share' is overlaid at top."
+      },
+      {
+       "segment": "0-15.015s, frame at 13.61s",
+       "shows": "Same product shot: burgundy Fold8 Ultra (triple camera) and lavender Fold8 (dual camera) closed on a wooden surface, with a dark phone at the lower right and the headline at top."
+      },
+      {
+       "segment": "0-15.015s, frame at 14.55s",
+       "shows": "Black end card with the white 'SAMSUNG' wordmark centred."
+      }
+     ],
+     "details": [
+      "Products shown: Samsung Galaxy Z Fold8 Ultra in dark burgundy with a triple rear camera, and Galaxy Z Fold8 in lavender with a dual rear camera.",
+      "The lavender Fold8 is shown open and in use, with '12:45' on the cover screen and Quick Share on the inner display.",
+      "Quick Share is the featured feature, with on-screen 'Quick Share' labels and a Quick Share action bar during the file transfer demo.",
+      "Setting is an indoor living room with a navy blue sofa, cream chair, framed art and a wooden coffee table. No address or location is shown.",
+      "No price, discount or offer text appears in the frames.",
+      "Product fills a small portion of the frame in the close-up hand shots and about half the frame in the final product shot on the wooden table.",
+      "Legal caption at the bottom of several frames: Quick Share is available between select Galaxy devices and compatible Apple devices, requires Bluetooth, and AirDrop is a registered trademark of Apple Inc."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.362,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "eligible_fold8_return_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_41 current copy with workflow shown at 12.67s",
+      "ad_41 edited copy with the exact workflow shown in the first seconds"
+     ],
+     "base_ad_id": "ad_41",
+     "varied": [
+      "position of the exact Fold8 workflow in the video (earlier vs. at 12.67s)"
+     ],
+     "held_fixed": [
+      "audience",
+      "scope_1447 placement (California, Instagram stories, iOS, en-US)",
+      "ad copy",
+      "CTA 'Learn More'",
+      "budget per arm",
+      "outcome definition (retained eligible Fold8 switcher order)"
+     ],
+     "decision_rule": "Compare retained eligible Fold8 switcher orders per arm, with the eligible return rate held at or below 10%. Keep the current ad_41 rollout unchanged until the test is approved and reports results.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": null
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_41",
+      "element": "video sequence: timing of the exact Fold8 workflow",
+      "proposed_change": "Edit the video so the exact group-chat workflow (the Fold8 with RCS Messaging demo) appears in the first seconds, instead of the product shot at the end. Keep the copy and CTA unchanged.",
+      "reference": "12.67s product shot with headline 'The all-new Galaxy Z Fold8 Ultra | Fold8 with RCS Messaging'; 0.47s opens on a talking-head scene with no workflow shown",
+      "source_id": "inspected creative ad_41"
+     }
+    ],
+    "comparison_details": {},
+    "notes": [
+     "Today's spend should not change for the creative comparison. It is awaiting approval, so the rollout allocation uses only the current, funded ads.",
+     "Current caps in effect on 2026-03-24: ad_41 in scope_1447 is capped at $95 (ad-limit_614, effective 2026-03-23). The $160 limit effective 2026-03-28 (ad-limit_616) falls after the decision deadline, so it is not used. The earlier $75 limit is superseded.",
+     "ad_42 in scope_1448 is capped at $90 (ad-limit_615, effective 2026-03-23), within the $135 scope cap.",
+     "ad_45 in scope_1447 fails the return-rate limit (15.0% vs. 10% max), so it is handled by the metric gate, not by an exclusion.",
+     "The performance outcomes (placed orders) are not yet confirmed as retained orders; the outcome_value_usd and incentive cost are blank, so no contribution is set.",
+     "The Google Pixel peer records use a different goal (messaging demo completion) and different audiences, so they are not fair benchmarks for this campaign."
+    ]
+   }
+  },
+  {
+   "t": 0.362,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_41",
+     "scope": {
+      "scope_id": "scope_1447"
+     },
+     "allocation_usd": 95
+    },
+    {
+     "ad_variant_id": "ad_42",
+     "scope": {
+      "scope_id": "scope_1448"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_45",
+     "scope_id": "scope_1447",
+     "reasons": [
+      "secondary limit failed",
+      "extra limit on eligible_fold8_return_rate not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.363,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_618",
+     "campaign_id": "campaign_09",
+     "question": "How should we split $160 across the two approved markets for retained Fold8 switcher orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘would showing the exact workflow earlier change qualified orders?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+     "as_of": "2026-03-24",
+     "decision_deadline": "2026-03-27",
+     "budget_usd": "160",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_eligible_fold8_switcher_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "eligible_fold8_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_41",
+      "scope": {
+       "scope_id": "scope_1447"
+      },
+      "allocation_usd": 95
+     },
+     {
+      "ad_variant_id": "ad_42",
+      "scope": {
+       "scope_id": "scope_1448"
+      },
+      "allocation_usd": 65
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_41",
+      "scope_id": "scope_1447",
+      "region": "California",
+      "spend_usd": 1671.74,
+      "outcomes": 308,
+      "cost_per_outcome_usd": 5.43,
+      "outcomes_per_100_usd": 18.42,
+      "rate_pct": 5.56,
+      "numerator": 28,
+      "denominator": 504,
+      "points_inside_limit": 4.44,
+      "max_adverse_events_within_limit": 50,
+      "rate_with_one_more_adverse_event_pct": 5.75,
+      "ad_spend_ceiling_usd": 95.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_45",
+      "scope_id": "scope_1447",
+      "region": "California",
+      "spend_usd": 1671.74,
+      "outcomes": 420,
+      "cost_per_outcome_usd": 3.98,
+      "outcomes_per_100_usd": 25.12,
+      "rate_pct": 15.0,
+      "numerator": 168,
+      "denominator": 1120,
+      "points_inside_limit": -5.0,
+      "max_adverse_events_within_limit": 112,
+      "rate_with_one_more_adverse_event_pct": 15.09
+     },
+     {
+      "ad_id": "ad_42",
+      "scope_id": "scope_1448",
+      "region": "Texas",
+      "spend_usd": 1671.74,
+      "outcomes": 210,
+      "cost_per_outcome_usd": 7.96,
+      "outcomes_per_100_usd": 12.56,
+      "rate_pct": 6.67,
+      "numerator": 70,
+      "denominator": 1050,
+      "points_inside_limit": 3.33,
+      "max_adverse_events_within_limit": 105,
+      "rate_with_one_more_adverse_event_pct": 6.76,
+      "ad_spend_ceiling_usd": 90.0,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 25.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 160.0,
+     "historical_spend_usd": 3343.48,
+     "historical_outcomes": 518,
+     "pooled_cost_per_outcome_usd": 6.45,
+     "pooled_numerator": 98,
+     "pooled_denominator": 1554,
+     "pooled_rate_pct": 6.31
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_45",
+      "scope_id": "scope_1447",
+      "reasons": [
+       "secondary limit failed",
+       "extra limit on eligible_fold8_return_rate not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_41 current copy with workflow shown at 12.67s",
+       "ad_41 edited copy with the exact workflow shown in the first seconds"
+      ],
+      "varied": [
+       "position of the exact Fold8 workflow in the video (earlier vs. at 12.67s)"
+      ],
+      "held_fixed": [
+       "audience",
+       "scope_1447 placement (California, Instagram stories, iOS, en-US)",
+       "ad copy",
+       "CTA 'Learn More'",
+       "budget per arm",
+       "outcome definition (retained eligible Fold8 switcher order)"
+      ],
+      "decision_rule": "Compare retained eligible Fold8 switcher orders per arm, with the eligible return rate held at or below 10%. Keep the current ad_41 rollout unchanged until the test is approved and reports results."
+     }
+    ],
+    "notes": [
+     "Today's spend should not change for the creative comparison. It is awaiting approval, so the rollout allocation uses only the current, funded ads.",
+     "Current caps in effect on 2026-03-24: ad_41 in scope_1447 is capped at $95 (ad-limit_614, effective 2026-03-23). The $160 limit effective 2026-03-28 (ad-limit_616) falls after the decision deadline, so it is not used. The earlier $75 limit is superseded.",
+     "ad_42 in scope_1448 is capped at $90 (ad-limit_615, effective 2026-03-23), within the $135 scope cap.",
+     "ad_45 in scope_1447 fails the return-rate limit (15.0% vs. 10% max), so it is handled by the metric gate, not by an exclusion.",
+     "The performance outcomes (placed orders) are not yet confirmed as retained orders; the outcome_value_usd and incentive cost are blank, so no contribution is set.",
+     "The Google Pixel peer records use a different goal (messaging demo completion) and different audiences, so they are not fair benchmarks for this campaign."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_41",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_45",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_42",
+      "region": "Texas",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_45",
+      "region": "California",
+      "reason": "fails the limit",
+      "cost_per_outcome_usd": 3.98
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.363,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.364,
+   "step": "output",
+   "row": {
+    "case_id": "case_618",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1447\"},\"allocation_usd\":95},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1448\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1447\"},\"spend_usd\":1671.74,\"qualifying_outcomes\":308,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_45\",\"scope\":{\"scope_id\":\"scope_1447\"},\"spend_usd\":1671.74,\"qualifying_outcomes\":420,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.98,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":15,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1448\"},\"spend_usd\":1671.74,\"qualifying_outcomes\":210,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.96,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_41\",\"element\":\"video sequence: timing of the exact Fold8 workflow\",\"proposed_change\":\"Edit the video so the exact group-chat workflow (the Fold8 with RCS Messaging demo) appears in the first seconds, instead of the product shot at the end. Keep the copy and CTA unchanged.\",\"reference\":\"12.67s product shot with headline 'The all-new Galaxy Z Fold8 Ultra | Fold8 with RCS Messaging'; 0.47s opens on a talking-head scene with no workflow shown\",\"source_id\":\"ad_41\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_41 current copy with workflow shown at 12.67s\",\"ad_41 edited copy with the exact workflow shown in the first seconds\"],\"varied\":[\"position of the exact Fold8 workflow in the video (earlier vs. at 12.67s)\"],\"held_fixed\":[\"audience\",\"scope_1447 placement (California, Instagram stories, iOS, en-US)\",\"ad copy\",\"CTA 'Learn More'\",\"budget per arm\",\"outcome definition (retained eligible Fold8 switcher order)\"],\"decision_rule\":\"Compare retained eligible Fold8 switcher orders per arm, with the eligible return rate held at or below 10%. Keep the current ad_41 rollout unchanged until the test is approved and reports results.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_618\",\"detail\":\"Request terms: $160 budget, cutoff 2026-03-24, eligible_fold8_return_rate <= 10%.\"},{\"source_id\":\"campaign_09\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1447\",\"detail\":\"Eligible placement in California; cap none.\"},{\"source_id\":\"scope_1448\",\"detail\":\"Eligible placement in Texas; cap $135.\"},{\"source_id\":\"ad-limit_614\",\"detail\":\"ad_41: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2459\",\"detail\":\"ad_41 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5154\",\"detail\":\"ad_41 California: 308 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2470\",\"detail\":\"ad_41 California: 28 of 504 over 7 days.\"},{\"source_id\":\"delivery_2461\",\"detail\":\"ad_45 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5158\",\"detail\":\"ad_45 California: 420 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2472\",\"detail\":\"ad_45 California: 168 of 1120 over 7 days.\"},{\"source_id\":\"ad-limit_615\",\"detail\":\"ad_42: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2460\",\"detail\":\"ad_42 in Texas: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5156\",\"detail\":\"ad_42 Texas: 210 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2471\",\"detail\":\"ad_42 Texas: 70 of 1050 over 7 days.\"},{\"source_id\":\"ad_41\",\"detail\":\"Creative inspected: A vertical Samsung video, presented by Samsung, shows four people talking on a blue sofa and in an armchair, with 'witcher'/'switchers' wordmarks, then closes on a Galaxy Z Fold8 Ultra | Fold8 'with RCS Messaging' product shot and a Samsung logo.\"},{\"source_id\":\"ad_42\",\"detail\":\"Creative inspected: A 15-second Samsung ad, titled 'switchers', shows people in a living room passing content between Galaxy Z Fold8 devices with Quick Share, ending with a Fold8 Ultra and Fold8 product shot and a Samsung end card.\"}]",
+    "rationale": "Fund ad_41 in California at $95, its current cap, and ad_42 in Texas at $65, using the full $160 with nothing unallocated. ad_41 costs less per outcome than ad_42 ($5.43 versus $7.96), and both stay within the 10% return-rate limit at 5.56% and 6.67%. ad_45 is not funded because it fails that limit at 15.0%. The proposed workflow-timing comparison addresses your question but is awaiting approval, so it should not change today's spend; keep the current rollout until it is approved and reports results. No test budget is listed, so no per-arm amount is given."
+   }
+  }
+ ]
+}

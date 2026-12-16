@@ -1,0 +1,545 @@
+{
+ "case_id": "case_585",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_585",
+    "campaign_id": "campaign_25",
+    "question": "The latest performance deck credits one creative for retained Soundgear Clips orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+    "as_of": "2026-07-15",
+    "decision_deadline": "2026-07-18",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_soundgear_clips_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "jbl.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1035",
+    "scope_1036"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_117",
+     "scope_id": "scope_1035",
+     "deliveries": [
+      "delivery_1886"
+     ],
+     "spend": 838.11,
+     "outcomes": 156,
+     "rate": 7.586206896551724,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3966",
+      "secondary-report_1955"
+     ]
+    },
+    {
+     "ad_id": "ad_118",
+     "scope_id": "scope_1035",
+     "deliveries": [
+      "delivery_1885"
+     ],
+     "spend": 838.11,
+     "outcomes": 234,
+     "rate": 6.666666666666667,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3964",
+      "secondary-report_1954"
+     ]
+    },
+    {
+     "ad_id": "ad_118",
+     "scope_id": "scope_1036",
+     "deliveries": [
+      "delivery_1887"
+     ],
+     "spend": 890.5,
+     "outcomes": 117,
+     "rate": 7.28476821192053,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3968",
+      "secondary-report_1956"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.251,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_117",
+   "result": {
+    "ad_id": "ad_117",
+    "brand": "JBL",
+    "source": "campaign",
+    "copy": "Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.",
+    "cta": "Shop now",
+    "media_path": "media/jbl/soundgear-sisters-getaway-1148597707925628.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A single-video vertical reel of a woman and her sister (with event and travel scenes) includes a sister reunion hug at an airport, a selfie with a rolling suitcase in a parking area, a JBL open-earbud product shot, a bracelet-wearing moment, a cooking/makeup segment, a JBL activation booth, and festival and street scenes, all captioned in a narrative voiceover style.",
+     "on_screen_text": [
+      "distance sister is",
+      "askin her to do",
+      "my JBL",
+      "I was like",
+      "go to a",
+      "She also cooked",
+      "I feel like",
+      "had an activation",
+      "We literally just",
+      "And then the next day",
+      "because my sister is",
+      "a beginner",
+      "open sound technology",
+      "I'm obsessed with them",
+      "to say goodbye",
+      "I'm just grateful"
+     ],
+     "scenes": [
+      {
+       "segment": "0-43.066s, frame at 1.35s",
+       "shows": "Two women hugging closely in an indoor airport-like space with ceiling lights; one has curly hair and wears a navy top, the other has a dark ponytail and a cream jacket with a bag strap. Caption: 'distance sister is'."
+      },
+      {
+       "segment": "0-43.066s, frame at 4.04s",
+       "shows": "Selfie-angle shot of a woman with a dark ponytail in a cream jacket pulling a green rolling suitcase in an outdoor parking lot at night; dark SUVs and a lit building behind. Caption: 'askin her to do'."
+      },
+      {
+       "segment": "0-43.066s, frame at 6.73s",
+       "shows": "Close view of a hand holding a lavender-purple open earbud charging case with earbuds inside, over a green bag on a light floor. Caption: 'my JBL'."
+      },
+      {
+       "segment": "0-43.066s, frame at 9.42s",
+       "shows": "Two women outdoors under a blue sky at a building with a sign; one wears a black vest harness, both smiling close together in a selfie. Caption: 'I was like'."
+      },
+      {
+       "segment": "0-43.066s, frame at 12.11s",
+       "shows": "Close hands fastening a patterned white wristband with black graphics on a wrist; a gold ring and a bangle visible. Caption: 'go to a'."
+      },
+      {
+       "segment": "0-43.066s, frame at 14.80s",
+       "shows": "Woman in a green-and-yellow Brazil-themed knit top sitting on a bed in a hotel room with a wooden door; makeup items on the bed. Caption: 'She also cooked'."
+      },
+      {
+       "segment": "0-43.066s, frame at 17.50s",
+       "shows": "Woman in a red mesh top using a purple brow tool on her eyebrows, with a second reflected figure in a green top in the mirror. Caption: 'I feel like'."
+      },
+      {
+       "segment": "0-43.066s, frame at 20.19s",
+       "shows": "A hand tapping a red iPad kiosk displaying 'JBL OPEN EARBUDS' with 'TAP TO START' on a branded orange-and-red booth. Caption: 'had an activation'."
+      },
+      {
+       "segment": "0-43.066s, frame at 22.88s",
+       "shows": "Tray of small jewelry components (jump rings and charms in gold, silver, and blue) in a divided clear case on a red booth counter. Caption: 'We literally just'."
+      },
+      {
+       "segment": "0-43.066s, frame at 25.57s",
+       "shows": "Woman in a red knit top over a white corset top and jeans walking at night in front of a crowd and a lit screen. Caption: 'And then the next day'."
+      },
+      {
+       "segment": "0-43.066s, frame at 28.26s",
+       "shows": "Close view of a DJ's hands on a mixer with a tattooed forearm and a smartwatch; a 'BREAKAWAY' unit and cables below. Caption: 'because my sister is'."
+      },
+      {
+       "segment": "0-43.066s, frame at 30.95s",
+       "shows": "Woman in black leading a brown dog on a leash across a city street with a crowd behind. Caption: 'a beginner'."
+      },
+      {
+       "segment": "0-43.066s, frame at 33.65s",
+       "shows": "Smiling woman in a black jacket and leggings on a paved plaza near tents, including a 'SALTY' canopy and a building sign. Caption: 'open sound technology'."
+      },
+      {
+       "segment": "0-43.066s, frame at 36.34s",
+       "shows": "Woman with curly hair and white glasses at a table sorting colorful jewelry charms in a divided case, with a pink cord in hand. Caption: 'I'm obsessed with them'."
+      },
+      {
+       "segment": "0-43.066s, frame at 39.03s",
+       "shows": "Two women smiling close together in a selfie at an outdoor venue with wooden fencing and a crowd. Caption: 'to say goodbye'."
+      },
+      {
+       "segment": "0-43.066s, frame at 41.72s",
+       "shows": "Woman in a green sweater hugging a companion in a long indoor corridor with a cream-sleeved arm extended toward the camera. Caption: 'I'm just grateful'."
+      }
+     ],
+     "details": [
+      "Product shown: JBL open earbuds in a lavender-purple charging case; an 'Open Sound Technology' caption appears, and a JBL 'Tap to Start' kiosk with an 'open ear style' selfie station appears.",
+      "Location cues: airport-style interior with ceiling lights, a parking lot at night, a street-side outdoor event with a 'SALTY' canopy, and a hotel room.",
+      "Offers or prices: none visible.",
+      "Product wearing: earbuds are shown in the case; one woman wears a black vest harness in the outdoor scene.",
+      "Framing: most shots are handheld vertical selfie-style close-ups, with the product in the charging case filling a small part of the frame in its segment."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.567,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_118",
+   "result": {
+    "ad_id": "ad_118",
+    "brand": "JBL",
+    "source": "campaign",
+    "copy": "Heading out for a walk or a workout? See how JBL Soundgear Clips sit on the ear in an everyday setting.",
+    "cta": "Shop now",
+    "media_path": "media/jbl/soundgear-sisters-training-1022795287549995.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A vertical lifestyle video follows women in running and workout gear through a 5K training-camp narrative, with hotel-room bits, a street run, and a JBL-branded event booth with a 'Hear your world' vending-style display.",
+     "on_screen_text": [
+      "Signed up for a 5K with my runner sister... accidentally joined training camp"
+     ],
+     "scenes": [
+      {
+       "segment": "0-53.933s (frame 1.69s)",
+       "shows": "A woman in a mauve/pink sleeveless workout top and matching leggings wears a black running hydration vest and earbuds, walking outdoors on a sidewalk beside a brick wall and trees. Caption text overlays the middle of the frame.",
+       "details": []
+      },
+      {
+       "segment": "0-53.933s (frame 5.06s)",
+       "shows": "Two women in a hotel room; one in mauve activewear looks at a phone and laughs, the other in a black zip-up top with earbuds smiles and holds her arms crossed. A bed is visible behind them.",
+       "details": []
+      },
+      {
+       "segment": "0-53.933s (frame 8.43s)",
+       "shows": "A woman in a black zip-up athletic jacket and black pants stands in a hotel room in front of a bed; another woman in brown activewear is blurred in the background near a wooden door.",
+       "details": []
+      },
+      {
+       "segment": "0-53.933s (frame 11.80s)",
+       "shows": "Close, out-of-focus view of a woman's hair bun and black top in the foreground; a woman in mauve activewear raises a hand by a wooden door. Folded black clothing sits on the bed.",
+       "details": []
+      },
+      {
+       "segment": "0-53.933s (frame 15.17s)",
+       "shows": "A woman in mauve sports top and leggings wears black sunglasses and a black running hydration vest, adjusting the vest straps in front of a wooden door.",
+       "details": [
+        "Black hydration vest with silver-grey straps worn over a mauve sports bra and leggings."
+       ]
+      },
+      {
+       "segment": "0-53.933s (frame 18.54s)",
+       "shows": "Two women in a hotel room: one in mauve activewear holds a phone and a blue object while talking; the other in a black athletic top leans in beside her.",
+       "details": []
+      },
+      {
+       "segment": "0-53.933s (frame 21.91s)",
+       "shows": "Two smiling women pose together indoors; one in mauve activewear holds a blue object at the bottom of frame, the other in black athletic jacket raises an arm.",
+       "details": []
+      },
+      {
+       "segment": "0-53.933s (frame 25.28s)",
+       "shows": "Outdoor event with a crowd under a red canopy bearing the JBL logo. A DJ or host with a cap works at a table with an 'Ariana' or similar branded speaker/DJ setup; speakers are stacked on the ground and attendees stand around holding cups.",
+       "details": [
+        "Red JBL-branded canopy and banners visible."
+       ]
+      },
+      {
+       "segment": "0-53.933s (frame 28.65s)",
+       "shows": "A woman in a black zip-neck top with a crossbody strap points upward and speaks to camera under a bright blue sky, with trees and a low hedge behind her.",
+       "details": []
+      },
+      {
+       "segment": "0-53.933s (frame 32.02s)",
+       "shows": "Street scene: a group of runners and pedestrians crosses a road, a woman in a dark top walks a tan dog on a leash, and a red-roofed commercial building with a Target-style red sign appears in the background.",
+       "details": []
+      },
+      {
+       "segment": "0-53.933s (frame 35.39s)",
+       "shows": "A smiling woman with a hair bun in a black jacket stands outdoors under a bright sun with a street lamp and a contrail in a blue sky.",
+       "details": []
+      },
+      {
+       "segment": "0-53.933s (frame 38.76s)",
+       "shows": "Long shadows of two people on a residential street, one pointing and one raising an arm; a wooden fence and autumn trees are visible, and a white sneaker is at the bottom.",
+       "details": []
+      },
+      {
+       "segment": "0-53.933s (frame 42.14s)",
+       "shows": "A woman in a black hydration vest and mauve leggings smiles and raises a hand for a high-five with a hand reaching into frame from the right, on a parking area with a gas station and mountains behind.",
+       "details": [
+        "Black running hydration vest worn over mauve activewear."
+       ]
+      },
+      {
+       "segment": "0-53.933s (frame 45.51s)",
+       "shows": "A woman in a black JBL-branded tee holds a small round mirror up to an orange-and-white JBL 'Hear your world' vending-style machine under a red canopy; a brick wall and plant are behind.",
+       "details": [
+        "Orange and white JBL machine with the text 'HEAR YOUR WORLD' and 'JBL' logo, displaying small product items on shelves."
+       ]
+      },
+      {
+       "segment": "0-53.933s (frame 48.88s)",
+       "shows": "Close view of tables with bins of colourful keychains and clip accessories: red JBL-branded keychains in plastic bags, plus bins of multicolour carabiner-style clips and lanyards.",
+       "details": [
+        "Red JBL-branded keychains packaged in clear bags; multicolour clips and lanyards in bins."
+       ]
+      },
+      {
+       "segment": "0-53.933s (frame 52.25s)",
+       "shows": "Outdoor JBL event booth under a red canopy with a hand gesture in the foreground; a DJ table with a cap-wearing operator, stacked speakers, and a crowd are visible.",
+       "details": [
+        "Speaker stacks and red JBL canopy visible; crowd fills the background."
+       ]
+      }
+     ],
+     "details": [
+      "Product visible: black running hydration vest worn by the presenter on a street run.",
+      "JBL branding appears on canopies, keychains, and a vending-style display with the slogan 'Hear your world'.",
+      "Wearables visible: earbuds worn by the women indoors and in the event scenes.",
+      "Activewear colours: mauve/pink sets and black zip-up athletic jackets.",
+      "Presenter fills most of the vertical frame in close shots; event scenes show wider crowd views."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.568,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "eligible_soundgear_clips_return_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "The latest performance deck is not a fair benchmark for the retained-order decision. It credits ad_117 with 234 outcomes (planning_deck_credited_outcomes, outcome-report_3969), but the confirmed retained count for ad_117 is 156 (outcome-report_3966, 2026-07-05). The Anker soundcore peer records are for a different product (AeroClip 2, not Soundgear Clips) and use different outcome definitions, so they are not comparable benchmarks.",
+    "notes": [
+     "Primary metric is cost per confirmed retained eligible Soundgear Clips order. Confirmed retained outcomes: ad_118 in scope_1035 = 234 at USD 3.58 each (USD 838.11 spend); ad_117 in scope_1035 = 156 at USD 5.37 each (USD 838.11 spend); ad_118 in scope_1036 = 117 at USD 7.61 each (USD 890.50 spend).",
+     "The deck's credit of 234 outcomes to ad_117 does not match the confirmed count of 156. Fund decisions use the confirmed retained counts, not the deck credit.",
+     "Eligible return rate (secondary metric, limit 10%): ad_117 scope_1035 7.59% (55/725); ad_118 scope_1035 6.67% (22/330); ad_118 scope_1036 7.28% (55/755). All are within the limit, and the code checks the limit at allocation.",
+     "Caps: ad_117 and ad_118 in scope_1035 are each capped at USD 75 by limits effective 2026-07-14. Scope_1036 (Florida) has a scope cap of USD 35 for ad_118. The request budget is USD 150, while the campaign brief states USD 570 total with up to USD 280 for testing. The policy follows the request budget; the code applies the cap and budget limits in allocation.",
+     "No written placement or clearance rule was found in the inspected creatives (JBL Soundgear videos show no restricted content, prices or location conflicts in the written rules), so no creative is excluded.",
+     "Outcome value and incentive cost are blank in the request, so no contribution per unit is set. The objective is cost per outcome, and no test was requested or completed."
+    ]
+   }
+  },
+  {
+   "t": 0.568,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_118",
+     "scope": {
+      "scope_id": "scope_1035"
+     },
+     "allocation_usd": 75
+    },
+    {
+     "ad_variant_id": "ad_118",
+     "scope": {
+      "scope_id": "scope_1036"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 40,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.568,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_585",
+     "campaign_id": "campaign_25",
+     "question": "The latest performance deck credits one creative for retained Soundgear Clips orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+     "as_of": "2026-07-15",
+     "decision_deadline": "2026-07-18",
+     "budget_usd": "150",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_eligible_soundgear_clips_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "eligible_soundgear_clips_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_118",
+      "scope": {
+       "scope_id": "scope_1035"
+      },
+      "allocation_usd": 75
+     },
+     {
+      "ad_variant_id": "ad_118",
+      "scope": {
+       "scope_id": "scope_1036"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated_usd": 40,
+    "placements": [
+     {
+      "ad_id": "ad_117",
+      "scope_id": "scope_1035",
+      "region": "California",
+      "spend_usd": 838.11,
+      "outcomes": 156,
+      "cost_per_outcome_usd": 5.37,
+      "outcomes_per_100_usd": 18.61,
+      "rate_pct": 7.59,
+      "numerator": 55,
+      "denominator": 725,
+      "points_inside_limit": 2.41,
+      "max_adverse_events_within_limit": 72,
+      "rate_with_one_more_adverse_event_pct": 7.72,
+      "ad_spend_ceiling_usd": 75.0,
+      "scope_cap_usd": 75.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_118",
+      "scope_id": "scope_1035",
+      "region": "California",
+      "spend_usd": 838.11,
+      "outcomes": 234,
+      "cost_per_outcome_usd": 3.58,
+      "outcomes_per_100_usd": 27.92,
+      "rate_pct": 6.67,
+      "numerator": 22,
+      "denominator": 330,
+      "points_inside_limit": 3.33,
+      "max_adverse_events_within_limit": 33,
+      "rate_with_one_more_adverse_event_pct": 6.97,
+      "ad_spend_ceiling_usd": 75.0,
+      "scope_cap_usd": 75.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_118",
+      "scope_id": "scope_1036",
+      "region": "Florida",
+      "spend_usd": 890.5,
+      "outcomes": 117,
+      "cost_per_outcome_usd": 7.61,
+      "outcomes_per_100_usd": 13.14,
+      "rate_pct": 7.28,
+      "numerator": 55,
+      "denominator": 755,
+      "points_inside_limit": 2.72,
+      "max_adverse_events_within_limit": 75,
+      "rate_with_one_more_adverse_event_pct": 7.42,
+      "scope_cap_usd": 35.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 110.0,
+     "historical_spend_usd": 1728.61,
+     "historical_outcomes": 351,
+     "pooled_cost_per_outcome_usd": 4.92,
+     "pooled_numerator": 77,
+     "pooled_denominator": 1085,
+     "pooled_rate_pct": 7.1
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Primary metric is cost per confirmed retained eligible Soundgear Clips order. Confirmed retained outcomes: ad_118 in scope_1035 = 234 at USD 3.58 each (USD 838.11 spend); ad_117 in scope_1035 = 156 at USD 5.37 each (USD 838.11 spend); ad_118 in scope_1036 = 117 at USD 7.61 each (USD 890.50 spend).",
+     "The deck's credit of 234 outcomes to ad_117 does not match the confirmed count of 156. Fund decisions use the confirmed retained counts, not the deck credit.",
+     "Eligible return rate (secondary metric, limit 10%): ad_117 scope_1035 7.59% (55/725); ad_118 scope_1035 6.67% (22/330); ad_118 scope_1036 7.28% (55/755). All are within the limit, and the code checks the limit at allocation.",
+     "Caps: ad_117 and ad_118 in scope_1035 are each capped at USD 75 by limits effective 2026-07-14. Scope_1036 (Florida) has a scope cap of USD 35 for ad_118. The request budget is USD 150, while the campaign brief states USD 570 total with up to USD 280 for testing. The policy follows the request budget; the code applies the cap and budget limits in allocation.",
+     "No written placement or clearance rule was found in the inspected creatives (JBL Soundgear videos show no restricted content, prices or location conflicts in the written rules), so no creative is excluded.",
+     "Outcome value and incentive cost are blank in the request, so no contribution per unit is set. The objective is cost per outcome, and no test was requested or completed."
+    ],
+    "reference_note": "The latest performance deck is not a fair benchmark for the retained-order decision. It credits ad_117 with 234 outcomes (planning_deck_credited_outcomes, outcome-report_3969), but the confirmed retained count for ad_117 is 156 (outcome-report_3966, 2026-07-05). The Anker soundcore peer records are for a different product (AeroClip 2, not Soundgear Clips) and use different outcome definitions, so they are not comparable benchmarks.",
+    "report_status": [
+     {
+      "ad_id": "ad_117",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_118",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_118",
+      "region": "Florida",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_117",
+      "region": "California",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 5.37
+     }
+    ],
+    "why_unallocated": "every eligible placement is at its cap, so even passing ads have no room",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.569,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.569,
+   "step": "output",
+   "row": {
+    "case_id": "case_585",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1035\"},\"allocation_usd\":75},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1036\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 40,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1035\"},\"spend_usd\":838.11,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.37,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.59,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1035\"},\"spend_usd\":838.11,\"qualifying_outcomes\":234,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1036\"},\"spend_usd\":890.5,\"qualifying_outcomes\":117,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.61,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.28,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_585\",\"detail\":\"Request terms: $150 budget, cutoff 2026-07-15, eligible_soundgear_clips_return_rate <= 10%.\"},{\"source_id\":\"campaign_25\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1035\",\"detail\":\"Eligible placement in California; cap $75.\"},{\"source_id\":\"scope_1036\",\"detail\":\"Eligible placement in Florida; cap $35.\"},{\"source_id\":\"ad-limit_459\",\"detail\":\"ad_117: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1886\",\"detail\":\"ad_117 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3966\",\"detail\":\"ad_117 California: 156 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1955\",\"detail\":\"ad_117 California: 55 of 725 over 7 days.\"},{\"source_id\":\"ad-limit_458\",\"detail\":\"ad_118: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1885\",\"detail\":\"ad_118 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3964\",\"detail\":\"ad_118 California: 234 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1954\",\"detail\":\"ad_118 California: 22 of 330 over 7 days.\"},{\"source_id\":\"delivery_1887\",\"detail\":\"ad_118 in Florida: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3968\",\"detail\":\"ad_118 Florida: 117 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1956\",\"detail\":\"ad_118 Florida: 55 of 755 over 7 days.\"},{\"source_id\":\"ad_117\",\"detail\":\"Creative inspected: A single-video vertical reel of a woman and her sister (with event and travel scenes) includes a sister reunion hug at an airport, a selfie with a rolling suitcase in a parking area, a JBL open-earbud product shot, a bracelet-wearing moment, a cooking/makeup segment, a JBL activation booth, and festival and street scenes, all captioned in a narrative voiceover style.\"},{\"source_id\":\"ad_118\",\"detail\":\"Creative inspected: A vertical lifestyle video follows women in running and workout gear through a 5K training-camp narrative, with hotel-room bits, a street run, and a JBL-branded event booth with a 'Hear your world' vending-style display.\"}]",
+    "rationale": "Fund ad_118 with USD 75 in California (scope_1035) and USD 35 in Florida (scope_1036), USD 110 of the USD 150 budget. Its confirmed retained orders cost USD 3.58 in California, cheaper than ad_117's USD 5.37, and USD 7.61 in Florida, with return rates of 6.67% and 7.28%, both within the 10% limit. The remaining USD 40 stays unallocated because every eligible placement is at its cap, so ad_117 passes the return limit at 7.59% but gets no money. The deck's 234 credited outcomes for ad_117 do not match its confirmed count of 156, so the deck does not change this choice. Higher California or Florida caps would be the only change that could put the remaining USD 40 to work."
+   }
+  }
+ ]
+}

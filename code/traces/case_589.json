@@ -1,0 +1,274 @@
+{
+ "case_id": "case_589",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_589",
+    "campaign_id": "campaign_11",
+    "question": "Which additional spend can we actually use for net contribution from retained eligible playsets before the next operating cutoff? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+    "as_of": "2026-12-17",
+    "decision_deadline": "2026-12-20",
+    "budget_usd": "125",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "outcome_value_usd": "26.0",
+    "incentive_cost_usd": "",
+    "secondary_metric": "late_gift_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "barnes-and-noble.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1037",
+    "scope_1038"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_50",
+     "scope_id": "scope_1037",
+     "deliveries": [
+      "delivery_1888"
+     ],
+     "spend": 1646.88,
+     "outcomes": 352,
+     "rate": 5.185185185185185,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3971",
+      "secondary-report_1957"
+     ]
+    },
+    {
+     "ad_id": "ad_51",
+     "scope_id": "scope_1038",
+     "deliveries": [
+      "delivery_1889"
+     ],
+     "spend": 1646.88,
+     "outcomes": 256,
+     "rate": 5.555555555555555,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3973",
+      "secondary-report_1958"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "contribution_by_ad": {
+     "ad_50": 26.0,
+     "ad_51": 26.0
+    },
+    "extra_limits": [
+     {
+      "metric": "late_gift_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": null,
+    "notes": [
+     "Request budget is USD 125 (brief total is USD 440 with up to USD 220 for testing); the policy uses the request figure as the spend ask.",
+     "Outcome value is USD 26.0 per qualifying order; incentive cost is blank, so none is applied.",
+     "ad_50 in scope_1037 (Northeast): cap USD 125 from ad-limit_461, effective 2026-12-16, which is the latest limit in effect at the 2026-12-17 cutoff. ad-limit_462 (USD 125, effective 2026-12-21) is not yet in effect and is ignored.",
+     "ad_51 in scope_1038 (Midwest): cap USD 62 from ad-limit_463, effective 2026-12-16. The stock limits are scope-specific and do not transfer to the other placement.",
+     "ad_50 shows USD 4.56 net value per USD spent (352 confirmed outcomes, USD 7,505.12 net value, cost per outcome USD 4.68); ad_51 shows USD 3.04 per USD (256 outcomes, USD 5,009.12 net value, cost per outcome USD 6.43).",
+     "Sensitivity: one reversed outcome lowers ad_50 net value to USD 7,479.12 and ad_51 to USD 4,983.12. The adverse-event headroom is 75 for ad_50 and 50 for ad_51 before the 8% gate is breached.",
+     "The late_gift_delivery_rate metric is not reported in the performance records; the 8% limit is recorded as an extra gate for the code to check against the available data."
+    ]
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_1037"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.002,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_589",
+     "campaign_id": "campaign_11",
+     "question": "Which additional spend can we actually use for net contribution from retained eligible playsets before the next operating cutoff? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+     "as_of": "2026-12-17",
+     "decision_deadline": "2026-12-20",
+     "budget_usd": "125",
+     "objective": "net_value",
+     "success_event": "retained_eligible_playset_order",
+     "outcome_value_usd": "26.0",
+     "incentive_cost_usd": "",
+     "secondary_metric": "late_gift_delivery_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_50",
+      "scope": {
+       "scope_id": "scope_1037"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_50",
+      "scope_id": "scope_1037",
+      "region": "Northeast",
+      "spend_usd": 1646.88,
+      "outcomes": 352,
+      "cost_per_outcome_usd": 4.68,
+      "outcomes_per_100_usd": 21.37,
+      "rate_pct": 5.19,
+      "numerator": 49,
+      "denominator": 945,
+      "points_inside_limit": 2.81,
+      "max_adverse_events_within_limit": 75,
+      "rate_with_one_more_adverse_event_pct": 5.29,
+      "net_value_usd": 7505.12,
+      "unit_value_usd": 26.0,
+      "gross_contribution_usd": 9152.0,
+      "net_value_per_usd": 4.56,
+      "net_value_with_one_outcome_reversed_usd": 7479.12,
+      "ad_spend_ceiling_usd": 125.0,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_51",
+      "scope_id": "scope_1038",
+      "region": "Midwest",
+      "spend_usd": 1646.88,
+      "outcomes": 256,
+      "cost_per_outcome_usd": 6.43,
+      "outcomes_per_100_usd": 15.54,
+      "rate_pct": 5.56,
+      "numerator": 35,
+      "denominator": 630,
+      "points_inside_limit": 2.44,
+      "max_adverse_events_within_limit": 50,
+      "rate_with_one_more_adverse_event_pct": 5.71,
+      "net_value_usd": 5009.12,
+      "unit_value_usd": 26.0,
+      "gross_contribution_usd": 6656.0,
+      "net_value_per_usd": 3.04,
+      "net_value_with_one_outcome_reversed_usd": 4983.12,
+      "ad_spend_ceiling_usd": 62.0,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 62.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 125.0,
+     "historical_spend_usd": 1646.88,
+     "historical_outcomes": 352,
+     "pooled_cost_per_outcome_usd": 4.68,
+     "pooled_numerator": 49,
+     "pooled_denominator": 945,
+     "pooled_rate_pct": 5.19
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Request budget is USD 125 (brief total is USD 440 with up to USD 220 for testing); the policy uses the request figure as the spend ask.",
+     "Outcome value is USD 26.0 per qualifying order; incentive cost is blank, so none is applied.",
+     "ad_50 in scope_1037 (Northeast): cap USD 125 from ad-limit_461, effective 2026-12-16, which is the latest limit in effect at the 2026-12-17 cutoff. ad-limit_462 (USD 125, effective 2026-12-21) is not yet in effect and is ignored.",
+     "ad_51 in scope_1038 (Midwest): cap USD 62 from ad-limit_463, effective 2026-12-16. The stock limits are scope-specific and do not transfer to the other placement.",
+     "ad_50 shows USD 4.56 net value per USD spent (352 confirmed outcomes, USD 7,505.12 net value, cost per outcome USD 4.68); ad_51 shows USD 3.04 per USD (256 outcomes, USD 5,009.12 net value, cost per outcome USD 6.43).",
+     "Sensitivity: one reversed outcome lowers ad_50 net value to USD 7,479.12 and ad_51 to USD 4,983.12. The adverse-event headroom is 75 for ad_50 and 50 for ad_51 before the 8% gate is breached.",
+     "The late_gift_delivery_rate metric is not reported in the performance records; the 8% limit is recorded as an extra gate for the code to check against the available data."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_50",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_51",
+      "region": "Midwest",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_51",
+      "region": "Midwest",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 6.43
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.002,
+   "step": "output",
+   "row": {
+    "case_id": "case_589",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1037\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1037\"},\"spend_usd\":1646.88,\"qualifying_outcomes\":352,\"primary\":{\"name\":\"net_value\",\"value\":7505.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.19,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1038\"},\"spend_usd\":1646.88,\"qualifying_outcomes\":256,\"primary\":{\"name\":\"net_value\",\"value\":5009.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_589\",\"detail\":\"Request terms: $125 budget, cutoff 2026-12-17, late_gift_delivery_rate <= 8%.\"},{\"source_id\":\"campaign_11\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1037\",\"detail\":\"Eligible placement in Northeast; cap $125.\"},{\"source_id\":\"scope_1038\",\"detail\":\"Eligible placement in Midwest; cap $125.\"},{\"source_id\":\"ad-limit_461\",\"detail\":\"ad_50: Updated operations approval for playset SKU stock before the gift-delivery promise. Availability is local and cannot be transferred.\"},{\"source_id\":\"delivery_1888\",\"detail\":\"ad_50 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3971\",\"detail\":\"ad_50 Northeast: 352 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1957\",\"detail\":\"ad_50 Northeast: 49 of 945 over 3 days.\"},{\"source_id\":\"ad-limit_463\",\"detail\":\"ad_51: Approved local backup capacity.\"},{\"source_id\":\"delivery_1889\",\"detail\":\"ad_51 in Midwest: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3973\",\"detail\":\"ad_51 Midwest: 256 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1958\",\"detail\":\"ad_51 Midwest: 35 of 630 over 3 days.\"}]",
+    "rationale": "All USD 125 goes to ad_50 in the Northeast (scope_1037), the most that scope can take under its USD 125 limit in effect on 2026-12-16. It returns USD 4.56 net value per USD from 352 confirmed outcomes at USD 4.68 each, and nothing is left unallocated. ad_51 in the Midwest is not funded because it passes but ranks below the funded ad or is blocked by another signed limit. The late gift delivery rate is 5.19% against the 8% limit, with 2.81 points of headroom. One reversed outcome would cut net value to USD 7,479.12, which would not change the plan. The second USD 125 limit takes effect on 2026-12-21, after the deadline, so it adds no usable spend before cutoff."
+   }
+  }
+ ]
+}

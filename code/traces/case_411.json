@@ -1,0 +1,317 @@
+{
+ "case_id": "case_411",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_411",
+    "campaign_id": "campaign_19",
+    "question": "The account team credits a single creative edit for the improvement in first paid delivered eligible app orders. What can we claim and where could we repeat it? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+    "as_of": "2026-11-20",
+    "decision_deadline": "2026-11-23",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_order_delivery_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "flipkart.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_202",
+    "scope_203"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_171",
+     "scope_id": "scope_202",
+     "deliveries": [
+      "delivery_638"
+     ],
+     "spend": 640.8,
+     "outcomes": 168,
+     "rate": 9.090909090909092,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1332",
+      "secondary-report_732"
+     ]
+    },
+    {
+     "ad_id": "ad_85",
+     "scope_id": "scope_202",
+     "deliveries": [
+      "delivery_637"
+     ],
+     "spend": 640.8,
+     "outcomes": 84,
+     "rate": 9.090909090909092,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1330",
+      "secondary-report_731"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_411"
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "extra_limits": [
+     {
+      "metric": "first_order_delivery_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "comparison_details": {
+     "ab-test_411": {
+      "varied": [
+       "Opening caption line: control ad_85 starts 'New to Flipkart? Check the first-order offer in the app...'; treatment ad_171 starts 'Check delivery for your PIN code before browsing the first-order offer.' before the same body copy"
+      ],
+      "held_fixed": [
+       "audience (New Flipkart app shoppers checking PIN-code delivery)",
+       "platform and placement (Google Ads, google_display, Hyderabad)",
+       "delivery date (2026-07-17)",
+       "media asset (apparel-first-order-2747340085716616.jpg)",
+       "offer",
+       "original body copy",
+       "CTA label (Shop Now)",
+       "spend (USD 640.8 per arm)",
+       "impressions (122,936 per arm)"
+      ],
+      "takeaway": "In one even split (identical impressions), the PIN-code opening line produced 168 confirmed outcomes against 84 for the control at equal spend (cost per outcome USD 3.81 vs USD 7.63). Both arms met the delivery-failure limit (9.09%). This supports a claim for this Hyderabad Google display delivery only. It cannot isolate effects by audience or region, cannot show repeatability (single run, single day, July 2026 data), and cannot confirm that the outcome count matches the success event because the outcome snapshot definitions are null. The upstream funnel counts also differ (first_app_order_started 1,432 vs 823), so the gain could arise before the order stage. The app offer may have changed since July."
+     }
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_171",
+      "element": "caption opening line",
+      "proposed_change": "Keep 'Check delivery for your PIN code before browsing the first-order offer.' as the opening line in scope_202 (Hyderabad, Google Ads, google_display, iOS, en-IN). Do not carry it to scope_203 (Pune, Android), which is not eligible.",
+      "reference": "Check delivery for your PIN code before browsing the first-order offer.",
+      "source_id": "ab-test_411"
+     }
+    ],
+    "notes": [
+     "The single-edit test shows 168 confirmed outcomes for the PIN-code opening line (ad_171) vs 84 for the control (ad_85) at USD 640.8 spend each, a cost per outcome of USD 3.81 vs USD 7.63.",
+     "Both arms met the first_order_delivery_failure_rate limit of 10%, at 9.09% (66/726 for ad_171 and 60/660 for ad_85).",
+     "The claim covers one Hyderabad Google display delivery on 2026-07-17. It does not establish repeatability across regions, platforms or dates.",
+     "The outcome snapshot definitions are null, so the outcome count is not verified against the exact success event (first paid delivered eligible app order).",
+     "scope_203 (Pune, Android) is marked eligible 0 with no spend cap, so the edit cannot be repeated there under this plan.",
+     "The only eligible repeat location in the evidence is scope_202 (Hyderabad, max spend USD 120). Remaining budget after the historical plan is USD 120, and the test allowance and total budget figures in the brief are not used for allocation here.",
+     "The historical spend of USD 640.8 per ad exceeds the USD 120 scope cap and the USD 120 budget in the request, so the historical per-ad spend cannot be used to scale the plan.",
+     "Meesho peer ad_91 (Pune delivery_737, 45 first paid delivered eligible app orders on USD 913.95) shares the first-order goal and eligibility wording, but it is a different brand, different copy and a different window (2026-11-10 to 2026-11-12). Use it only as a loose benchmark, not as evidence for this edit.",
+     "Meesho peers ad_88 (returning shoppers, fulfilled returning-shopper orders) and ad_91's other deliveries do not match this campaign's audience or success event and are not used as benchmarks.",
+     "The request's decision deadline is 2026-11-23, and the test evidence is from July 2026, so the offer and the result should be rechecked before scaling."
+    ]
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_171",
+     "scope": {
+      "scope_id": "scope_202"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.004,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_411",
+     "campaign_id": "campaign_19",
+     "question": "The account team credits a single creative edit for the improvement in first paid delivered eligible app orders. What can we claim and where could we repeat it? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+     "as_of": "2026-11-20",
+     "decision_deadline": "2026-11-23",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "first_paid_delivered_eligible_app_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "first_order_delivery_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_171",
+      "scope": {
+       "scope_id": "scope_202"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_171",
+      "scope_id": "scope_202",
+      "region": "Hyderabad",
+      "spend_usd": 640.8,
+      "outcomes": 168,
+      "cost_per_outcome_usd": 3.81,
+      "outcomes_per_100_usd": 26.22,
+      "rate_pct": 9.09,
+      "numerator": 66,
+      "denominator": 726,
+      "points_inside_limit": 0.91,
+      "max_adverse_events_within_limit": 72,
+      "rate_with_one_more_adverse_event_pct": 9.23,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_85",
+      "scope_id": "scope_202",
+      "region": "Hyderabad",
+      "spend_usd": 640.8,
+      "outcomes": 84,
+      "cost_per_outcome_usd": 7.63,
+      "outcomes_per_100_usd": 13.11,
+      "rate_pct": 9.09,
+      "numerator": 60,
+      "denominator": 660,
+      "points_inside_limit": 0.91,
+      "max_adverse_events_within_limit": 66,
+      "rate_with_one_more_adverse_event_pct": 9.24,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 120.0,
+     "historical_spend_usd": 640.8,
+     "historical_outcomes": 168,
+     "pooled_cost_per_outcome_usd": 3.81,
+     "pooled_numerator": 66,
+     "pooled_denominator": 726,
+     "pooled_rate_pct": 9.09
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_411",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "Opening caption line: control ad_85 starts 'New to Flipkart? Check the first-order offer in the app...'; treatment ad_171 starts 'Check delivery for your PIN code before browsing the first-order offer.' before the same body copy"
+      ],
+      "held_fixed": [
+       "audience (New Flipkart app shoppers checking PIN-code delivery)",
+       "platform and placement (Google Ads, google_display, Hyderabad)",
+       "delivery date (2026-07-17)",
+       "media asset (apparel-first-order-2747340085716616.jpg)",
+       "offer",
+       "original body copy",
+       "CTA label (Shop Now)",
+       "spend (USD 640.8 per arm)",
+       "impressions (122,936 per arm)"
+      ],
+      "finding": "arm_01 (ad_85; delivery_637): 84 outcomes on $640.8 ($7.63 each); first_order_delivery_failure_rate 60/660 = 9.09% (meets the 10% limit). arm_02 (ad_171; delivery_638): 168 outcomes on $640.8 ($3.81 each); first_order_delivery_failure_rate 66/726 = 9.09% (meets the 10% limit). In one even split (identical impressions), the PIN-code opening line produced 168 confirmed outcomes against 84 for the control at equal spend (cost per outcome USD 3.81 vs USD 7.63). Both arms met the delivery-failure limit (9.09%). This supports a claim for this Hyderabad Google display delivery only. It cannot isolate effects by audience or region, cannot show repeatability (single run, single day, July 2026 data), and cannot confirm that the outcome count matches the success event because the outcome snapshot definitions are null. The upstream funnel counts also differ (first_app_order_started 1,432 vs 823), so the gain could arise before the order stage. The app offer may have changed since July."
+     }
+    ],
+    "notes": [
+     "The single-edit test shows 168 confirmed outcomes for the PIN-code opening line (ad_171) vs 84 for the control (ad_85) at USD 640.8 spend each, a cost per outcome of USD 3.81 vs USD 7.63.",
+     "Both arms met the first_order_delivery_failure_rate limit of 10%, at 9.09% (66/726 for ad_171 and 60/660 for ad_85).",
+     "The claim covers one Hyderabad Google display delivery on 2026-07-17. It does not establish repeatability across regions, platforms or dates.",
+     "The outcome snapshot definitions are null, so the outcome count is not verified against the exact success event (first paid delivered eligible app order).",
+     "scope_203 (Pune, Android) is marked eligible 0 with no spend cap, so the edit cannot be repeated there under this plan.",
+     "The only eligible repeat location in the evidence is scope_202 (Hyderabad, max spend USD 120). Remaining budget after the historical plan is USD 120, and the test allowance and total budget figures in the brief are not used for allocation here.",
+     "The historical spend of USD 640.8 per ad exceeds the USD 120 scope cap and the USD 120 budget in the request, so the historical per-ad spend cannot be used to scale the plan.",
+     "Meesho peer ad_91 (Pune delivery_737, 45 first paid delivered eligible app orders on USD 913.95) shares the first-order goal and eligibility wording, but it is a different brand, different copy and a different window (2026-11-10 to 2026-11-12). Use it only as a loose benchmark, not as evidence for this edit.",
+     "Meesho peers ad_88 (returning shoppers, fulfilled returning-shopper orders) and ad_91's other deliveries do not match this campaign's audience or success event and are not used as benchmarks.",
+     "The request's decision deadline is 2026-11-23, and the test evidence is from July 2026, so the offer and the result should be rechecked before scaling."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_171",
+      "region": "Hyderabad",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_85",
+      "region": "Hyderabad",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_85",
+      "region": "Hyderabad",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 7.63
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_86",
+      "region": "Pune",
+      "spend_usd": 544.62,
+      "outcomes": 198
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.005,
+   "step": "output",
+   "row": {
+    "case_id": "case_411",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_171\",\"scope\":{\"scope_id\":\"scope_202\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_171\",\"scope\":{\"scope_id\":\"scope_202\"},\"spend_usd\":640.8,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.81,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_202\"},\"spend_usd\":640.8,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.63,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_171\",\"element\":\"caption opening line\",\"proposed_change\":\"Keep 'Check delivery for your PIN code before browsing the first-order offer.' as the opening line in scope_202 (Hyderabad, Google Ads, google_display, iOS, en-IN). Do not carry it to scope_203 (Pune, Android), which is not eligible.\",\"reference\":\"Check delivery for your PIN code before browsing the first-order offer.\",\"source_id\":\"ab-test_411\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_411\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening caption line: control ad_85 starts 'New to Flipkart? Check the first-order offer in the app...'; treatment ad_171 starts 'Check delivery for your PIN code before browsing the first-order offer.' before the same body copy\"],\"held_fixed\":[\"audience (New Flipkart app shoppers checking PIN-code delivery)\",\"platform and placement (Google Ads, google_display, Hyderabad)\",\"delivery date (2026-07-17)\",\"media asset (apparel-first-order-2747340085716616.jpg)\",\"offer\",\"original body copy\",\"CTA label (Shop Now)\",\"spend (USD 640.8 per arm)\",\"impressions (122,936 per arm)\"],\"finding\":\"arm_01 (ad_85; delivery_637): 84 outcomes on $640.8 ($7.63 each); first_order_delivery_failure_rate 60/660 = 9.09% (meets the 10% limit). arm_02 (ad_171; delivery_638): 168 outcomes on $640.8 ($3.81 each); first_order_delivery_failure_rate 66/726 = 9.09% (meets the 10% limit). In one even split (identical impressions), the PIN-code opening line produced 168 confirmed outcomes against 84 for the control at equal spend (cost per outcome USD 3.81 vs USD 7.63). Both arms met the delivery-failure limit (9.09%). This supports a claim for this Hyderabad Google display delivery only. It cannot isolate effects by audience or region, cannot show repeatability (single run, single day, July 2026 data), and cannot confirm that the outcome count matches the success event because the outcome snapshot definitions are null. The upstream funnel counts also differ (first_app_order_started 1,432 vs 823), so the gain could arise before the order stage. The app offer may have changed since July.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_411\",\"detail\":\"Request terms: $120 budget, cutoff 2026-11-20, first_order_delivery_failure_rate <= 10%.\"},{\"source_id\":\"campaign_19\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_202\",\"detail\":\"Eligible placement in Hyderabad; cap $120.\"},{\"source_id\":\"scope_203\",\"detail\":\"Pune placement is not eligible for this buy.\"},{\"source_id\":\"delivery_638\",\"detail\":\"ad_171 in Hyderabad: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1332\",\"detail\":\"ad_171 Hyderabad: 168 qualifying outcomes.\"},{\"source_id\":\"secondary-report_732\",\"detail\":\"ad_171 Hyderabad: 66 of 726 over 3 days.\"},{\"source_id\":\"delivery_637\",\"detail\":\"ad_85 in Hyderabad: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1330\",\"detail\":\"ad_85 Hyderabad: 84 qualifying outcomes.\"},{\"source_id\":\"secondary-report_731\",\"detail\":\"ad_85 Hyderabad: 60 of 660 over 3 days.\"},{\"source_id\":\"ab-test_411\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "The edit (ad_171) drew 168 outcomes at $3.81 each versus 84 at $7.63 for the control, with both arms at 9.09% first-order delivery failure, under the 10% limit. This supports a claim only for one Hyderabad Google display delivery in July 2026, and the outcome definitions are null, so the count is unverified. The plan funds ad_171 in Hyderabad (scope_202) with the full $120 and leaves nothing unallocated. ad_85 is unfunded because its placement cap is used, and Pune scope_203 is ineligible with no cap. Recheck the offer before the 2026-11-23 deadline."
+   }
+  }
+ ]
+}

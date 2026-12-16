@@ -1,0 +1,474 @@
+{
+ "case_id": "case_236",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_236",
+    "campaign_id": "campaign_03",
+    "question": "Seattle has one pickup slot left. Which existing version can we book under the latest placement approval? Use the clip itself and the video segment report to recommend what to bring into the opening of a later test. Count only first paid app orders from attributed installs once a participating store fulfills them.",
+    "as_of": "2026-06-04",
+    "decision_deadline": "2026-06-06",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "starbucks.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1179",
+    "scope_1180"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_12",
+     "scope_id": "scope_1179",
+     "deliveries": [
+      "delivery_2098"
+     ],
+     "spend": 666.32,
+     "outcomes": 104,
+     "rate": 6.521739130434782,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4408",
+      "secondary-report_2147"
+     ]
+    },
+    {
+     "ad_id": "ad_13",
+     "scope_id": "scope_1179",
+     "deliveries": [
+      "delivery_2097"
+     ],
+     "spend": 666.32,
+     "outcomes": 104,
+     "rate": 7.8431372549019605,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4406",
+      "secondary-report_2146"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.19,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_13",
+   "result": {
+    "ad_id": "ad_13",
+    "brand": "Starbucks",
+    "source": "campaign",
+    "copy": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+    "cta": "Install Now",
+    "media_path": "media/starbucks/scheduled-pickup-1094349916323568.mp4",
+    "served_windows_s": [
+     [
+      0.0,
+      3.0
+     ],
+     [
+      3.0,
+      4.0
+     ],
+     [
+      4.0,
+      7.8
+     ],
+     [
+      7.8,
+      10.005
+     ]
+    ],
+    "visual": {
+     "summary": "A vertical Starbucks Rewards video shows a woman holding a green iced drink, a close-up of a phone being used to order ahead, a mobile pickup-time selector, and a closing 'Download the app and join' card over coffee.",
+     "on_screen_text": [
+      "STARBUCKS® REWARDS",
+      "[FUNKY MUSIC]",
+      "Coffee break?",
+      "We've got you.",
+      "Order ahead in the app",
+      "Pick the time that works for you",
+      "Pickup time",
+      "3-6 mins or schedule",
+      "ASAP in 3-6 mins",
+      "11:10-11:15",
+      "11:15-11:20",
+      "Download the app and join",
+      "At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details."
+     ],
+     "scenes": [
+      {
+       "segment": "0-3s",
+       "shows": "A smiling woman with reddish hair in a dark green knit sweater holds out a clear cup of green iced drink with a Starbucks logo toward the camera, her manicured grey-green nails visible. Setting is a blurred indoor space. Text overlay 'Coffee break?' appears, then 'Coffee break? We've got you.'"
+      },
+      {
+       "segment": "3-4s",
+       "shows": "A close-up of a person in a denim jacket holding a phone and a bunch of keys outdoors, with a blurred green park background. Text overlay reads 'Order ahead in the app'.",
+       "on_screen_text": [
+        "Order ahead in the app"
+       ]
+      },
+      {
+       "segment": "4-7.8s",
+       "shows": "Macro shot of swirling coffee with bubbles, then a mobile app interface overlay showing a pickup time dropdown set to '3-6 mins or schedule' with 'ASAP in 3-6 mins' selected, then expanded to list 11:10-11:15 and 11:15-11:20 time slots. Text reads 'Pick the time that works for you'.",
+       "shows2": "Coffee close-up background throughout."
+      },
+      {
+       "segment": "7.8-10.005s",
+       "shows": "Macro shot of swirling coffee with bubbles and foam, static framing. Closing text 'Download the app and join' with fine-print disclaimer at bottom.",
+       "on_screen_text": [
+        "Download the app and join"
+       ]
+      }
+     ],
+     "details": [
+      "Drink shown is a green iced beverage in a clear cup with Starbucks logo, held by a woman in a dark green sweater.",
+      "Phone shown in a close-up is a light gold/rose device; the person wears a denim jacket and has grey-green nail polish and rings.",
+      "App pickup UI shows a dark green selector bar with clock icon, 'ASAP in 3-6 mins' option, and scheduled slots 11:10-11:15 and 11:15-11:20.",
+      "Coffee macro background fills the full frame in the final section; text is centered in white serif type.",
+      "Fine-print disclaimer reads 'At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details.' No location or address is shown.",
+      "Product fills the upper-middle of the frame in the first segment; the phone fills most of the frame in the 3-4s segment."
+     ]
+    },
+    "segment_engagement": [
+     {
+      "segment": "0-3s",
+      "segment_report_id": "video-segment_449",
+      "delivery_id": "delivery_2097",
+      "playbacks_at_start": 12736,
+      "playbacks_at_end": 7739,
+      "cta_clicks": 114,
+      "cta_clicks_per_100_starts": 0.9
+     },
+     {
+      "segment": "3-4s",
+      "segment_report_id": "video-segment_450",
+      "delivery_id": "delivery_2097",
+      "playbacks_at_start": 7739,
+      "playbacks_at_end": 6772,
+      "cta_clicks": 70,
+      "cta_clicks_per_100_starts": 0.9
+     },
+     {
+      "segment": "4-7.8s",
+      "segment_report_id": "video-segment_451",
+      "delivery_id": "delivery_2097",
+      "playbacks_at_start": 6772,
+      "playbacks_at_end": 4990,
+      "cta_clicks": 244,
+      "cta_clicks_per_100_starts": 3.6
+     },
+     {
+      "segment": "7.8-10.005s",
+      "segment_report_id": "video-segment_475",
+      "delivery_id": "delivery_2097",
+      "playbacks_at_start": 4990,
+      "playbacks_at_end": 3769,
+      "cta_clicks": 47,
+      "cta_clicks_per_100_starts": 0.94
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.19,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_12",
+   "result": {
+    "ad_id": "ad_12",
+    "brand": "Starbucks",
+    "source": "campaign",
+    "copy": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+    "cta": "Install Now",
+    "media_path": "",
+    "served_windows_s": [],
+    "visual": "text-only ad"
+   }
+  },
+  {
+   "t": 0.19,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_12",
+      "scope_id": "scope_1179",
+      "reason": "Text-only version with no video. The 2026-06-03 Seattle mobile video clearance requires the video itself to show a working pickup-time choice, which ad_12 does not have. Its 130 cap from ad-limit_629 is not treated as clearance for the video placement.",
+      "source_id": "ad-limit_629"
+     }
+    ],
+    "extra_limits": [
+     {
+      "metric": "seven_day_uninstall_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "current opening (Coffee break? / We've got you, 0-3s)",
+      "pickup-time selector shown in the opening (4-7.8s shot moved to 0-3s)"
+     ],
+     "base_ad_id": "ad_13",
+     "varied": [
+      "opening shot: pickup-time selector replaces the coffee-break intro"
+     ],
+     "held_fixed": [
+      "copy",
+      "CTA",
+      "audience",
+      "placement",
+      "scope_1179",
+      "app order-ahead message",
+      "fine-print disclaimer and destination"
+     ],
+     "decision_rule": "Lower cost per first fulfilled attributed app order, with seven-day uninstall rate at or below 10%, from settled cohorts.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-06-06"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_13",
+      "element": "opening scene (0-3s)",
+      "proposed_change": "Open with the pickup-time selector (the 'ASAP in 3-6 mins' dropdown expanded to the 11:10-11:15 and 11:15-11:20 slots, with 'Pick the time that works for you') instead of the coffee-break intro, keeping the app order-ahead message, caption and destination unchanged.",
+      "reference": "4.0-7.8s: mobile app interface overlay with pickup time dropdown set to '3-6 mins or schedule', expanded to list 11:10-11:15 and 11:15-11:20; text 'Pick the time that works for you'",
+      "source_id": "video-segment_451"
+     }
+    ],
+    "comparison_details": {},
+    "notes": [
+     "ad_13 (video, Seattle) is the only version whose clip meets the 2026-06-03 clearance: the order-ahead message is kept, a working pickup-time choice appears in the video, and the caption and destination are unchanged. Its cap is 105 under ad-limit_626, not the 130 scope cap.",
+     "ad_12 and ad_13 both show 104 outcomes and 666.32 spend at 6.41 cost per outcome in the same scope. Both are inside the 10% uninstall-rate limit, but ad_13 has the higher funnel rate (7.84% vs 6.52%).",
+     "Video segment CTA clicks per 100 playbacks at start: 0-3s 0.9, 3-4s 0.9, 4-7.8s 3.6 (pickup selector), 7.8-10.005s 0.94. The pickup selector shot is the strongest segment, so it is the candidate for the opening of the later test.",
+     "The Dunkin peer rows are not a fair benchmark: different brand, offer (breakfast bundle vs. Rewards order-ahead), and reporting windows, so they are not used for the decision.",
+     "No contribution per unit or block price was given, so no value-based or single-block allocation is set. Fill mode is used under the scope cap of 130 and the ad_13 cap of 105."
+    ]
+   }
+  },
+  {
+   "t": 0.19,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_13",
+     "scope": {
+      "scope_id": "scope_1179"
+     },
+     "allocation_usd": 105
+    }
+   ],
+   "unallocated": 25,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_12",
+     "scope_id": "scope_1179",
+     "reasons": [
+      "excluded: Text-only version with no video. The 2026-06-03 Seattle mobile video clearance requires the video itself to show a working pickup-time choice, which ad_12 does not have. Its 130 cap from ad-limit_629 is not treated as clearance for the video placement."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.191,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_236",
+     "campaign_id": "campaign_03",
+     "question": "Seattle has one pickup slot left. Which existing version can we book under the latest placement approval? Use the clip itself and the video segment report to recommend what to bring into the opening of a later test. Count only first paid app orders from attributed installs once a participating store fulfills them.",
+     "as_of": "2026-06-04",
+     "decision_deadline": "2026-06-06",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "first_fulfilled_attributed_app_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "seven_day_uninstall_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_13",
+      "scope": {
+       "scope_id": "scope_1179"
+      },
+      "allocation_usd": 105
+     }
+    ],
+    "unallocated_usd": 25,
+    "placements": [
+     {
+      "ad_id": "ad_12",
+      "scope_id": "scope_1179",
+      "region": "Seattle",
+      "spend_usd": 666.32,
+      "outcomes": 104,
+      "cost_per_outcome_usd": 6.41,
+      "outcomes_per_100_usd": 15.61,
+      "rate_pct": 6.52,
+      "numerator": 24,
+      "denominator": 368,
+      "points_inside_limit": 3.48,
+      "max_adverse_events_within_limit": 36,
+      "rate_with_one_more_adverse_event_pct": 6.79,
+      "ad_spend_ceiling_usd": 130.0,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 25.0
+     },
+     {
+      "ad_id": "ad_13",
+      "scope_id": "scope_1179",
+      "region": "Seattle",
+      "spend_usd": 666.32,
+      "outcomes": 104,
+      "cost_per_outcome_usd": 6.41,
+      "outcomes_per_100_usd": 15.61,
+      "rate_pct": 7.84,
+      "numerator": 32,
+      "denominator": 408,
+      "points_inside_limit": 2.16,
+      "max_adverse_events_within_limit": 40,
+      "rate_with_one_more_adverse_event_pct": 8.09,
+      "ad_spend_ceiling_usd": 105.0,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 105.0,
+     "historical_spend_usd": 666.32,
+     "historical_outcomes": 104,
+     "pooled_cost_per_outcome_usd": 6.41,
+     "pooled_numerator": 32,
+     "pooled_denominator": 408,
+     "pooled_rate_pct": 7.84
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_12",
+      "scope_id": "scope_1179",
+      "reasons": [
+       "excluded: Text-only version with no video. The 2026-06-03 Seattle mobile video clearance requires the video itself to show a working pickup-time choice, which ad_12 does not have. Its 130 cap from ad-limit_629 is not treated as clearance for the video placement."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "current opening (Coffee break? / We've got you, 0-3s)",
+       "pickup-time selector shown in the opening (4-7.8s shot moved to 0-3s)"
+      ],
+      "varied": [
+       "opening shot: pickup-time selector replaces the coffee-break intro"
+      ],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "audience",
+       "placement",
+       "scope_1179",
+       "app order-ahead message",
+       "fine-print disclaimer and destination"
+      ],
+      "decision_rule": "Lower cost per first fulfilled attributed app order, with seven-day uninstall rate at or below 10%, from settled cohorts."
+     }
+    ],
+    "notes": [
+     "ad_13 (video, Seattle) is the only version whose clip meets the 2026-06-03 clearance: the order-ahead message is kept, a working pickup-time choice appears in the video, and the caption and destination are unchanged. Its cap is 105 under ad-limit_626, not the 130 scope cap.",
+     "ad_12 and ad_13 both show 104 outcomes and 666.32 spend at 6.41 cost per outcome in the same scope. Both are inside the 10% uninstall-rate limit, but ad_13 has the higher funnel rate (7.84% vs 6.52%).",
+     "Video segment CTA clicks per 100 playbacks at start: 0-3s 0.9, 3-4s 0.9, 4-7.8s 3.6 (pickup selector), 7.8-10.005s 0.94. The pickup selector shot is the strongest segment, so it is the candidate for the opening of the later test.",
+     "The Dunkin peer rows are not a fair benchmark: different brand, offer (breakfast bundle vs. Rewards order-ahead), and reporting windows, so they are not used for the decision.",
+     "No contribution per unit or block price was given, so no value-based or single-block allocation is set. Fill mode is used under the scope cap of 130 and the ad_13 cap of 105."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_12",
+      "region": "Seattle",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_13",
+      "region": "Seattle",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_12",
+      "region": "Seattle",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 6.41
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_146",
+      "region": "Boston",
+      "spend_usd": 753.52,
+      "outcomes": 152
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.191,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.191,
+   "step": "output",
+   "row": {
+    "case_id": "case_236",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1179\"},\"allocation_usd\":105}]",
+    "unallocated_budget_usd": 25,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_1179\"},\"spend_usd\":666.32,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.41,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1179\"},\"spend_usd\":666.32,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.41,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_13\",\"element\":\"opening scene (0-3s)\",\"proposed_change\":\"Open with the pickup-time selector (the 'ASAP in 3-6 mins' dropdown expanded to the 11:10-11:15 and 11:15-11:20 slots, with 'Pick the time that works for you') instead of the coffee-break intro, keeping the app order-ahead message, caption and destination unchanged.\",\"reference\":\"4.0-7.8s: mobile app interface overlay with pickup time dropdown set to '3-6 mins or schedule', expanded to list 11:10-11:15 and 11:15-11:20; text 'Pick the time that works for you'\",\"source_id\":\"video-segment_451\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current opening (Coffee break? / We've got you, 0-3s)\",\"pickup-time selector shown in the opening (4-7.8s shot moved to 0-3s)\"],\"varied\":[\"opening shot: pickup-time selector replaces the coffee-break intro\"],\"held_fixed\":[\"copy\",\"CTA\",\"audience\",\"placement\",\"scope_1179\",\"app order-ahead message\",\"fine-print disclaimer and destination\"],\"decision_rule\":\"Lower cost per first fulfilled attributed app order, with seven-day uninstall rate at or below 10%, from settled cohorts.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_236\",\"detail\":\"Request terms: $130 budget, cutoff 2026-06-04, seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"campaign_03\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1179\",\"detail\":\"Eligible placement in Seattle; cap $130.\"},{\"source_id\":\"scope_1180\",\"detail\":\"Boston placement is not eligible for this buy.\"},{\"source_id\":\"ad-limit_629\",\"detail\":\"ad_12: Cross-check this unit against the same placement sign-off. Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.\"},{\"source_id\":\"delivery_2098\",\"detail\":\"ad_12 in Seattle: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4408\",\"detail\":\"ad_12 Seattle: 104 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2147\",\"detail\":\"ad_12 Seattle: 24 of 368 over 7 days.\"},{\"source_id\":\"ad-limit_626\",\"detail\":\"ad_13: Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.\"},{\"source_id\":\"delivery_2097\",\"detail\":\"ad_13 in Seattle: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4406\",\"detail\":\"ad_13 Seattle: 104 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2146\",\"detail\":\"ad_13 Seattle: 32 of 408 over 7 days.\"},{\"source_id\":\"ad_13\",\"detail\":\"Creative inspected: A vertical Starbucks Rewards video shows a woman holding a green iced drink, a close-up of a phone being used to order ahead, a mobile pickup-time selector, and a closing 'Download the app and join' card over coffee.\"},{\"source_id\":\"ad_12\",\"detail\":\"Creative inspected: text-only ad\"},{\"source_id\":\"video-segment_451\",\"detail\":\"Supports the creative recommendation on opening scene (0-3s).\"},{\"source_id\":\"video-segment_449\",\"detail\":\"ad_13 0-3s: 12736 starts, 114 CTA clicks.\"},{\"source_id\":\"video-segment_450\",\"detail\":\"ad_13 3-4s: 7739 starts, 70 CTA clicks.\"},{\"source_id\":\"video-segment_475\",\"detail\":\"ad_13 7.8-10.005s: 4990 starts, 47 CTA clicks.\"}]",
+    "rationale": "Book ad_13 for $105 in Seattle, the only version whose clip meets the 2026-06-03 clearance by showing a working pickup-time choice. It runs at 6.41 cost per outcome and has a 7.84% seven-day uninstall rate, inside the 10% limit with 2.16 points to spare. The remaining $25 is unallocated because signed limits and results at cutoff leave no other supported booking. ad_12 is not funded because it ranks below the funded ads or is blocked by another signed limit. For the later test, open with the pickup-time selector shot, the strongest segment at 3.6 CTA clicks per 100 playbacks."
+   }
+  }
+ ]
+}

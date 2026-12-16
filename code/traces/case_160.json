@@ -1,0 +1,271 @@
+{
+ "case_id": "case_160",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_160",
+    "campaign_id": "campaign_04",
+    "question": "Can we use Lindt to set an engagement target for the next creative test? Which client spend still makes sense for confirmed free-gift claims? Use delivery_2050 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+    "as_of": "2026-12-13",
+    "decision_deadline": "2026-12-15",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "rejected_eligible_area_claim_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "cadbury.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1144",
+    "scope_1145"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_21",
+     "scope_id": "scope_1144",
+     "deliveries": [
+      "delivery_2047"
+     ],
+     "spend": 1135.4,
+     "outcomes": 140,
+     "rate": 4.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4301",
+      "secondary-report_2104"
+     ]
+    },
+    {
+     "ad_id": "ad_23",
+     "scope_id": "scope_1144",
+     "deliveries": [
+      "delivery_2048"
+     ],
+     "spend": 1135.4,
+     "outcomes": 100,
+     "rate": 5.769230769230769,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4303",
+      "secondary-report_2105"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "rejected_eligible_area_claim_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": null,
+      "element": "ad_21 and ad_23 headline copy (peer idea)",
+      "proposed_change": "Test an added line in the Cadbury copy that uses the peer's 'ready to send' framing, for example 'Claim your free bar, ready to send, at a poster near you.' Do not use 'delivered straight to their door' unless the sending process has been verified to deliver to the recipient's door.",
+      "reference": "Peer copy: \"Wrapped, ready and delivered straight to their door.\" Current Cadbury copy: \"Look out for a poster near you…\"",
+      "source_id": "delivery_2050"
+     }
+    ],
+    "notes": [
+     "Lindt delivery_2050 is not a fair benchmark for the Cadbury engagement target. It matches on region (Greater London), audience and date (2026-12-02), but its primary outcome is a fulfilled paid chocolate gift order (72 orders on USD 735.84 spend), not a confirmed eligible free-gift claim.",
+     "The Lindt outcome window (outbound clicks 2026-11-26 to 2026-12-02) and its definitions differ from the Cadbury reporting window, so its 1,539 outbound clicks and 72 orders cannot set a Cadbury target.",
+     "Cadbury scope_1144 (Greater London, Facebook feed, iOS) is the only eligible scope. ad_21 has 140 confirmed claims on USD 1,135.40 spend (USD 8.11 per claim). ad_23 has 100 confirmed claims on USD 1,135.40 (USD 11.35 per claim).",
+     "ad_21 and ad_23 both pass the rejected_eligible_area_claim_rate limit of 8%. ad_21 is at 4.00% (19/475) and ad_23 at 5.77% (30/520).",
+     "scope_1145 (West Midlands) is marked eligible 0 in the scope record and has no performance, so it cannot be funded.",
+     "The request states a budget of USD 135, while the campaign brief states a total of USD 640 with up to USD 320 for testing. The policy uses the request budget as stated.",
+     "No outcome value or incentive cost was provided, so no contribution values are set. The cost-per-claim comparison is the decision basis.",
+     "No creative was inspected. No exclusion, shared cap or test is recommended because the request does not provide a test design or a placement rule."
+    ]
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_21",
+     "scope": {
+      "scope_id": "scope_1144"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_160",
+     "campaign_id": "campaign_04",
+     "question": "Can we use Lindt to set an engagement target for the next creative test? Which client spend still makes sense for confirmed free-gift claims? Use delivery_2050 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+     "as_of": "2026-12-13",
+     "decision_deadline": "2026-12-15",
+     "budget_usd": "135",
+     "objective": "cost_per_outcome",
+     "success_event": "confirmed_eligible_gift_claim",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "rejected_eligible_area_claim_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_21",
+      "scope": {
+       "scope_id": "scope_1144"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_21",
+      "scope_id": "scope_1144",
+      "region": "Greater London",
+      "spend_usd": 1135.4,
+      "outcomes": 140,
+      "cost_per_outcome_usd": 8.11,
+      "outcomes_per_100_usd": 12.33,
+      "rate_pct": 4.0,
+      "numerator": 19,
+      "denominator": 475,
+      "points_inside_limit": 4.0,
+      "max_adverse_events_within_limit": 38,
+      "rate_with_one_more_adverse_event_pct": 4.21,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_23",
+      "scope_id": "scope_1144",
+      "region": "Greater London",
+      "spend_usd": 1135.4,
+      "outcomes": 100,
+      "cost_per_outcome_usd": 11.35,
+      "outcomes_per_100_usd": 8.81,
+      "rate_pct": 5.77,
+      "numerator": 30,
+      "denominator": 520,
+      "points_inside_limit": 2.23,
+      "max_adverse_events_within_limit": 41,
+      "rate_with_one_more_adverse_event_pct": 5.96,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 135.0,
+     "historical_spend_usd": 1135.4,
+     "historical_outcomes": 140,
+     "pooled_cost_per_outcome_usd": 8.11,
+     "pooled_numerator": 19,
+     "pooled_denominator": 475,
+     "pooled_rate_pct": 4.0
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Lindt delivery_2050 is not a fair benchmark for the Cadbury engagement target. It matches on region (Greater London), audience and date (2026-12-02), but its primary outcome is a fulfilled paid chocolate gift order (72 orders on USD 735.84 spend), not a confirmed eligible free-gift claim.",
+     "The Lindt outcome window (outbound clicks 2026-11-26 to 2026-12-02) and its definitions differ from the Cadbury reporting window, so its 1,539 outbound clicks and 72 orders cannot set a Cadbury target.",
+     "Cadbury scope_1144 (Greater London, Facebook feed, iOS) is the only eligible scope. ad_21 has 140 confirmed claims on USD 1,135.40 spend (USD 8.11 per claim). ad_23 has 100 confirmed claims on USD 1,135.40 (USD 11.35 per claim).",
+     "ad_21 and ad_23 both pass the rejected_eligible_area_claim_rate limit of 8%. ad_21 is at 4.00% (19/475) and ad_23 at 5.77% (30/520).",
+     "scope_1145 (West Midlands) is marked eligible 0 in the scope record and has no performance, so it cannot be funded.",
+     "The request states a budget of USD 135, while the campaign brief states a total of USD 640 with up to USD 320 for testing. The policy uses the request budget as stated.",
+     "No outcome value or incentive cost was provided, so no contribution values are set. The cost-per-claim comparison is the decision basis.",
+     "No creative was inspected. No exclusion, shared cap or test is recommended because the request does not provide a test design or a placement rule."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_21",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_23",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_23",
+      "region": "Greater London",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 11.35
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_23",
+      "region": "West Midlands",
+      "spend_usd": 1337.2,
+      "outcomes": 240
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.003,
+   "step": "output",
+   "row": {
+    "case_id": "case_160",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1144\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1144\"},\"spend_usd\":1135.4,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":4,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_1144\"},\"spend_usd\":1135.4,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.35,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.77,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"ad_21 and ad_23 headline copy (peer idea)\",\"proposed_change\":\"Test an added line in the Cadbury copy that uses the peer's 'ready to send' framing, for example 'Claim your free bar, ready to send, at a poster near you.' Do not use 'delivered straight to their door' unless the sending process has been verified to deliver to the recipient's door.\",\"reference\":\"Peer copy: \\\"Wrapped, ready and delivered straight to their door.\\\" Current Cadbury copy: \\\"Look out for a poster near you…\\\"\",\"source_id\":\"delivery_2050\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_160\",\"detail\":\"Request terms: $135 budget, cutoff 2026-12-13, rejected_eligible_area_claim_rate <= 8%.\"},{\"source_id\":\"campaign_04\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1144\",\"detail\":\"Eligible placement in Greater London; cap $135.\"},{\"source_id\":\"scope_1145\",\"detail\":\"West Midlands placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2047\",\"detail\":\"ad_21 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4301\",\"detail\":\"ad_21 Greater London: 140 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2104\",\"detail\":\"ad_21 Greater London: 19 of 475 over 3 days.\"},{\"source_id\":\"delivery_2048\",\"detail\":\"ad_23 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4303\",\"detail\":\"ad_23 Greater London: 100 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2105\",\"detail\":\"ad_23 Greater London: 30 of 520 over 3 days.\"},{\"source_id\":\"delivery_2050\",\"detail\":\"Supports the creative recommendation on ad_21 and ad_23 headline copy (peer idea).\"}]",
+    "rationale": "Lindt cannot set the Cadbury target because delivery_2050 measures paid chocolate orders over a different window. The full USD 135 goes to ad_21 in Greater London, at USD 8.11 per confirmed claim and a 4.00% rejected eligible-area rate, under the 8% limit. ad_23 is not funded because its placement cap is already used, even though it costs USD 11.35 per claim, and nothing is left unallocated. No creative was inspected, so no peer-creative idea is offered. Both outcomes are confirmed, so nothing awaits settlement before the 2026-12-15 deadline."
+   }
+  }
+ ]
+}

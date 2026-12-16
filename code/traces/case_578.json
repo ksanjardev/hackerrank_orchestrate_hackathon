@@ -1,0 +1,512 @@
+{
+ "case_id": "case_578",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_578",
+    "campaign_id": "campaign_23",
+    "question": "The client asks whether to revise the next creative after a disappointing launch for first completed assigned test-mode checkouts. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_107 only if the current cohort has a settled count of zero. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+    "as_of": "2026-10-21",
+    "decision_deadline": "2026-10-24",
+    "budget_usd": "140",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "live_mode_misrouting_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "2"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "stripe.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_632",
+    "scope_633"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_107",
+     "scope_id": "scope_632",
+     "deliveries": [
+      "delivery_1278"
+     ],
+     "spend": 223.68,
+     "outcomes": 0,
+     "rate": 0.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2688",
+      "secondary-report_1347"
+     ]
+    },
+    {
+     "ad_id": "ad_108",
+     "scope_id": "scope_632",
+     "deliveries": [
+      "delivery_1279"
+     ],
+     "spend": 265.64,
+     "outcomes": 52,
+     "rate": 0.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2686",
+      "secondary-report_1348"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.258,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_107",
+   "result": {
+    "ad_id": "ad_107",
+    "brand": "Stripe",
+    "source": "campaign",
+    "copy": "Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.",
+    "cta": "Sign Up",
+    "media_path": "media/stripe/share-a-payment-link-1683921193299585.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A man in a dark cap, clear-framed glasses and a black sweatshirt talks to camera in a split-screen-style short video, with a screen-recording of a Stripe-style payment link setup shown in the top portion of some frames, while captions highlight key words.",
+     "on_screen_text": [
+      "SYSTEMS",
+      "SOMETHING",
+      "LINKS",
+      "SIMPLY",
+      "INSTANTLY.",
+      "PAYMENT",
+      "EVEN",
+      "WHATEVER",
+      "LOCAL",
+      "IN",
+      "COMPLIANCE",
+      "CHASING",
+      "QUARTER",
+      "SAME",
+      "JUGGLING",
+      "TO BE."
+     ],
+     "scenes": [
+      {
+       "segment": "0-46.296s, frames at 1.45s, 4.34s, 33.28s, 36.17s, 39.06s, 41.96s, 44.85s",
+       "shows": "Man in a dark cap with 'ORIGINAL'-style gold lettering, clear glasses and black top, speaking to camera in a room with a white fridge and red sign in background. Captions appear centered on his chest: SYSTEMS, SOMETHING, CHASING, QUARTER, SAME, JUGGLING, TO BE."
+      },
+      {
+       "segment": "0-46.296s, frame at 7.23s, 10.13s, 13.02s, 15.91s, 18.81s",
+       "shows": "Top portion shows a screen recording of a payment link creator (select type menu, add a product form with 'Consulting Session - 60 Minutes' at A$299.00, a test payment link, and a buy button preview). Man speaks in lower portion. Captions: LINKS, SIMPLY, INSTANTLY., PAYMENT."
+      },
+      {
+       "segment": "0-46.296s, frames at 21.70s, 24.59s, 27.49s",
+       "shows": "Full-frame checkout screens: email field, payment method list with Card (Visa, Mastercard, Amex, UnionPay logos), AU BECS Direct Debit, WeChat, and Alipay options, with a Continue with Alipay button. Captions: EVEN, WHATEVER, LOCAL."
+      },
+      {
+       "segment": "0-46.296s, frames at 27.49s, 30.38s",
+       "shows": "Top portion shows a Stripe-style dashboard with balance, payments overview and line charts; man speaks in lower portion. Caption: IN."
+      }
+     ],
+     "details": [
+      "Product shown: Consulting Session - 60 Minutes, priced A$299.00 (AUD), described as one-on-one Zoom strategy call with recording and follow-up notes.",
+      "Payment link URL shown is a Stripe test link with a 'Book a Consultation' blue button (color #0041ff-style) in buy button preview.",
+      "Checkout offers Card, AU BECS Direct Debit, WeChat and Alipay; country set to Australia in one frame.",
+      "Man fills roughly the lower half of frames in the split-layout segments and most of the frame in talking-head segments."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.447,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_108",
+   "result": {
+    "ad_id": "ad_108",
+    "brand": "Stripe",
+    "source": "campaign",
+    "copy": "Start with a Payment Link instead of building a checkout page. Create a link and try a payment in Stripe test mode.",
+    "cta": "Sign Up",
+    "media_path": "media/stripe/get-paid-without-code-956203527035969.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A vertical Stripe video ad on a purple background walks through creating a payment link for a $15 Lora.app product, sharing it in a message, and receiving a payment notification, ending on a Stripe 'Get started today' end card.",
+     "on_screen_text": [
+      "Now that you can build faster",
+      "Launch sooner with Stripe",
+      "Invoice",
+      "Subscription",
+      "Payment link",
+      "Product",
+      "Choose existing or add new",
+      "Add new product",
+      "Lora.app",
+      "$15.00 USD",
+      "Lora.app",
+      "$15.00",
+      "Buy",
+      "Create link",
+      "do we have a link to share?",
+      "here it is!",
+      "https://buy.stripe.com/aF9Uk",
+      "Payment Received!",
+      "now",
+      "2 minutes ago",
+      "Start selling in minutes with payment links",
+      "stripe",
+      "Get started today"
+     ],
+     "scenes": [
+      {
+       "segment": "0.81s",
+       "shows": "Purple background with white headline 'Now that you can build faster' and thin white outline circles of varying sizes arranged like a stylized figure in the lower-middle area."
+      },
+      {
+       "segment": "2.43s",
+       "shows": "Purple background with the headline still visible; a small concentric-ring animation centered in the middle of the frame."
+      },
+      {
+       "segment": "4.05s",
+       "shows": "Purple background with headline transitioning to 'Launch sooner with'; a white dot on a thin horizontal line near the lower-middle of the frame."
+      },
+      {
+       "segment": "5.67s",
+       "shows": "Purple background with headline 'Launch sooner with Stripe'; a white dot with a pale halo at right-center and a thin white curved line rising from the lower left."
+      },
+      {
+       "segment": "7.28s",
+       "shows": "Light lavender UI bar with five icons in a row: grid-plus, help bubble, bell, settings gear, and a purple circular plus button; a cursor sits at the right."
+      },
+      {
+       "segment": "8.90s",
+       "shows": "Same icon bar with the plus button opened into a dropdown menu listing Invoice, Subscription (highlighted with cursor), and Payment link."
+      },
+      {
+       "segment": "10.52s",
+       "shows": "White card with tabs 'Payment page' (active) and 'After payment'; a 'Product' heading and an empty 'Choose existing or add new' field with cursor."
+      },
+      {
+       "segment": "12.14s",
+       "shows": "Same card with the product dropdown open showing '+ Add new product' and an existing product 'Lora.app' priced '$15.00 USD'."
+      },
+      {
+       "segment": "13.76s",
+       "shows": "Product card showing a purple square app icon with white sound-wave and sparkle glyph, 'Lora.app', '$15.00', a dark 'Buy' button, and Visa, Mastercard, Amex and Klarna logos; a purple 'Create link' button with checkmark below."
+      },
+      {
+       "segment": "15.38s",
+       "shows": "Same product card and 'Create link' button, with the cursor clicking the button."
+      },
+      {
+       "segment": "17.00s",
+       "shows": "Messaging-style chat: gray-outlined bubble 'do we have a link to share?', purple reply bubble 'here it is!', and a link preview card with the Lora.app icon and 'https://buy.stripe.com/aF9Uk'."
+      },
+      {
+       "segment": "18.62s",
+       "shows": "Purple background with three stacked notification cards reading '💰 Payment Received!' labelled 'now', '2 minutes ago', and a faded older one."
+      },
+      {
+       "segment": "20.23s",
+       "shows": "Purple background with centered white text 'Start selling in minutes with payment links', the last words fading in."
+      },
+      {
+       "segment": "21.85s to 23.47s",
+       "shows": "Purple background with the same centered text 'Start selling in minutes with payment links' fully visible; no other elements."
+      },
+      {
+       "segment": "25.09s",
+       "shows": "Purple end card with centered white 'stripe' wordmark and 'Get started today' beneath it."
+      }
+     ],
+     "details": [
+      "Product shown is Lora.app, priced $15.00 USD, with a purple square app icon.",
+      "Buy button is dark navy; accepted payment logos shown are Visa, Mastercard, Amex and Klarna.",
+      "Payment link format shown: buy.stripe.com/aF9Uk.",
+      "Creative fills the full vertical frame with a purple brand background and centered white sans-serif type.",
+      "Payment-type options shown in the creation flow are Invoice, Subscription and Payment link.",
+      "End card reads 'stripe' with 'Get started today'; no explicit offer, address or discount is shown."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.448,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_107",
+      "scope_id": "scope_632",
+      "reason": "Creative shows an Australia-market product (Consulting Session at A$299.00 AUD) and a checkout with the country set to Australia (AU BECS, Alipay, WeChat). The campaign is for US Eastern merchants, so the asset shows the wrong location for this placement.",
+      "source_id": "media/stripe/share-a-payment-link-1683921193299585.mp4"
+     }
+    ],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "live_mode_misrouting_rate",
+      "operator": "<=",
+      "limit_pct": 2
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_107 current asset (AU product, AUD pricing)",
+      "ad_107 revised asset (US product, USD pricing)"
+     ],
+     "base_ad_id": "ad_107",
+     "varied": [
+      "product location and currency shown in the video (AU A$299 checkout vs US USD checkout)"
+     ],
+     "held_fixed": [
+      "copy",
+      "CTA",
+      "audience",
+      "placement",
+      "scope_632"
+     ],
+     "decision_rule": "Only if the current cohort has a settled count of zero (it does: outcome-report_2688 reports 0 final qualifying outcomes on 2026-10-21). Compare settled cost per first completed assigned test-mode checkout between arms; if neither arm reaches the required outcomes, report no winner.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-10-24"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_107",
+      "element": "product location and currency shown in the video",
+      "proposed_change": "Replace the Australia-market product and checkout (A$299 AUD, country set to Australia, AU BECS/WeChat/Alipay options) with a US-market Payment Link example priced in USD, keeping the copy and CTA unchanged.",
+      "reference": "Product shown: Consulting Session - 60 Minutes, priced A$299.00 (AUD); country set to Australia in one frame; checkout offers AU BECS Direct Debit, WeChat and Alipay",
+      "source_id": "media/stripe/share-a-payment-link-1683921193299585.mp4"
+     }
+    ],
+    "comparison_details": {},
+    "notes": [
+     "ad_107 at scope_632: 0 final qualifying outcomes after reconciliation on 564 assigned test checkouts started, spend 223.68 USD, so the account-note condition for a follow-up test is met.",
+     "ad_108 at scope_632: 52 confirmed outcomes, cost per outcome 5.11 USD, 19.58 outcomes per 100 USD; its ad spend ceiling is 70 USD with 70 USD room left after plan, so it can be committed now.",
+     "ad_108 is the only ad in scope_632 with confirmed outcomes; ad_107 is excluded from funding because its asset shows the Australia market in a US campaign.",
+     "scope_633 (US Pacific) is not eligible, so no spend goes there.",
+     "Testing allowance is up to 310 USD of the 620 USD total; the scope cap for scope_632 is 140 USD.",
+     "Square peer records are not a fair benchmark: different brand, goal (verified first merchant payment, not a Stripe test checkout) and audience, so they are not used to set targets."
+    ],
+    "reference_note": "The Square peer records are not comparable to this request: they measure verified merchant payments or invoice payments for another brand, so they are context only."
+   }
+  },
+  {
+   "t": 0.448,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_108",
+     "scope": {
+      "scope_id": "scope_632"
+     },
+     "allocation_usd": 70
+    }
+   ],
+   "unallocated": 70,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_107",
+     "scope_id": "scope_632",
+     "reasons": [
+      "excluded: Creative shows an Australia-market product (Consulting Session at A$299.00 AUD) and a checkout with the country set to Australia (AU BECS, Alipay, WeChat). The campaign is for US Eastern merchants, so the asset shows the wrong location for this placement.",
+      "primary metric unavailable"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.448,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_578",
+     "campaign_id": "campaign_23",
+     "question": "The client asks whether to revise the next creative after a disappointing launch for first completed assigned test-mode checkouts. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_107 only if the current cohort has a settled count of zero. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+     "as_of": "2026-10-21",
+     "decision_deadline": "2026-10-24",
+     "budget_usd": "140",
+     "objective": "cost_per_outcome",
+     "success_event": "first_completed_assigned_test_mode_checkout",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "live_mode_misrouting_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "2"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_108",
+      "scope": {
+       "scope_id": "scope_632"
+      },
+      "allocation_usd": 70
+     }
+    ],
+    "unallocated_usd": 70,
+    "placements": [
+     {
+      "ad_id": "ad_107",
+      "scope_id": "scope_632",
+      "region": "US Eastern",
+      "spend_usd": 223.68,
+      "outcomes": 0,
+      "rate_pct": 0.0,
+      "numerator": 0,
+      "denominator": 564,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 11,
+      "rate_with_one_more_adverse_event_pct": 0.18,
+      "scope_cap_usd": 140.0,
+      "room_left_after_plan_usd": 70.0
+     },
+     {
+      "ad_id": "ad_108",
+      "scope_id": "scope_632",
+      "region": "US Eastern",
+      "spend_usd": 265.64,
+      "outcomes": 52,
+      "cost_per_outcome_usd": 5.11,
+      "outcomes_per_100_usd": 19.58,
+      "rate_pct": 0.0,
+      "numerator": 0,
+      "denominator": 380,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 7,
+      "rate_with_one_more_adverse_event_pct": 0.26,
+      "ad_spend_ceiling_usd": 70.0,
+      "scope_cap_usd": 140.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 70.0,
+     "historical_spend_usd": 265.64,
+     "historical_outcomes": 52,
+     "pooled_cost_per_outcome_usd": 5.11,
+     "pooled_numerator": 0,
+     "pooled_denominator": 380,
+     "pooled_rate_pct": 0.0
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_107",
+      "scope_id": "scope_632",
+      "reasons": [
+       "excluded: Creative shows an Australia-market product (Consulting Session at A$299.00 AUD) and a checkout with the country set to Australia (AU BECS, Alipay, WeChat). The campaign is for US Eastern merchants, so the asset shows the wrong location for this placement.",
+       "primary metric unavailable"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_107 current asset (AU product, AUD pricing)",
+       "ad_107 revised asset (US product, USD pricing)"
+      ],
+      "varied": [
+       "product location and currency shown in the video (AU A$299 checkout vs US USD checkout)"
+      ],
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "audience",
+       "placement",
+       "scope_632"
+      ],
+      "decision_rule": "Only if the current cohort has a settled count of zero (it does: outcome-report_2688 reports 0 final qualifying outcomes on 2026-10-21). Compare settled cost per first completed assigned test-mode checkout between arms; if neither arm reaches the required outcomes, report no winner."
+     }
+    ],
+    "notes": [
+     "ad_107 at scope_632: 0 final qualifying outcomes after reconciliation on 564 assigned test checkouts started, spend 223.68 USD, so the account-note condition for a follow-up test is met.",
+     "ad_108 at scope_632: 52 confirmed outcomes, cost per outcome 5.11 USD, 19.58 outcomes per 100 USD; its ad spend ceiling is 70 USD with 70 USD room left after plan, so it can be committed now.",
+     "ad_108 is the only ad in scope_632 with confirmed outcomes; ad_107 is excluded from funding because its asset shows the Australia market in a US campaign.",
+     "scope_633 (US Pacific) is not eligible, so no spend goes there.",
+     "Testing allowance is up to 310 USD of the 620 USD total; the scope cap for scope_632 is 140 USD.",
+     "Square peer records are not a fair benchmark: different brand, goal (verified first merchant payment, not a Stripe test checkout) and audience, so they are not used to set targets."
+    ],
+    "reference_note": "The Square peer records are not comparable to this request: they measure verified merchant payments or invoice payments for another brand, so they are context only.",
+    "report_status": [
+     {
+      "ad_id": "ad_107",
+      "region": "US Eastern",
+      "outcome_count": "unavailable",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_108",
+      "region": "US Eastern",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_107",
+      "region": "US Eastern",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": null
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_107",
+      "region": "US Pacific",
+      "spend_usd": 111.84,
+      "outcomes": 8
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.449,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.45,
+   "step": "output",
+   "row": {
+    "case_id": "case_578",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_632\"},\"allocation_usd\":70}]",
+    "unallocated_budget_usd": 70,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_632\"},\"spend_usd\":223.68,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_632\"},\"spend_usd\":265.64,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_107\",\"element\":\"product location and currency shown in the video\",\"proposed_change\":\"Replace the Australia-market product and checkout (A$299 AUD, country set to Australia, AU BECS/WeChat/Alipay options) with a US-market Payment Link example priced in USD, keeping the copy and CTA unchanged.\",\"reference\":\"Product shown: Consulting Session - 60 Minutes, priced A$299.00 (AUD); country set to Australia in one frame; checkout offers AU BECS Direct Debit, WeChat and Alipay\",\"source_id\":\"ad_107\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_107 current asset (AU product, AUD pricing)\",\"ad_107 revised asset (US product, USD pricing)\"],\"varied\":[\"product location and currency shown in the video (AU A$299 checkout vs US USD checkout)\"],\"held_fixed\":[\"copy\",\"CTA\",\"audience\",\"placement\",\"scope_632\"],\"decision_rule\":\"Only if the current cohort has a settled count of zero (it does: outcome-report_2688 reports 0 final qualifying outcomes on 2026-10-21). Compare settled cost per first completed assigned test-mode checkout between arms; if neither arm reaches the required outcomes, report no winner.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_578\",\"detail\":\"Request terms: $140 budget, cutoff 2026-10-21, live_mode_misrouting_rate <= 2%.\"},{\"source_id\":\"campaign_23\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_632\",\"detail\":\"Eligible placement in US Eastern; cap $140.\"},{\"source_id\":\"scope_633\",\"detail\":\"US Pacific placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1278\",\"detail\":\"ad_107 in US Eastern: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2688\",\"detail\":\"ad_107 US Eastern: 0 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1347\",\"detail\":\"ad_107 US Eastern: 0 of 564 over 3 days.\"},{\"source_id\":\"ad-limit_124\",\"detail\":\"ad_108: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1279\",\"detail\":\"ad_108 in US Eastern: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2686\",\"detail\":\"ad_108 US Eastern: 52 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1348\",\"detail\":\"ad_108 US Eastern: 0 of 380 over 3 days.\"},{\"source_id\":\"ad_107\",\"detail\":\"Creative inspected: A man in a dark cap, clear-framed glasses and a black sweatshirt talks to camera in a split-screen-style short video, with a screen-recording of a Stripe-style payment link setup shown in the top portion of some frames, while captions highlight key words.\"},{\"source_id\":\"ad_108\",\"detail\":\"Creative inspected: A vertical Stripe video ad on a purple background walks through creating a payment link for a $15 Lora.app product, sharing it in a message, and receiving a payment notification, ending on a Stripe 'Get started today' end card.\"}]",
+    "rationale": "Commit $70 to ad_108 in scope_632, which has 52 confirmed outcomes at $5.11 each (19.58 per $100) and a 0.0% live-mode misrouting rate, inside the 2% limit with room for 7 more adverse events. The other $70 stays unallocated because the scope cap is $140, ad_108's ceiling is $70, and no other supported booking exists at cutoff. No follow-up test can be booked because test room is empty. ad_107 cannot be funded because its creative shows an Australia product and AU checkout in this US campaign. Its outcome count is listed as unavailable in the report status, with no settlement date, so the account-note condition for a zero-count test is not confirmed before the 2026-10-24 deadline."
+   }
+  }
+ ]
+}

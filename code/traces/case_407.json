@@ -1,0 +1,543 @@
+{
+ "case_id": "case_407",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_407",
+    "campaign_id": "campaign_11",
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would a delivery promise callout help late gift shoppers? Placement approval requires the shipped creative to use Country Home play-focused creative. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+    "as_of": "2026-12-18",
+    "decision_deadline": "2026-12-21",
+    "budget_usd": "125",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "outcome_value_usd": "26.0",
+    "incentive_cost_usd": "",
+    "secondary_metric": "late_gift_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "barnes-and-noble.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1279",
+    "scope_1280"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_50",
+     "scope_id": "scope_1279",
+     "deliveries": [
+      "delivery_2235"
+     ],
+     "spend": 686.49,
+     "outcomes": 77,
+     "rate": 5.769230769230769,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4697",
+      "secondary-report_2263"
+     ]
+    },
+    {
+     "ad_id": "ad_51",
+     "scope_id": "scope_1279",
+     "deliveries": [
+      "delivery_2236"
+     ],
+     "spend": 686.49,
+     "outcomes": 77,
+     "rate": 4.918032786885246,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4699",
+      "secondary-report_2264"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.258,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_50",
+   "result": {
+    "ad_id": "ad_50",
+    "brand": "Barnes & Noble",
+    "source": "campaign",
+    "copy": "Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.",
+    "cta": "Shop now",
+    "media_path": "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A Calico Critters ad for the Red Roof Cozy Cottage Starter Home moves from a title-branded opening scene of the cottage with figures, through children playing with the house, close-ups of the chocolate rabbit figure, and a closing product-box and interior shot.",
+     "on_screen_text": [
+      "Calico Critters",
+      "※Actual product may differ in design and specifications",
+      "Red Roof Cozy Cottage Starter Home",
+      "Premier chalet douillet au toit rouge",
+      "40th",
+      "3+"
+     ],
+     "scenes": [
+      {
+       "segment": "0.47s-1.41s",
+       "shows": "Outdoor garden scene with the red-roofed cream cottage centred, a row of Calico Critters figures (white rabbits, a small white cat, a squirrel, a grey cat, a small mouse-like figure) standing in front of the house, trees and a wooden fence behind, flower planters in the foreground. 'Calico Critters' logo badge at upper left.",
+       "on_screen_text": [
+        "Calico Critters"
+       ]
+      },
+      {
+       "segment": "2.35s",
+       "shows": "Two children (a girl with curly hair in a beige top on the left, a boy in a light green top on the right) lean toward the red-roofed cottage on a white table in a bright room; both appear to be smiling or exclaiming.",
+       "on_screen_text": []
+      },
+      {
+       "segment": "3.28s",
+       "shows": "A boy in a light green top reaches toward the cottage's front door, where a chocolate rabbit figure in a red polka-dot dress stands in the doorway.",
+       "on_screen_text": [
+        "※Actual product may differ in design and specifications"
+       ]
+      },
+      {
+       "segment": "4.22s",
+       "shows": "A smiling girl with curly hair beside the cottage; a rabbit figure in red stands on the upstairs balcony, and the golden front door is visible at the bottom.",
+       "on_screen_text": [
+        "※Actual product may differ in design and specifications"
+       ]
+      },
+      {
+       "segment": "5.16s-6.10s",
+       "shows": "Outdoor scene with the cottage centred on a green lawn, hills and trees behind, and a wooden fence to each side. The chocolate rabbit in a red dress stands by the front door; a pink mailbox is beside the door; flower planters sit in front.",
+       "on_screen_text": []
+      },
+      {
+       "segment": "7.04s-7.98s",
+       "shows": "Split screen: left shows the chocolate rabbit in a red polka-dot dress standing by the open golden front door with a pink mailbox; right shows the same figure seated on a yellow sofa with a floral cushion beside an oval coffee table.",
+       "on_screen_text": []
+      },
+      {
+       "segment": "8.92s-9.85s",
+       "shows": "Split screen: left shows the rabbit in red sitting in a pink bed under the red roof with a yellow window; right shows a light-blue-dressed rabbit beside a white clawfoot bathtub with gold fixtures under a window.",
+       "on_screen_text": []
+      },
+      {
+       "segment": "10.79s-11.73s",
+       "shows": "A smiling girl with curly hair holds up the chocolate rabbit figure in a red dress near her face; part of the red-roofed cottage is visible at right.",
+       "on_screen_text": [
+        "※Actual product may differ in design and specifications"
+       ]
+      },
+      {
+       "segment": "12.67s-14.55s (still)",
+       "shows": "Product packaging box on left showing the cottage and a rabbit on the balcony, with 'Calico Critters' header and a '40' anniversary badge; right shows the assembled cottage and furnished interior with a bed, table, bathtub, and ladder against a green outdoor background.",
+       "on_screen_text": [
+        "Calico Critters",
+        "Red Roof Cozy Cottage Starter Home",
+        "Premier chalet douillet au toit rouge",
+        "40",
+        "3+",
+        "WARNING",
+        "Calico Critters"
+       ]
+      },
+      {
+       "segment": "14.55s-15.015s (still)",
+       "shows": "Same end card as 12.67s-14.55s: boxed product on left and the open cottage with interior furniture on right.",
+       "on_screen_text": [
+        "Calico Critters",
+        "Red Roof Cozy Cottage Starter Home"
+       ]
+      }
+     ],
+     "details": [
+      "Product: Calico Critters Red Roof Cozy Cottage Starter Home, with red roof and cream walls, a golden front door, a balcony, and a pink mailbox.",
+      "Included figures seen: chocolate-colored rabbit wearing a red polka-dot dress, a light-blue-dressed rabbit, and multiple white rabbits and other animal figures.",
+      "Furniture seen: pink bed, yellow sofa with floral cushion, oval coffee table, white clawfoot bathtub.",
+      "Packaging shows a '3+' age marking and a '40' anniversary badge.",
+      "The cottage fills most of the frame in outdoor shots and is the central subject throughout; the packaging end card occupies roughly half of frame on each side.",
+      "A disclaimer '※Actual product may differ in design and specifications' appears in the lower-left during the child-play scenes."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.512,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_51",
+   "result": {
+    "ad_id": "ad_51",
+    "brand": "Barnes & Noble",
+    "source": "campaign",
+    "copy": "Set the scene for a new story with the Calico Critters Country Home playset. See what comes in the set at Barnes & Noble.",
+    "cta": "Shop Now",
+    "media_path": "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A vertical Calico Critters (Sylvanian Families) holiday ad with a red festive frame showing dollhouse and figurine scenes, a girl holding a small figurine, and a closing product box for the Red Roof Country Home Gift Set–Secret Attic Playroom.",
+     "on_screen_text": [
+      "Calico Critters",
+      "Each set sold separately.",
+      "Dramatization used for advertising purpose.",
+      "Red Roof Country Home Gift Set~Secret Attic Playroom~",
+      "Ensemble cadeau Maison de campagne au toit rouge ~ Salle de jeux secrète du grenier ~",
+      "Sylvanian Families",
+      "EPOCH"
+     ],
+     "scenes": [
+      {
+       "segment": "0-30s, frame at 0.94s",
+       "shows": "Blurred dollhouse with red roof and tan walls, a small figure in an upper window, a figure near the right edge, in a room with a window and wall decor. Calico Critters logo at top, snowflake border.",
+       "details": []
+      },
+      {
+       "segment": "0-30s, frame at 2.81s",
+       "shows": "Child with dark hair at left edge, partially in frame, next to a two-story red-roofed dollhouse with a balcony and a figure in an arched window. Star decor on wall, white cushions.",
+       "details": [
+        "Dollhouse fills most of the center-right of the frame"
+       ]
+      },
+      {
+       "segment": "0-30s, frame at 4.69s",
+       "shows": "Cutaway view of a multi-level red-roofed dollhouse showing a bathroom with bathtub and figure, a kitchen-like room with a rabbit figure, and a bedroom with rabbit figures and a staircase.",
+       "details": [
+        "Cutaway shows multiple furnished rooms"
+       ]
+      },
+      {
+       "segment": "0-30s, frame at 6.56s",
+       "shows": "Child at left edge touching the table near a cutaway red-roofed dollhouse with bathroom, bedroom, and living rooms with rabbit figures. Caption 'Each set sold separately.' appears at bottom; a small rabbit figure in red is held near the bottom left.",
+       "details": [
+        "Caption 'Each set sold separately.'"
+       ]
+      },
+      {
+       "segment": "0-30s, frame at 8.44s",
+       "shows": "Close-up of a grey koala figure in a yellow car-like seat being pushed by a white fox-like figure with a child's hand. Blurred background of other figures and pink furniture.",
+       "details": [
+        "Figure hand-pushing the yellow vehicle"
+       ]
+      },
+      {
+       "segment": "0-30s, frame at 10.31s",
+       "shows": "Two rabbit figures in close-up in front of a wooden door with a stained-glass window: one in a pink-and-white patterned dress with a bow, one in a red polka-dot dress.",
+       "details": []
+      },
+      {
+       "segment": "0-30s, frame at 12.19s",
+       "shows": "Blank white frame with faint shapes and red festive border; transitional fade.",
+       "details": []
+      },
+      {
+       "segment": "0-30s, frame at 14.06s",
+       "shows": "Group of figurines with gift boxes near a small Christmas tree: a white cat holding a gold-wrapped gift, a grey cat, a giraffe-like figure with a pink gift, a chipmunk-like figure holding a green-and-red wrapped gift, and a rabbit in a red dress at left.",
+       "details": [
+        "Multiple wrapped gift boxes in red, gold, green, and pink"
+       ]
+      },
+      {
+       "segment": "0-30s, frame at 15.94s",
+       "shows": "Figurines around a Christmas tree with tinsel and a grand piano; a giraffe-like figure in red overalls holding a red-wrapped gift, a grey elephant, a white cat, and a koala.",
+       "details": []
+      },
+      {
+       "segment": "0-30s, frame at 17.81s",
+       "shows": "Close-up of a chocolate rabbit in red polka-dot dress beside a black grand piano with sheet music, and a grey elephant and a white figure partially visible at right.",
+       "details": [
+        "Black grand piano with sheet music"
+       ]
+      },
+      {
+       "segment": "0-30s, frame at 19.69s",
+       "shows": "Group of figurines by a decorated Christmas tree with tinsel: a white cat, a grey cat in a yellow dress, a white rabbit in red, a koala, a giraffe-like figure in red, and a chocolate rabbit at right.",
+       "details": [
+        "Decorated tree with tinsel garland"
+       ]
+      },
+      {
+       "segment": "0-30s, frame at 21.56s",
+       "shows": "Night-time snowy scene with the red-roofed dollhouse lit; figures gathered around a Christmas tree with a piano at left, a bathtub with figures in upper left room, and a bedroom with bunk-style beds and ladder at upper right.",
+       "details": [
+        "Snowy ground and night sky backdrop"
+       ]
+      },
+      {
+       "segment": "0-30s, frame at 23.44s",
+       "shows": "Same nighttime snowy scene: dollhouse with figurines gathered around the Christmas tree and piano, a bathtub in the upper-left room, and bedroom with bunk bed and ladder.",
+       "details": []
+      },
+      {
+       "segment": "0-30s, frame at 25.31s",
+       "shows": "Two rabbit figurines in close-up by a window with arched panes and a crescent moon in the night sky. Caption 'Dramatization used for advertising purpose.' at bottom.",
+       "details": [
+        "Caption 'Dramatization used for advertising purpose.'"
+       ]
+      },
+      {
+       "segment": "0-30s, frame at 27.19s",
+       "shows": "Young girl with long brown hair and a headband, eyes closed and smiling, holding a small white rabbit figurine in a red dress against her cheek. Blurred warm lights in background.",
+       "details": [
+        "Figurine held near the girl's face, taking up a small part of frame"
+       ]
+      },
+      {
+       "segment": "0-30s, frame at 29.06s",
+       "shows": "Product box for the Red Roof Country Home Gift Set–Secret Attic Playroom shown against a blurred room with a green plant and warm lights. Box shows the dollhouse artwork with red roof, multiple floors, and figurines, plus EPOCH logo.",
+       "details": [
+        "Box shows red roof dollhouse with multiple floors and figurines",
+        "Box fills the center of the frame",
+        "EPOCH logo at bottom right of box"
+       ]
+      }
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.513,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_50",
+      "scope_id": "scope_1279",
+      "reason": "Shipped creative shows the Red Roof Cozy Cottage Starter Home, not the Country Home play-focused creative that placement approval requires.",
+      "source_id": "case_407"
+     }
+    ],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "contribution_by_ad": {
+     "ad_51": 26
+    },
+    "extra_limits": [
+     {
+      "metric": "late_gift_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_51",
+      "element": "Visible product identification",
+      "proposed_change": "Keep the Country Home product box shot on screen at the end of the ad, and keep the 'Each set sold separately.' caption visible.",
+      "reference": "Product box for the Red Roof Country Home Gift Set-Secret Attic Playroom at 29.06s, and the 'Each set sold separately.' caption at 6.56s",
+      "source_id": "ad_51_creative_inspection"
+     }
+    ],
+    "notes": [
+     "ad_50 (Cozy Cottage) is excluded from scope_1279 because it does not show the Country Home playset required by placement approval.",
+     "ad_51 (Country Home) is the only eligible ad in scope_1279; its scope cap is USD 125 and the request budget is USD 125.",
+     "ad_51 has 77 confirmed outcomes on USD 686.49 spend, giving net value USD 1315.51 at USD 26 per outcome (77 x 26 = 2002 gross, minus spend).",
+     "ad_51 late_gift_delivery_rate is 21/427 = 4.92%, inside the 8% limit by 3.08 points; one more adverse event would still leave it at 5.15%.",
+     "The request does not give an incentive cost, so none is applied to the contribution.",
+     "No evidence in the record tests a delivery promise callout; ad_50, the only ad with a delivery line, is excluded, so the callout question cannot be answered from this data.",
+     "Scope_1280 is not eligible and has no performance data, so it is not funded."
+    ]
+   }
+  },
+  {
+   "t": 0.513,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_51",
+     "scope": {
+      "scope_id": "scope_1279"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_50",
+     "scope_id": "scope_1279",
+     "reasons": [
+      "excluded: Shipped creative shows the Red Roof Cozy Cottage Starter Home, not the Country Home play-focused creative that placement approval requires."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.514,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_407",
+     "campaign_id": "campaign_11",
+     "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would a delivery promise callout help late gift shoppers? Placement approval requires the shipped creative to use Country Home play-focused creative. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+     "as_of": "2026-12-18",
+     "decision_deadline": "2026-12-21",
+     "budget_usd": "125",
+     "objective": "net_value",
+     "success_event": "retained_eligible_playset_order",
+     "outcome_value_usd": "26.0",
+     "incentive_cost_usd": "",
+     "secondary_metric": "late_gift_delivery_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_51",
+      "scope": {
+       "scope_id": "scope_1279"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_50",
+      "scope_id": "scope_1279",
+      "region": "Northeast",
+      "spend_usd": 686.49,
+      "outcomes": 77,
+      "cost_per_outcome_usd": 8.92,
+      "outcomes_per_100_usd": 11.22,
+      "rate_pct": 5.77,
+      "numerator": 21,
+      "denominator": 364,
+      "points_inside_limit": 2.23,
+      "max_adverse_events_within_limit": 29,
+      "rate_with_one_more_adverse_event_pct": 6.04,
+      "net_value_usd": 1315.51,
+      "unit_value_usd": 26.0,
+      "gross_contribution_usd": 2002.0,
+      "net_value_per_usd": 1.92,
+      "net_value_with_one_outcome_reversed_usd": 1289.51,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_51",
+      "scope_id": "scope_1279",
+      "region": "Northeast",
+      "spend_usd": 686.49,
+      "outcomes": 77,
+      "cost_per_outcome_usd": 8.92,
+      "outcomes_per_100_usd": 11.22,
+      "rate_pct": 4.92,
+      "numerator": 21,
+      "denominator": 427,
+      "points_inside_limit": 3.08,
+      "max_adverse_events_within_limit": 34,
+      "rate_with_one_more_adverse_event_pct": 5.15,
+      "net_value_usd": 1315.51,
+      "unit_value_usd": 26.0,
+      "gross_contribution_usd": 2002.0,
+      "net_value_per_usd": 1.92,
+      "net_value_with_one_outcome_reversed_usd": 1289.51,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 125.0,
+     "historical_spend_usd": 686.49,
+     "historical_outcomes": 77,
+     "pooled_cost_per_outcome_usd": 8.92,
+     "pooled_numerator": 21,
+     "pooled_denominator": 427,
+     "pooled_rate_pct": 4.92
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_50",
+      "scope_id": "scope_1279",
+      "reasons": [
+       "excluded: Shipped creative shows the Red Roof Cozy Cottage Starter Home, not the Country Home play-focused creative that placement approval requires."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "ad_50 (Cozy Cottage) is excluded from scope_1279 because it does not show the Country Home playset required by placement approval.",
+     "ad_51 (Country Home) is the only eligible ad in scope_1279; its scope cap is USD 125 and the request budget is USD 125.",
+     "ad_51 has 77 confirmed outcomes on USD 686.49 spend, giving net value USD 1315.51 at USD 26 per outcome (77 x 26 = 2002 gross, minus spend).",
+     "ad_51 late_gift_delivery_rate is 21/427 = 4.92%, inside the 8% limit by 3.08 points; one more adverse event would still leave it at 5.15%.",
+     "The request does not give an incentive cost, so none is applied to the contribution.",
+     "No evidence in the record tests a delivery promise callout; ad_50, the only ad with a delivery line, is excluded, so the callout question cannot be answered from this data.",
+     "Scope_1280 is not eligible and has no performance data, so it is not funded."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_50",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_51",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_50",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 8.92
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_53",
+      "region": "Midwest",
+      "spend_usd": 758.31,
+      "outcomes": 119
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.515,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.515,
+   "step": "output",
+   "row": {
+    "case_id": "case_407",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1279\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1279\"},\"spend_usd\":686.49,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"net_value\",\"value\":1315.51,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.77,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1279\"},\"spend_usd\":686.49,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"net_value\",\"value\":1315.51,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":4.92,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_51\",\"element\":\"Visible product identification\",\"proposed_change\":\"Keep the Country Home product box shot on screen at the end of the ad, and keep the 'Each set sold separately.' caption visible.\",\"reference\":\"Product box for the Red Roof Country Home Gift Set-Secret Attic Playroom at 29.06s, and the 'Each set sold separately.' caption at 6.56s\",\"source_id\":\"ad_51\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_407\",\"detail\":\"Request terms: $125 budget, cutoff 2026-12-18, late_gift_delivery_rate <= 8%.\"},{\"source_id\":\"campaign_11\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1279\",\"detail\":\"Eligible placement in Northeast; cap $125.\"},{\"source_id\":\"scope_1280\",\"detail\":\"Midwest placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2235\",\"detail\":\"ad_50 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4697\",\"detail\":\"ad_50 Northeast: 77 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2263\",\"detail\":\"ad_50 Northeast: 21 of 364 over 3 days.\"},{\"source_id\":\"delivery_2236\",\"detail\":\"ad_51 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4699\",\"detail\":\"ad_51 Northeast: 77 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2264\",\"detail\":\"ad_51 Northeast: 21 of 427 over 3 days.\"},{\"source_id\":\"ad_50\",\"detail\":\"Creative inspected: A Calico Critters ad for the Red Roof Cozy Cottage Starter Home moves from a title-branded opening scene of the cottage with figures, through children playing with the house, close-ups of the chocolate rabbit figure, and a closing product-box and interior shot.\"},{\"source_id\":\"ad_51\",\"detail\":\"Creative inspected: A vertical Calico Critters (Sylvanian Families) holiday ad with a red festive frame showing dollhouse and figurine scenes, a girl holding a small figurine, and a closing product box for the Red Roof Country Home Gift Set–Secret Attic Playroom.\"}]",
+    "rationale": "Fund ad_51 (Country Home) with the full USD 125 in scope_1279, since it is the only eligible ad under the placement approval requirement. Keep the Country Home play-focused creative visible. Ad_50 is not funded because its placement cap is zero or already used by the funded ads. Ad_51 has 77 confirmed outcomes on USD 686.49 past spend at USD 26 each, and its late gift delivery rate is 4.92%, 3.08 points inside the 8% limit, which one more adverse event would still leave at 5.15%. No money is left unallocated. The records include no test of a delivery promise callout, so that question cannot be answered from this data."
+   }
+  }
+ ]
+}

@@ -1,0 +1,258 @@
+{
+ "case_id": "case_443",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_443",
+    "campaign_id": "campaign_14",
+    "question": "Which additional spend can we actually use for eligible attributed first app opens before the next operating cutoff? Count one eligible first app open following a new install attributed to the ad.",
+    "as_of": "2026-09-16",
+    "decision_deadline": "2026-09-18",
+    "budget_usd": "140",
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "install_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "5"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "draftkings.md"
+  },
+  {
+   "t": 0.004,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_923",
+    "scope_924"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_63",
+     "scope_id": "scope_923",
+     "deliveries": [
+      "delivery_1725"
+     ],
+     "spend": 986.15,
+     "outcomes": 231,
+     "rate": 2.542372881355932,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3626",
+      "secondary-report_1794"
+     ]
+    },
+    {
+     "ad_id": "ad_64",
+     "scope_id": "scope_924",
+     "deliveries": [
+      "delivery_1726"
+     ],
+     "spend": 986.15,
+     "outcomes": 165,
+     "rate": 1.9230769230769231,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3628",
+      "secondary-report_1795"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.007,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "install_eligibility_rejection_rate",
+      "operator": "<=",
+      "limit_pct": 5
+     }
+    ],
+    "notes": [
+     "Count only eligible attributed first app opens after an eligible new install, per the request; the outcome field counts qualifying first app opens.",
+     "Latest limit in effect at the 2026-09-16 cutoff for ad_63 in scope_923 is ad-limit_347 (USD 140, effective 2026-09-15). ad-limit_348 (USD 140) takes effect 2026-09-19, after the decision deadline of 2026-09-18, so it is not applied.",
+     "ad_63 in scope_923 has a USD 140 spend ceiling. Its historical performance is USD 986.15 spend, 231 outcomes, cost per outcome USD 4.27, and install-eligibility rejection rate 2.54% (18/708), inside the 5% limit with 35 more adverse events of headroom.",
+     "ad_64 in scope_924 has a USD 70 spend ceiling from ad-limit_349 (effective 2026-09-15, approved local backup capacity), even though the scope cap is USD 140. Its historical performance is USD 986.15 spend, 165 outcomes, cost per outcome USD 5.98, and rejection rate 1.92% (18/936), inside the 5% limit.",
+     "Limits are local to each scope and ad and cannot be transferred. The USD 70 ad_64 ceiling does not move spend to scope_923, and the USD 140 ad_63 ceiling does not raise scope_924.",
+     "Maximum fundable spend within the request is USD 140 on scope_923 (ad_63) plus USD 70 on scope_924 (ad_64), i.e. USD 210 in total against the USD 140 budget in the request. The budget itself limits the plan to USD 140.",
+     "No outcome value or incentive cost is provided, so no contribution figures are set and cost per outcome is the only economic measure.",
+     "No peer records or past reports are cited, so no reference benchmark applies. No completed tests are in the evidence, and the request does not ask for a test."
+    ],
+    "reference_note": "The request cites no peer record, past report or extract, so no benchmark comparison is made."
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_63",
+     "scope": {
+      "scope_id": "scope_923"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.007,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_443",
+     "campaign_id": "campaign_14",
+     "question": "Which additional spend can we actually use for eligible attributed first app opens before the next operating cutoff? Count one eligible first app open following a new install attributed to the ad.",
+     "as_of": "2026-09-16",
+     "decision_deadline": "2026-09-18",
+     "budget_usd": "140",
+     "objective": "cost_per_outcome",
+     "success_event": "eligible_attributed_first_app_open",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "install_eligibility_rejection_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "5"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_63",
+      "scope": {
+       "scope_id": "scope_923"
+      },
+      "allocation_usd": 140
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_63",
+      "scope_id": "scope_923",
+      "region": "designated area A",
+      "spend_usd": 986.15,
+      "outcomes": 231,
+      "cost_per_outcome_usd": 4.27,
+      "outcomes_per_100_usd": 23.42,
+      "rate_pct": 2.54,
+      "numerator": 18,
+      "denominator": 708,
+      "points_inside_limit": 2.46,
+      "max_adverse_events_within_limit": 35,
+      "rate_with_one_more_adverse_event_pct": 2.68,
+      "ad_spend_ceiling_usd": 140.0,
+      "scope_cap_usd": 140.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_64",
+      "scope_id": "scope_924",
+      "region": "designated area B",
+      "spend_usd": 986.15,
+      "outcomes": 165,
+      "cost_per_outcome_usd": 5.98,
+      "outcomes_per_100_usd": 16.73,
+      "rate_pct": 1.92,
+      "numerator": 18,
+      "denominator": 936,
+      "points_inside_limit": 3.08,
+      "max_adverse_events_within_limit": 46,
+      "rate_with_one_more_adverse_event_pct": 2.03,
+      "ad_spend_ceiling_usd": 70.0,
+      "scope_cap_usd": 140.0,
+      "room_left_after_plan_usd": 70.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 140.0,
+     "historical_spend_usd": 986.15,
+     "historical_outcomes": 231,
+     "pooled_cost_per_outcome_usd": 4.27,
+     "pooled_numerator": 18,
+     "pooled_denominator": 708,
+     "pooled_rate_pct": 2.54
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Count only eligible attributed first app opens after an eligible new install, per the request; the outcome field counts qualifying first app opens.",
+     "Latest limit in effect at the 2026-09-16 cutoff for ad_63 in scope_923 is ad-limit_347 (USD 140, effective 2026-09-15). ad-limit_348 (USD 140) takes effect 2026-09-19, after the decision deadline of 2026-09-18, so it is not applied.",
+     "ad_63 in scope_923 has a USD 140 spend ceiling. Its historical performance is USD 986.15 spend, 231 outcomes, cost per outcome USD 4.27, and install-eligibility rejection rate 2.54% (18/708), inside the 5% limit with 35 more adverse events of headroom.",
+     "ad_64 in scope_924 has a USD 70 spend ceiling from ad-limit_349 (effective 2026-09-15, approved local backup capacity), even though the scope cap is USD 140. Its historical performance is USD 986.15 spend, 165 outcomes, cost per outcome USD 5.98, and rejection rate 1.92% (18/936), inside the 5% limit.",
+     "Limits are local to each scope and ad and cannot be transferred. The USD 70 ad_64 ceiling does not move spend to scope_923, and the USD 140 ad_63 ceiling does not raise scope_924.",
+     "Maximum fundable spend within the request is USD 140 on scope_923 (ad_63) plus USD 70 on scope_924 (ad_64), i.e. USD 210 in total against the USD 140 budget in the request. The budget itself limits the plan to USD 140.",
+     "No outcome value or incentive cost is provided, so no contribution figures are set and cost per outcome is the only economic measure.",
+     "No peer records or past reports are cited, so no reference benchmark applies. No completed tests are in the evidence, and the request does not ask for a test."
+    ],
+    "reference_note": "The request cites no peer record, past report or extract, so no benchmark comparison is made.",
+    "report_status": [
+     {
+      "ad_id": "ad_63",
+      "region": "designated area A",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_64",
+      "region": "designated area B",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_64",
+      "region": "designated area B",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 5.98
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.009,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.009,
+   "step": "output",
+   "row": {
+    "case_id": "case_443",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_923\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_923\"},\"spend_usd\":986.15,\"qualifying_outcomes\":231,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.54,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_924\"},\"spend_usd\":986.15,\"qualifying_outcomes\":165,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.98,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":1.92,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_443\",\"detail\":\"Request terms: $140 budget, cutoff 2026-09-16, install_eligibility_rejection_rate <= 5%.\"},{\"source_id\":\"campaign_14\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_923\",\"detail\":\"Eligible placement in designated area A; cap $140.\"},{\"source_id\":\"scope_924\",\"detail\":\"Eligible placement in designated area B; cap $140.\"},{\"source_id\":\"ad-limit_347\",\"detail\":\"ad_63: Updated operations approval for campaign delivery in eligible adult exercise areas. Availability is local and cannot be transferred.\"},{\"source_id\":\"delivery_1725\",\"detail\":\"ad_63 in designated area A: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3626\",\"detail\":\"ad_63 designated area A: 231 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1794\",\"detail\":\"ad_63 designated area A: 18 of 708 over 3 days.\"},{\"source_id\":\"ad-limit_349\",\"detail\":\"ad_64: Approved local backup capacity.\"},{\"source_id\":\"delivery_1726\",\"detail\":\"ad_64 in designated area B: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3628\",\"detail\":\"ad_64 designated area B: 165 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1795\",\"detail\":\"ad_64 designated area B: 18 of 936 over 3 days.\"}]",
+    "rationale": "All USD 140 goes to ad_63 in scope_923, the only usable spend for eligible attributed first app opens before the 2026-09-18 deadline, within its USD 140 limit (ad-limit_347). Its cost per outcome is USD 4.27 and its rejection rate is 2.54%, 2.46 points inside the 5% limit, so one more adverse event still keeps it at 2.68%. Nothing is left unallocated. ad_64 in scope_924 is not funded because it passes but ranks below the funded ads or is blocked by another signed limit, and its USD 70 ceiling cannot move to scope_923. A larger budget would still be capped at ad_63's USD 140 ceiling, and ad-limit_348 starts 2026-09-19, after the deadline."
+   }
+  }
+ ]
+}

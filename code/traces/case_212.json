@@ -1,0 +1,327 @@
+{
+ "case_id": "case_212",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_212",
+    "campaign_id": "campaign_26",
+    "question": "The latest performance deck credits one creative for net contribution from retained Coastal Collection orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+    "as_of": "2026-06-18",
+    "decision_deadline": "2026-06-21",
+    "budget_usd": "155",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "outcome_value_usd": "42.0",
+    "incentive_cost_usd": "",
+    "secondary_metric": "coastal_collection_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "bose.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_772",
+    "scope_773"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_123",
+     "scope_id": "scope_772",
+     "deliveries": [
+      "delivery_1497"
+     ],
+     "spend": 1233.76,
+     "outcomes": 176,
+     "rate": 6.25,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3149",
+      "secondary-report_1566"
+     ]
+    },
+    {
+     "ad_id": "ad_124",
+     "scope_id": "scope_772",
+     "deliveries": [
+      "delivery_1496"
+     ],
+     "spend": 1233.76,
+     "outcomes": 110,
+     "rate": 5.555555555555555,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3147",
+      "secondary-report_1565"
+     ]
+    },
+    {
+     "ad_id": "ad_124",
+     "scope_id": "scope_773",
+     "deliveries": [
+      "delivery_1498"
+     ],
+     "spend": 1310.87,
+     "outcomes": 77,
+     "rate": 4.545454545454546,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3151",
+      "secondary-report_1567"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "contribution_by_ad": {
+     "ad_123": 42,
+     "ad_124": 42
+    },
+    "extra_limits": [
+     {
+      "metric": "coastal_collection_return_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "notes": [
+     "Qualifying outcome is a paid, fulfilled Coastal Collection order, valued at USD 42.0 per outcome with no incentive cost stated; net value per scope is outcomes × 42 minus spend.",
+     "Return-rate gate is the adverse-event rate at or below 8%. Current rates: ad_123 in scope_772 is 6.25% (66/1056), ad_124 in scope_772 is 5.56% (42/756), and ad_124 in scope_773 is 4.55% (33/726). All three pass today, with 1.75, 2.44 and 3.45 points of headroom.",
+     "ad_123 has confirmed net value of USD 6,158.24 (176 outcomes, USD 1,233.76 spend, USD 4.99 net per USD spent) in scope_772, the best result in the evidence. It has no delivery in scope_773, so it cannot be funded there.",
+     "ad_124 has confirmed net value of USD 3,386.24 in scope_772 (USD 2.74 per USD spent) and USD 1,923.13 in scope_773 (USD 1.47 per USD spent).",
+     "The performance deck credits 176 outcomes to ad_124 in scope_772, but that equals ad_123's confirmed count and differs from ad_124's own confirmed count of 110. The deck figure is not used; only confirmed outcomes count.",
+     "Scope limits: scope_772 has USD 77 max per ad, and scope_773 has a USD 35 max. Both ad limits in scope_772 (ad-limit_216 and ad-limit_217) apply only to that scope, with no remaining capacity figure reported. The budget and per-scope caps are enforced by code.",
+     "The request asks about placement use of the available room in each approved market. The approved scopes are scope_772 (New York, USD 77 max) and scope_773 (Massachusetts, USD 35 max), with a combined cap of USD 112 against a USD 155 budget."
+    ]
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_772"
+     },
+     "allocation_usd": 77
+    },
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_773"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 43,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.002,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_212",
+     "campaign_id": "campaign_26",
+     "question": "The latest performance deck credits one creative for net contribution from retained Coastal Collection orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+     "as_of": "2026-06-18",
+     "decision_deadline": "2026-06-21",
+     "budget_usd": "155",
+     "objective": "net_value",
+     "success_event": "retained_eligible_coastal_collection_order",
+     "outcome_value_usd": "42.0",
+     "incentive_cost_usd": "",
+     "secondary_metric": "coastal_collection_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_123",
+      "scope": {
+       "scope_id": "scope_772"
+      },
+      "allocation_usd": 77
+     },
+     {
+      "ad_variant_id": "ad_124",
+      "scope": {
+       "scope_id": "scope_773"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated_usd": 43,
+    "placements": [
+     {
+      "ad_id": "ad_123",
+      "scope_id": "scope_772",
+      "region": "New York",
+      "spend_usd": 1233.76,
+      "outcomes": 176,
+      "cost_per_outcome_usd": 7.01,
+      "outcomes_per_100_usd": 14.27,
+      "rate_pct": 6.25,
+      "numerator": 66,
+      "denominator": 1056,
+      "points_inside_limit": 1.75,
+      "max_adverse_events_within_limit": 84,
+      "rate_with_one_more_adverse_event_pct": 6.34,
+      "net_value_usd": 6158.24,
+      "unit_value_usd": 42.0,
+      "gross_contribution_usd": 7392.0,
+      "net_value_per_usd": 4.99,
+      "net_value_with_one_outcome_reversed_usd": 6116.24,
+      "ad_spend_ceiling_usd": 77.0,
+      "scope_cap_usd": 77.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_124",
+      "scope_id": "scope_772",
+      "region": "New York",
+      "spend_usd": 1233.76,
+      "outcomes": 110,
+      "cost_per_outcome_usd": 11.22,
+      "outcomes_per_100_usd": 8.92,
+      "rate_pct": 5.56,
+      "numerator": 42,
+      "denominator": 756,
+      "points_inside_limit": 2.44,
+      "max_adverse_events_within_limit": 60,
+      "rate_with_one_more_adverse_event_pct": 5.69,
+      "net_value_usd": 3386.24,
+      "unit_value_usd": 42.0,
+      "gross_contribution_usd": 4620.0,
+      "net_value_per_usd": 2.74,
+      "net_value_with_one_outcome_reversed_usd": 3344.24,
+      "ad_spend_ceiling_usd": 77.0,
+      "scope_cap_usd": 77.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_124",
+      "scope_id": "scope_773",
+      "region": "Massachusetts",
+      "spend_usd": 1310.87,
+      "outcomes": 77,
+      "cost_per_outcome_usd": 17.02,
+      "outcomes_per_100_usd": 5.87,
+      "rate_pct": 4.55,
+      "numerator": 33,
+      "denominator": 726,
+      "points_inside_limit": 3.45,
+      "max_adverse_events_within_limit": 58,
+      "rate_with_one_more_adverse_event_pct": 4.68,
+      "net_value_usd": 1923.13,
+      "unit_value_usd": 42.0,
+      "gross_contribution_usd": 3234.0,
+      "net_value_per_usd": 1.47,
+      "net_value_with_one_outcome_reversed_usd": 1881.13,
+      "scope_cap_usd": 35.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 112.0,
+     "historical_spend_usd": 2544.63,
+     "historical_outcomes": 253,
+     "pooled_cost_per_outcome_usd": 10.06,
+     "pooled_numerator": 99,
+     "pooled_denominator": 1782,
+     "pooled_rate_pct": 5.56
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Qualifying outcome is a paid, fulfilled Coastal Collection order, valued at USD 42.0 per outcome with no incentive cost stated; net value per scope is outcomes × 42 minus spend.",
+     "Return-rate gate is the adverse-event rate at or below 8%. Current rates: ad_123 in scope_772 is 6.25% (66/1056), ad_124 in scope_772 is 5.56% (42/756), and ad_124 in scope_773 is 4.55% (33/726). All three pass today, with 1.75, 2.44 and 3.45 points of headroom.",
+     "ad_123 has confirmed net value of USD 6,158.24 (176 outcomes, USD 1,233.76 spend, USD 4.99 net per USD spent) in scope_772, the best result in the evidence. It has no delivery in scope_773, so it cannot be funded there.",
+     "ad_124 has confirmed net value of USD 3,386.24 in scope_772 (USD 2.74 per USD spent) and USD 1,923.13 in scope_773 (USD 1.47 per USD spent).",
+     "The performance deck credits 176 outcomes to ad_124 in scope_772, but that equals ad_123's confirmed count and differs from ad_124's own confirmed count of 110. The deck figure is not used; only confirmed outcomes count.",
+     "Scope limits: scope_772 has USD 77 max per ad, and scope_773 has a USD 35 max. Both ad limits in scope_772 (ad-limit_216 and ad-limit_217) apply only to that scope, with no remaining capacity figure reported. The budget and per-scope caps are enforced by code.",
+     "The request asks about placement use of the available room in each approved market. The approved scopes are scope_772 (New York, USD 77 max) and scope_773 (Massachusetts, USD 35 max), with a combined cap of USD 112 against a USD 155 budget."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_123",
+      "region": "New York",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_124",
+      "region": "New York",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_124",
+      "region": "Massachusetts",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_124",
+      "region": "New York",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 11.22
+     }
+    ],
+    "why_unallocated": "every eligible placement is at its cap, so even passing ads have no room",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.003,
+   "step": "output",
+   "row": {
+    "case_id": "case_212",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_772\"},\"allocation_usd\":77},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_773\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 43,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_772\"},\"spend_usd\":1233.76,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"net_value\",\"value\":6158.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_772\"},\"spend_usd\":1233.76,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"net_value\",\"value\":3386.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_773\"},\"spend_usd\":1310.87,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"net_value\",\"value\":1923.13,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_212\",\"detail\":\"Request terms: $155 budget, cutoff 2026-06-18, coastal_collection_return_rate <= 8%.\"},{\"source_id\":\"campaign_26\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_772\",\"detail\":\"Eligible placement in New York; cap $77.\"},{\"source_id\":\"scope_773\",\"detail\":\"Eligible placement in Massachusetts; cap $35.\"},{\"source_id\":\"ad-limit_217\",\"detail\":\"ad_123: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1497\",\"detail\":\"ad_123 in New York: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3149\",\"detail\":\"ad_123 New York: 176 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1566\",\"detail\":\"ad_123 New York: 66 of 1056 over 7 days.\"},{\"source_id\":\"ad-limit_216\",\"detail\":\"ad_124: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1496\",\"detail\":\"ad_124 in New York: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3147\",\"detail\":\"ad_124 New York: 110 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1565\",\"detail\":\"ad_124 New York: 42 of 756 over 7 days.\"},{\"source_id\":\"delivery_1498\",\"detail\":\"ad_124 in Massachusetts: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3151\",\"detail\":\"ad_124 Massachusetts: 77 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1567\",\"detail\":\"ad_124 Massachusetts: 33 of 726 over 7 days.\"}]",
+    "rationale": "Fund ad_123 in New York at USD 77 and ad_124 in Massachusetts at USD 35, using USD 112 of the USD 155 budget. ad_123 has the best confirmed net value, USD 6,158.24, and a 6.25% return rate under the 8% limit. ad_124 passes in Massachusetts at 4.55%, netting USD 1,923.13. The deck's 176 outcomes for ad_124 in New York are not used, since only confirmed counts count, and that placement is unfunded because its placement cap is used. The USD 43 left is unallocated because every eligible placement is at its cap, and all reports are confirmed, so nothing pending affects the 2026-06-21 decision."
+   }
+  }
+ ]
+}

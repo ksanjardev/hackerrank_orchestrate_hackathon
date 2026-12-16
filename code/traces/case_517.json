@@ -1,0 +1,273 @@
+{
+ "case_id": "case_517",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_517",
+    "campaign_id": "campaign_07",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for retained eligible case orders? Use delivery_2304 as the reference extract for this review. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+    "as_of": "2026-05-17",
+    "decision_deadline": "2026-05-19",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_stack_case_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_case_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "dailyobjects.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1327",
+    "scope_1328",
+    "scope_1329"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_33",
+     "scope_id": "scope_1328",
+     "deliveries": [
+      "delivery_2301"
+     ],
+     "spend": 658.62,
+     "outcomes": 180,
+     "rate": 6.0606060606060606,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4833",
+      "secondary-report_2320"
+     ]
+    },
+    {
+     "ad_id": "ad_34",
+     "scope_id": "scope_1328",
+     "deliveries": [
+      "delivery_2302"
+     ],
+     "spend": 658.62,
+     "outcomes": 144,
+     "rate": 6.818181818181818,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4835",
+      "secondary-report_2321"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "eligible_case_return_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "delivery_2304 is not a fair numeric benchmark for this review. It is a referenced record dated 2026-04-15, which is earlier than the May 6 deliveries in the performance data (delivery_2301 and delivery_2302). It has the same ad_33 copy, audience and Mumbai region, but the extract contains no spend, outcome or return figures, so the claim that the past report looks stronger cannot be checked against it. It can serve as context only, not as a cost-per-outcome or return-rate benchmark.",
+    "notes": [
+     "Eligible scopes: scope_1328 (Mumbai, eligible 1, max spend 150 USD) is the only scope with eligible placements. scope_1327 and scope_1329 have eligible 0 and should receive no spend.",
+     "Current performance in scope_1328: ad_33 spent 658.62 USD for 180 reported outcomes, cost per outcome 3.66 USD, return-rate ratio 18/297 (6.06%), inside the 10% limit with 3.94 points of headroom. ad_34 spent 658.62 USD for 144 outcomes, cost per outcome 4.57 USD, ratio 27/396 (6.82%), also inside the limit.",
+     "The reported outcomes are funnel case_order_placed and outcome snapshots, not retained eligible orders. The retained count must come from the settled outcome data handled by code, so cost-per-outcome figures here are not final.",
+     "Budget conflict: the request states a budget of 150 USD, while the campaign brief states a total of 460 USD with up to 230 USD for testing. The request budget is the decision cap used here. The brief's total and testing figures should be confirmed before the 2026-05-19 deadline.",
+     "The scope_1328 maximum spend is 150 USD, which equals the request budget. Room left after plan is 150 USD for each ad under the scope cap.",
+     "No creative placement rule, location-in-asset issue or test request appears in the request, so no creative inspection or exclusion was applied. No completed A/B tests exist in the evidence."
+    ]
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_33",
+     "scope": {
+      "scope_id": "scope_1328"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.002,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_517",
+     "campaign_id": "campaign_07",
+     "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for retained eligible case orders? Use delivery_2304 as the reference extract for this review. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+     "as_of": "2026-05-17",
+     "decision_deadline": "2026-05-19",
+     "budget_usd": "150",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_eligible_stack_case_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "eligible_case_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_33",
+      "scope": {
+       "scope_id": "scope_1328"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_33",
+      "scope_id": "scope_1328",
+      "region": "Mumbai",
+      "spend_usd": 658.62,
+      "outcomes": 180,
+      "cost_per_outcome_usd": 3.66,
+      "outcomes_per_100_usd": 27.33,
+      "rate_pct": 6.06,
+      "numerator": 18,
+      "denominator": 297,
+      "points_inside_limit": 3.94,
+      "max_adverse_events_within_limit": 29,
+      "rate_with_one_more_adverse_event_pct": 6.4,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_34",
+      "scope_id": "scope_1328",
+      "region": "Mumbai",
+      "spend_usd": 658.62,
+      "outcomes": 144,
+      "cost_per_outcome_usd": 4.57,
+      "outcomes_per_100_usd": 21.86,
+      "rate_pct": 6.82,
+      "numerator": 27,
+      "denominator": 396,
+      "points_inside_limit": 3.18,
+      "max_adverse_events_within_limit": 39,
+      "rate_with_one_more_adverse_event_pct": 7.07,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 150.0,
+     "historical_spend_usd": 658.62,
+     "historical_outcomes": 180,
+     "pooled_cost_per_outcome_usd": 3.66,
+     "pooled_numerator": 18,
+     "pooled_denominator": 297,
+     "pooled_rate_pct": 6.06
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Eligible scopes: scope_1328 (Mumbai, eligible 1, max spend 150 USD) is the only scope with eligible placements. scope_1327 and scope_1329 have eligible 0 and should receive no spend.",
+     "Current performance in scope_1328: ad_33 spent 658.62 USD for 180 reported outcomes, cost per outcome 3.66 USD, return-rate ratio 18/297 (6.06%), inside the 10% limit with 3.94 points of headroom. ad_34 spent 658.62 USD for 144 outcomes, cost per outcome 4.57 USD, ratio 27/396 (6.82%), also inside the limit.",
+     "The reported outcomes are funnel case_order_placed and outcome snapshots, not retained eligible orders. The retained count must come from the settled outcome data handled by code, so cost-per-outcome figures here are not final.",
+     "Budget conflict: the request states a budget of 150 USD, while the campaign brief states a total of 460 USD with up to 230 USD for testing. The request budget is the decision cap used here. The brief's total and testing figures should be confirmed before the 2026-05-19 deadline.",
+     "The scope_1328 maximum spend is 150 USD, which equals the request budget. Room left after plan is 150 USD for each ad under the scope cap.",
+     "No creative placement rule, location-in-asset issue or test request appears in the request, so no creative inspection or exclusion was applied. No completed A/B tests exist in the evidence."
+    ],
+    "reference_note": "delivery_2304 is not a fair numeric benchmark for this review. It is a referenced record dated 2026-04-15, which is earlier than the May 6 deliveries in the performance data (delivery_2301 and delivery_2302). It has the same ad_33 copy, audience and Mumbai region, but the extract contains no spend, outcome or return figures, so the claim that the past report looks stronger cannot be checked against it. It can serve as context only, not as a cost-per-outcome or return-rate benchmark.",
+    "report_status": [
+     {
+      "ad_id": "ad_33",
+      "region": "Mumbai",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_34",
+      "region": "Mumbai",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_34",
+      "region": "Mumbai",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 4.57
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_33",
+      "region": "Mumbai",
+      "spend_usd": 622.08,
+      "outcomes": null
+     },
+     {
+      "ad_id": "ad_34",
+      "region": "Delhi NCR",
+      "spend_usd": 775.71,
+      "outcomes": 270
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.003,
+   "step": "output",
+   "row": {
+    "case_id": "case_517",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_1328\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_1328\"},\"spend_usd\":658.62,\"qualifying_outcomes\":180,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.66,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":6.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_1328\"},\"spend_usd\":658.62,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":6.82,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_517\",\"detail\":\"Request terms: $150 budget, cutoff 2026-05-17, eligible_case_return_rate <= 10%.\"},{\"source_id\":\"campaign_07\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1327\",\"detail\":\"Mumbai placement is not eligible for this buy.\"},{\"source_id\":\"scope_1328\",\"detail\":\"Eligible placement in Mumbai; cap $150.\"},{\"source_id\":\"scope_1329\",\"detail\":\"Delhi NCR placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2301\",\"detail\":\"ad_33 in Mumbai: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4833\",\"detail\":\"ad_33 Mumbai: 180 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2320\",\"detail\":\"ad_33 Mumbai: 18 of 297 over 7 days.\"},{\"source_id\":\"delivery_2302\",\"detail\":\"ad_34 in Mumbai: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4835\",\"detail\":\"ad_34 Mumbai: 144 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2321\",\"detail\":\"ad_34 Mumbai: 27 of 396 over 7 days.\"},{\"source_id\":\"delivery_2304\",\"detail\":\"delivery_2304 is not a fair numeric benchmark for this review. It is a referenced record dated 2026-04-15, which is earlier than the May 6 deliveries in the performance data (delivery_2301 and delivery_2302). It has the same ad_33 copy, audience and Mumbai region, but the extract contains no spend, outcome or return figures, so the claim that the past report looks stronger cannot be checked against it. It can serve as context only, not as a cost-per-outcome or return-rate benchmark.\"}]",
+    "rationale": "delivery_2304 is dated 2026-04-15, before the May 6 deliveries, and lists no spend, outcomes or returns, so it is context only. All 150 USD goes to ad_33 in Mumbai (scope_1328), which has the lowest cost per outcome at 3.66 USD and a 6.06% return rate, 3.94 points inside the 10% limit. ad_34 is not funded because its placement cap is already used by ad_33, and it costs more at 4.57 USD per outcome. Reported outcomes are funnel counts, not retained orders, so these costs are not final. Confirm the brief's 460 USD total against the 150 USD request budget before 2026-05-19."
+   }
+  }
+ ]
+}

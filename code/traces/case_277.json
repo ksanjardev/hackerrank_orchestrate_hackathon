@@ -1,0 +1,273 @@
+{
+ "case_id": "case_277",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_277",
+    "campaign_id": "campaign_30",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first verified assigned workflows after install? Use delivery_2139 as the reference extract for this review. Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+    "as_of": "2026-11-15",
+    "decision_deadline": "2026-11-18",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "workflow_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "github.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1206",
+    "scope_1207",
+    "scope_1208"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_139",
+     "scope_id": "scope_1207",
+     "deliveries": [
+      "delivery_2136"
+     ],
+     "spend": 432.9,
+     "outcomes": 96,
+     "rate": 10.526315789473685,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4486",
+      "secondary-report_2182"
+     ]
+    },
+    {
+     "ad_id": "ad_140",
+     "scope_id": "scope_1207",
+     "deliveries": [
+      "delivery_2137"
+     ],
+     "spend": 432.9,
+     "outcomes": 72,
+     "rate": 9.375,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4488",
+      "secondary-report_2183"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.004,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "workflow_verification_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "delivery_2139 (ad_139, dated 2026-10-14, Northeast, same maintainer audience) is not a usable cost or outcome benchmark for the current window. Its copy matches ad_139 exactly, but the record gives no spend, outcome or verification figures, and it predates the current delivery of 2026-11-04 by three weeks. Use it only as a copy reference.",
+    "notes": [
+     "Eligible scope is scope_1207 only (Northeast, Facebook feed, iOS, en-US, maintainers). scope_1206 and scope_1208 are marked eligible=0.",
+     "Within scope_1207, ad_139 has 96 confirmed outcomes at USD 4.51 cost per outcome (USD 432.90 spend). ad_140 has 72 confirmed outcomes at USD 6.01 cost per outcome (USD 432.90 spend).",
+     "Verification failure rate: ad_139 is at 10.53% (24/228) against the 12% limit, leaving 1.47 points of room. ad_140 is at 9.38% (36/384), leaving 2.62 points of room.",
+     "Both ads are inside the USD 130 scope cap on the current evidence. The request budget of USD 130 governs; the campaign brief states USD 530 total, which does not match and was not used.",
+     "Outcome value and incentive cost were not provided, so no contribution values are set. Ranking is by cost per verified workflow, and the decision deadline (2026-11-18) falls within three days of the 2026-11-15 cutoff.",
+     "No completed A/B tests and no creative rule or location violation appear in the evidence, so no exclusions or test design were applied."
+    ]
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_139",
+     "scope": {
+      "scope_id": "scope_1207"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.005,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_277",
+     "campaign_id": "campaign_30",
+     "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first verified assigned workflows after install? Use delivery_2139 as the reference extract for this review. Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+     "as_of": "2026-11-15",
+     "decision_deadline": "2026-11-18",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "first_verified_assigned_workflow_after_install",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "workflow_verification_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_139",
+      "scope": {
+       "scope_id": "scope_1207"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_139",
+      "scope_id": "scope_1207",
+      "region": "Northeast",
+      "spend_usd": 432.9,
+      "outcomes": 96,
+      "cost_per_outcome_usd": 4.51,
+      "outcomes_per_100_usd": 22.18,
+      "rate_pct": 10.53,
+      "numerator": 24,
+      "denominator": 228,
+      "points_inside_limit": 1.47,
+      "max_adverse_events_within_limit": 27,
+      "rate_with_one_more_adverse_event_pct": 10.96,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_140",
+      "scope_id": "scope_1207",
+      "region": "Northeast",
+      "spend_usd": 432.9,
+      "outcomes": 72,
+      "cost_per_outcome_usd": 6.01,
+      "outcomes_per_100_usd": 16.63,
+      "rate_pct": 9.38,
+      "numerator": 36,
+      "denominator": 384,
+      "points_inside_limit": 2.62,
+      "max_adverse_events_within_limit": 46,
+      "rate_with_one_more_adverse_event_pct": 9.64,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 130.0,
+     "historical_spend_usd": 432.9,
+     "historical_outcomes": 96,
+     "pooled_cost_per_outcome_usd": 4.51,
+     "pooled_numerator": 24,
+     "pooled_denominator": 228,
+     "pooled_rate_pct": 10.53
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Eligible scope is scope_1207 only (Northeast, Facebook feed, iOS, en-US, maintainers). scope_1206 and scope_1208 are marked eligible=0.",
+     "Within scope_1207, ad_139 has 96 confirmed outcomes at USD 4.51 cost per outcome (USD 432.90 spend). ad_140 has 72 confirmed outcomes at USD 6.01 cost per outcome (USD 432.90 spend).",
+     "Verification failure rate: ad_139 is at 10.53% (24/228) against the 12% limit, leaving 1.47 points of room. ad_140 is at 9.38% (36/384), leaving 2.62 points of room.",
+     "Both ads are inside the USD 130 scope cap on the current evidence. The request budget of USD 130 governs; the campaign brief states USD 530 total, which does not match and was not used.",
+     "Outcome value and incentive cost were not provided, so no contribution values are set. Ranking is by cost per verified workflow, and the decision deadline (2026-11-18) falls within three days of the 2026-11-15 cutoff.",
+     "No completed A/B tests and no creative rule or location violation appear in the evidence, so no exclusions or test design were applied."
+    ],
+    "reference_note": "delivery_2139 (ad_139, dated 2026-10-14, Northeast, same maintainer audience) is not a usable cost or outcome benchmark for the current window. Its copy matches ad_139 exactly, but the record gives no spend, outcome or verification figures, and it predates the current delivery of 2026-11-04 by three weeks. Use it only as a copy reference.",
+    "report_status": [
+     {
+      "ad_id": "ad_139",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_140",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_140",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 6.01
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_139",
+      "region": "Northeast",
+      "spend_usd": 408.84,
+      "outcomes": null
+     },
+     {
+      "ad_id": "ad_140",
+      "region": "West Coast",
+      "spend_usd": 509.94,
+      "outcomes": 156
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.006,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.006,
+   "step": "output",
+   "row": {
+    "case_id": "case_277",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_1207\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_1207\"},\"spend_usd\":432.9,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.51,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10.53,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_1207\"},\"spend_usd\":432.9,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.01,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":9.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_277\",\"detail\":\"Request terms: $130 budget, cutoff 2026-11-15, workflow_verification_failure_rate <= 12%.\"},{\"source_id\":\"campaign_30\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1206\",\"detail\":\"Northeast placement is not eligible for this buy.\"},{\"source_id\":\"scope_1207\",\"detail\":\"Eligible placement in Northeast; cap $130.\"},{\"source_id\":\"scope_1208\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2136\",\"detail\":\"ad_139 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4486\",\"detail\":\"ad_139 Northeast: 96 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2182\",\"detail\":\"ad_139 Northeast: 24 of 228 over 3 days.\"},{\"source_id\":\"delivery_2137\",\"detail\":\"ad_140 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4488\",\"detail\":\"ad_140 Northeast: 72 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2183\",\"detail\":\"ad_140 Northeast: 36 of 384 over 3 days.\"},{\"source_id\":\"delivery_2139\",\"detail\":\"delivery_2139 (ad_139, dated 2026-10-14, Northeast, same maintainer audience) is not a usable cost or outcome benchmark for the current window. Its copy matches ad_139 exactly, but the record gives no spend, outcome or verification figures, and it predates the current delivery of 2026-11-04 by three weeks. Use it only as a copy reference.\"}]",
+    "rationale": "delivery_2139 is not a usable benchmark: it lacks spend, outcome and verification figures and predates the current delivery by three weeks, so it serves only as a copy reference. All USD 130 goes to ad_139 in scope_1207 at USD 4.51 per confirmed outcome, with a 10.53% verification failure rate, 1.47 points inside the 12% limit. ad_140 is not funded because its placement cap is zero or already used by the funded ads, though it costs more at USD 6.01 per outcome. Nothing is left unallocated, and the plan changes only if the scope cap rises or ad_139's failure rate nears 12%. Both outcome counts are confirmed, so nothing is unsettled before the deadline."
+   }
+  }
+ ]
+}

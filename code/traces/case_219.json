@@ -1,0 +1,393 @@
+{
+ "case_id": "case_219",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_219",
+    "campaign_id": "campaign_03",
+    "question": "Seattle needs one version of the Starbucks pickup ad for the next booking. Review the two delivery blocks behind the reported caption lift. Can we credit the new opening and promote it, or does the next test need a different assignment? Count the first paid app order from an attributed new install only when a participating store fulfills it.",
+    "as_of": "2026-06-05",
+    "decision_deadline": "2026-06-07",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "starbucks.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_137",
+    "scope_138",
+    "scope_139"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_13",
+     "scope_id": "scope_137",
+     "deliveries": [
+      "delivery_539"
+     ],
+     "spend": 880.16,
+     "outcomes": 104,
+     "rate": 8.73015873015873,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1134",
+      "secondary-report_629"
+     ]
+    },
+    {
+     "ad_id": "ad_146",
+     "scope_id": "scope_137",
+     "deliveries": [
+      "delivery_540"
+     ],
+     "spend": 528.08,
+     "outcomes": 48,
+     "rate": 8.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1136",
+      "secondary-report_630"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_219"
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "selection_mode": "single_block",
+    "blocks": [
+     {
+      "ad_id": "ad_13",
+      "scope_id": "scope_137",
+      "price_usd": 130
+     }
+    ],
+    "extra_limits": [
+     {
+      "metric": "seven_day_uninstall_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_13",
+      "ad_146_caption_refit"
+     ],
+     "base_ad_id": "ad_13",
+     "varied": [
+      "caption opening sentence: adds 'Choose a pickup time in the Starbucks app before you leave.'"
+     ],
+     "held_fixed": [
+      "Seattle market",
+      "facebook_feed channel",
+      "iOS",
+      "en-US language",
+      "audience of iPhone users browsing pickup at nearby Starbucks stores",
+      "media scheduled-pickup-1094349916323568.mp4",
+      "original body copy",
+      "Install Now CTA and offer",
+      "first-install assignment roster for every delivery block",
+      "no automatic audience expansion",
+      "no post-assignment pacing change"
+     ],
+     "decision_rule": "Credit the added opening sentence only if, with the first-install roster held fixed for all blocks and no audience expansion, the new arm has lower cost per first fulfilled attributed app order than ad_13 on settled cohorts and the seven-day uninstall rate stays at or below 10%. Otherwise keep ad_13.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-06-07"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_13",
+      "element": "caption opening sentence",
+      "proposed_change": "Prepend 'Choose a pickup time in the Starbucks app before you leave.' before the existing first sentence, keeping the rest of the copy and media unchanged.",
+      "reference": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+      "source_id": "ab-test_219"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_219": {
+      "varied": [
+       "caption opening sentence added in treatment arm_02",
+       "delivery assignment: arm_02 ran on delivery_540 and a refill delivery_541 under the treatment label after automatic audience expansion from the general Seattle install pool"
+      ],
+      "held_fixed": [
+       "offer and CTA",
+       "media",
+       "original body copy",
+       "Seattle market",
+       "facebook_feed channel",
+       "delivery dates"
+      ],
+      "takeaway": "Does not support crediting the caption. The treatment arm was not held to the first-install assignment roster, and its late delivery and retained edit were re-paced to a high-intent pickup audience after assignment, so the caption effect cannot be isolated from audience changes. arm_01 (delivery_539) is the control. Its raw cost per outcome is $8.46 versus $11.00 for the treatment ad_146 on the reported delivery, but that gap also reflects the audience and assignment differences."
+     }
+    },
+    "reference_note": "The Dunkin' peer records are not a fair benchmark. They are a different brand, use a breakfast bundle offer, cover Boston and Providence as well as Seattle, and report windows from 2026-05-13 to 2026-05-26 that do not match this campaign's settled cohorts.",
+    "notes": [
+     "ad_13 in scope_137: $880.16 spend, 104 confirmed outcomes, $8.46 cost per outcome, 8.73% rate versus a 10% limit.",
+     "ad_146 in scope_137: $528.08 spend, 48 confirmed outcomes, $11.00 cost per outcome. Its caption lift is not credited because the treatment assignment is contaminated by audience expansion and post-assignment pacing.",
+     "Budget is 130 USD and scope_137 cap is 130 USD, so the single-block booking is set at 130 USD for ad_13.",
+     "The next test keeps ad_13 as the base, changes only the caption opening sentence, and requires the first-install roster and no audience expansion in every block.",
+     "Seven-day uninstall rate is not present in the evidence, so the 10% limit is carried as a gate and cannot be confirmed from the current records."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_13",
+     "scope": {
+      "scope_id": "scope_137"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "mode": "single_block",
+   "blocks": [
+    {
+     "ad_id": "ad_13",
+     "scope_id": "scope_137",
+     "price_usd": 130.0,
+     "projected_outcomes": 15,
+     "projected_value": 15
+    }
+   ],
+   "not_fundable": []
+  },
+  {
+   "t": 0.004,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_219",
+     "campaign_id": "campaign_03",
+     "question": "Seattle needs one version of the Starbucks pickup ad for the next booking. Review the two delivery blocks behind the reported caption lift. Can we credit the new opening and promote it, or does the next test need a different assignment? Count the first paid app order from an attributed new install only when a participating store fulfills it.",
+     "as_of": "2026-06-05",
+     "decision_deadline": "2026-06-07",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "first_fulfilled_attributed_app_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "seven_day_uninstall_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_13",
+      "scope": {
+       "scope_id": "scope_137"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_13",
+      "scope_id": "scope_137",
+      "region": "Seattle",
+      "spend_usd": 880.16,
+      "outcomes": 104,
+      "cost_per_outcome_usd": 8.46,
+      "outcomes_per_100_usd": 11.82,
+      "rate_pct": 8.73,
+      "numerator": 88,
+      "denominator": 1008,
+      "points_inside_limit": 1.27,
+      "max_adverse_events_within_limit": 100,
+      "rate_with_one_more_adverse_event_pct": 8.83,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_146",
+      "scope_id": "scope_137",
+      "region": "Seattle",
+      "spend_usd": 528.08,
+      "outcomes": 48,
+      "cost_per_outcome_usd": 11.0,
+      "outcomes_per_100_usd": 9.09,
+      "rate_pct": 8.0,
+      "numerator": 32,
+      "denominator": 400,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 40,
+      "rate_with_one_more_adverse_event_pct": 8.25,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 130.0,
+     "historical_spend_usd": 880.16,
+     "historical_outcomes": 104,
+     "pooled_cost_per_outcome_usd": 8.46,
+     "pooled_numerator": 88,
+     "pooled_denominator": 1008,
+     "pooled_rate_pct": 8.73
+    },
+    "not_fundable": [],
+    "blocks": [
+     {
+      "ad_id": "ad_13",
+      "scope_id": "scope_137",
+      "price_usd": 130.0,
+      "projected_outcomes": 15,
+      "projected_value": 15
+     }
+    ],
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_219",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "caption opening sentence added in treatment arm_02",
+       "delivery assignment: arm_02 ran on delivery_540 and a refill delivery_541 under the treatment label after automatic audience expansion from the general Seattle install pool"
+      ],
+      "held_fixed": [
+       "offer and CTA",
+       "media",
+       "original body copy",
+       "Seattle market",
+       "facebook_feed channel",
+       "delivery dates"
+      ],
+      "finding": "arm_01 (ad_13; delivery_539): 104 outcomes on $880.16 ($8.46 each); seven_day_uninstall_rate 88/1008 = 8.73% (meets the 10% limit). arm_02 (ad_146; delivery_540, delivery_541): 192 outcomes on $880.16 ($4.58 each); seven_day_uninstall_rate 64/720 = 8.89% (meets the 10% limit). Does not support crediting the caption. The treatment arm was not held to the first-install assignment roster, and its late delivery and retained edit were re-paced to a high-intent pickup audience after assignment, so the caption effect cannot be isolated from audience changes. arm_01 (delivery_539) is the control. Its raw cost per outcome is $8.46 versus $11.00 for the treatment ad_146 on the reported delivery, but that gap also reflects the audience and assignment differences."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_13",
+       "ad_146_caption_refit"
+      ],
+      "varied": [
+       "caption opening sentence: adds 'Choose a pickup time in the Starbucks app before you leave.'"
+      ],
+      "held_fixed": [
+       "Seattle market",
+       "facebook_feed channel",
+       "iOS",
+       "en-US language",
+       "audience of iPhone users browsing pickup at nearby Starbucks stores",
+       "media scheduled-pickup-1094349916323568.mp4",
+       "original body copy",
+       "Install Now CTA and offer",
+       "first-install assignment roster for every delivery block",
+       "no automatic audience expansion",
+       "no post-assignment pacing change"
+      ],
+      "decision_rule": "Credit the added opening sentence only if, with the first-install roster held fixed for all blocks and no audience expansion, the new arm has lower cost per first fulfilled attributed app order than ad_13 on settled cohorts and the seven-day uninstall rate stays at or below 10%. Otherwise keep ad_13."
+     }
+    ],
+    "notes": [
+     "ad_13 in scope_137: $880.16 spend, 104 confirmed outcomes, $8.46 cost per outcome, 8.73% rate versus a 10% limit.",
+     "ad_146 in scope_137: $528.08 spend, 48 confirmed outcomes, $11.00 cost per outcome. Its caption lift is not credited because the treatment assignment is contaminated by audience expansion and post-assignment pacing.",
+     "Budget is 130 USD and scope_137 cap is 130 USD, so the single-block booking is set at 130 USD for ad_13.",
+     "The next test keeps ad_13 as the base, changes only the caption opening sentence, and requires the first-install roster and no audience expansion in every block.",
+     "Seven-day uninstall rate is not present in the evidence, so the 10% limit is carried as a gate and cannot be confirmed from the current records."
+    ],
+    "reference_note": "The Dunkin' peer records are not a fair benchmark. They are a different brand, use a breakfast bundle offer, cover Boston and Providence as well as Seattle, and report windows from 2026-05-13 to 2026-05-26 that do not match this campaign's settled cohorts.",
+    "report_status": [
+     {
+      "ad_id": "ad_13",
+      "region": "Seattle",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_146",
+      "region": "Seattle",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_146",
+      "region": "Seattle",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 11.0
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_12",
+      "region": "Boston",
+      "spend_usd": 748.0,
+      "outcomes": 232
+     },
+     {
+      "ad_id": "ad_146",
+      "region": "Seattle",
+      "spend_usd": 352.08,
+      "outcomes": 144
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_219",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_137\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_137\"},\"spend_usd\":880.16,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_146\",\"scope\":{\"scope_id\":\"scope_137\"},\"spend_usd\":528.08,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_137\"},\"spend_usd\":130,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":15,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_13\",\"element\":\"caption opening sentence\",\"proposed_change\":\"Prepend 'Choose a pickup time in the Starbucks app before you leave.' before the existing first sentence, keeping the rest of the copy and media unchanged.\",\"reference\":\"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\",\"source_id\":\"ab-test_219\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_219\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"caption opening sentence added in treatment arm_02\",\"delivery assignment: arm_02 ran on delivery_540 and a refill delivery_541 under the treatment label after automatic audience expansion from the general Seattle install pool\"],\"held_fixed\":[\"offer and CTA\",\"media\",\"original body copy\",\"Seattle market\",\"facebook_feed channel\",\"delivery dates\"],\"finding\":\"arm_01 (ad_13; delivery_539): 104 outcomes on $880.16 ($8.46 each); seven_day_uninstall_rate 88/1008 = 8.73% (meets the 10% limit). arm_02 (ad_146; delivery_540, delivery_541): 192 outcomes on $880.16 ($4.58 each); seven_day_uninstall_rate 64/720 = 8.89% (meets the 10% limit). Does not support crediting the caption. The treatment arm was not held to the first-install assignment roster, and its late delivery and retained edit were re-paced to a high-intent pickup audience after assignment, so the caption effect cannot be isolated from audience changes. arm_01 (delivery_539) is the control. Its raw cost per outcome is $8.46 versus $11.00 for the treatment ad_146 on the reported delivery, but that gap also reflects the audience and assignment differences.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_13\",\"ad_146_caption_refit\"],\"varied\":[\"caption opening sentence: adds 'Choose a pickup time in the Starbucks app before you leave.'\"],\"held_fixed\":[\"Seattle market\",\"facebook_feed channel\",\"iOS\",\"en-US language\",\"audience of iPhone users browsing pickup at nearby Starbucks stores\",\"media scheduled-pickup-1094349916323568.mp4\",\"original body copy\",\"Install Now CTA and offer\",\"first-install assignment roster for every delivery block\",\"no automatic audience expansion\",\"no post-assignment pacing change\"],\"decision_rule\":\"Credit the added opening sentence only if, with the first-install roster held fixed for all blocks and no audience expansion, the new arm has lower cost per first fulfilled attributed app order than ad_13 on settled cohorts and the seven-day uninstall rate stays at or below 10%. Otherwise keep ad_13.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_219\",\"detail\":\"Request terms: $130 budget, cutoff 2026-06-05, seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"campaign_03\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_137\",\"detail\":\"Eligible placement in Seattle; cap $130.\"},{\"source_id\":\"scope_138\",\"detail\":\"Boston placement is not eligible for this buy.\"},{\"source_id\":\"scope_139\",\"detail\":\"Seattle placement is not eligible for this buy.\"},{\"source_id\":\"delivery_539\",\"detail\":\"ad_13 in Seattle: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1134\",\"detail\":\"ad_13 Seattle: 104 qualifying outcomes.\"},{\"source_id\":\"secondary-report_629\",\"detail\":\"ad_13 Seattle: 88 of 1008 over 7 days.\"},{\"source_id\":\"delivery_540\",\"detail\":\"ad_146 in Seattle: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1136\",\"detail\":\"ad_146 Seattle: 48 qualifying outcomes.\"},{\"source_id\":\"secondary-report_630\",\"detail\":\"ad_146 Seattle: 32 of 400 over 7 days.\"},{\"source_id\":\"ab-test_219\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "Fund ad_13 with the full $130 in scope_137: it costs $8.46 per first fulfilled app order, and its 8.73% seven-day uninstall rate is 1.27 points inside the 10% limit. Nothing is unallocated, and ad_146 is not funded because its placement cap is used by ad_13. The caption lift cannot be credited because the treatment arm skipped the first-install roster and was re-paced to a high-intent audience after assignment. The next test keeps ad_13 as base, changes only the opening sentence, and holds the roster fixed with no audience expansion; promote the new caption only if it beats $8.46 with uninstalls at or below 10%."
+   }
+  }
+ ]
+}

@@ -1,0 +1,453 @@
+{
+ "case_id": "case_388",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_388",
+    "campaign_id": "campaign_19",
+    "question": "The Hyderabad account has two near-identical first-order assets. Check the actual delivered message and the current placement handoff before releasing the budget. State what the comparison supports and a useful next test inside the approved language. Credit one first app order once it is paid, delivered, and eligible for the campaign. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-11-19",
+    "decision_deadline": "2026-11-22",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_order_delivery_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "flipkart.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1273",
+    "scope_1274"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_216",
+     "scope_id": "scope_1273",
+     "deliveries": [
+      "delivery_2226"
+     ],
+     "spend": 509.04,
+     "outcomes": 93,
+     "rate": 7.462686567164179,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5266",
+      "secondary-report_2254"
+     ]
+    },
+    {
+     "ad_id": "ad_217",
+     "scope_id": "scope_1273",
+     "deliveries": [
+      "delivery_2227"
+     ],
+     "spend": 509.04,
+     "outcomes": 69,
+     "rate": 7.8125,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5267",
+      "secondary-report_2255"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_388"
+   ]
+  },
+  {
+   "t": 0.007,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_216",
+   "result": {
+    "ad_id": "ad_216",
+    "brand": "Flipkart",
+    "source": "campaign",
+    "copy": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+    "cta": "Shop Now",
+    "media_path": "media/flipkart/apparel-first-order-2747340085716616.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A studio product shot of a man in a black short-sleeve polo shirt with a small white Nike Swoosh logo on the left chest, against a plain white background.",
+     "on_screen_text": [
+      "NIKE (logo only, no words visible)"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A young man with short dark braided or twisted hair stands facing slightly left, wearing a black short-sleeve polo with a two-button placket and a small white Nike Swoosh on the left chest. His left hand is in his pocket and his right arm hangs at his side. He wears black pants with a dark plaid or grid pattern. The background is plain white or light grey with no props or other text."
+      }
+     ],
+     "details": [
+      "Garment: black short-sleeve polo shirt, two-button placket, ribbed collar, small white Nike Swoosh embroidered on left chest",
+      "Colour: black shirt with white logo; bottoms appear black with a subtle grid pattern",
+      "Setting: plain studio backdrop, no location, address, or offer visible",
+      "Worn as a casual fit with the shirt untucked and one hand in pocket",
+      "Model fills roughly the central two-thirds of the frame from head to mid-thigh; the shirt and logo are clearly visible at centre-left"
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.011,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_217",
+   "result": {
+    "ad_id": "ad_217",
+    "brand": "Flipkart",
+    "source": "campaign",
+    "copy": "ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.",
+    "cta": "Shop Now",
+    "media_path": "media/flipkart/apparel-first-order-2747340085716616.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A studio product shot of a man in a black short-sleeve polo shirt with a small white Nike Swoosh logo on the left chest, against a plain white background.",
+     "on_screen_text": [
+      "NIKE (logo only, no words visible)"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A young man with short dark braided or twisted hair stands facing slightly left, wearing a black short-sleeve polo with a two-button placket and a small white Nike Swoosh on the left chest. His left hand is in his pocket and his right arm hangs at his side. He wears black pants with a dark plaid or grid pattern. The background is plain white or light grey with no props or other text."
+      }
+     ],
+     "details": [
+      "Garment: black short-sleeve polo shirt, two-button placket, ribbed collar, small white Nike Swoosh embroidered on left chest",
+      "Colour: black shirt with white logo; bottoms appear black with a subtle grid pattern",
+      "Setting: plain studio backdrop, no location, address, or offer visible",
+      "Worn as a casual fit with the shirt untucked and one hand in pocket",
+      "Model fills roughly the central two-thirds of the frame from head to mid-thigh; the shirt and logo are clearly visible at centre-left"
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.011,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_217",
+      "scope_id": "scope_1273",
+      "reason": "Latest signed trafficking handoff (2026-11-18) approves only English body copy for this Hyderabad booking. ad_217 has Telugu body copy, so it cannot be funded. The 2026-11-16 Telugu requirement is superseded.",
+      "source_id": "ad-limit_916"
+     }
+    ],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "first_order_delivery_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_216 current English body copy (control)",
+      "new English variant with 'First time on Flipkart?' opener"
+     ],
+     "base_ad_id": "ad_216",
+     "varied": [
+      "opening line of body copy: 'New to Flipkart?' replaced by 'First time on Flipkart?'"
+     ],
+     "held_fixed": [
+      "audience",
+      "placement",
+      "English body copy language",
+      "offer explanation (first-order offer in app, PIN-code delivery line)",
+      "destination",
+      "CTA 'Shop Now'",
+      "image (apparel-first-order-2747340085716616.jpg)"
+     ],
+     "decision_rule": "Keep the arm with the lower cost per first_paid_delivered_eligible_app_order, provided first_order_delivery_failure_rate stays at or below 10%. Do not call a winner if counts are too small to separate the arms.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-11-22"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_216",
+      "element": "opening line of body copy",
+      "proposed_change": "Change 'New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.' to 'First time on Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.' Keep everything else unchanged.",
+      "reference": "Body copy: \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\" Image: black short-sleeve polo with small white Nike Swoosh on left chest, plain white background.",
+      "source_id": "ad-limit_915"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_388": {
+      "varied": [
+       "Caption language: arm_01 (ad_217, delivery_2227) uses Telugu body copy; arm_02 (ad_216, delivery_2226) uses English body copy",
+       "Delivery and outcome totals differ by arm (69 vs 93 final attributed outcomes)"
+      ],
+      "held_fixed": [
+       "audience (randomized eligible cohort, en-IN language setting)",
+       "placement (Hyderabad facebook_feed, iOS)",
+       "delivery dates",
+       "offer",
+       "destination",
+       "CTA 'Shop Now'",
+       "shared image"
+      ],
+      "takeaway": "In this pilot the English caption produced more qualifying orders (93 vs 69) and lower cost per outcome (USD 5.47 vs 7.38), with delivery failure at 7.46% vs 7.81%. This supports keeping English body copy inside the approved language. It cannot separate the audience's language preference from translation quality, and it is one pilot with one delivery per arm."
+     }
+    },
+    "reference_note": "The Meesho peer records are not a fair benchmark. They use a different brand, offer, and windows (for example, delivery_1984 covers 2026-10-28 to 2026-11-10 with an engagement-based outcome). Treat them only as directional context.",
+    "notes": [
+     "Only scope_1273 (Hyderabad) is eligible; scope_1274 (Pune) is eligible 0 and is not funded.",
+     "ad_216 is the only rollout-ready ad: its English body copy is the only language signed off in the 2026-11-18 handoff.",
+     "ad_216 final attributed outcomes: 93 at USD 509.04 spend, cost per outcome USD 5.47; delivery failure 7.46% (35/469), inside the 10% limit with room for 46 more adverse events.",
+     "ad_217 final attributed outcomes: 69 at USD 509.04 spend, cost per outcome USD 7.38; delivery failure 7.81% (35/448), also inside the limit but excluded for placement language.",
+     "Scope cap is USD 120 (max_spend on scope_1273 and the ad-limit_915 cap for ad_216). The request states a USD 120 budget; the campaign brief shows a USD 670 total with up to USD 330 for testing. Code should apply the USD 120 request cap.",
+     "Outcome value and incentive cost are not stated, so no contribution figure is set; the decision rests on cost per first paid delivered eligible app order."
+    ]
+   }
+  },
+  {
+   "t": 0.011,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_216",
+     "scope": {
+      "scope_id": "scope_1273"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_217",
+     "scope_id": "scope_1273",
+     "reasons": [
+      "excluded: Latest signed trafficking handoff (2026-11-18) approves only English body copy for this Hyderabad booking. ad_217 has Telugu body copy, so it cannot be funded. The 2026-11-16 Telugu requirement is superseded."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.012,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_388",
+     "campaign_id": "campaign_19",
+     "question": "The Hyderabad account has two near-identical first-order assets. Check the actual delivered message and the current placement handoff before releasing the budget. State what the comparison supports and a useful next test inside the approved language. Credit one first app order once it is paid, delivered, and eligible for the campaign. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+     "as_of": "2026-11-19",
+     "decision_deadline": "2026-11-22",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "first_paid_delivered_eligible_app_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "first_order_delivery_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_216",
+      "scope": {
+       "scope_id": "scope_1273"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_216",
+      "scope_id": "scope_1273",
+      "region": "Hyderabad",
+      "spend_usd": 509.04,
+      "outcomes": 93,
+      "cost_per_outcome_usd": 5.47,
+      "outcomes_per_100_usd": 18.27,
+      "rate_pct": 7.46,
+      "numerator": 35,
+      "denominator": 469,
+      "points_inside_limit": 2.54,
+      "max_adverse_events_within_limit": 46,
+      "rate_with_one_more_adverse_event_pct": 7.68,
+      "ad_spend_ceiling_usd": 120.0,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_217",
+      "scope_id": "scope_1273",
+      "region": "Hyderabad",
+      "spend_usd": 509.04,
+      "outcomes": 69,
+      "cost_per_outcome_usd": 7.38,
+      "outcomes_per_100_usd": 13.55,
+      "rate_pct": 7.81,
+      "numerator": 35,
+      "denominator": 448,
+      "points_inside_limit": 2.19,
+      "max_adverse_events_within_limit": 44,
+      "rate_with_one_more_adverse_event_pct": 8.04,
+      "ad_spend_ceiling_usd": 120.0,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 120.0,
+     "historical_spend_usd": 509.04,
+     "historical_outcomes": 93,
+     "pooled_cost_per_outcome_usd": 5.47,
+     "pooled_numerator": 35,
+     "pooled_denominator": 469,
+     "pooled_rate_pct": 7.46
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_217",
+      "scope_id": "scope_1273",
+      "reasons": [
+       "excluded: Latest signed trafficking handoff (2026-11-18) approves only English body copy for this Hyderabad booking. ad_217 has Telugu body copy, so it cannot be funded. The 2026-11-16 Telugu requirement is superseded."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_388",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "Caption language: arm_01 (ad_217, delivery_2227) uses Telugu body copy; arm_02 (ad_216, delivery_2226) uses English body copy",
+       "Delivery and outcome totals differ by arm (69 vs 93 final attributed outcomes)"
+      ],
+      "held_fixed": [
+       "audience (randomized eligible cohort, en-IN language setting)",
+       "placement (Hyderabad facebook_feed, iOS)",
+       "delivery dates",
+       "offer",
+       "destination",
+       "CTA 'Shop Now'",
+       "shared image"
+      ],
+      "finding": "arm_01 (ad_217; delivery_2227): 69 outcomes on $509.04 ($7.38 each); first_order_delivery_failure_rate 35/448 = 7.81% (meets the 10% limit). arm_02 (ad_216; delivery_2226): 93 outcomes on $509.04 ($5.47 each); first_order_delivery_failure_rate 35/469 = 7.46% (meets the 10% limit). In this pilot the English caption produced more qualifying orders (93 vs 69) and lower cost per outcome (USD 5.47 vs 7.38), with delivery failure at 7.46% vs 7.81%. This supports keeping English body copy inside the approved language. It cannot separate the audience's language preference from translation quality, and it is one pilot with one delivery per arm."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_216 current English body copy (control)",
+       "new English variant with 'First time on Flipkart?' opener"
+      ],
+      "varied": [
+       "opening line of body copy: 'New to Flipkart?' replaced by 'First time on Flipkart?'"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "English body copy language",
+       "offer explanation (first-order offer in app, PIN-code delivery line)",
+       "destination",
+       "CTA 'Shop Now'",
+       "image (apparel-first-order-2747340085716616.jpg)"
+      ],
+      "decision_rule": "Keep the arm with the lower cost per first_paid_delivered_eligible_app_order, provided first_order_delivery_failure_rate stays at or below 10%. Do not call a winner if counts are too small to separate the arms."
+     }
+    ],
+    "notes": [
+     "Only scope_1273 (Hyderabad) is eligible; scope_1274 (Pune) is eligible 0 and is not funded.",
+     "ad_216 is the only rollout-ready ad: its English body copy is the only language signed off in the 2026-11-18 handoff.",
+     "ad_216 final attributed outcomes: 93 at USD 509.04 spend, cost per outcome USD 5.47; delivery failure 7.46% (35/469), inside the 10% limit with room for 46 more adverse events.",
+     "ad_217 final attributed outcomes: 69 at USD 509.04 spend, cost per outcome USD 7.38; delivery failure 7.81% (35/448), also inside the limit but excluded for placement language.",
+     "Scope cap is USD 120 (max_spend on scope_1273 and the ad-limit_915 cap for ad_216). The request states a USD 120 budget; the campaign brief shows a USD 670 total with up to USD 330 for testing. Code should apply the USD 120 request cap.",
+     "Outcome value and incentive cost are not stated, so no contribution figure is set; the decision rests on cost per first paid delivered eligible app order."
+    ],
+    "reference_note": "The Meesho peer records are not a fair benchmark. They use a different brand, offer, and windows (for example, delivery_1984 covers 2026-10-28 to 2026-11-10 with an engagement-based outcome). Treat them only as directional context.",
+    "report_status": [
+     {
+      "ad_id": "ad_216",
+      "region": "Hyderabad",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_217",
+      "region": "Hyderabad",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_217",
+      "region": "Hyderabad",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 7.38
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_90",
+      "region": "Pune",
+      "spend_usd": 549.57,
+      "outcomes": 154
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.012,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.012,
+   "step": "output",
+   "row": {
+    "case_id": "case_388",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_216\",\"scope\":{\"scope_id\":\"scope_1273\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_216\",\"scope\":{\"scope_id\":\"scope_1273\"},\"spend_usd\":509.04,\"qualifying_outcomes\":93,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_217\",\"scope\":{\"scope_id\":\"scope_1273\"},\"spend_usd\":509.04,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.38,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.81,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_216\",\"element\":\"opening line of body copy\",\"proposed_change\":\"Change 'New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.' to 'First time on Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.' Keep everything else unchanged.\",\"reference\":\"Body copy: \\\"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\\\" Image: black short-sleeve polo with small white Nike Swoosh on left chest, plain white background.\",\"source_id\":\"ad-limit_915\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_388\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Caption language: arm_01 (ad_217, delivery_2227) uses Telugu body copy; arm_02 (ad_216, delivery_2226) uses English body copy\",\"Delivery and outcome totals differ by arm (69 vs 93 final attributed outcomes)\"],\"held_fixed\":[\"audience (randomized eligible cohort, en-IN language setting)\",\"placement (Hyderabad facebook_feed, iOS)\",\"delivery dates\",\"offer\",\"destination\",\"CTA 'Shop Now'\",\"shared image\"],\"finding\":\"arm_01 (ad_217; delivery_2227): 69 outcomes on $509.04 ($7.38 each); first_order_delivery_failure_rate 35/448 = 7.81% (meets the 10% limit). arm_02 (ad_216; delivery_2226): 93 outcomes on $509.04 ($5.47 each); first_order_delivery_failure_rate 35/469 = 7.46% (meets the 10% limit). In this pilot the English caption produced more qualifying orders (93 vs 69) and lower cost per outcome (USD 5.47 vs 7.38), with delivery failure at 7.46% vs 7.81%. This supports keeping English body copy inside the approved language. It cannot separate the audience's language preference from translation quality, and it is one pilot with one delivery per arm.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_216 current English body copy (control)\",\"new English variant with 'First time on Flipkart?' opener\"],\"varied\":[\"opening line of body copy: 'New to Flipkart?' replaced by 'First time on Flipkart?'\"],\"held_fixed\":[\"audience\",\"placement\",\"English body copy language\",\"offer explanation (first-order offer in app, PIN-code delivery line)\",\"destination\",\"CTA 'Shop Now'\",\"image (apparel-first-order-2747340085716616.jpg)\"],\"decision_rule\":\"Keep the arm with the lower cost per first_paid_delivered_eligible_app_order, provided first_order_delivery_failure_rate stays at or below 10%. Do not call a winner if counts are too small to separate the arms.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_388\",\"detail\":\"Request terms: $120 budget, cutoff 2026-11-19, first_order_delivery_failure_rate <= 10%.\"},{\"source_id\":\"campaign_19\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1273\",\"detail\":\"Eligible placement in Hyderabad; cap $120.\"},{\"source_id\":\"scope_1274\",\"detail\":\"Pune placement is not eligible for this buy.\"},{\"source_id\":\"ad-limit_915\",\"detail\":\"ad_216: Signed trafficking handoff for both trial variants in this placement. The placement partner has signed off only the English body copy for this booking. The offer and button stay as served. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"},{\"source_id\":\"delivery_2226\",\"detail\":\"ad_216 in Hyderabad: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5266\",\"detail\":\"ad_216 Hyderabad: 93 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2254\",\"detail\":\"ad_216 Hyderabad: 35 of 469 over 3 days.\"},{\"source_id\":\"ad-limit_916\",\"detail\":\"ad_217: Signed trafficking handoff for both trial variants in this placement. The placement partner has signed off only the English body copy for this booking. The offer and button stay as served. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"},{\"source_id\":\"delivery_2227\",\"detail\":\"ad_217 in Hyderabad: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5267\",\"detail\":\"ad_217 Hyderabad: 69 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2255\",\"detail\":\"ad_217 Hyderabad: 35 of 448 over 3 days.\"},{\"source_id\":\"ab-test_388\",\"detail\":\"Completed comparison used to explain what changed between arms.\"},{\"source_id\":\"ad_216\",\"detail\":\"Creative inspected: A studio product shot of a man in a black short-sleeve polo shirt with a small white Nike Swoosh logo on the left chest, against a plain white background.\"},{\"source_id\":\"ad_217\",\"detail\":\"Creative inspected: A studio product shot of a man in a black short-sleeve polo shirt with a small white Nike Swoosh logo on the left chest, against a plain white background.\"}]",
+    "rationale": "Fund ad_216 with the full USD 120 because the 2026-11-18 handoff approves only its English copy, and its 7.46% delivery failure (35/469) sits inside the 10% limit. Its 93 orders at USD 5.47 each beat ad_217's 69 at USD 7.38, so the pilot supports keeping English. Ad_217 is not funded because the scope cap is used by ad_216, and nothing is left unallocated. Next, test \"First time on Flipkart?\" against \"New to Flipkart?\" with the same image and other elements fixed. The plan changes if delivery failure exceeds 10% or cost per outcome does not fall."
+   }
+  }
+ ]
+}

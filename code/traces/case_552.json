@@ -1,0 +1,421 @@
+{
+ "case_id": "case_552",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_552",
+    "campaign_id": "campaign_14",
+    "question": "The latest performance deck credits one creative for eligible attributed first app opens. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one eligible first app open following a new install attributed to the ad.",
+    "as_of": "2026-09-16",
+    "decision_deadline": "2026-09-18",
+    "budget_usd": "140",
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "install_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "5"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "draftkings.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1013",
+    "scope_1014"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_63",
+     "scope_id": "scope_1013",
+     "deliveries": [
+      "delivery_1858"
+     ],
+     "spend": 1118.74,
+     "outcomes": 210,
+     "rate": 2.5641025641025643,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3905",
+      "secondary-report_1927"
+     ]
+    },
+    {
+     "ad_id": "ad_64",
+     "scope_id": "scope_1013",
+     "deliveries": [
+      "delivery_1859"
+     ],
+     "spend": 1118.74,
+     "outcomes": 126,
+     "rate": 2.608695652173913,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3907",
+      "secondary-report_1928"
+     ]
+    },
+    {
+     "ad_id": "ad_64",
+     "scope_id": "scope_1014",
+     "deliveries": [
+      "delivery_1860"
+     ],
+     "spend": 1188.6,
+     "outcomes": 84,
+     "rate": 1.8867924528301887,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3909",
+      "secondary-report_1929"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.005,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_63",
+   "result": {
+    "ad_id": "ad_63",
+    "brand": "DraftKings",
+    "source": "campaign",
+    "copy": "Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.",
+    "cta": "Install Now",
+    "media_path": "media/draftkings/battle-royale-app-1697032385453118.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A vertical promotional card introducing DraftKings' \"Battle Royale\" product, with a dark scaled background, an orange banner, a crown logo, and responsible-gambling and sponsor text at the bottom.",
+     "on_screen_text": [
+      "INTRODUCING",
+      "BATTLE ROYALE",
+      "GAMBLING PROBLEM? CALL 1-800-GAMBLER or 877-8-HOPENY/text HOPENY (467369) (NY). Help is available for problem gambling. Call (888) 789-7777 or visit ccpg.org (CT).",
+      "18+ in most eligible states, but age varies by jurisdiction. Eligibility restrictions apply. Void where prohibited. See terms at draftkings.com.",
+      "DRAFTKINGS",
+      "Official Daily Fantasy Sports Partner of the NFL."
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Static full-frame graphic on a dark black background with an overlapping scale or feather texture, with an orange horizontal banner near the top reading INTRODUCING. Centered below is an orange crown icon above the white stylized wordmark BATTLE ROYALE, framed by orange corner brackets. At the bottom are the responsible-gambling disclaimer text block, the DraftKings wordmark and an NFL shield logo with the sponsor line. No people, products, or device screens are visible."
+      }
+     ],
+     "details": [
+      "Brand is DraftKings; the product named is Battle Royale, shown as a wordmark rather than a product variant.",
+      "Colour palette is black, white, and orange.",
+      "The NFL shield and 'Official Daily Fantasy Sports Partner of the NFL' line appear in the lower right.",
+      "No location, specific offer, or call to action beyond the disclaimer text is visible.",
+      "The wordmark and crown occupy the central portion of the frame; the disclaimer text is small and confined to the bottom third."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.008,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_64",
+   "result": {
+    "ad_id": "ad_64",
+    "brand": "DraftKings",
+    "source": "campaign",
+    "copy": "New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.",
+    "cta": "Install Now",
+    "media_path": "media/draftkings/football-season-app-1321092556798997.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A vertical DraftKings ad for NFL daily fantasy, headlined \"This player won $50,000 with one $3 lineup,\" with a phone screenshot of a contest leaderboard and responsible-gambling disclaimers.",
+     "on_screen_text": [
+      "DRAFTKINGS",
+      "Official Daily Fantasy Partner of the NFL",
+      "THIS PLAYER WON",
+      "$50,000",
+      "WITH ONE $3 LINEUP",
+      "Could your lineup be next?",
+      "Play for BIG weekly prizes.",
+      "Winning lineup for NFL Play-Action contest!",
+      "WINNING LINEUP!",
+      "NFL $100K Play-Action Contest",
+      "WINNING",
+      "$50,000",
+      "PLAYER",
+      "FPTS",
+      "FANTASY POINTS 243.64",
+      "29.74",
+      "22.70",
+      "17.30",
+      "35.30",
+      "32.10",
+      "23.30",
+      "GAMBLING PROBLEM? CALL 1-800-GAMBLER or 877-8-HOPENY/text HOPENY (467369) (NY). Help is available for problem gambling. Call (888) 789-7777 or visit ccpg.org (CT).",
+      "18+ in most eligible states, bar ages vary by jurisdiction. Eligibility restrictions apply. Void where prohibited. See terms at draftkings.com.",
+      "*Prize won in an NFL Classic contest on 10/11/26. As of 11/10/26, the average net winnings for NFL Classic contests with a $3 entry fee over the last 30 days is $0.47. Past performance is not an indicator of future results. See https://www.draftkings.com/average-results for details on average results."
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Dark football-field background with yard lines and a visible '50' yard marker. Top left: DraftKings logo and NFL shield with the sponsorship line. Center-left: large white and orange headline text. Upper right: a phone-style screenshot of an NFL $100K Play-Action Contest leaderboard listing six player rows with small jersey icons, names, salaries, and fantasy points, plus a 'WINNING LINEUP!' badge and a total of 243.64 fantasy points. Lower area: gambling-help text and small-print disclaimers in white on the dark background.",
+       "on_screen_text": [
+        "DRAFTKINGS",
+        "THIS PLAYER WON $50,000 WITH ONE $3 LINEUP",
+        "WINNING LINEUP!",
+        "FANTASY POINTS 243.64",
+        "GAMBLING PROBLEM? CALL 1-800-GAMBLER"
+       ],
+       "objects": [
+        "DraftKings logo",
+        "NFL shield",
+        "smartphone-style contest screenshot",
+        "jersey icons",
+        "football field graphic"
+       ]
+      }
+     ],
+     "details": [
+      "Single static vertical frame with a dark football-field background.",
+      "Brand: DraftKings, shown as the Official Daily Fantasy Partner of the NFL; NFL shield appears beside the logo.",
+      "Offer/claim: a $50,000 win from a $3 lineup in an NFL Play-Action contest, with a call to play for weekly prizes.",
+      "No people or product worn or used are shown; the only product depiction is the phone-style contest screenshot in the upper right, which fills roughly a third of the frame's width and the middle-right area.",
+      "Leaderboard shows six player rows with fantasy points from 17.30 to 35.30 and a total of 243.64.",
+      "Lower third is dominated by gambling-help text and 18+ eligibility disclaimers; small print is partly illegible at this resolution.",
+      "No location or address is shown."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.009,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "install_eligibility_rejection_rate",
+      "operator": "<=",
+      "limit_pct": 5
+     }
+    ],
+    "notes": [
+     "Request budget is USD 140, while the campaign brief states a total of USD 600 with up to USD 300 for testing. This policy uses the request's USD 140 as the decision budget.",
+     "Per-ad limits apply only to their own scope: ad_63 and ad_64 in scope_1013 each show a USD 70 ad limit; ad_64 in scope_1014 has a USD 35 scope cap with no ad-specific limit.",
+     "Cost per confirmed eligible first app open: ad_63 in scope_1013 USD 5.33 (210 outcomes on USD 1,118.74); ad_64 in scope_1013 USD 8.88 (126 outcomes); ad_64 in scope_1014 USD 14.15 (84 outcomes).",
+     "The planning deck credits ad_64 in scope_1013 with 210 outcomes. The outcome snapshot confirms only 126, so the policy uses 126 as the attributed count.",
+     "Install eligibility rejection rates are all within the 5% limit: ad_63 in scope_1013 2.56%, ad_64 in scope_1013 2.61%, ad_64 in scope_1014 1.89%.",
+     "Creative review: neither ad shows a written placement rule that bars it, and neither shows a location or address that conflicts with the campaign. ad_64 carries a prize-win claim and gambling disclaimers, but no written rule in the evidence excludes it.",
+     "No A/B test was requested and none is recorded as completed, so no test or comparison details are included.",
+     "No outcome value or incentive cost is provided, so no contribution figures are set; ranking is by cost per confirmed outcome."
+    ]
+   }
+  },
+  {
+   "t": 0.009,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_63",
+     "scope": {
+      "scope_id": "scope_1013"
+     },
+     "allocation_usd": 70
+    },
+    {
+     "ad_variant_id": "ad_64",
+     "scope": {
+      "scope_id": "scope_1014"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 35,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.009,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_552",
+     "campaign_id": "campaign_14",
+     "question": "The latest performance deck credits one creative for eligible attributed first app opens. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one eligible first app open following a new install attributed to the ad.",
+     "as_of": "2026-09-16",
+     "decision_deadline": "2026-09-18",
+     "budget_usd": "140",
+     "objective": "cost_per_outcome",
+     "success_event": "eligible_attributed_first_app_open",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "install_eligibility_rejection_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "5"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_63",
+      "scope": {
+       "scope_id": "scope_1013"
+      },
+      "allocation_usd": 70
+     },
+     {
+      "ad_variant_id": "ad_64",
+      "scope": {
+       "scope_id": "scope_1014"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated_usd": 35,
+    "placements": [
+     {
+      "ad_id": "ad_63",
+      "scope_id": "scope_1013",
+      "region": "designated area A",
+      "spend_usd": 1118.74,
+      "outcomes": 210,
+      "cost_per_outcome_usd": 5.33,
+      "outcomes_per_100_usd": 18.77,
+      "rate_pct": 2.56,
+      "numerator": 14,
+      "denominator": 546,
+      "points_inside_limit": 2.44,
+      "max_adverse_events_within_limit": 27,
+      "rate_with_one_more_adverse_event_pct": 2.75,
+      "ad_spend_ceiling_usd": 70.0,
+      "scope_cap_usd": 70.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_64",
+      "scope_id": "scope_1013",
+      "region": "designated area A",
+      "spend_usd": 1118.74,
+      "outcomes": 126,
+      "cost_per_outcome_usd": 8.88,
+      "outcomes_per_100_usd": 11.26,
+      "rate_pct": 2.61,
+      "numerator": 30,
+      "denominator": 1150,
+      "points_inside_limit": 2.39,
+      "max_adverse_events_within_limit": 57,
+      "rate_with_one_more_adverse_event_pct": 2.7,
+      "ad_spend_ceiling_usd": 70.0,
+      "scope_cap_usd": 70.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_64",
+      "scope_id": "scope_1014",
+      "region": "designated area B",
+      "spend_usd": 1188.6,
+      "outcomes": 84,
+      "cost_per_outcome_usd": 14.15,
+      "outcomes_per_100_usd": 7.07,
+      "rate_pct": 1.89,
+      "numerator": 14,
+      "denominator": 742,
+      "points_inside_limit": 3.11,
+      "max_adverse_events_within_limit": 37,
+      "rate_with_one_more_adverse_event_pct": 2.02,
+      "scope_cap_usd": 35.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 105.0,
+     "historical_spend_usd": 2307.34,
+     "historical_outcomes": 294,
+     "pooled_cost_per_outcome_usd": 7.85,
+     "pooled_numerator": 28,
+     "pooled_denominator": 1288,
+     "pooled_rate_pct": 2.17
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Request budget is USD 140, while the campaign brief states a total of USD 600 with up to USD 300 for testing. This policy uses the request's USD 140 as the decision budget.",
+     "Per-ad limits apply only to their own scope: ad_63 and ad_64 in scope_1013 each show a USD 70 ad limit; ad_64 in scope_1014 has a USD 35 scope cap with no ad-specific limit.",
+     "Cost per confirmed eligible first app open: ad_63 in scope_1013 USD 5.33 (210 outcomes on USD 1,118.74); ad_64 in scope_1013 USD 8.88 (126 outcomes); ad_64 in scope_1014 USD 14.15 (84 outcomes).",
+     "The planning deck credits ad_64 in scope_1013 with 210 outcomes. The outcome snapshot confirms only 126, so the policy uses 126 as the attributed count.",
+     "Install eligibility rejection rates are all within the 5% limit: ad_63 in scope_1013 2.56%, ad_64 in scope_1013 2.61%, ad_64 in scope_1014 1.89%.",
+     "Creative review: neither ad shows a written placement rule that bars it, and neither shows a location or address that conflicts with the campaign. ad_64 carries a prize-win claim and gambling disclaimers, but no written rule in the evidence excludes it.",
+     "No A/B test was requested and none is recorded as completed, so no test or comparison details are included.",
+     "No outcome value or incentive cost is provided, so no contribution figures are set; ranking is by cost per confirmed outcome."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_63",
+      "region": "designated area A",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_64",
+      "region": "designated area A",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_64",
+      "region": "designated area B",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_64",
+      "region": "designated area A",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 8.88
+     }
+    ],
+    "why_unallocated": "every eligible placement is at its cap, so even passing ads have no room",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.01,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.01,
+   "step": "output",
+   "row": {
+    "case_id": "case_552",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1013\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1014\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 35,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1013\"},\"spend_usd\":1118.74,\"qualifying_outcomes\":210,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1013\"},\"spend_usd\":1118.74,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.61,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1014\"},\"spend_usd\":1188.6,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":14.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":1.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_552\",\"detail\":\"Request terms: $140 budget, cutoff 2026-09-16, install_eligibility_rejection_rate <= 5%.\"},{\"source_id\":\"campaign_14\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1013\",\"detail\":\"Eligible placement in designated area A; cap $70.\"},{\"source_id\":\"scope_1014\",\"detail\":\"Eligible placement in designated area B; cap $35.\"},{\"source_id\":\"ad-limit_424\",\"detail\":\"ad_63: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1858\",\"detail\":\"ad_63 in designated area A: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3905\",\"detail\":\"ad_63 designated area A: 210 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1927\",\"detail\":\"ad_63 designated area A: 14 of 546 over 3 days.\"},{\"source_id\":\"ad-limit_425\",\"detail\":\"ad_64: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1859\",\"detail\":\"ad_64 in designated area A: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3907\",\"detail\":\"ad_64 designated area A: 126 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1928\",\"detail\":\"ad_64 designated area A: 30 of 1150 over 3 days.\"},{\"source_id\":\"delivery_1860\",\"detail\":\"ad_64 in designated area B: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3909\",\"detail\":\"ad_64 designated area B: 84 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1929\",\"detail\":\"ad_64 designated area B: 14 of 742 over 3 days.\"},{\"source_id\":\"ad_63\",\"detail\":\"Creative inspected: A vertical promotional card introducing DraftKings' \\\"Battle Royale\\\" product, with a dark scaled background, an orange banner, a crown logo, and responsible-gambling and sponsor text at the bottom.\"},{\"source_id\":\"ad_64\",\"detail\":\"Creative inspected: A vertical DraftKings ad for NFL daily fantasy, headlined \\\"This player won $50,000 with one $3 lineup,\\\" with a phone screenshot of a contest leaderboard and responsible-gambling disclaimers.\"}]",
+    "rationale": "Fund ad_63 in designated area A for USD 70, the lowest cost per confirmed eligible first app open at USD 5.33 on 210 outcomes, and fund ad_64 in designated area B for USD 35 at USD 14.15 per outcome. The deck's 210 outcomes for ad_64 in area A are not used because only 126 are confirmed; at USD 8.88 per outcome it costs more than ad_63 in that market and is not funded because its placement cap is already used by the funded ads. The remaining USD 35 stays unallocated because every eligible placement is at its cap. Both funded placements are within the 5% rejection limit at 2.56% and 1.89%, and all reports are confirmed, so nothing pending would change this plan."
+   }
+  }
+ ]
+}

@@ -1,0 +1,314 @@
+{
+ "case_id": "case_430",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_430",
+    "campaign_id": "campaign_15",
+    "question": "The latest performance deck credits one creative for fulfilled featured multipack orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count each paid order for the featured multipack once it is fulfilled.",
+    "as_of": "2026-12-17",
+    "decision_deadline": "2026-12-20",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "stock_related_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.006,
+   "step": "tool:get_brief",
+   "file": "red-bull.md"
+  },
+  {
+   "t": 0.006,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_913",
+    "scope_914"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_67",
+     "scope_id": "scope_913",
+     "deliveries": [
+      "delivery_1713"
+     ],
+     "spend": 1076.18,
+     "outcomes": 224,
+     "rate": 4.651162790697675,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3600",
+      "secondary-report_1782"
+     ]
+    },
+    {
+     "ad_id": "ad_68",
+     "scope_id": "scope_913",
+     "deliveries": [
+      "delivery_1714"
+     ],
+     "spend": 1076.18,
+     "outcomes": 140,
+     "rate": 5.454545454545454,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3602",
+      "secondary-report_1783"
+     ]
+    },
+    {
+     "ad_id": "ad_68",
+     "scope_id": "scope_914",
+     "deliveries": [
+      "delivery_1715"
+     ],
+     "spend": 1143.38,
+     "outcomes": 98,
+     "rate": 5.882352941176471,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3604",
+      "secondary-report_1784"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.006,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.009,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "stock_related_cancellation_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "No peer or past-report benchmark was cited. The request's performance deck is not a fair attribution for fulfilled orders: its 224 'planning_deck_credited_outcomes' sits under ad_68 in scope_913, but that count matches ad_67's confirmed outcomes (224), not ad_68's confirmed 140. Use the confirmed outcome snapshots instead.",
+    "notes": [
+     "Confirmed fulfilled outcomes (outcome snapshots, reported 2026-12-02): ad_67 in scope_913 has 224 outcomes at USD 1,076.18 spend, or USD 4.80 per outcome, and a stock-related cancellation rate of 4.65% (limit 8%).",
+     "ad_68 in scope_913 has 140 confirmed outcomes at USD 1,076.18 spend, or USD 7.69 per outcome, and a cancellation rate of 5.45%.",
+     "ad_68 in scope_914 (West Midlands) has 98 confirmed outcomes at USD 1,143.38 spend, or USD 11.67 per outcome, and a cancellation rate of 5.88%. Its scope cap is USD 35, so its available room is USD 35.",
+     "The deck's crediting of 224 to ad_68 is a planning-deck attribution, not a fulfilled-order count, and should not drive funding.",
+     "Ad-level limits on ad_67 and ad_68 in scope_913 are USD 72 each, with no exclusion reason. Both pass the 8% cancellation limit with room for about 48 and 44 more adverse events respectively. Code should allocate the USD 145 budget from this evidence, respecting scope caps.",
+     "No creative inspection was run. The copy and CTAs for ad_67 and ad_68 raise no placement or location rule in the evidence, so no creative exclusion is applied. No outcome value or incentive cost was given, so no contribution rates are set; code should rank by cost per confirmed outcome."
+    ]
+   }
+  },
+  {
+   "t": 0.009,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_67",
+     "scope": {
+      "scope_id": "scope_913"
+     },
+     "allocation_usd": 72
+    },
+    {
+     "ad_variant_id": "ad_68",
+     "scope": {
+      "scope_id": "scope_914"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 38,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.009,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_430",
+     "campaign_id": "campaign_15",
+     "question": "The latest performance deck credits one creative for fulfilled featured multipack orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count each paid order for the featured multipack once it is fulfilled.",
+     "as_of": "2026-12-17",
+     "decision_deadline": "2026-12-20",
+     "budget_usd": "145",
+     "objective": "cost_per_outcome",
+     "success_event": "fulfilled_featured_multipack_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "stock_related_cancellation_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_67",
+      "scope": {
+       "scope_id": "scope_913"
+      },
+      "allocation_usd": 72
+     },
+     {
+      "ad_variant_id": "ad_68",
+      "scope": {
+       "scope_id": "scope_914"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated_usd": 38,
+    "placements": [
+     {
+      "ad_id": "ad_67",
+      "scope_id": "scope_913",
+      "region": "Greater London",
+      "spend_usd": 1076.18,
+      "outcomes": 224,
+      "cost_per_outcome_usd": 4.8,
+      "outcomes_per_100_usd": 20.81,
+      "rate_pct": 4.65,
+      "numerator": 28,
+      "denominator": 602,
+      "points_inside_limit": 3.35,
+      "max_adverse_events_within_limit": 48,
+      "rate_with_one_more_adverse_event_pct": 4.82,
+      "ad_spend_ceiling_usd": 72.0,
+      "scope_cap_usd": 72.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_68",
+      "scope_id": "scope_913",
+      "region": "Greater London",
+      "spend_usd": 1076.18,
+      "outcomes": 140,
+      "cost_per_outcome_usd": 7.69,
+      "outcomes_per_100_usd": 13.01,
+      "rate_pct": 5.45,
+      "numerator": 30,
+      "denominator": 550,
+      "points_inside_limit": 2.55,
+      "max_adverse_events_within_limit": 44,
+      "rate_with_one_more_adverse_event_pct": 5.64,
+      "ad_spend_ceiling_usd": 72.0,
+      "scope_cap_usd": 72.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_68",
+      "scope_id": "scope_914",
+      "region": "West Midlands",
+      "spend_usd": 1143.38,
+      "outcomes": 98,
+      "cost_per_outcome_usd": 11.67,
+      "outcomes_per_100_usd": 8.57,
+      "rate_pct": 5.88,
+      "numerator": 39,
+      "denominator": 663,
+      "points_inside_limit": 2.12,
+      "max_adverse_events_within_limit": 53,
+      "rate_with_one_more_adverse_event_pct": 6.03,
+      "scope_cap_usd": 35.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 107.0,
+     "historical_spend_usd": 2219.56,
+     "historical_outcomes": 322,
+     "pooled_cost_per_outcome_usd": 6.89,
+     "pooled_numerator": 67,
+     "pooled_denominator": 1265,
+     "pooled_rate_pct": 5.3
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Confirmed fulfilled outcomes (outcome snapshots, reported 2026-12-02): ad_67 in scope_913 has 224 outcomes at USD 1,076.18 spend, or USD 4.80 per outcome, and a stock-related cancellation rate of 4.65% (limit 8%).",
+     "ad_68 in scope_913 has 140 confirmed outcomes at USD 1,076.18 spend, or USD 7.69 per outcome, and a cancellation rate of 5.45%.",
+     "ad_68 in scope_914 (West Midlands) has 98 confirmed outcomes at USD 1,143.38 spend, or USD 11.67 per outcome, and a cancellation rate of 5.88%. Its scope cap is USD 35, so its available room is USD 35.",
+     "The deck's crediting of 224 to ad_68 is a planning-deck attribution, not a fulfilled-order count, and should not drive funding.",
+     "Ad-level limits on ad_67 and ad_68 in scope_913 are USD 72 each, with no exclusion reason. Both pass the 8% cancellation limit with room for about 48 and 44 more adverse events respectively. Code should allocate the USD 145 budget from this evidence, respecting scope caps.",
+     "No creative inspection was run. The copy and CTAs for ad_67 and ad_68 raise no placement or location rule in the evidence, so no creative exclusion is applied. No outcome value or incentive cost was given, so no contribution rates are set; code should rank by cost per confirmed outcome."
+    ],
+    "reference_note": "No peer or past-report benchmark was cited. The request's performance deck is not a fair attribution for fulfilled orders: its 224 'planning_deck_credited_outcomes' sits under ad_68 in scope_913, but that count matches ad_67's confirmed outcomes (224), not ad_68's confirmed 140. Use the confirmed outcome snapshots instead.",
+    "report_status": [
+     {
+      "ad_id": "ad_67",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_68",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_68",
+      "region": "West Midlands",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_68",
+      "region": "Greater London",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 7.69
+     }
+    ],
+    "why_unallocated": "every eligible placement is at its cap, so even passing ads have no room",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.011,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.011,
+   "step": "output",
+   "row": {
+    "case_id": "case_430",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_913\"},\"allocation_usd\":72},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_914\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 38,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_913\"},\"spend_usd\":1076.18,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":4.65,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_913\"},\"spend_usd\":1076.18,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.69,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_914\"},\"spend_usd\":1143.38,\"qualifying_outcomes\":98,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_430\",\"detail\":\"Request terms: $145 budget, cutoff 2026-12-17, stock_related_cancellation_rate <= 8%.\"},{\"source_id\":\"campaign_15\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_913\",\"detail\":\"Eligible placement in Greater London; cap $72.\"},{\"source_id\":\"scope_914\",\"detail\":\"Eligible placement in West Midlands; cap $35.\"},{\"source_id\":\"ad-limit_338\",\"detail\":\"ad_67: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1713\",\"detail\":\"ad_67 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3600\",\"detail\":\"ad_67 Greater London: 224 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1782\",\"detail\":\"ad_67 Greater London: 28 of 602 over 3 days.\"},{\"source_id\":\"ad-limit_339\",\"detail\":\"ad_68: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1714\",\"detail\":\"ad_68 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3602\",\"detail\":\"ad_68 Greater London: 140 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1783\",\"detail\":\"ad_68 Greater London: 30 of 550 over 3 days.\"},{\"source_id\":\"delivery_1715\",\"detail\":\"ad_68 in West Midlands: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3604\",\"detail\":\"ad_68 West Midlands: 98 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1784\",\"detail\":\"ad_68 West Midlands: 39 of 663 over 3 days.\"}]",
+    "rationale": "Fund ad_67 in Greater London at $72, the lowest confirmed cost per fulfilled order at $4.80, with a 4.65% cancellation rate against the 8% limit. Fund ad_68 in West Midlands at $35, its full cap, at $11.67 per outcome and 5.88% cancellation, which still passes. Ad_68 in Greater London is not funded because its placement cap is already used by the funded ads, and its $7.69 cost per outcome is above ad_67's $4.80 in that market. The remaining $38 stays unallocated because every eligible placement is at its cap. The deck's 224 credit to ad_68 is planning attribution, not confirmed orders, so it did not drive this choice. All counts are confirmed, so only a change to a cap or placement eligibility before 2026-12-20 would alter the plan."
+   }
+  }
+ ]
+}

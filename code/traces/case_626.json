@@ -1,0 +1,298 @@
+{
+ "case_id": "case_626",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_626",
+    "campaign_id": "campaign_18",
+    "question": "The Atlanta grocery team now needs a booking that justifies its spend after the first-order credit. Which full placement yields the highest positive contribution from qualifying baskets without breaching substitution limits? Credit the first paid and fulfilled grocery order once per eligible customer. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+    "as_of": "2026-07-03",
+    "decision_deadline": "2026-07-07",
+    "budget_usd": "160",
+    "objective": "net_value",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "1.25",
+    "secondary_metric": "substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.0,
+   "step": "tool:get_brief",
+   "file": "amazon.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_649",
+    "scope_650"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_81",
+     "scope_id": "scope_649",
+     "deliveries": [
+      "delivery_1304"
+     ],
+     "spend": 589.6,
+     "outcomes": 96,
+     "rate": 8.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2748",
+      "secondary-report_1373"
+     ]
+    },
+    {
+     "ad_id": "ad_82",
+     "scope_id": "scope_649",
+     "deliveries": [
+      "delivery_1305"
+     ],
+     "spend": 589.6,
+     "outcomes": 128,
+     "rate": 7.228915662650603,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2747",
+      "secondary-report_1374"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.001,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "selection_mode": "single_block",
+    "blocks": [
+     {
+      "ad_id": "ad_81",
+      "scope_id": "scope_649",
+      "price_usd": 160
+     },
+     {
+      "ad_id": "ad_82",
+      "scope_id": "scope_649",
+      "price_usd": 160
+     }
+    ],
+    "contribution_by_ad": {
+     "ad_81": 11.6,
+     "ad_82": 6.75
+    },
+    "extra_limits": [
+     {
+      "metric": "substitution_rate_pct",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "notes": [
+     "Both reservations are full-budget $160 alternatives in scope_649; at most one may be funded.",
+     "Projected outcomes use historical outcomes per dollar: ad_81 has 96 outcomes on $589.6, so $160 projects to 26 outcomes; ad_82 has 128 outcomes on $589.6, so $160 projects to 34 outcomes.",
+     "Net after the $1.25 per-order incentive: ad_81 is 26 x (11.60 - 1.25) = $269.10, or $109.10 after the $160 reservation; ad_82 is 34 x (6.75 - 1.25) = $187.00, or $27.00 after the reservation.",
+     "Substitution check (settled historical rate, limit 10%): ad_81 is 8.0% and passes; ad_82 is 7.23% and passes.",
+     "Contribution figures are the signed values per qualifying order before incentives, from the latest signed finance limits effective 2026-07-02.",
+     "Expected result: ad_81 has the highest positive net value, so it is the one reservation to fund; the other is not funded."
+    ]
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 160,
+   "mode": "single_block",
+   "blocks": [],
+   "not_fundable": [
+    {
+     "ad_id": "ad_81",
+     "scope_id": "scope_649",
+     "reasons": [
+      "extra limit on substitution_rate_pct not met"
+     ]
+    },
+    {
+     "ad_id": "ad_82",
+     "scope_id": "scope_649",
+     "reasons": [
+      "extra limit on substitution_rate_pct not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_626",
+     "campaign_id": "campaign_18",
+     "question": "The Atlanta grocery team now needs a booking that justifies its spend after the first-order credit. Which full placement yields the highest positive contribution from qualifying baskets without breaching substitution limits? Credit the first paid and fulfilled grocery order once per eligible customer. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+     "as_of": "2026-07-03",
+     "decision_deadline": "2026-07-07",
+     "budget_usd": "160",
+     "objective": "net_value",
+     "success_event": "fulfilled_eligible_first_grocery_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "1.25",
+     "secondary_metric": "substitution_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [],
+    "unallocated_usd": 160,
+    "placements": [
+     {
+      "ad_id": "ad_81",
+      "scope_id": "scope_649",
+      "region": "Atlanta",
+      "spend_usd": 589.6,
+      "outcomes": 96,
+      "cost_per_outcome_usd": 6.14,
+      "outcomes_per_100_usd": 16.28,
+      "rate_pct": 8.0,
+      "numerator": 64,
+      "denominator": 800,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 80,
+      "rate_with_one_more_adverse_event_pct": 8.12,
+      "net_value_usd": 404.0,
+      "unit_value_usd": 10.35,
+      "gross_contribution_usd": 993.6,
+      "net_value_per_usd": 0.69,
+      "net_value_with_one_outcome_reversed_usd": 393.65,
+      "ad_spend_ceiling_usd": 160.0,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 160.0
+     },
+     {
+      "ad_id": "ad_82",
+      "scope_id": "scope_649",
+      "region": "Atlanta",
+      "spend_usd": 589.6,
+      "outcomes": 128,
+      "cost_per_outcome_usd": 4.61,
+      "outcomes_per_100_usd": 21.71,
+      "rate_pct": 7.23,
+      "numerator": 48,
+      "denominator": 664,
+      "points_inside_limit": 2.77,
+      "max_adverse_events_within_limit": 66,
+      "rate_with_one_more_adverse_event_pct": 7.38,
+      "net_value_usd": 114.4,
+      "unit_value_usd": 5.5,
+      "gross_contribution_usd": 704.0,
+      "net_value_per_usd": 0.19,
+      "net_value_with_one_outcome_reversed_usd": 108.9,
+      "ad_spend_ceiling_usd": 160.0,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 160.0
+     }
+    ],
+    "funded_totals": null,
+    "not_fundable": [
+     {
+      "ad_id": "ad_81",
+      "scope_id": "scope_649",
+      "reasons": [
+       "extra limit on substitution_rate_pct not met"
+      ]
+     },
+     {
+      "ad_id": "ad_82",
+      "scope_id": "scope_649",
+      "reasons": [
+       "extra limit on substitution_rate_pct not met"
+      ]
+     }
+    ],
+    "blocks": [],
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Both reservations are full-budget $160 alternatives in scope_649; at most one may be funded.",
+     "Projected outcomes use historical outcomes per dollar: ad_81 has 96 outcomes on $589.6, so $160 projects to 26 outcomes; ad_82 has 128 outcomes on $589.6, so $160 projects to 34 outcomes.",
+     "Net after the $1.25 per-order incentive: ad_81 is 26 x (11.60 - 1.25) = $269.10, or $109.10 after the $160 reservation; ad_82 is 34 x (6.75 - 1.25) = $187.00, or $27.00 after the reservation.",
+     "Substitution check (settled historical rate, limit 10%): ad_81 is 8.0% and passes; ad_82 is 7.23% and passes.",
+     "Contribution figures are the signed values per qualifying order before incentives, from the latest signed finance limits effective 2026-07-02.",
+     "Expected result: ad_81 has the highest positive net value, so it is the one reservation to fund; the other is not funded."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_81",
+      "region": "Atlanta",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_82",
+      "region": "Atlanta",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_81",
+      "region": "Atlanta",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 6.14
+     },
+     {
+      "ad_id": "ad_82",
+      "region": "Atlanta",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 4.61
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_81",
+      "region": "Monterrey",
+      "spend_usd": 589.6,
+      "outcomes": 216
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.002,
+   "step": "output",
+   "row": {
+    "case_id": "case_626",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 160,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_649\"},\"spend_usd\":589.6,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"net_value\",\"value\":404.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_649\"},\"spend_usd\":589.6,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"net_value\",\"value\":114.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.23,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_626\",\"detail\":\"Request terms: $160 budget, cutoff 2026-07-03, substitution_rate <= 10%.\"},{\"source_id\":\"campaign_18\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_649\",\"detail\":\"Eligible placement in Atlanta; cap $160.\"},{\"source_id\":\"scope_650\",\"detail\":\"Monterrey placement is not eligible for this buy.\"},{\"source_id\":\"ad-limit_758\",\"detail\":\"ad_81: Signed account finance terms for this full $160 booking. Contribution is $11.60 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"},{\"source_id\":\"delivery_1304\",\"detail\":\"ad_81 in Atlanta: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2748\",\"detail\":\"ad_81 Atlanta: 96 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1373\",\"detail\":\"ad_81 Atlanta: 64 of 800 over 3 days.\"},{\"source_id\":\"ad-limit_760\",\"detail\":\"ad_82: Signed account finance terms for this full $160 booking. Contribution is $6.75 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"},{\"source_id\":\"delivery_1305\",\"detail\":\"ad_82 in Atlanta: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2747\",\"detail\":\"ad_82 Atlanta: 128 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1374\",\"detail\":\"ad_82 Atlanta: 48 of 664 over 3 days.\"}]",
+    "rationale": "ad_81 in scope_649 gives the highest positive contribution, $109.10 after the $160 reservation and the $1.25 per-order incentive, and its settled substitution rate of 8.0% is within the 10% limit, so it is the recommended full placement to fund. ad_82 projects $27.00 after the reservation, so it ranks below ad_81 and is not recommended. Allocations are currently empty, so the full $160 remains unallocated because signed limits and results at cutoff leave no other supported booking. Only a change in signed limits or confirmed results would alter this plan before the 2026-07-07 decision deadline."
+   }
+  }
+ ]
+}

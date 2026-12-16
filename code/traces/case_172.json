@@ -1,0 +1,332 @@
+{
+ "case_id": "case_172",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_172",
+    "campaign_id": "campaign_17",
+    "question": "The client asks whether to revise the next creative after a disappointing launch for attended eligible Kangoo E-Tech test drives. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_75 only if the current cohort has a settled count of zero. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+    "as_of": "2026-04-22",
+    "decision_deadline": "2026-04-26",
+    "budget_usd": "155",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "dealer_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "18"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "renault.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_406",
+    "scope_407"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_75",
+     "scope_id": "scope_406",
+     "deliveries": [
+      "delivery_932"
+     ],
+     "spend": 448.88,
+     "outcomes": 0,
+     "rate": 15.573770491803279,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1903",
+      "secondary-report_1001"
+     ]
+    },
+    {
+     "ad_id": "ad_76",
+     "scope_id": "scope_406",
+     "deliveries": [
+      "delivery_933"
+     ],
+     "spend": 533.04,
+     "outcomes": 44,
+     "rate": 15.929203539823009,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1901",
+      "secondary-report_1002"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "dealer_no_show_rate",
+      "operator": "<=",
+      "limit_pct": 18
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_75 base (CTA Learn More)",
+      "ad_75 variant (CTA Book Now)"
+     ],
+     "base_ad_id": "ad_75",
+     "varied": [
+      "call-to-action button label: Learn More to Book Now"
+     ],
+     "held_fixed": [
+      "copy",
+      "media",
+      "audience",
+      "scope_406 placement",
+      "Instagram stories",
+      "en-GB language"
+     ],
+     "decision_rule": "Recommend the follow-up only because the ad_75 settled count is zero (outcome-report_1903, 2026-04-21). Judge the variant on cost per attended eligible Kangoo E-Tech test drive against ad_76's confirmed USD 12.11 benchmark, within scope_406's USD 155 cap and the dealer_no_show_rate <= 18% gate. Keep the variant only if it produces confirmed outcomes at a lower cost per outcome before the 2026-04-26 deadline.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-04-26"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_75",
+      "element": "cta",
+      "proposed_change": "Change the call-to-action button from Learn More to Book Now, keeping the same copy and media, so the test isolates the button label.",
+      "reference": "cta: Learn More",
+      "source_id": "outcome-report_1903"
+     }
+    ],
+    "notes": [
+     "ad_76 has 44 confirmed attended test drives on USD 533.04 spend, a cost per outcome of USD 12.11, and is the only ad with confirmed outcomes in scope_406.",
+     "ad_76 is capped at USD 77 in scope_406 by ad-limit_88 (effective 2026-04-21), leaving USD 77 of the USD 155 scope cap room after plan.",
+     "ad_75 spent USD 448.88 on 244 test drives booked and has a settled count of 0 attended outcomes (outcome-report_1903, reported 2026-04-21), so it should not receive more funding as is.",
+     "dealer_no_show_rate is evaluated as the rate field: ad_75 is 15.57% and ad_76 is 15.93%, both within the 18% limit.",
+     "scope_407 is not eligible (eligible=0), so no spend can be allocated there.",
+     "The peer Ford Pro ads (ad_77, ad_78) sell different products (Ranger PHEV and E-Transit Custom) and use different outcome definitions, so they are not fair benchmarks for the Kangoo outcome and are not used to set policy.",
+     "No outcome value or incentive cost was provided, so no contribution per outcome is set and the decision is on cost per outcome."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_76",
+     "scope": {
+      "scope_id": "scope_406"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated": 78,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_75",
+     "scope_id": "scope_406",
+     "reasons": [
+      "primary metric unavailable"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_172",
+     "campaign_id": "campaign_17",
+     "question": "The client asks whether to revise the next creative after a disappointing launch for attended eligible Kangoo E-Tech test drives. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_75 only if the current cohort has a settled count of zero. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+     "as_of": "2026-04-22",
+     "decision_deadline": "2026-04-26",
+     "budget_usd": "155",
+     "objective": "cost_per_outcome",
+     "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "dealer_no_show_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "18"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_76",
+      "scope": {
+       "scope_id": "scope_406"
+      },
+      "allocation_usd": 77
+     }
+    ],
+    "unallocated_usd": 78,
+    "placements": [
+     {
+      "ad_id": "ad_75",
+      "scope_id": "scope_406",
+      "region": "Greater London",
+      "spend_usd": 448.88,
+      "outcomes": 0,
+      "rate_pct": 15.57,
+      "numerator": 38,
+      "denominator": 244,
+      "points_inside_limit": 2.43,
+      "max_adverse_events_within_limit": 43,
+      "rate_with_one_more_adverse_event_pct": 15.98,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 78.0
+     },
+     {
+      "ad_id": "ad_76",
+      "scope_id": "scope_406",
+      "region": "Greater London",
+      "spend_usd": 533.04,
+      "outcomes": 44,
+      "cost_per_outcome_usd": 12.11,
+      "outcomes_per_100_usd": 8.25,
+      "rate_pct": 15.93,
+      "numerator": 72,
+      "denominator": 452,
+      "points_inside_limit": 2.07,
+      "max_adverse_events_within_limit": 81,
+      "rate_with_one_more_adverse_event_pct": 16.15,
+      "ad_spend_ceiling_usd": 77.0,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 77.0,
+     "historical_spend_usd": 533.04,
+     "historical_outcomes": 44,
+     "pooled_cost_per_outcome_usd": 12.11,
+     "pooled_numerator": 72,
+     "pooled_denominator": 452,
+     "pooled_rate_pct": 15.93
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_75",
+      "scope_id": "scope_406",
+      "reasons": [
+       "primary metric unavailable"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_75 base (CTA Learn More)",
+       "ad_75 variant (CTA Book Now)"
+      ],
+      "varied": [
+       "call-to-action button label: Learn More to Book Now"
+      ],
+      "held_fixed": [
+       "copy",
+       "media",
+       "audience",
+       "scope_406 placement",
+       "Instagram stories",
+       "en-GB language"
+      ],
+      "decision_rule": "Recommend the follow-up only because the ad_75 settled count is zero (outcome-report_1903, 2026-04-21). Judge the variant on cost per attended eligible Kangoo E-Tech test drive against ad_76's confirmed USD 12.11 benchmark, within scope_406's USD 155 cap and the dealer_no_show_rate <= 18% gate. Keep the variant only if it produces confirmed outcomes at a lower cost per outcome before the 2026-04-26 deadline."
+     }
+    ],
+    "notes": [
+     "ad_76 has 44 confirmed attended test drives on USD 533.04 spend, a cost per outcome of USD 12.11, and is the only ad with confirmed outcomes in scope_406.",
+     "ad_76 is capped at USD 77 in scope_406 by ad-limit_88 (effective 2026-04-21), leaving USD 77 of the USD 155 scope cap room after plan.",
+     "ad_75 spent USD 448.88 on 244 test drives booked and has a settled count of 0 attended outcomes (outcome-report_1903, reported 2026-04-21), so it should not receive more funding as is.",
+     "dealer_no_show_rate is evaluated as the rate field: ad_75 is 15.57% and ad_76 is 15.93%, both within the 18% limit.",
+     "scope_407 is not eligible (eligible=0), so no spend can be allocated there.",
+     "The peer Ford Pro ads (ad_77, ad_78) sell different products (Ranger PHEV and E-Transit Custom) and use different outcome definitions, so they are not fair benchmarks for the Kangoo outcome and are not used to set policy.",
+     "No outcome value or incentive cost was provided, so no contribution per outcome is set and the decision is on cost per outcome."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_75",
+      "region": "Greater London",
+      "outcome_count": "unavailable",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_76",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_75",
+      "region": "Greater London",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": null
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_75",
+      "region": "West Midlands",
+      "spend_usd": 224.44,
+      "outcomes": 8
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_172",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_406\"},\"allocation_usd\":77}]",
+    "unallocated_budget_usd": 78,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_406\"},\"spend_usd\":448.88,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.57,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_406\"},\"spend_usd\":533.04,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.93,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_75\",\"element\":\"cta\",\"proposed_change\":\"Change the call-to-action button from Learn More to Book Now, keeping the same copy and media, so the test isolates the button label.\",\"reference\":\"cta: Learn More\",\"source_id\":\"outcome-report_1903\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_75 base (CTA Learn More)\",\"ad_75 variant (CTA Book Now)\"],\"varied\":[\"call-to-action button label: Learn More to Book Now\"],\"held_fixed\":[\"copy\",\"media\",\"audience\",\"scope_406 placement\",\"Instagram stories\",\"en-GB language\"],\"decision_rule\":\"Recommend the follow-up only because the ad_75 settled count is zero (outcome-report_1903, 2026-04-21). Judge the variant on cost per attended eligible Kangoo E-Tech test drive against ad_76's confirmed USD 12.11 benchmark, within scope_406's USD 155 cap and the dealer_no_show_rate <= 18% gate. Keep the variant only if it produces confirmed outcomes at a lower cost per outcome before the 2026-04-26 deadline.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_172\",\"detail\":\"Request terms: $155 budget, cutoff 2026-04-22, dealer_no_show_rate <= 18%.\"},{\"source_id\":\"campaign_17\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_406\",\"detail\":\"Eligible placement in Greater London; cap $155.\"},{\"source_id\":\"scope_407\",\"detail\":\"West Midlands placement is not eligible for this buy.\"},{\"source_id\":\"delivery_932\",\"detail\":\"ad_75 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1903\",\"detail\":\"ad_75 Greater London: 0 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1001\",\"detail\":\"ad_75 Greater London: 38 of 244 over 3 days.\"},{\"source_id\":\"ad-limit_88\",\"detail\":\"ad_76: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_933\",\"detail\":\"ad_76 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1901\",\"detail\":\"ad_76 Greater London: 44 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1002\",\"detail\":\"ad_76 Greater London: 72 of 452 over 3 days.\"}]",
+    "rationale": "Commit USD 77 now to ad_76 in scope_406: 44 confirmed attended test drives at USD 12.11 per outcome, with a 15.93% dealer no-show rate inside the 18% limit. Do not start the proposed Learn More to Book Now test for ad_75 yet, because its primary metric is unavailable and its outcome count is not confirmed as zero. No settles-on date is given to compare with the 2026-04-26 deadline, so the follow-up cannot be recommended. The USD 78 remainder stays unallocated because signed limits and results at cutoff leave no other supported booking. Revisit the test only if ad_75's zero count is confirmed before the deadline."
+   }
+  }
+ ]
+}

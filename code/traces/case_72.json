@@ -1,0 +1,348 @@
+{
+ "case_id": "case_72",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_72",
+    "campaign_id": "campaign_19",
+    "question": "Can we use Meesho to set an engagement target for the next creative test? Which client spend still makes sense for first paid delivered eligible app orders? Use delivery_1984 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+    "as_of": "2026-11-21",
+    "decision_deadline": "2026-11-24",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_order_delivery_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "tool:get_brief",
+   "file": "flipkart.md"
+  },
+  {
+   "t": 0.007,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1097",
+    "scope_1098"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_85",
+     "scope_id": "scope_1097",
+     "deliveries": [
+      "delivery_1981"
+     ],
+     "spend": 768.74,
+     "outcomes": 147,
+     "rate": 6.25,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4163",
+      "secondary-report_2047"
+     ]
+    },
+    {
+     "ad_id": "ad_86",
+     "scope_id": "scope_1097",
+     "deliveries": [
+      "delivery_1982"
+     ],
+     "spend": 768.74,
+     "outcomes": 119,
+     "rate": 6.896551724137931,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4165",
+      "secondary-report_2048"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.007,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.02,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_85",
+   "result": {
+    "ad_id": "ad_85",
+    "brand": "Flipkart",
+    "source": "campaign",
+    "copy": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+    "cta": "Shop Now",
+    "media_path": "media/flipkart/apparel-first-order-2747340085716616.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A studio product shot of a man in a black short-sleeve polo shirt with a small white Nike Swoosh logo on the left chest, against a plain white background.",
+     "on_screen_text": [
+      "NIKE (logo only, no words visible)"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A young man with short dark braided or twisted hair stands facing slightly left, wearing a black short-sleeve polo with a two-button placket and a small white Nike Swoosh on the left chest. His left hand is in his pocket and his right arm hangs at his side. He wears black pants with a dark plaid or grid pattern. The background is plain white or light grey with no props or other text."
+      }
+     ],
+     "details": [
+      "Garment: black short-sleeve polo shirt, two-button placket, ribbed collar, small white Nike Swoosh embroidered on left chest",
+      "Colour: black shirt with white logo; bottoms appear black with a subtle grid pattern",
+      "Setting: plain studio backdrop, no location, address, or offer visible",
+      "Worn as a casual fit with the shirt untucked and one hand in pocket",
+      "Model fills roughly the central two-thirds of the frame from head to mid-thigh; the shirt and logo are clearly visible at centre-left"
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.031,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_86",
+   "result": {
+    "ad_id": "ad_86",
+    "brand": "Flipkart",
+    "source": "campaign",
+    "copy": "Start with something for your home. Check delivery to your PIN code and review the first-order offer in the Flipkart app.",
+    "cta": "Shop Now",
+    "media_path": "media/flipkart/pet-accessory-first-order-4829636330599991.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A studio product photo of a red twist-board style disc with raised textured bumps, silver magnetic inserts, and a white underside rim, on a plain white background.",
+     "on_screen_text": [],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A single red circular disc viewed at an angle from above, with its white lower edge visible along the bottom-right. The surface has raised dot-like bumps arranged in swirling, wave-like patterns. About ten small silver/grey magnetic dots are set into the surface. A translucent-looking circular hub sits at the centre. No people, hands, or text appear. The plain white background is empty.",
+       "objects": [
+        "red disc",
+        "raised textured bumps",
+        "silver magnetic dots (about 10)",
+        "central hub",
+        "white base rim"
+       ]
+      }
+     ],
+     "details": [
+      "Colour: red top surface with a white underside/rim.",
+      "Form: round disc, roughly circular, with a textured, bumpy surface pattern.",
+      "Features: visible magnetic inserts arranged across the surface.",
+      "Framing: the product fills most of the frame, shown on a plain white studio background.",
+      "No people, wearing or use demonstration, location, address, price, or offer appear in the image."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.034,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "first_order_delivery_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_85",
+      "element": "headline copy",
+      "proposed_change": "Name the first-order offer benefit in the first line, for example: 'New to Flipkart? Get [confirmed first-order offer amount] on your first order in the app.' Use the exact offer amount only if Flipkart confirms it. Keep the PIN-code delivery line.",
+      "reference": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+      "source_id": "delivery_1984"
+     }
+    ],
+    "comparison_details": {},
+    "reference_note": "delivery_1984 (Meesho, Hyderabad, 2026-11-10, audience 'First-time app shoppers browsing clothes with the welcome offer') is a fair benchmark for cost per first paid delivered eligible app order only: it shares the goal, the audience and the Hyderabad region with scope_1097. It is not a fair basis for an engagement target. Its 7,868 engagement_interaction count uses a different metric and a different reporting window (2026-10-28 to 2026-11-10) from the outcome, and the outcome's own window is not stated. It is a peer account, not Flipkart delivery data, and the brief's success event is the Flipkart first-order event, so the Meesho engagement figure should not set a Flipkart target.",
+    "notes": [
+     "Meesho delivery_1984 shows 154 first_paid_delivered_eligible_app_order outcomes on USD 1,387.82, about USD 9.01 per outcome. That is a peer benchmark, not a Flipkart target.",
+     "Flipkart ad_85 in scope_1097 has 147 confirmed outcomes on USD 768.74 (USD 5.23 per outcome, 6.25% delivery-failure rate, within the 10% limit).",
+     "Flipkart ad_86 in scope_1097 has 119 confirmed outcomes on USD 768.74 (USD 6.46 per outcome, 6.9% delivery-failure rate, within the 10% limit).",
+     "The scope_1097 cap is USD 120, which equals the request budget of USD 120, so the cap does not bind below the budget. The USD 330 testing allowance does not change the spend for this question.",
+     "scope_1098 (Pune, Android) is marked eligible 0 and has no performance rows, so it gets no funding from this policy.",
+     "No creative in the evidence shows a placement rule violation: the ad_85 image has no location, address or offer, and the ad_86 image shows a red disc with no people or text. Neither is excluded.",
+     "No outcome value or incentive cost is given, so no contribution per outcome is set; the ranking uses cost per outcome only."
+    ]
+   }
+  },
+  {
+   "t": 0.034,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_85",
+     "scope": {
+      "scope_id": "scope_1097"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.034,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_72",
+     "campaign_id": "campaign_19",
+     "question": "Can we use Meesho to set an engagement target for the next creative test? Which client spend still makes sense for first paid delivered eligible app orders? Use delivery_1984 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+     "as_of": "2026-11-21",
+     "decision_deadline": "2026-11-24",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "first_paid_delivered_eligible_app_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "first_order_delivery_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_85",
+      "scope": {
+       "scope_id": "scope_1097"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_85",
+      "scope_id": "scope_1097",
+      "region": "Hyderabad",
+      "spend_usd": 768.74,
+      "outcomes": 147,
+      "cost_per_outcome_usd": 5.23,
+      "outcomes_per_100_usd": 19.12,
+      "rate_pct": 6.25,
+      "numerator": 14,
+      "denominator": 224,
+      "points_inside_limit": 3.75,
+      "max_adverse_events_within_limit": 22,
+      "rate_with_one_more_adverse_event_pct": 6.7,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_86",
+      "scope_id": "scope_1097",
+      "region": "Hyderabad",
+      "spend_usd": 768.74,
+      "outcomes": 119,
+      "cost_per_outcome_usd": 6.46,
+      "outcomes_per_100_usd": 15.48,
+      "rate_pct": 6.9,
+      "numerator": 28,
+      "denominator": 406,
+      "points_inside_limit": 3.1,
+      "max_adverse_events_within_limit": 40,
+      "rate_with_one_more_adverse_event_pct": 7.14,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 120.0,
+     "historical_spend_usd": 768.74,
+     "historical_outcomes": 147,
+     "pooled_cost_per_outcome_usd": 5.23,
+     "pooled_numerator": 14,
+     "pooled_denominator": 224,
+     "pooled_rate_pct": 6.25
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Meesho delivery_1984 shows 154 first_paid_delivered_eligible_app_order outcomes on USD 1,387.82, about USD 9.01 per outcome. That is a peer benchmark, not a Flipkart target.",
+     "Flipkart ad_85 in scope_1097 has 147 confirmed outcomes on USD 768.74 (USD 5.23 per outcome, 6.25% delivery-failure rate, within the 10% limit).",
+     "Flipkart ad_86 in scope_1097 has 119 confirmed outcomes on USD 768.74 (USD 6.46 per outcome, 6.9% delivery-failure rate, within the 10% limit).",
+     "The scope_1097 cap is USD 120, which equals the request budget of USD 120, so the cap does not bind below the budget. The USD 330 testing allowance does not change the spend for this question.",
+     "scope_1098 (Pune, Android) is marked eligible 0 and has no performance rows, so it gets no funding from this policy.",
+     "No creative in the evidence shows a placement rule violation: the ad_85 image has no location, address or offer, and the ad_86 image shows a red disc with no people or text. Neither is excluded.",
+     "No outcome value or incentive cost is given, so no contribution per outcome is set; the ranking uses cost per outcome only."
+    ],
+    "reference_note": "delivery_1984 (Meesho, Hyderabad, 2026-11-10, audience 'First-time app shoppers browsing clothes with the welcome offer') is a fair benchmark for cost per first paid delivered eligible app order only: it shares the goal, the audience and the Hyderabad region with scope_1097. It is not a fair basis for an engagement target. Its 7,868 engagement_interaction count uses a different metric and a different reporting window (2026-10-28 to 2026-11-10) from the outcome, and the outcome's own window is not stated. It is a peer account, not Flipkart delivery data, and the brief's success event is the Flipkart first-order event, so the Meesho engagement figure should not set a Flipkart target.",
+    "report_status": [
+     {
+      "ad_id": "ad_85",
+      "region": "Hyderabad",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_86",
+      "region": "Hyderabad",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_86",
+      "region": "Hyderabad",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 6.46
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_86",
+      "region": "Pune",
+      "spend_usd": 905.38,
+      "outcomes": 217
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.038,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.038,
+   "step": "output",
+   "row": {
+    "case_id": "case_72",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1097\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1097\"},\"spend_usd\":768.74,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_1097\"},\"spend_usd\":768.74,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":6.9,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_85\",\"element\":\"headline copy\",\"proposed_change\":\"Name the first-order offer benefit in the first line, for example: 'New to Flipkart? Get [confirmed first-order offer amount] on your first order in the app.' Use the exact offer amount only if Flipkart confirms it. Keep the PIN-code delivery line.\",\"reference\":\"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\"source_id\":\"delivery_1984\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_72\",\"detail\":\"Request terms: $120 budget, cutoff 2026-11-21, first_order_delivery_failure_rate <= 10%.\"},{\"source_id\":\"campaign_19\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1097\",\"detail\":\"Eligible placement in Hyderabad; cap $120.\"},{\"source_id\":\"scope_1098\",\"detail\":\"Pune placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1981\",\"detail\":\"ad_85 in Hyderabad: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4163\",\"detail\":\"ad_85 Hyderabad: 147 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2047\",\"detail\":\"ad_85 Hyderabad: 14 of 224 over 3 days.\"},{\"source_id\":\"delivery_1982\",\"detail\":\"ad_86 in Hyderabad: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4165\",\"detail\":\"ad_86 Hyderabad: 119 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2048\",\"detail\":\"ad_86 Hyderabad: 28 of 406 over 3 days.\"},{\"source_id\":\"ad_85\",\"detail\":\"Creative inspected: A studio product shot of a man in a black short-sleeve polo shirt with a small white Nike Swoosh logo on the left chest, against a plain white background.\"},{\"source_id\":\"ad_86\",\"detail\":\"Creative inspected: A studio product photo of a red twist-board style disc with raised textured bumps, silver magnetic inserts, and a white underside rim, on a plain white background.\"},{\"source_id\":\"delivery_1984\",\"detail\":\"Supports the creative recommendation on headline copy.\"}]",
+    "rationale": "Meesho cannot set the engagement target, because its 7,868 count uses a different metric and window. Fund ad_85 in scope_1097 with the full USD 120, since it delivers first paid delivered eligible app orders at USD 5.23 each with a 6.25% delivery-failure rate. Ad_86 is not funded because the placement cap is already used by ad_85, and it costs more at USD 6.46 per outcome. Nothing is left unallocated; the plan changes only if ad_85 passes the 10% limit, which needs 22 more adverse events. For the next test, use the delivery_1984 audience of first-time app shoppers browsing clothes with the welcome offer."
+   }
+  }
+ ]
+}

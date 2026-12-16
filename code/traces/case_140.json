@@ -1,0 +1,280 @@
+{
+ "case_id": "case_140",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_140",
+    "campaign_id": "campaign_24",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified first published working projects? Use delivery_2035 as the reference extract for this review. Count one first published project per builder after its URL and prescribed workflow are verified.",
+    "as_of": "2026-02-08",
+    "decision_deadline": "2026-02-11",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "post_publish_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.006,
+   "step": "tool:get_brief",
+   "file": "lovable.md"
+  },
+  {
+   "t": 0.006,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1132",
+    "scope_1133",
+    "scope_1134"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_113",
+     "scope_id": "scope_1133",
+     "deliveries": [
+      "delivery_2032"
+     ],
+     "spend": 460.86,
+     "outcomes": 102,
+     "rate": 7.317073170731708,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4270",
+      "secondary-report_2092"
+     ]
+    },
+    {
+     "ad_id": "ad_114",
+     "scope_id": "scope_1133",
+     "deliveries": [
+      "delivery_2033"
+     ],
+     "spend": 460.86,
+     "outcomes": 78,
+     "rate": 6.382978723404255,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4272",
+      "secondary-report_2093"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.006,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.008,
+   "step": "guardrail",
+   "removed": "shared_caps",
+   "value": [
+    {
+     "ad_ids": [
+      "ad_113",
+      "ad_114"
+     ],
+     "amount_usd": 145
+    }
+   ]
+  },
+  {
+   "t": 0.008,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "post_publish_verification_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "notes": [
+     "Request budget is USD 145; the campaign brief total of USD 600 is not the limit used for this decision.",
+     "Only scope_1133 (Northeast, Facebook iOS en-US) is eligible; scope_1132 and scope_1134 are not eligible.",
+     "scope_1133 has a USD 145 max spend, shared by ad_113 and ad_114 in that scope.",
+     "ad_113 cost per verified outcome is 4.52 USD (102 outcomes on 460.86 USD) versus 5.91 USD for ad_114 (78 outcomes on 460.86 USD).",
+     "Failure-rate gate: ad_113 is 18/246 = 7.32% and ad_114 is 18/282 = 6.38%, both within the 10% limit.",
+     "delivery_2035 is the referenced extract: same client and campaign, same ad_113 copy, same Northeast first-time builder audience, dated 2026-01-07. It has no outcome counts, spend, or rates, so it cannot supply a numeric benchmark.",
+     "Outcome snapshots (outcome-report_4270 and outcome-report_4272) have a null definition, so verified outcome counts should be confirmed against the project checks before the decision deadline of 2026-02-11."
+    ]
+   }
+  },
+  {
+   "t": 0.008,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_113",
+     "scope": {
+      "scope_id": "scope_1133"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.008,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_140",
+     "campaign_id": "campaign_24",
+     "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified first published working projects? Use delivery_2035 as the reference extract for this review. Count one first published project per builder after its URL and prescribed workflow are verified.",
+     "as_of": "2026-02-08",
+     "decision_deadline": "2026-02-11",
+     "budget_usd": "145",
+     "objective": "cost_per_outcome",
+     "success_event": "verified_first_published_working_project",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "post_publish_verification_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_113",
+      "scope": {
+       "scope_id": "scope_1133"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_113",
+      "scope_id": "scope_1133",
+      "region": "Northeast",
+      "spend_usd": 460.86,
+      "outcomes": 102,
+      "cost_per_outcome_usd": 4.52,
+      "outcomes_per_100_usd": 22.13,
+      "rate_pct": 7.32,
+      "numerator": 18,
+      "denominator": 246,
+      "points_inside_limit": 2.68,
+      "max_adverse_events_within_limit": 24,
+      "rate_with_one_more_adverse_event_pct": 7.72,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_114",
+      "scope_id": "scope_1133",
+      "region": "Northeast",
+      "spend_usd": 460.86,
+      "outcomes": 78,
+      "cost_per_outcome_usd": 5.91,
+      "outcomes_per_100_usd": 16.92,
+      "rate_pct": 6.38,
+      "numerator": 18,
+      "denominator": 282,
+      "points_inside_limit": 3.62,
+      "max_adverse_events_within_limit": 28,
+      "rate_with_one_more_adverse_event_pct": 6.74,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 145.0,
+     "historical_spend_usd": 460.86,
+     "historical_outcomes": 102,
+     "pooled_cost_per_outcome_usd": 4.52,
+     "pooled_numerator": 18,
+     "pooled_denominator": 246,
+     "pooled_rate_pct": 7.32
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Request budget is USD 145; the campaign brief total of USD 600 is not the limit used for this decision.",
+     "Only scope_1133 (Northeast, Facebook iOS en-US) is eligible; scope_1132 and scope_1134 are not eligible.",
+     "scope_1133 has a USD 145 max spend, shared by ad_113 and ad_114 in that scope.",
+     "ad_113 cost per verified outcome is 4.52 USD (102 outcomes on 460.86 USD) versus 5.91 USD for ad_114 (78 outcomes on 460.86 USD).",
+     "Failure-rate gate: ad_113 is 18/246 = 7.32% and ad_114 is 18/282 = 6.38%, both within the 10% limit.",
+     "delivery_2035 is the referenced extract: same client and campaign, same ad_113 copy, same Northeast first-time builder audience, dated 2026-01-07. It has no outcome counts, spend, or rates, so it cannot supply a numeric benchmark.",
+     "Outcome snapshots (outcome-report_4270 and outcome-report_4272) have a null definition, so verified outcome counts should be confirmed against the project checks before the decision deadline of 2026-02-11."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_113",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_114",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_114",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 5.91
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_113",
+      "region": "Northeast",
+      "spend_usd": 435.24,
+      "outcomes": null
+     },
+     {
+      "ad_id": "ad_114",
+      "region": "West Coast",
+      "spend_usd": 542.76,
+      "outcomes": 162
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.01,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.01,
+   "step": "output",
+   "row": {
+    "case_id": "case_140",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1133\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1133\"},\"spend_usd\":460.86,\"qualifying_outcomes\":102,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.32,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1133\"},\"spend_usd\":460.86,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.91,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":6.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_140\",\"detail\":\"Request terms: $145 budget, cutoff 2026-02-08, post_publish_verification_failure_rate <= 10%.\"},{\"source_id\":\"campaign_24\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1132\",\"detail\":\"Northeast placement is not eligible for this buy.\"},{\"source_id\":\"scope_1133\",\"detail\":\"Eligible placement in Northeast; cap $145.\"},{\"source_id\":\"scope_1134\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2032\",\"detail\":\"ad_113 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4270\",\"detail\":\"ad_113 Northeast: 102 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2092\",\"detail\":\"ad_113 Northeast: 18 of 246 over 3 days.\"},{\"source_id\":\"delivery_2033\",\"detail\":\"ad_114 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4272\",\"detail\":\"ad_114 Northeast: 78 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2093\",\"detail\":\"ad_114 Northeast: 18 of 282 over 3 days.\"},{\"source_id\":\"delivery_2035\",\"detail\":\"Record cited by the request.\"}]",
+    "rationale": "The past report gives no usable numeric benchmark, because its reference extract delivery_2035 has no counts, spend or rates, so the decision uses scope_1133's own figures. All USD 145 goes to ad_113 in the Northeast scope, which produced 102 verified outcomes on 460.86 USD of past spend, a cost of 4.52 USD per outcome. Its failure rate of 7.32% sits 2.68 points inside the 10% limit and stays inside with one more adverse event at 7.72%. Nothing is left unallocated. ad_114 passes its gate at 5.91 USD per outcome but is not funded because the scope's 145 USD cap is already used by ad_113."
+   }
+  }
+ ]
+}

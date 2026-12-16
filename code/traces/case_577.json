@@ -1,0 +1,292 @@
+{
+ "case_id": "case_577",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_577",
+    "campaign_id": "campaign_11",
+    "question": "Which creative earns the next $125 when the client is optimizing for net contribution from retained eligible playsets and caps the late gift delivery rate at 8%? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+    "as_of": "2026-12-20",
+    "decision_deadline": "2026-12-23",
+    "budget_usd": "125",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "outcome_value_usd": "26.0",
+    "incentive_cost_usd": "",
+    "secondary_metric": "late_gift_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "barnes-and-noble.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_630",
+    "scope_631"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_50",
+     "scope_id": "scope_630",
+     "deliveries": [
+      "delivery_1275"
+     ],
+     "spend": 1191.36,
+     "outcomes": 228,
+     "rate": 9.0,
+     "meets_limit": false,
+     "sources": [
+      "outcome-report_2679",
+      "secondary-report_1344"
+     ]
+    },
+    {
+     "ad_id": "ad_51",
+     "scope_id": "scope_630",
+     "deliveries": [
+      "delivery_1276"
+     ],
+     "spend": 1191.36,
+     "outcomes": 168,
+     "rate": 6.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2681",
+      "secondary-report_1345"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.001,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "contribution_by_ad": {
+     "ad_50": 26.0,
+     "ad_51": 26.0
+    },
+    "extra_limits": [
+     {
+      "metric": "late_gift_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "notes": [
+     "Objective is net value from retained eligible playset orders; each qualifying order is worth 26.0 USD per the request.",
+     "ad_50 in scope_630 has a late gift delivery rate of 9.0% (81/900), which fails the 8% limit; it has 72 adverse events within the limit and is one over at 9.11% with one more.",
+     "ad_51 in scope_630 has a late gift delivery rate of 6.0% (72/1200), which meets the 8% limit with room for 96 adverse events.",
+     "Per the derived figures, ad_50 has net value of 3.98 USD per USD spent and ad_51 has 2.67 USD per USD, but ad_50 is not eligible to receive the next 125 USD because it fails the delivery-rate limit.",
+     "scope_631 (Midwest, Android) is marked eligible=0 and has no performance data, so it is not a funding option.",
+     "Outcome counts come from snapshots reported on 2026-11-24 with a null definition; the retained-order definition was not confirmed in the evidence.",
+     "Incentive cost is not stated in the request, so it is treated as zero."
+    ]
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_51",
+     "scope": {
+      "scope_id": "scope_630"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_50",
+     "scope_id": "scope_630",
+     "reasons": [
+      "secondary limit failed",
+      "extra limit on late_gift_delivery_rate not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_577",
+     "campaign_id": "campaign_11",
+     "question": "Which creative earns the next $125 when the client is optimizing for net contribution from retained eligible playsets and caps the late gift delivery rate at 8%? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+     "as_of": "2026-12-20",
+     "decision_deadline": "2026-12-23",
+     "budget_usd": "125",
+     "objective": "net_value",
+     "success_event": "retained_eligible_playset_order",
+     "outcome_value_usd": "26.0",
+     "incentive_cost_usd": "",
+     "secondary_metric": "late_gift_delivery_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_51",
+      "scope": {
+       "scope_id": "scope_630"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_50",
+      "scope_id": "scope_630",
+      "region": "Northeast",
+      "spend_usd": 1191.36,
+      "outcomes": 228,
+      "cost_per_outcome_usd": 5.23,
+      "outcomes_per_100_usd": 19.14,
+      "rate_pct": 9.0,
+      "numerator": 81,
+      "denominator": 900,
+      "points_inside_limit": -1.0,
+      "max_adverse_events_within_limit": 72,
+      "rate_with_one_more_adverse_event_pct": 9.11,
+      "net_value_usd": 4736.64,
+      "unit_value_usd": 26.0,
+      "gross_contribution_usd": 5928.0,
+      "net_value_per_usd": 3.98,
+      "net_value_with_one_outcome_reversed_usd": 4710.64,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_51",
+      "scope_id": "scope_630",
+      "region": "Northeast",
+      "spend_usd": 1191.36,
+      "outcomes": 168,
+      "cost_per_outcome_usd": 7.09,
+      "outcomes_per_100_usd": 14.1,
+      "rate_pct": 6.0,
+      "numerator": 72,
+      "denominator": 1200,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 96,
+      "rate_with_one_more_adverse_event_pct": 6.08,
+      "net_value_usd": 3176.64,
+      "unit_value_usd": 26.0,
+      "gross_contribution_usd": 4368.0,
+      "net_value_per_usd": 2.67,
+      "net_value_with_one_outcome_reversed_usd": 3150.64,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 125.0,
+     "historical_spend_usd": 1191.36,
+     "historical_outcomes": 168,
+     "pooled_cost_per_outcome_usd": 7.09,
+     "pooled_numerator": 72,
+     "pooled_denominator": 1200,
+     "pooled_rate_pct": 6.0
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_50",
+      "scope_id": "scope_630",
+      "reasons": [
+       "secondary limit failed",
+       "extra limit on late_gift_delivery_rate not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Objective is net value from retained eligible playset orders; each qualifying order is worth 26.0 USD per the request.",
+     "ad_50 in scope_630 has a late gift delivery rate of 9.0% (81/900), which fails the 8% limit; it has 72 adverse events within the limit and is one over at 9.11% with one more.",
+     "ad_51 in scope_630 has a late gift delivery rate of 6.0% (72/1200), which meets the 8% limit with room for 96 adverse events.",
+     "Per the derived figures, ad_50 has net value of 3.98 USD per USD spent and ad_51 has 2.67 USD per USD, but ad_50 is not eligible to receive the next 125 USD because it fails the delivery-rate limit.",
+     "scope_631 (Midwest, Android) is marked eligible=0 and has no performance data, so it is not a funding option.",
+     "Outcome counts come from snapshots reported on 2026-11-24 with a null definition; the retained-order definition was not confirmed in the evidence.",
+     "Incentive cost is not stated in the request, so it is treated as zero."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_50",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_51",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_50",
+      "region": "Northeast",
+      "reason": "fails the limit",
+      "cost_per_outcome_usd": 5.23
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_50",
+      "region": "Midwest",
+      "spend_usd": 1489.2,
+      "outcomes": 300
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.002,
+   "step": "output",
+   "row": {
+    "case_id": "case_577",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_630\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_630\"},\"spend_usd\":1191.36,\"qualifying_outcomes\":228,\"primary\":{\"name\":\"net_value\",\"value\":4736.64,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":9,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_630\"},\"spend_usd\":1191.36,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"net_value\",\"value\":3176.64,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_577\",\"detail\":\"Request terms: $125 budget, cutoff 2026-12-20, late_gift_delivery_rate <= 8%.\"},{\"source_id\":\"campaign_11\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_630\",\"detail\":\"Eligible placement in Northeast; cap $125.\"},{\"source_id\":\"scope_631\",\"detail\":\"Midwest placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1275\",\"detail\":\"ad_50 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2679\",\"detail\":\"ad_50 Northeast: 228 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1344\",\"detail\":\"ad_50 Northeast: 81 of 900 over 3 days.\"},{\"source_id\":\"delivery_1276\",\"detail\":\"ad_51 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2681\",\"detail\":\"ad_51 Northeast: 168 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1345\",\"detail\":\"ad_51 Northeast: 72 of 1200 over 3 days.\"}]",
+    "rationale": "ad_51 in scope_630 gets the full $125 as the only eligible option: its late gift delivery rate is 6.0% (72/1200), inside the 8% limit with room for 96 more adverse events. ad_50 is not fundable because its 9.0% rate (81/900) fails the limit, despite higher net value of 3.98 USD per USD against ad_51's 2.67. Nothing is left unallocated because the request is fully covered. Funding would change if ad_50's rate fell to 8% or lower. Both metrics are confirmed with no pending reports before the 2026-12-23 deadline."
+   }
+  }
+ ]
+}

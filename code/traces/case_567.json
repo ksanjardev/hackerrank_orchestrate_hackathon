@@ -1,0 +1,331 @@
+{
+ "case_id": "case_567",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_567",
+    "campaign_id": "campaign_08",
+    "question": "Which additional spend can we actually use for first completed eligible trade-in estimates before the next operating cutoff? Count the first completed trade-in estimate for a supported device and condition.",
+    "as_of": "2026-11-05",
+    "decision_deadline": "2026-11-09",
+    "budget_usd": "155",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "invalid_estimate_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "apple.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1025",
+    "scope_1026"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_37",
+     "scope_id": "scope_1025",
+     "deliveries": [
+      "delivery_1873"
+     ],
+     "spend": 1049.22,
+     "outcomes": 126,
+     "rate": 4.597701149425287,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3938",
+      "secondary-report_1942"
+     ]
+    },
+    {
+     "ad_id": "ad_38",
+     "scope_id": "scope_1026",
+     "deliveries": [
+      "delivery_1874"
+     ],
+     "spend": 1049.22,
+     "outcomes": 72,
+     "rate": 5.2631578947368425,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3940",
+      "secondary-report_1943"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.008,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_37",
+   "result": {
+    "ad_id": "ad_37",
+    "brand": "Apple",
+    "source": "campaign",
+    "copy": "Save on a new iPhone 18 Pro by trading in your Android phone.",
+    "cta": "Check trade-in value",
+    "media_path": "media/apple/android-trade-in-1059952120380116.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "Studio product shot of a black smartphone shown in two views side by side against a plain white background: the back with a triple-lens camera array and Apple logo, and the front with a dark display showing abstract curved white light lines.",
+     "on_screen_text": [],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Two black smartphones standing upright side by side on a plain white background. The left phone shows its rear: a square-edged camera module in the upper left with three lenses, a flash and a small sensor/light, and a centered Apple logo on the lower back panel. The right phone shows its front: a dark screen with a pill-shaped Dynamic Island cutout at the top and glowing white abstract curved light streaks running down the display. No people, no other objects, no visible text other than the Apple logo."
+      }
+     ],
+     "details": [
+      "Brand: Apple; device appears to be an iPhone in a black finish (matte/titanium-style black body).",
+      "Two orientations shown: rear view (left) and front view with screen on (right).",
+      "Rear camera module: three lenses arranged in a triangle, plus flash and sensor.",
+      "Front display shows abstract glowing white curved light pattern, no app UI visible.",
+      "No location, offer, price, or call to action visible.",
+      "Product fills most of the frame vertically, centred on a plain white studio backdrop with ample white margin around it."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.012,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_38",
+   "result": {
+    "ad_id": "ad_38",
+    "brand": "Apple",
+    "source": "campaign",
+    "copy": "Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.",
+    "cta": "Shop Now",
+    "media_path": "media/apple/iphone-trade-in-1446205074020714.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A studio product shot of two silver-white smartphones side by side on a plain white background, one showing its rear with the Apple logo and triple camera array, the other showing its front display.",
+     "on_screen_text": [],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Two smartphones standing upright on a plain white background. The left phone shows its back: a silver-white finish, a triple rear camera array with three lenses and a flash/sensor in the top-left block, and a centred white Apple logo. The right phone shows its front: a black screen with a pill-shaped Dynamic Island cutout at the top and a white wallpaper of stylised curved, wave-like shapes. No people, hands, or setting are visible. No on-screen text is visible."
+      }
+     ],
+     "details": [
+      "Product appears to be an Apple iPhone in a silver/white finish (titanium-style frame and rear panel); the model variant is not named in the image.",
+      "Two units shown: rear view on the left, front view on the right, both fully visible and upright.",
+      "Product fills roughly the central 70% of the frame height on a plain white backdrop; no price, offer, or location is shown.",
+      "Not worn or used by anyone; purely a static product presentation."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.013,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "invalid_estimate_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "No peer or past-report benchmark was cited in the request, so none is used.",
+    "notes": [
+     "Latest limit in effect at the 2026-11-05 cutoff for ad_37 in scope_1025 is ad-limit_443 at USD 155.00 (effective 2026-11-04). ad-limit_444 (USD 155.00) takes effect 2026-11-10, after the cutoff, so it is not applied.",
+     "ad-limit_442 (USD 155.00, effective 2026-10-30) is superseded by ad-limit_443 and is not used.",
+     "ad_38 in scope_1026 is capped at USD 77.00 by ad-limit_445 (effective 2026-11-04, approved local backup capacity).",
+     "Capacity is local to each scope and ad and cannot be transferred between them, so the scope_1025 and scope_1026 caps are separate.",
+     "Current performance: ad_37 has 126 confirmed outcomes on USD 1,049.22 spend (USD 8.33 per outcome, 4.6% invalid-estimate rate with 36/783). Its room within the 8% limit is 3.4 points, allowing up to 62 more adverse events.",
+     "Current performance: ad_38 has 72 confirmed outcomes on USD 1,049.22 spend (USD 14.57 per outcome, 5.26% invalid-estimate rate with 45/855). Its room within the 8% limit is 2.74 points, allowing up to 68 more adverse events.",
+     "The request sets budget USD 155 and the campaign brief sets a USD 780 total with a USD 390 testing allowance; the funding amount is limited by the scope caps above.",
+     "Creative check: the ad_37 image shows a plain studio product shot with no location, offer or call to action, and its copy refers to trading in an Android phone while scope_1025 is an iOS audience. No written placement rule was found that excludes it, so it is not excluded.",
+     "Creative check: the ad_38 copy says 'current iPhone' while scope_1026 is an Android audience. No written placement rule was found that excludes it, so it is not excluded, but the mismatch is noted.",
+     "No outcome value or incentive cost was provided, so no contribution per outcome is set; the ranking rests on cost per outcome and the invalid-estimate limit."
+    ]
+   }
+  },
+  {
+   "t": 0.013,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_37",
+     "scope": {
+      "scope_id": "scope_1025"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.013,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_567",
+     "campaign_id": "campaign_08",
+     "question": "Which additional spend can we actually use for first completed eligible trade-in estimates before the next operating cutoff? Count the first completed trade-in estimate for a supported device and condition.",
+     "as_of": "2026-11-05",
+     "decision_deadline": "2026-11-09",
+     "budget_usd": "155",
+     "objective": "cost_per_outcome",
+     "success_event": "first_completed_eligible_trade_in_estimate",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "invalid_estimate_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_37",
+      "scope": {
+       "scope_id": "scope_1025"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_37",
+      "scope_id": "scope_1025",
+      "region": "California",
+      "spend_usd": 1049.22,
+      "outcomes": 126,
+      "cost_per_outcome_usd": 8.33,
+      "outcomes_per_100_usd": 12.01,
+      "rate_pct": 4.6,
+      "numerator": 36,
+      "denominator": 783,
+      "points_inside_limit": 3.4,
+      "max_adverse_events_within_limit": 62,
+      "rate_with_one_more_adverse_event_pct": 4.73,
+      "ad_spend_ceiling_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_38",
+      "scope_id": "scope_1026",
+      "region": "New York",
+      "spend_usd": 1049.22,
+      "outcomes": 72,
+      "cost_per_outcome_usd": 14.57,
+      "outcomes_per_100_usd": 6.86,
+      "rate_pct": 5.26,
+      "numerator": 45,
+      "denominator": 855,
+      "points_inside_limit": 2.74,
+      "max_adverse_events_within_limit": 68,
+      "rate_with_one_more_adverse_event_pct": 5.38,
+      "ad_spend_ceiling_usd": 77.0,
+      "room_left_after_plan_usd": 77.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 155.0,
+     "historical_spend_usd": 1049.22,
+     "historical_outcomes": 126,
+     "pooled_cost_per_outcome_usd": 8.33,
+     "pooled_numerator": 36,
+     "pooled_denominator": 783,
+     "pooled_rate_pct": 4.6
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Latest limit in effect at the 2026-11-05 cutoff for ad_37 in scope_1025 is ad-limit_443 at USD 155.00 (effective 2026-11-04). ad-limit_444 (USD 155.00) takes effect 2026-11-10, after the cutoff, so it is not applied.",
+     "ad-limit_442 (USD 155.00, effective 2026-10-30) is superseded by ad-limit_443 and is not used.",
+     "ad_38 in scope_1026 is capped at USD 77.00 by ad-limit_445 (effective 2026-11-04, approved local backup capacity).",
+     "Capacity is local to each scope and ad and cannot be transferred between them, so the scope_1025 and scope_1026 caps are separate.",
+     "Current performance: ad_37 has 126 confirmed outcomes on USD 1,049.22 spend (USD 8.33 per outcome, 4.6% invalid-estimate rate with 36/783). Its room within the 8% limit is 3.4 points, allowing up to 62 more adverse events.",
+     "Current performance: ad_38 has 72 confirmed outcomes on USD 1,049.22 spend (USD 14.57 per outcome, 5.26% invalid-estimate rate with 45/855). Its room within the 8% limit is 2.74 points, allowing up to 68 more adverse events.",
+     "The request sets budget USD 155 and the campaign brief sets a USD 780 total with a USD 390 testing allowance; the funding amount is limited by the scope caps above.",
+     "Creative check: the ad_37 image shows a plain studio product shot with no location, offer or call to action, and its copy refers to trading in an Android phone while scope_1025 is an iOS audience. No written placement rule was found that excludes it, so it is not excluded.",
+     "Creative check: the ad_38 copy says 'current iPhone' while scope_1026 is an Android audience. No written placement rule was found that excludes it, so it is not excluded, but the mismatch is noted.",
+     "No outcome value or incentive cost was provided, so no contribution per outcome is set; the ranking rests on cost per outcome and the invalid-estimate limit."
+    ],
+    "reference_note": "No peer or past-report benchmark was cited in the request, so none is used.",
+    "report_status": [
+     {
+      "ad_id": "ad_37",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_38",
+      "region": "New York",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_38",
+      "region": "New York",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 14.57
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.014,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.014,
+   "step": "output",
+   "row": {
+    "case_id": "case_567",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_1025\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_1025\"},\"spend_usd\":1049.22,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":4.6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_1026\"},\"spend_usd\":1049.22,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":14.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":5.26,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_567\",\"detail\":\"Request terms: $155 budget, cutoff 2026-11-05, invalid_estimate_rate <= 8%.\"},{\"source_id\":\"campaign_08\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1025\",\"detail\":\"Eligible placement in California; cap none.\"},{\"source_id\":\"scope_1026\",\"detail\":\"Eligible placement in New York; cap none.\"},{\"source_id\":\"ad-limit_443\",\"detail\":\"ad_37: Updated operations approval for supported trade-in devices before the price list changes. Availability is local and cannot be transferred.\"},{\"source_id\":\"delivery_1873\",\"detail\":\"ad_37 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3938\",\"detail\":\"ad_37 California: 126 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1942\",\"detail\":\"ad_37 California: 36 of 783 over 3 days.\"},{\"source_id\":\"ad-limit_445\",\"detail\":\"ad_38: Approved local backup capacity.\"},{\"source_id\":\"delivery_1874\",\"detail\":\"ad_38 in New York: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3940\",\"detail\":\"ad_38 New York: 72 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1943\",\"detail\":\"ad_38 New York: 45 of 855 over 3 days.\"},{\"source_id\":\"ad_37\",\"detail\":\"Creative inspected: Studio product shot of a black smartphone shown in two views side by side against a plain white background: the back with a triple-lens camera array and Apple logo, and the front with a dark display showing abstract curved white light lines.\"},{\"source_id\":\"ad_38\",\"detail\":\"Creative inspected: A studio product shot of two silver-white smartphones side by side on a plain white background, one showing its rear with the Apple logo and triple camera array, the other showing its front display.\"}]",
+    "rationale": "Fund ad_37 in California with the full $155, since it has the lowest cost per outcome at $8.33 and a 4.6% invalid-estimate rate, 3.4 points inside the 8% limit, and it stays within limit at 4.73% if one more adverse event occurs. Ad_38 in New York is not funded because it passes but ranked below the funded ads or is blocked by another signed limit. Nothing is left unallocated, since $155 is the ad_37 ceiling under ad-limit_443. The $77 capacity on ad_38 cannot move to ad_37, and ad-limit_444 takes effect 2026-11-10, after the cutoff, so it is not applied. The plan would change if the invalid-estimate rate approached 8% or a new limit took effect before the cutoff."
+   }
+  }
+ ]
+}

@@ -1,0 +1,436 @@
+{
+ "case_id": "case_515",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_515",
+    "campaign_id": "campaign_16",
+    "question": "The client has $150 left. How many dollars can go into next week’s budget to support receipt-verified eligible in-store purchases, and how would you test the second variant later? The shared cap covers ad_72 and ad_71 together. The shared cap published and effective on 2026-05-12 was $158. The shared cap published and effective on 2026-05-18 is $150. The draft creative question is ‘would showing the correct parlour name first reduce location errors?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+    "as_of": "2026-05-19",
+    "decision_deadline": "2026-05-21",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "amul.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1437",
+    "scope_1438"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_72",
+     "scope_id": "scope_1437",
+     "deliveries": [
+      "delivery_2445"
+     ],
+     "spend": 531.88,
+     "outcomes": 104,
+     "rate": 8.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5126",
+      "secondary-report_2456"
+     ]
+    },
+    {
+     "ad_id": "ad_71",
+     "scope_id": "scope_1438",
+     "deliveries": [
+      "delivery_2446"
+     ],
+     "spend": 531.88,
+     "outcomes": 80,
+     "rate": 9.090909090909092,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5128",
+      "secondary-report_2457"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.006,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_71",
+   "result": {
+    "ad_id": "ad_71",
+    "brand": "Amul",
+    "source": "campaign",
+    "copy": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+    "cta": "Learn more",
+    "media_path": "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "An Amul social post promoting a new ice-cream parlour outlet, showing the storefront above a blue panel with the tagline 'Your favourite flavours, now closer to you' and the outlet's full street address.",
+     "on_screen_text": [
+      "Amul",
+      "अमूल",
+      "Real Milk. Real Ice Cream.",
+      "Ice-cream Parlour",
+      "The Taste of India",
+      "Real Milk Real Ice-cream",
+      "YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.",
+      "PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Top half: a photo of the Amul ice-cream parlour storefront with a dark blue fascia sign reading 'Amul' and 'अमूल', a red circular 'Ice-cream Parlour' badge, and glass frontage showing interior seating with orange bean-bag style chairs and small round tables, plus menu boards and promotional posters in the windows. Bottom half: a solid blue panel with the tagline in white capitals, a small ice-cream cup icon, and the address in white text; decorative pink, lavender and orange circles hold icons of a scoop cup, ice-cream cones and a bucket-style icon, with light blue background and cloud shapes at the top corners."
+      }
+     ],
+     "details": [
+      "Brand: Amul, shown with logo top left and tagline 'Real Milk. Real Ice Cream.'",
+      "Format: ice-cream parlour outlet promotion, location-focused, no product close-up",
+      "Location: Plot No.-29, Gutta No-170, Mahaveer Nagar CIDCO, Waluj Mahanagar, Sambhajinagar, Maharashtra-431136",
+      "Offer: none stated; message is availability/proximity of flavours",
+      "Storefront photo fills roughly the top 50% of the frame; blue text panel fills the bottom half",
+      "Interior visible through glass: orange bean-bag seats, blue chairs, round tables, and wall signage such as 'The Taste of India'"
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.012,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_72",
+   "result": {
+    "ad_id": "ad_72",
+    "brand": "Amul",
+    "source": "campaign",
+    "copy": "Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.",
+    "cta": "Learn more",
+    "media_path": "media/amul/parbhani-parlour-1705825387657865.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A square promotional graphic announcing a new Amul parlour outlet in Parbhani, Maharashtra, showing a red kiosk storefront with two staff in red uniforms beside a cartoon mascot.",
+     "on_screen_text": [
+      "ALL OF AMUL.",
+      "ALL IN ONE PLACE.",
+      "Amul",
+      "Amul Milk",
+      "AMUL PARLOUR NOW OPEN AT",
+      "VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Blue sky background with white clouds and a white curved base. A red Amul parlour kiosk with a red-and-white striped awning fills the centre. The sign reads 'Amul' with a cartoon girl in a polka-dot dress holding an ice cream cone. Two 'Amul Milk' banners hang on either side of the counter. Inside, two staff in red shirts and caps stand behind the counter, with shelves of packaged products and Amul milk cartons visible. A red location pin sits above the address text. A band of red polka dots runs along the bottom edge.",
+       "text": [
+        "ALL OF AMUL.",
+        "ALL IN ONE PLACE.",
+        "AMUL PARLOUR NOW OPEN AT",
+        "VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401"
+       ]
+      }
+     ],
+     "details": [
+      "Location: Vidya Nagar, Nandkheda Road, Parbhani, Maharashtra -431401.",
+      "Outlet type: Amul Parlour, a red kiosk storefront with striped awning.",
+      "Branding: red and white Amul logo with mascot; 'Amul Milk' banners on the front.",
+      "Colours: sky blue background, red kiosk and polka-dot band, white lower panel.",
+      "Kiosk fills roughly the central 60% of the frame width; two staff visible behind the counter.",
+      "No offer, price, or discount is shown."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.012,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_71",
+      "scope_id": "scope_1438",
+      "reason": "Creative asset shows the outlet address as Plot No.-29, Gutta No-170, Mahaveer Nagar CIDCO, Waluj, Sambhajinagar, not Nashik, while the copy targets Panchvati, Nashik. Wrong location in the asset.",
+      "source_id": "media/amul/nashik-scooping-parlour-1931441694681199.jpg"
+     }
+    ],
+    "shared_caps": [
+     {
+      "ad_ids": [
+       "ad_72",
+       "ad_71"
+      ],
+      "amount_usd": 150
+     }
+    ],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "invalid_campaign_code_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_72 current copy (proximity phrase first)",
+      "ad_72 with parlour name first"
+     ],
+     "base_ad_id": "ad_72",
+     "varied": [
+      "opening line: parlour name placed before the proximity question"
+     ],
+     "held_fixed": [
+      "audience",
+      "placement scope_1437",
+      "image",
+      "CTA 'Learn more'",
+      "offer (none)",
+      "campaign code rules",
+      "date window"
+     ],
+     "decision_rule": "Pending approval. Compare invalid_campaign_code_rate (proxy for location errors) between arms at the same sample; prefer the arm with the lower rate only if it stays <= 10% and the gap is larger than the review noise. Do not treat a single arm's result as proof without the agreed sample.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": null
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_72",
+      "element": "copy",
+      "proposed_change": "Amul Parlour, Vidya Nagar, Parbhani: drop in to see the scoops and treats available in store.",
+      "reference": "Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.",
+      "source_id": "media/amul/parbhani-parlour-1705825387657865.jpg"
+     }
+    ],
+    "comparison_details": {},
+    "reference_note": "",
+    "notes": [
+     "Current ad_72 ceiling in scope_1437 is USD 85 (effective 2026-05-18). The USD 97 limit (2026-05-12) is superseded. The USD 150 limit takes effect 2026-05-22, after the cutoff, so it is not used.",
+     "Shared cap for ad_72 and ad_71 is USD 150 (effective 2026-05-18), the latest effective by the cutoff. It is not binding once ad_71 is excluded.",
+     "ad_71 is excluded because its asset shows a Sambhajinagar (Waluj) address, not Nashik. Its USD 65 scope clearance therefore does not fund any spend.",
+     "ad_72's asset shows the correct Parbhani address (Vidya Nagar, Nandkheda Road, Parbhani -431401), so it is not excluded.",
+     "ad_72 has 104 confirmed outcomes at USD 5.11 cost per outcome, with a 24/300 (8.0%) rate, inside the 10% secondary limit by 2.0 points.",
+     "Next week's funded amount is USD 85 for ad_72 only, below the USD 150 available, because the placement ceiling binds."
+    ]
+   }
+  },
+  {
+   "t": 0.012,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_72",
+     "scope": {
+      "scope_id": "scope_1437"
+     },
+     "allocation_usd": 85
+    }
+   ],
+   "unallocated": 65,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_71",
+     "scope_id": "scope_1438",
+     "reasons": [
+      "excluded: Creative asset shows the outlet address as Plot No.-29, Gutta No-170, Mahaveer Nagar CIDCO, Waluj, Sambhajinagar, not Nashik, while the copy targets Panchvati, Nashik. Wrong location in the asset."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.013,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_515",
+     "campaign_id": "campaign_16",
+     "question": "The client has $150 left. How many dollars can go into next week’s budget to support receipt-verified eligible in-store purchases, and how would you test the second variant later? The shared cap covers ad_72 and ad_71 together. The shared cap published and effective on 2026-05-12 was $158. The shared cap published and effective on 2026-05-18 is $150. The draft creative question is ‘would showing the correct parlour name first reduce location errors?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+     "as_of": "2026-05-19",
+     "decision_deadline": "2026-05-21",
+     "budget_usd": "150",
+     "objective": "cost_per_outcome",
+     "success_event": "verified_eligible_in_store_purchase",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "invalid_campaign_code_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_72",
+      "scope": {
+       "scope_id": "scope_1437"
+      },
+      "allocation_usd": 85
+     }
+    ],
+    "unallocated_usd": 65,
+    "placements": [
+     {
+      "ad_id": "ad_72",
+      "scope_id": "scope_1437",
+      "region": "Parbhani",
+      "spend_usd": 531.88,
+      "outcomes": 104,
+      "cost_per_outcome_usd": 5.11,
+      "outcomes_per_100_usd": 19.55,
+      "rate_pct": 8.0,
+      "numerator": 24,
+      "denominator": 300,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 30,
+      "rate_with_one_more_adverse_event_pct": 8.33,
+      "ad_spend_ceiling_usd": 85.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_71",
+      "scope_id": "scope_1438",
+      "region": "Nashik",
+      "spend_usd": 531.88,
+      "outcomes": 80,
+      "cost_per_outcome_usd": 6.65,
+      "outcomes_per_100_usd": 15.04,
+      "rate_pct": 9.09,
+      "numerator": 12,
+      "denominator": 132,
+      "points_inside_limit": 0.91,
+      "max_adverse_events_within_limit": 13,
+      "rate_with_one_more_adverse_event_pct": 9.85,
+      "ad_spend_ceiling_usd": 65.0,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 65.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 85.0,
+     "historical_spend_usd": 531.88,
+     "historical_outcomes": 104,
+     "pooled_cost_per_outcome_usd": 5.11,
+     "pooled_numerator": 24,
+     "pooled_denominator": 300,
+     "pooled_rate_pct": 8.0
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_71",
+      "scope_id": "scope_1438",
+      "reasons": [
+       "excluded: Creative asset shows the outlet address as Plot No.-29, Gutta No-170, Mahaveer Nagar CIDCO, Waluj, Sambhajinagar, not Nashik, while the copy targets Panchvati, Nashik. Wrong location in the asset."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_72 current copy (proximity phrase first)",
+       "ad_72 with parlour name first"
+      ],
+      "varied": [
+       "opening line: parlour name placed before the proximity question"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement scope_1437",
+       "image",
+       "CTA 'Learn more'",
+       "offer (none)",
+       "campaign code rules",
+       "date window"
+      ],
+      "decision_rule": "Pending approval. Compare invalid_campaign_code_rate (proxy for location errors) between arms at the same sample; prefer the arm with the lower rate only if it stays <= 10% and the gap is larger than the review noise. Do not treat a single arm's result as proof without the agreed sample."
+     }
+    ],
+    "notes": [
+     "Current ad_72 ceiling in scope_1437 is USD 85 (effective 2026-05-18). The USD 97 limit (2026-05-12) is superseded. The USD 150 limit takes effect 2026-05-22, after the cutoff, so it is not used.",
+     "Shared cap for ad_72 and ad_71 is USD 150 (effective 2026-05-18), the latest effective by the cutoff. It is not binding once ad_71 is excluded.",
+     "ad_71 is excluded because its asset shows a Sambhajinagar (Waluj) address, not Nashik. Its USD 65 scope clearance therefore does not fund any spend.",
+     "ad_72's asset shows the correct Parbhani address (Vidya Nagar, Nandkheda Road, Parbhani -431401), so it is not excluded.",
+     "ad_72 has 104 confirmed outcomes at USD 5.11 cost per outcome, with a 24/300 (8.0%) rate, inside the 10% secondary limit by 2.0 points.",
+     "Next week's funded amount is USD 85 for ad_72 only, below the USD 150 available, because the placement ceiling binds."
+    ],
+    "reference_note": "",
+    "report_status": [
+     {
+      "ad_id": "ad_72",
+      "region": "Parbhani",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_71",
+      "region": "Nashik",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_71",
+      "region": "Nashik",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 6.65
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.013,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.013,
+   "step": "output",
+   "row": {
+    "case_id": "case_515",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1437\"},\"allocation_usd\":85}]",
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1437\"},\"spend_usd\":531.88,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1438\"},\"spend_usd\":531.88,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.65,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_72\",\"element\":\"copy\",\"proposed_change\":\"Amul Parlour, Vidya Nagar, Parbhani: drop in to see the scoops and treats available in store.\",\"reference\":\"Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.\",\"source_id\":\"ad_72\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_72 current copy (proximity phrase first)\",\"ad_72 with parlour name first\"],\"varied\":[\"opening line: parlour name placed before the proximity question\"],\"held_fixed\":[\"audience\",\"placement scope_1437\",\"image\",\"CTA 'Learn more'\",\"offer (none)\",\"campaign code rules\",\"date window\"],\"decision_rule\":\"Pending approval. Compare invalid_campaign_code_rate (proxy for location errors) between arms at the same sample; prefer the arm with the lower rate only if it stays <= 10% and the gap is larger than the review noise. Do not treat a single arm's result as proof without the agreed sample.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_515\",\"detail\":\"Request terms: $150 budget, cutoff 2026-05-19, invalid_campaign_code_rate <= 10%.\"},{\"source_id\":\"campaign_16\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1437\",\"detail\":\"Eligible placement in Parbhani; cap none.\"},{\"source_id\":\"scope_1438\",\"detail\":\"Eligible placement in Nashik; cap $150.\"},{\"source_id\":\"ad-limit_598\",\"detail\":\"ad_72: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2445\",\"detail\":\"ad_72 in Parbhani: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5126\",\"detail\":\"ad_72 Parbhani: 104 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2456\",\"detail\":\"ad_72 Parbhani: 24 of 300 over 3 days.\"},{\"source_id\":\"ad-limit_599\",\"detail\":\"ad_71: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2446\",\"detail\":\"ad_71 in Nashik: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5128\",\"detail\":\"ad_71 Nashik: 80 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2457\",\"detail\":\"ad_71 Nashik: 12 of 132 over 3 days.\"},{\"source_id\":\"ad_71\",\"detail\":\"Creative inspected: An Amul social post promoting a new ice-cream parlour outlet, showing the storefront above a blue panel with the tagline 'Your favourite flavours, now closer to you' and the outlet's full street address.\"},{\"source_id\":\"ad_72\",\"detail\":\"Creative inspected: A square promotional graphic announcing a new Amul parlour outlet in Parbhani, Maharashtra, showing a red kiosk storefront with two staff in red uniforms beside a cartoon mascot.\"}]",
+    "rationale": "Next week's budget can take $85, all for ad_72 in Parbhani (scope_1437). Its asset shows the correct address, its invalid_campaign_code_rate is 8.0%, inside the 10% limit by 2.0 points, and it costs $5.11 per verified outcome. The other $65 stays unallocated because the $85 scope ceiling binds and no other supported booking exists at cutoff. ad_71 is excluded because its asset shows a Sambhajinagar address, not Nashik. The parlour-name-first test is pending approval and has no funded room yet. Once approved, compare the two ad_72 arms on invalid_campaign_code_rate at the same sample, and prefer the new arm only if it stays at or below 10% and the gap exceeds review noise."
+   }
+  }
+ ]
+}

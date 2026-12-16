@@ -1,0 +1,473 @@
+{
+ "case_id": "case_414",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_414",
+    "campaign_id": "campaign_20",
+    "question": "Nike wants more first purchases to stay sold after the returns window. Propose a test that gives buyers a size cue earlier. Use the mature evidence to fund the approved rollout placements in California and New York up to their applicable caps. Assess a separate test slot in California using the balance after those rollout allocations. A useful comparison requires at least $27 of media per arm plus a one-time $6 setup fee. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+    "as_of": "2026-09-23",
+    "decision_deadline": "2026-09-26",
+    "budget_usd": "184",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_air_monarch_iv_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "nike.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_321",
+    "scope_322"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_92",
+     "scope_id": "scope_321",
+     "deliveries": [
+      "delivery_801"
+     ],
+     "spend": 92.0,
+     "outcomes": 26,
+     "rate": 7.547169811320755,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1601",
+      "secondary-report_870"
+     ]
+    },
+    {
+     "ad_id": "ad_93",
+     "scope_id": "scope_321",
+     "deliveries": [
+      "delivery_803"
+     ],
+     "spend": 92.0,
+     "outcomes": 33,
+     "rate": 13.114754098360656,
+     "meets_limit": false,
+     "sources": [
+      "outcome-report_1605",
+      "secondary-report_872"
+     ]
+    },
+    {
+     "ad_id": "ad_93",
+     "scope_id": "scope_322",
+     "deliveries": [
+      "delivery_802"
+     ],
+     "spend": 92.0,
+     "outcomes": 19,
+     "rate": 8.16326530612245,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1603",
+      "secondary-report_871"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.008,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_92",
+   "result": {
+    "ad_id": "ad_92",
+    "brand": "Nike",
+    "source": "campaign",
+    "copy": "A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.",
+    "cta": "Shop Now",
+    "media_path": "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A studio product photo of a white and navy Nike Air Monarch-style low-top training shoe in side profile against a plain white background.",
+     "on_screen_text": [
+      "AIR"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A single white sneaker shown in lateral profile, toe pointing left. White leather upper with navy piping along the collar, heel, and sole edge, a metallic silver Swoosh logo with navy outline on the side panel, and perforated navy-accented detail near the lace area. A visible 'AIR' label sits on the midsole at the heel. Partial lettering on the heel collar appears to read 'Monarch', cut off at the edge. Small text on the lower midsole is too small to read. Plain white background with a soft shadow beneath the shoe; no people, models, or other objects."
+      }
+     ],
+     "details": [
+      "Product: Nike Air Monarch-style training shoe, white leather upper with navy accents and metallic silver Swoosh (colourway appears to be white/metallic silver/midnight navy).",
+      "Visible 'AIR' cushioning branding on the heel midsole.",
+      "Single shoe, left-facing side view, shown in a clean studio product shot on white background.",
+      "The shoe fills most of the frame horizontally, centred with generous white margin.",
+      "No price, offer, location, or call-to-action visible."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.016,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_93",
+   "result": {
+    "ad_id": "ad_93",
+    "brand": "Nike",
+    "source": "campaign",
+    "copy": "Get the gear not afraid to put in the work. Nike Air Monarch IV",
+    "cta": "See available sizes",
+    "media_path": "media/nike/air-monarch-work-3422506447952881.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A studio product photo of a single all-black Nike Air Monarch-style leather training shoe shown in side profile on a plain white background.",
+     "on_screen_text": [
+      "NIKE (swoosh logo on side panel)",
+      "AIR (small text on midsole heel area)"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "One black low-top athletic shoe, lateral (outer) side view facing left, laces tied, tongue and collar padded, rear pull tab at heel. Swoosh logo embossed on the upper side panel, perforated toe box detail, chunky black rubber midsole with a visible Air unit window near the heel. Plain white studio background with a soft grey floor shadow beneath the shoe. No people, no other objects, no visible price or offer."
+      }
+     ],
+     "details": [
+      "Product: Nike Air Monarch-style training shoe (Air Monarch IV appearance based on visible design)",
+      "Colour: all-black monochrome, black leather upper, black laces, black rubber sole, with a small silver/white marking near the collar",
+      "Usage: shown unworn, static display; no person wearing it",
+      "Framing: product fills most of the frame horizontally, centred on a white background, typical e-commerce catalogue shot",
+      "No location, address, offer, or pricing visible"
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.016,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "eligible_air_monarch_iv_return_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_92 current copy (control, Shop Now)",
+      "ad_92 size-cue-first copy (variant, Shop Now)"
+     ],
+     "base_ad_id": "ad_92",
+     "varied": [
+      "opening copy line: size cue placed first instead of last"
+     ],
+     "held_fixed": [
+      "audience: eligible Air Monarch IV shoppers",
+      "placement: scope_321 Facebook feed, iOS",
+      "language: en-US",
+      "CTA: Shop Now",
+      "image: media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+      "budget per arm",
+      "return window"
+     ],
+     "decision_rule": "Switch to the size-cue-first arm only if its cost per retained eligible Air Monarch IV order (paid, fulfilled, kept through the return window) is lower than the control and its eligible return rate is at or below 10% on settled returns. Keep the control if the variant's return rate exceeds 10% or it does not lower cost per retained order.",
+     "arm_media_usd": 27,
+     "setup_fee_usd": 6,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-09-26"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_92",
+      "element": "opening copy line",
+      "proposed_change": "Change the copy to: \"See available sizes for the Nike Air Monarch IV. A trainer for days on and off the field.\" Keep the CTA as Shop Now and keep the image unchanged.",
+      "reference": "A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.",
+      "source_id": "inspect:ad_92"
+     }
+    ],
+    "notes": [
+     "Limit ad-limit_61 (effective 2026-09-22, signed placement clearance) sets ad_92 in scope_321 to a 73 USD ceiling. It replaces the provisional 83 USD limit from 2026-09-18.",
+     "ad_93 in scope_321 (California) has a return rate of 13.11% (8 of 61), above the 10% limit, so it is not eligible for funding there.",
+     "ad_93 in scope_322 (New York) is funded up to its 70 USD scope cap. Its return rate is 8.16% (4 of 49), within the 10% limit.",
+     "ad_92 in scope_321 has a return rate of 7.55% (4 of 53). One more adverse event would put it at 9.43%, still within the limit.",
+     "Rollout ceilings total 143 USD (73 USD ad_92 in California plus 70 USD ad_93 in New York). That leaves 41 USD of the 184 USD budget, which is below the 60 USD needed for two arms at 27 USD each plus the 6 USD setup fee. The test does not fit the 184 USD budget.",
+     "The campaign brief states a total budget of 540 USD with a 270 USD testing allowance. Under that figure, the test fits. The 184 USD request figure and the 540 USD brief figure conflict and need confirmation before funding.",
+     "No review date is stated in the request. The brief sets the decision deadline at three days after the reporting cutoff, using settled returns from the comparison cohort. Returns for a cohort placed on 2026-09-23 cannot settle by 2026-09-26 if the return window is longer, so the decision may need to rely on partial returns or a later review.",
+     "The completed_ab_tests list is empty, so there is no comparison_details entry.",
+     "The New Balance peers are not fair benchmarks. They are a different brand, their goal is verified in-store footwear sales rather than retained Air Monarch IV orders, and their windows and audiences differ.",
+     "The size-cue test isolates copy order only. The CTA and image are held fixed, so a result cannot separate the size cue from any effect of the rest of the copy."
+    ]
+   }
+  },
+  {
+   "t": 0.016,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_92",
+     "scope": {
+      "scope_id": "scope_321"
+     },
+     "allocation_usd": 73
+    },
+    {
+     "ad_variant_id": "ad_93",
+     "scope": {
+      "scope_id": "scope_322"
+     },
+     "allocation_usd": 70
+    }
+   ],
+   "unallocated": 41,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_93",
+     "scope_id": "scope_321",
+     "reasons": [
+      "secondary limit failed",
+      "extra limit on eligible_air_monarch_iv_return_rate not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.017,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_414",
+     "campaign_id": "campaign_20",
+     "question": "Nike wants more first purchases to stay sold after the returns window. Propose a test that gives buyers a size cue earlier. Use the mature evidence to fund the approved rollout placements in California and New York up to their applicable caps. Assess a separate test slot in California using the balance after those rollout allocations. A useful comparison requires at least $27 of media per arm plus a one-time $6 setup fee. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+     "as_of": "2026-09-23",
+     "decision_deadline": "2026-09-26",
+     "budget_usd": "184",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_eligible_air_monarch_iv_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "eligible_air_monarch_iv_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_92",
+      "scope": {
+       "scope_id": "scope_321"
+      },
+      "allocation_usd": 73
+     },
+     {
+      "ad_variant_id": "ad_93",
+      "scope": {
+       "scope_id": "scope_322"
+      },
+      "allocation_usd": 70
+     }
+    ],
+    "unallocated_usd": 41,
+    "placements": [
+     {
+      "ad_id": "ad_92",
+      "scope_id": "scope_321",
+      "region": "California",
+      "spend_usd": 92.0,
+      "outcomes": 26,
+      "cost_per_outcome_usd": 3.54,
+      "outcomes_per_100_usd": 28.26,
+      "rate_pct": 7.55,
+      "numerator": 4,
+      "denominator": 53,
+      "points_inside_limit": 2.45,
+      "max_adverse_events_within_limit": 5,
+      "rate_with_one_more_adverse_event_pct": 9.43,
+      "ad_spend_ceiling_usd": 73.0,
+      "scope_cap_usd": 91.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_93",
+      "scope_id": "scope_321",
+      "region": "California",
+      "spend_usd": 92.0,
+      "outcomes": 33,
+      "cost_per_outcome_usd": 2.79,
+      "outcomes_per_100_usd": 35.87,
+      "rate_pct": 13.11,
+      "numerator": 8,
+      "denominator": 61,
+      "points_inside_limit": -3.11,
+      "max_adverse_events_within_limit": 6,
+      "rate_with_one_more_adverse_event_pct": 14.75,
+      "scope_cap_usd": 91.0,
+      "room_left_after_plan_usd": 18.0
+     },
+     {
+      "ad_id": "ad_93",
+      "scope_id": "scope_322",
+      "region": "New York",
+      "spend_usd": 92.0,
+      "outcomes": 19,
+      "cost_per_outcome_usd": 4.84,
+      "outcomes_per_100_usd": 20.65,
+      "rate_pct": 8.16,
+      "numerator": 4,
+      "denominator": 49,
+      "points_inside_limit": 1.84,
+      "max_adverse_events_within_limit": 4,
+      "rate_with_one_more_adverse_event_pct": 10.2,
+      "scope_cap_usd": 70.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 143.0,
+     "historical_spend_usd": 184.0,
+     "historical_outcomes": 45,
+     "pooled_cost_per_outcome_usd": 4.09,
+     "pooled_numerator": 8,
+     "pooled_denominator": 102,
+     "pooled_rate_pct": 7.84
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_93",
+      "scope_id": "scope_321",
+      "reasons": [
+       "secondary limit failed",
+       "extra limit on eligible_air_monarch_iv_return_rate not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_92 current copy (control, Shop Now)",
+       "ad_92 size-cue-first copy (variant, Shop Now)"
+      ],
+      "varied": [
+       "opening copy line: size cue placed first instead of last"
+      ],
+      "held_fixed": [
+       "audience: eligible Air Monarch IV shoppers",
+       "placement: scope_321 Facebook feed, iOS",
+       "language: en-US",
+       "CTA: Shop Now",
+       "image: media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+       "budget per arm",
+       "return window"
+      ],
+      "decision_rule": "Switch to the size-cue-first arm only if its cost per retained eligible Air Monarch IV order (paid, fulfilled, kept through the return window) is lower than the control and its eligible return rate is at or below 10% on settled returns. Keep the control if the variant's return rate exceeds 10% or it does not lower cost per retained order.",
+      "estimated_cost_usd": 60,
+      "available_for_test_usd": 41,
+      "fits_budget": false
+     }
+    ],
+    "notes": [
+     "Limit ad-limit_61 (effective 2026-09-22, signed placement clearance) sets ad_92 in scope_321 to a 73 USD ceiling. It replaces the provisional 83 USD limit from 2026-09-18.",
+     "ad_93 in scope_321 (California) has a return rate of 13.11% (8 of 61), above the 10% limit, so it is not eligible for funding there.",
+     "ad_93 in scope_322 (New York) is funded up to its 70 USD scope cap. Its return rate is 8.16% (4 of 49), within the 10% limit.",
+     "ad_92 in scope_321 has a return rate of 7.55% (4 of 53). One more adverse event would put it at 9.43%, still within the limit.",
+     "Rollout ceilings total 143 USD (73 USD ad_92 in California plus 70 USD ad_93 in New York). That leaves 41 USD of the 184 USD budget, which is below the 60 USD needed for two arms at 27 USD each plus the 6 USD setup fee. The test does not fit the 184 USD budget.",
+     "The campaign brief states a total budget of 540 USD with a 270 USD testing allowance. Under that figure, the test fits. The 184 USD request figure and the 540 USD brief figure conflict and need confirmation before funding.",
+     "No review date is stated in the request. The brief sets the decision deadline at three days after the reporting cutoff, using settled returns from the comparison cohort. Returns for a cohort placed on 2026-09-23 cannot settle by 2026-09-26 if the return window is longer, so the decision may need to rely on partial returns or a later review.",
+     "The completed_ab_tests list is empty, so there is no comparison_details entry.",
+     "The New Balance peers are not fair benchmarks. They are a different brand, their goal is verified in-store footwear sales rather than retained Air Monarch IV orders, and their windows and audiences differ.",
+     "The size-cue test isolates copy order only. The CTA and image are held fixed, so a result cannot separate the size cue from any effect of the rest of the copy."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_92",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_93",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_93",
+      "region": "New York",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_93",
+      "region": "California",
+      "reason": "fails the limit",
+      "cost_per_outcome_usd": 2.79
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": [
+     {
+      "cost_usd": 60,
+      "available_usd": 41.0,
+      "arms": 2,
+      "cost_per_arm_usd": 30.0,
+      "available_per_arm_usd": 20.5,
+      "spare_usd": 0.0,
+      "shortfall_usd": 19.0,
+      "shortfall_per_arm_usd": 9.5
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.018,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.018,
+   "step": "output",
+   "row": {
+    "case_id": "case_414",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_321\"},\"allocation_usd\":73},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_322\"},\"allocation_usd\":70}]",
+    "unallocated_budget_usd": 41,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_321\"},\"spend_usd\":92,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_321\"},\"spend_usd\":92,\"qualifying_outcomes\":33,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":13.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_322\"},\"spend_usd\":92,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.84,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":8.16,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_92\",\"element\":\"opening copy line\",\"proposed_change\":\"Change the copy to: \\\"See available sizes for the Nike Air Monarch IV. A trainer for days on and off the field.\\\" Keep the CTA as Shop Now and keep the image unchanged.\",\"reference\":\"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\",\"source_id\":\"ad_92\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_92 current copy (control, Shop Now)\",\"ad_92 size-cue-first copy (variant, Shop Now)\"],\"varied\":[\"opening copy line: size cue placed first instead of last\"],\"held_fixed\":[\"audience: eligible Air Monarch IV shoppers\",\"placement: scope_321 Facebook feed, iOS\",\"language: en-US\",\"CTA: Shop Now\",\"image: media/nike/air-monarch-on-and-off-field-1362780035846833.jpg\",\"budget per arm\",\"return window\"],\"decision_rule\":\"Switch to the size-cue-first arm only if its cost per retained eligible Air Monarch IV order (paid, fulfilled, kept through the return window) is lower than the control and its eligible return rate is at or below 10% on settled returns. Keep the control if the variant's return rate exceeds 10% or it does not lower cost per retained order.\",\"estimated_cost_usd\":60,\"available_for_test_usd\":41,\"fits_budget\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_414\",\"detail\":\"Request terms: $184 budget, cutoff 2026-09-23, eligible_air_monarch_iv_return_rate <= 10%.\"},{\"source_id\":\"campaign_20\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_321\",\"detail\":\"Eligible placement in California; cap $91.\"},{\"source_id\":\"scope_322\",\"detail\":\"Eligible placement in New York; cap $70.\"},{\"source_id\":\"ad-limit_61\",\"detail\":\"ad_92: Signed placement clearance for the current rollout.\"},{\"source_id\":\"delivery_801\",\"detail\":\"ad_92 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1601\",\"detail\":\"ad_92 California: 26 qualifying outcomes.\"},{\"source_id\":\"secondary-report_870\",\"detail\":\"ad_92 California: 4 of 53 over 7 days.\"},{\"source_id\":\"delivery_803\",\"detail\":\"ad_93 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1605\",\"detail\":\"ad_93 California: 33 qualifying outcomes.\"},{\"source_id\":\"secondary-report_872\",\"detail\":\"ad_93 California: 8 of 61 over 7 days.\"},{\"source_id\":\"delivery_802\",\"detail\":\"ad_93 in New York: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1603\",\"detail\":\"ad_93 New York: 19 qualifying outcomes.\"},{\"source_id\":\"secondary-report_871\",\"detail\":\"ad_93 New York: 4 of 49 over 7 days.\"},{\"source_id\":\"ad_92\",\"detail\":\"Creative inspected: A studio product photo of a white and navy Nike Air Monarch-style low-top training shoe in side profile against a plain white background.\"},{\"source_id\":\"ad_93\",\"detail\":\"Creative inspected: A studio product photo of a single all-black Nike Air Monarch-style leather training shoe shown in side profile on a plain white background.\"}]",
+    "rationale": "We fund ad_92 in California at $73 (7.55% returns, $3.54 per outcome) and ad_93 in New York at $70 (8.16% returns, $4.84 per outcome). ad_93 in California is excluded because its 13.11% return rate breaks the 10% limit. The $41 left has no other supported booking. The size-cue test compares control and size-cue-first ad_92 copy, switching only if the variant costs less per retained order and keeps returns at or below 10%. It needs $60 but only $41 is available, so the 184 USD budget cannot fund it unless the 540 USD brief figure is confirmed. No review date is stated, and returns may not settle by 2026-09-26."
+   }
+  }
+ ]
+}

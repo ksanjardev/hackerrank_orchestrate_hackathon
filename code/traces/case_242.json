@@ -1,0 +1,417 @@
+{
+ "case_id": "case_242",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_242",
+    "campaign_id": "campaign_21",
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Does moving the first-order cue earlier reduce low-intent installs? Placement approval requires the shipped creative to use early-access drop wording and visual. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+    "as_of": "2026-10-16",
+    "decision_deadline": "2026-10-20",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "puma.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1188",
+    "scope_1189"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_97",
+     "scope_id": "scope_1188",
+     "deliveries": [
+      "delivery_2110"
+     ],
+     "spend": 567.63,
+     "outcomes": 133,
+     "rate": 7.407407407407407,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4433",
+      "secondary-report_2158"
+     ]
+    },
+    {
+     "ad_id": "ad_98",
+     "scope_id": "scope_1188",
+     "deliveries": [
+      "delivery_2111"
+     ],
+     "spend": 567.63,
+     "outcomes": 133,
+     "rate": 7.017543859649122,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4435",
+      "secondary-report_2159"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.006,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_97",
+   "result": {
+    "ad_id": "ad_97",
+    "brand": "PUMA",
+    "source": "campaign",
+    "copy": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+    "cta": "Install Now",
+    "media_path": "media/puma/app-early-access-1829335934289583.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A Puma-branded lifestyle still shows two models in red, orange and navy streetwear posed in a retro room beside a vintage boombox, fan and rolling cart.",
+     "on_screen_text": [
+      "Puma leaping-cat logo (top left, white; no wordmark visible)",
+      "Partial green graphic shape cropped at the left edge; no legible text"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A standing woman on the left wears a black cropped top under a red-and-orange striped cardigan or jacket, a long red patterned skirt and red sneakers. A man on the right sits on a red speaker cabinet wearing a navy patterned tracksuit with an orange side stripe down the trousers, an orange-red t-shirt, a navy cap and red sneakers with white soles. Setting: a warm yellow-beige wall with framed posters, a wooden bench holding a silver boombox on the left, a round blue-and-white electric fan and a blue-grey metal rolling cart on the right, and a beige floor. Counts: 2 models, 1 boombox, 1 fan, 1 rolling cart, 1 speaker."
+      }
+     ],
+     "details": [
+      "Brand: Puma, shown by the white leaping-cat logo at top left.",
+      "Apparel colours: red, orange and navy; navy patterned tracksuit with orange side stripe; red sneakers worn by both models.",
+      "Accessories: navy cap on the man.",
+      "Props: silver boombox on wooden bench, vintage fan, blue-grey metal rolling cart, red speaker cabinet.",
+      "Frame coverage: both models occupy the centre of the frame; the logo and a green graphic are cropped at the left edge.",
+      "No price, offer, location or call to action is visible."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.009,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_98",
+   "result": {
+    "ad_id": "ad_98",
+    "brand": "PUMA",
+    "source": "campaign",
+    "copy": "Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.",
+    "cta": "Install Now",
+    "media_path": "media/puma/app-exclusive-drops-1080446293931056.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A woman in a black-and-white PUMA track jacket leans on a white block in a purple-lit studio, holding a phone and looking toward the camera, with the PUMA cat logo in the upper right.",
+     "on_screen_text": [],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "A woman with hair pulled back and small earrings, wearing a black zip-up track jacket with white sleeve stripes and a white PUMA logo on the chest, a white top underneath. She rests her forearm on a white cube or block, holds a black smartphone in her right hand, and gazes toward the camera with her mouth slightly open as if speaking. A white wristwatch or band is visible on her wrist. Background is a purple-and-pink lit studio with a white backdrop wall, dark ceiling rigging, and a light stand on the right. A large white PUMA cat logo floats in the upper right corner against the dark ceiling. Vertical framing; she fills most of the left-center of the frame."
+      }
+     ],
+     "details": [
+      "Brand: PUMA, shown by a white cat logo on the jacket chest and a floating logo graphic in the upper right.",
+      "Product: black zip track jacket with white side stripes and sleeve panels, styled as a retro-style track top; worn zipped partway over a white top.",
+      "Setting: purple-lit photo or video studio set with white cube prop; no address or location text visible.",
+      "Offer or price: none visible.",
+      "Framing: vertical, subject occupies roughly the left half and centre of the frame from waist up, with the phone held near the lower centre."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.009,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_98",
+      "scope_id": "scope_1188",
+      "reason": "Copy lacks the early-access drop wording required by the placement review (it says 'what's available' and never mentions early access); the visual is a studio shot with no early-access drop cue.",
+      "source_id": "placement_review_campaign_21"
+     }
+    ],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "seven_day_uninstall_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_97 current copy (cue at end: 'before placing your first order')",
+      "ad_97 with first-order cue moved to opening line"
+     ],
+     "base_ad_id": "ad_97",
+     "varied": [
+      "position of the first-order cue in the copy"
+     ],
+     "held_fixed": [
+      "visual",
+      "CTA",
+      "audience",
+      "scope_1188 placement",
+      "early-access drop wording"
+     ],
+     "decision_rule": "Recommend moving the cue earlier only if the cue-first arm has a lower seven-day uninstall rate (within the 10% limit) and a fulfilled first-order cost per outcome no higher than the current copy's.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-10-20"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_97",
+      "element": "first-order cue placement in ad copy",
+      "proposed_change": "Move the first-order cue to the opening line: 'Placing your first PUMA app order? Early-access drops are live in the app. Check what's available before you buy.'",
+      "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+      "source_id": "creative_ad_97_copy"
+     },
+     {
+      "ad_id": "ad_97",
+      "element": "visual early-access cue",
+      "proposed_change": "Keep the early-access wording in the copy as required. Confirm the shipped image shows an early-access drop cue; the current still (red/orange/navy streetwear, boombox, fan, rolling cart) shows no visible early-access marker.",
+      "reference": "Puma leaping-cat logo (top left, white; no wordmark visible); no price, offer, location or call to action is visible.",
+      "source_id": "creative_ad_97_visual"
+     }
+    ],
+    "comparison_details": {},
+    "reference_note": "No peer records or past reports were provided, so no external benchmark is used.",
+    "notes": [
+     "ad_97 in scope_1188 has 133 confirmed outcomes at USD 4.27 per outcome on USD 567.63 spend, with a 7.41% secondary rate (28/378) against the 10% uninstall limit.",
+     "ad_98 in scope_1188 also shows 133 confirmed outcomes at USD 4.27, but it fails the placement review because its copy lacks early-access wording.",
+     "scope_1189 (Texas, Android) is not eligible, so it is not funded.",
+     "The request's budget is USD 130 and matches the scope_1188 cap; the campaign-level total (USD 740) is not used here.",
+     "No outcome value or incentive cost was given, so no contribution value is set.",
+     "The test cannot isolate the cue's effect on low-intent installs unless both arms run with the same audience and placement for enough fulfilled orders."
+    ]
+   }
+  },
+  {
+   "t": 0.009,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_97",
+     "scope": {
+      "scope_id": "scope_1188"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_98",
+     "scope_id": "scope_1188",
+     "reasons": [
+      "excluded: Copy lacks the early-access drop wording required by the placement review (it says 'what's available' and never mentions early access); the visual is a studio shot with no early-access drop cue."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.01,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_242",
+     "campaign_id": "campaign_21",
+     "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Does moving the first-order cue earlier reduce low-intent installs? Placement approval requires the shipped creative to use early-access drop wording and visual. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+     "as_of": "2026-10-16",
+     "decision_deadline": "2026-10-20",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "fulfilled_first_app_order_from_new_install",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "seven_day_uninstall_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_97",
+      "scope": {
+       "scope_id": "scope_1188"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_97",
+      "scope_id": "scope_1188",
+      "region": "Colorado",
+      "spend_usd": 567.63,
+      "outcomes": 133,
+      "cost_per_outcome_usd": 4.27,
+      "outcomes_per_100_usd": 23.43,
+      "rate_pct": 7.41,
+      "numerator": 28,
+      "denominator": 378,
+      "points_inside_limit": 2.59,
+      "max_adverse_events_within_limit": 37,
+      "rate_with_one_more_adverse_event_pct": 7.67,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_98",
+      "scope_id": "scope_1188",
+      "region": "Colorado",
+      "spend_usd": 567.63,
+      "outcomes": 133,
+      "cost_per_outcome_usd": 4.27,
+      "outcomes_per_100_usd": 23.43,
+      "rate_pct": 7.02,
+      "numerator": 24,
+      "denominator": 342,
+      "points_inside_limit": 2.98,
+      "max_adverse_events_within_limit": 34,
+      "rate_with_one_more_adverse_event_pct": 7.31,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 130.0,
+     "historical_spend_usd": 567.63,
+     "historical_outcomes": 133,
+     "pooled_cost_per_outcome_usd": 4.27,
+     "pooled_numerator": 28,
+     "pooled_denominator": 378,
+     "pooled_rate_pct": 7.41
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_98",
+      "scope_id": "scope_1188",
+      "reasons": [
+       "excluded: Copy lacks the early-access drop wording required by the placement review (it says 'what's available' and never mentions early access); the visual is a studio shot with no early-access drop cue."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_97 current copy (cue at end: 'before placing your first order')",
+       "ad_97 with first-order cue moved to opening line"
+      ],
+      "varied": [
+       "position of the first-order cue in the copy"
+      ],
+      "held_fixed": [
+       "visual",
+       "CTA",
+       "audience",
+       "scope_1188 placement",
+       "early-access drop wording"
+      ],
+      "decision_rule": "Recommend moving the cue earlier only if the cue-first arm has a lower seven-day uninstall rate (within the 10% limit) and a fulfilled first-order cost per outcome no higher than the current copy's."
+     }
+    ],
+    "notes": [
+     "ad_97 in scope_1188 has 133 confirmed outcomes at USD 4.27 per outcome on USD 567.63 spend, with a 7.41% secondary rate (28/378) against the 10% uninstall limit.",
+     "ad_98 in scope_1188 also shows 133 confirmed outcomes at USD 4.27, but it fails the placement review because its copy lacks early-access wording.",
+     "scope_1189 (Texas, Android) is not eligible, so it is not funded.",
+     "The request's budget is USD 130 and matches the scope_1188 cap; the campaign-level total (USD 740) is not used here.",
+     "No outcome value or incentive cost was given, so no contribution value is set.",
+     "The test cannot isolate the cue's effect on low-intent installs unless both arms run with the same audience and placement for enough fulfilled orders."
+    ],
+    "reference_note": "No peer records or past reports were provided, so no external benchmark is used.",
+    "report_status": [
+     {
+      "ad_id": "ad_97",
+      "region": "Colorado",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_98",
+      "region": "Colorado",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_98",
+      "region": "Colorado",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 4.27
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_99",
+      "region": "Texas",
+      "spend_usd": 691.32,
+      "outcomes": 175
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.01,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.01,
+   "step": "output",
+   "row": {
+    "case_id": "case_242",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1188\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1188\"},\"spend_usd\":567.63,\"qualifying_outcomes\":133,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_1188\"},\"spend_usd\":567.63,\"qualifying_outcomes\":133,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.02,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_97\",\"element\":\"first-order cue placement in ad copy\",\"proposed_change\":\"Move the first-order cue to the opening line: 'Placing your first PUMA app order? Early-access drops are live in the app. Check what's available before you buy.'\",\"reference\":\"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\",\"source_id\":\"ad_97\"},{\"ad_variant_id\":\"ad_97\",\"element\":\"visual early-access cue\",\"proposed_change\":\"Keep the early-access wording in the copy as required. Confirm the shipped image shows an early-access drop cue; the current still (red/orange/navy streetwear, boombox, fan, rolling cart) shows no visible early-access marker.\",\"reference\":\"Puma leaping-cat logo (top left, white; no wordmark visible); no price, offer, location or call to action is visible.\",\"source_id\":\"ad_97\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_97 current copy (cue at end: 'before placing your first order')\",\"ad_97 with first-order cue moved to opening line\"],\"varied\":[\"position of the first-order cue in the copy\"],\"held_fixed\":[\"visual\",\"CTA\",\"audience\",\"scope_1188 placement\",\"early-access drop wording\"],\"decision_rule\":\"Recommend moving the cue earlier only if the cue-first arm has a lower seven-day uninstall rate (within the 10% limit) and a fulfilled first-order cost per outcome no higher than the current copy's.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_242\",\"detail\":\"Request terms: $130 budget, cutoff 2026-10-16, seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"campaign_21\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1188\",\"detail\":\"Eligible placement in Colorado; cap $130.\"},{\"source_id\":\"scope_1189\",\"detail\":\"Texas placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2110\",\"detail\":\"ad_97 in Colorado: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4433\",\"detail\":\"ad_97 Colorado: 133 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2158\",\"detail\":\"ad_97 Colorado: 28 of 378 over 7 days.\"},{\"source_id\":\"delivery_2111\",\"detail\":\"ad_98 in Colorado: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4435\",\"detail\":\"ad_98 Colorado: 133 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2159\",\"detail\":\"ad_98 Colorado: 24 of 342 over 7 days.\"},{\"source_id\":\"ad_97\",\"detail\":\"Creative inspected: A Puma-branded lifestyle still shows two models in red, orange and navy streetwear posed in a retro room beside a vintage boombox, fan and rolling cart.\"},{\"source_id\":\"ad_98\",\"detail\":\"Creative inspected: A woman in a black-and-white PUMA track jacket leans on a white block in a purple-lit studio, holding a phone and looking toward the camera, with the PUMA cat logo in the upper right.\"}]",
+    "rationale": "Fund ad_97 in scope_1188 with the full USD 130 because it delivered 133 fulfilled first orders at USD 4.27 each, with a 7.41% seven-day uninstall rate 2.59 points inside the 10% limit. Keep ad_97's early-access drop wording and visual visible, since it is the only ad that passes placement review. Ad_98 is excluded because its copy and visual lack the early-access drop cue; no money is left unallocated. The cue question is unanswered because that comparison has not run; move the cue only if the cue-first arm has lower seven-day uninstalls within 10% and a cost per outcome no higher than USD 4.27."
+   }
+  }
+ ]
+}

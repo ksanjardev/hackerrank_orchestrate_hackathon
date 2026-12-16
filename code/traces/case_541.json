@@ -1,0 +1,363 @@
+{
+ "case_id": "case_541",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_541",
+    "campaign_id": "campaign_30",
+    "question": "For the Northeast GitHub exercise, reconstruct the opening-line experiment before we assign the next spend. Does the new line improve verified completion for this cohort, and what part of the design would you change if the evidence is inconclusive? Credit a developer’s first verified result for the assigned workflow after installation.",
+    "as_of": "2026-11-14",
+    "decision_deadline": "2026-11-17",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "workflow_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "github.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_250",
+    "scope_251",
+    "scope_252"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_139",
+     "scope_id": "scope_250",
+     "deliveries": [
+      "delivery_711"
+     ],
+     "spend": 425.85,
+     "outcomes": 65,
+     "rate": 10.869565217391305,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1478",
+      "secondary-report_809"
+     ]
+    },
+    {
+     "ad_id": "ad_187",
+     "scope_id": "scope_250",
+     "deliveries": [
+      "delivery_712"
+     ],
+     "spend": 255.5,
+     "outcomes": 30,
+     "rate": 11.11111111111111,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1480",
+      "secondary-report_810"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_541"
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "workflow_verification_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12
+     }
+    ],
+    "test": {
+     "arms": [
+      "arm_01: original first sentence (ad_139 copy)",
+      "arm_02: caption adds 'Verify the assigned workflow result before finishing the exercise.' before the original first sentence"
+     ],
+     "base_ad_id": "ad_139",
+     "varied": [
+      "opening caption line"
+     ],
+     "held_fixed": [
+      "offer and CTA",
+      "same media",
+      "original body copy",
+      "market (Northeast)",
+      "channel (youtube_in_feed)",
+      "delivery dates",
+      "eligibility cohort"
+     ],
+     "decision_rule": "Do not read ab-test_541 as evidence of a lift: the arms are not cleanly isolated. Rerun only if the next test can satisfy: one randomized split inside one delivery; a shared first-install eligibility check for every subject including retry and replay accounts; completion IDs joinable to the original subject keys; refill or late deliveries reported as separate arms, not pooled under the treatment label. Declare the new line a winner only if verified completions per dollar for the caption arm beat the original arm at the pre-set threshold. If the rerun is still inconclusive, keep the incumbent original first sentence.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": null
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_187",
+      "element": "opening caption line",
+      "proposed_change": "Rerun as a single-delivery split: keep the original first sentence of ad_139 as control and add 'Verify the assigned workflow result before finishing the exercise.' as the only change, with joinable subject keys and one eligibility check for all subjects.",
+      "reference": "Verify the assigned workflow result before finishing the exercise.",
+      "source_id": "ab-test_541"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_541": {
+      "varied": [
+       "arm_02 adds the caption line 'Verify the assigned workflow result before finishing the exercise.' before the original first sentence",
+       "arm_02 pooled delivery_712 and refill delivery_713 under the treatment label, so delivery mix and scope differ from arm_01",
+       "arm_01 is the main control delivery with a separately recorded treatment block and an unlinked retry roster"
+      ],
+      "held_fixed": [
+       "offer and CTA",
+       "same media and original body copy",
+       "same market, channel and delivery dates"
+      ],
+      "takeaway": "Cannot isolate the opening line. Retry invitations used an unlinked roster, replay accounts skipped the first-install eligibility check, and completion IDs cannot be joined to subject keys. The refill delivery was recorded separately from the main panel, so arm_02 is not a clean comparison with arm_01. The data do not show that the new line improves verified completion for this cohort."
+     }
+    },
+    "reference_note": "The request asks whether the new line improves verified completion for the Northeast cohort. ab-test_541 is not a fair benchmark for that question because the unlinked retry roster, the shared-eligibility gap, the unjoinable completion IDs and the refill delivery under the treatment label all bias the comparison.",
+    "notes": [
+     "Funding: ad_139 is the cheaper verified option at 6.55 per outcome (65 outcomes on 425.85 USD) versus 8.52 for ad_187 (30 outcomes on 255.5 USD). The scope_250 cap is 130 USD, so the next spend goes to ad_139 under fill mode.",
+     "Secondary limit: ad_139 failure rate is 10.87% and ad_187 is 11.11%, both within the 12% limit. ad_139 has 1.13 points of headroom, and one more adverse event would move it to 11.23%, still within limit.",
+     "The opening-line question is unresolved. ab-test_541 cannot support a lift claim because of the contamination described in the comparison details.",
+     "If the evidence stays inconclusive, the design change is: one randomized split within one delivery, a shared first-install eligibility check for retry and replay accounts, joinable completion keys, and refill or late deliveries reported as separate arms.",
+     "The 3-day decision deadline falls before any rerun could produce a result, so the current spend follows the cost-per-outcome comparison of the two non-test-contaminated performance records without crediting the caption line."
+    ]
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_139",
+     "scope": {
+      "scope_id": "scope_250"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_541",
+     "campaign_id": "campaign_30",
+     "question": "For the Northeast GitHub exercise, reconstruct the opening-line experiment before we assign the next spend. Does the new line improve verified completion for this cohort, and what part of the design would you change if the evidence is inconclusive? Credit a developer’s first verified result for the assigned workflow after installation.",
+     "as_of": "2026-11-14",
+     "decision_deadline": "2026-11-17",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "first_verified_assigned_workflow_after_install",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "workflow_verification_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_139",
+      "scope": {
+       "scope_id": "scope_250"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_139",
+      "scope_id": "scope_250",
+      "region": "Northeast",
+      "spend_usd": 425.85,
+      "outcomes": 65,
+      "cost_per_outcome_usd": 6.55,
+      "outcomes_per_100_usd": 15.26,
+      "rate_pct": 10.87,
+      "numerator": 30,
+      "denominator": 276,
+      "points_inside_limit": 1.13,
+      "max_adverse_events_within_limit": 33,
+      "rate_with_one_more_adverse_event_pct": 11.23,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_187",
+      "scope_id": "scope_250",
+      "region": "Northeast",
+      "spend_usd": 255.5,
+      "outcomes": 30,
+      "cost_per_outcome_usd": 8.52,
+      "outcomes_per_100_usd": 11.74,
+      "rate_pct": 11.11,
+      "numerator": 30,
+      "denominator": 270,
+      "points_inside_limit": 0.89,
+      "max_adverse_events_within_limit": 32,
+      "rate_with_one_more_adverse_event_pct": 11.48,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 130.0,
+     "historical_spend_usd": 425.85,
+     "historical_outcomes": 65,
+     "pooled_cost_per_outcome_usd": 6.55,
+     "pooled_numerator": 30,
+     "pooled_denominator": 276,
+     "pooled_rate_pct": 10.87
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_541",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "arm_02 adds the caption line 'Verify the assigned workflow result before finishing the exercise.' before the original first sentence",
+       "arm_02 pooled delivery_712 and refill delivery_713 under the treatment label, so delivery mix and scope differ from arm_01",
+       "arm_01 is the main control delivery with a separately recorded treatment block and an unlinked retry roster"
+      ],
+      "held_fixed": [
+       "offer and CTA",
+       "same media and original body copy",
+       "same market, channel and delivery dates"
+      ],
+      "finding": "arm_01 (ad_139; delivery_711): 65 outcomes on $425.85 ($6.55 each); workflow_verification_failure_rate 30/276 = 10.87% (meets the 12% limit). arm_02 (ad_187; delivery_712, delivery_713): 120 outcomes on $425.85 ($3.55 each); workflow_verification_failure_rate 55/525 = 10.48% (meets the 12% limit). Cannot isolate the opening line. Retry invitations used an unlinked roster, replay accounts skipped the first-install eligibility check, and completion IDs cannot be joined to subject keys. The refill delivery was recorded separately from the main panel, so arm_02 is not a clean comparison with arm_01. The data do not show that the new line improves verified completion for this cohort."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "arm_01: original first sentence (ad_139 copy)",
+       "arm_02: caption adds 'Verify the assigned workflow result before finishing the exercise.' before the original first sentence"
+      ],
+      "varied": [
+       "opening caption line"
+      ],
+      "held_fixed": [
+       "offer and CTA",
+       "same media",
+       "original body copy",
+       "market (Northeast)",
+       "channel (youtube_in_feed)",
+       "delivery dates",
+       "eligibility cohort"
+      ],
+      "decision_rule": "Do not read ab-test_541 as evidence of a lift: the arms are not cleanly isolated. Rerun only if the next test can satisfy: one randomized split inside one delivery; a shared first-install eligibility check for every subject including retry and replay accounts; completion IDs joinable to the original subject keys; refill or late deliveries reported as separate arms, not pooled under the treatment label. Declare the new line a winner only if verified completions per dollar for the caption arm beat the original arm at the pre-set threshold. If the rerun is still inconclusive, keep the incumbent original first sentence."
+     }
+    ],
+    "notes": [
+     "Funding: ad_139 is the cheaper verified option at 6.55 per outcome (65 outcomes on 425.85 USD) versus 8.52 for ad_187 (30 outcomes on 255.5 USD). The scope_250 cap is 130 USD, so the next spend goes to ad_139 under fill mode.",
+     "Secondary limit: ad_139 failure rate is 10.87% and ad_187 is 11.11%, both within the 12% limit. ad_139 has 1.13 points of headroom, and one more adverse event would move it to 11.23%, still within limit.",
+     "The opening-line question is unresolved. ab-test_541 cannot support a lift claim because of the contamination described in the comparison details.",
+     "If the evidence stays inconclusive, the design change is: one randomized split within one delivery, a shared first-install eligibility check for retry and replay accounts, joinable completion keys, and refill or late deliveries reported as separate arms.",
+     "The 3-day decision deadline falls before any rerun could produce a result, so the current spend follows the cost-per-outcome comparison of the two non-test-contaminated performance records without crediting the caption line."
+    ],
+    "reference_note": "The request asks whether the new line improves verified completion for the Northeast cohort. ab-test_541 is not a fair benchmark for that question because the unlinked retry roster, the shared-eligibility gap, the unjoinable completion IDs and the refill delivery under the treatment label all bias the comparison.",
+    "report_status": [
+     {
+      "ad_id": "ad_139",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_187",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_187",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 8.52
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_140",
+      "region": "West Coast",
+      "spend_usd": 362.05,
+      "outcomes": 145
+     },
+     {
+      "ad_id": "ad_187",
+      "region": "Northeast",
+      "spend_usd": 170.35,
+      "outcomes": 90
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.003,
+   "step": "output",
+   "row": {
+    "case_id": "case_541",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_250\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_250\"},\"spend_usd\":425.85,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10.87,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_187\",\"scope\":{\"scope_id\":\"scope_250\"},\"spend_usd\":255.5,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":11.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_187\",\"element\":\"opening caption line\",\"proposed_change\":\"Rerun as a single-delivery split: keep the original first sentence of ad_139 as control and add 'Verify the assigned workflow result before finishing the exercise.' as the only change, with joinable subject keys and one eligibility check for all subjects.\",\"reference\":\"Verify the assigned workflow result before finishing the exercise.\",\"source_id\":\"ab-test_541\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_541\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"arm_02 adds the caption line 'Verify the assigned workflow result before finishing the exercise.' before the original first sentence\",\"arm_02 pooled delivery_712 and refill delivery_713 under the treatment label, so delivery mix and scope differ from arm_01\",\"arm_01 is the main control delivery with a separately recorded treatment block and an unlinked retry roster\"],\"held_fixed\":[\"offer and CTA\",\"same media and original body copy\",\"same market, channel and delivery dates\"],\"finding\":\"arm_01 (ad_139; delivery_711): 65 outcomes on $425.85 ($6.55 each); workflow_verification_failure_rate 30/276 = 10.87% (meets the 12% limit). arm_02 (ad_187; delivery_712, delivery_713): 120 outcomes on $425.85 ($3.55 each); workflow_verification_failure_rate 55/525 = 10.48% (meets the 12% limit). Cannot isolate the opening line. Retry invitations used an unlinked roster, replay accounts skipped the first-install eligibility check, and completion IDs cannot be joined to subject keys. The refill delivery was recorded separately from the main panel, so arm_02 is not a clean comparison with arm_01. The data do not show that the new line improves verified completion for this cohort.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"arm_01: original first sentence (ad_139 copy)\",\"arm_02: caption adds 'Verify the assigned workflow result before finishing the exercise.' before the original first sentence\"],\"varied\":[\"opening caption line\"],\"held_fixed\":[\"offer and CTA\",\"same media\",\"original body copy\",\"market (Northeast)\",\"channel (youtube_in_feed)\",\"delivery dates\",\"eligibility cohort\"],\"decision_rule\":\"Do not read ab-test_541 as evidence of a lift: the arms are not cleanly isolated. Rerun only if the next test can satisfy: one randomized split inside one delivery; a shared first-install eligibility check for every subject including retry and replay accounts; completion IDs joinable to the original subject keys; refill or late deliveries reported as separate arms, not pooled under the treatment label. Declare the new line a winner only if verified completions per dollar for the caption arm beat the original arm at the pre-set threshold. If the rerun is still inconclusive, keep the incumbent original first sentence.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_541\",\"detail\":\"Request terms: $130 budget, cutoff 2026-11-14, workflow_verification_failure_rate <= 12%.\"},{\"source_id\":\"campaign_30\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_250\",\"detail\":\"Eligible placement in Northeast; cap $130.\"},{\"source_id\":\"scope_251\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"scope_252\",\"detail\":\"Northeast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_711\",\"detail\":\"ad_139 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1478\",\"detail\":\"ad_139 Northeast: 65 qualifying outcomes.\"},{\"source_id\":\"secondary-report_809\",\"detail\":\"ad_139 Northeast: 30 of 276 over 3 days.\"},{\"source_id\":\"delivery_712\",\"detail\":\"ad_187 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1480\",\"detail\":\"ad_187 Northeast: 30 qualifying outcomes.\"},{\"source_id\":\"secondary-report_810\",\"detail\":\"ad_187 Northeast: 30 of 270 over 3 days.\"},{\"source_id\":\"ab-test_541\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "All $130 goes to ad_139, the cheaper option at $6.55 per outcome against $8.52 for ad_187, which cannot be funded because the scope_250 cap is already used. Its 10.87% workflow verification failure rate is inside the 12% limit, with 1.13 points of headroom. Nothing is left unallocated. The data do not show that the new line improves verified completion: ab-test_541 pooled a refill delivery, used an unlinked retry roster, skipped first-install checks for replay accounts, and has completion IDs that cannot be joined to subject keys. If the evidence stays inconclusive, rerun with one randomized split within one delivery, a shared eligibility check, joinable keys, and refill deliveries as separate arms, which cannot finish before the 2026-11-17 deadline."
+   }
+  }
+ ]
+}

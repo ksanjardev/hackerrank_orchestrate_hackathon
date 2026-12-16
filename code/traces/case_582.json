@@ -1,0 +1,264 @@
+{
+ "case_id": "case_582",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_582",
+    "campaign_id": "campaign_16",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for receipt-verified eligible in-store purchases? Use delivery_2331 as the reference extract for this review. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+    "as_of": "2026-05-23",
+    "decision_deadline": "2026-05-25",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "amul.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1346",
+    "scope_1347",
+    "scope_1348",
+    "scope_1349"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_72",
+     "scope_id": "scope_1347",
+     "deliveries": [
+      "delivery_2328"
+     ],
+     "spend": 337.76,
+     "outcomes": 60,
+     "rate": 7.5,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4889",
+      "secondary-report_2344"
+     ]
+    },
+    {
+     "ad_id": "ad_71",
+     "scope_id": "scope_1348",
+     "deliveries": [
+      "delivery_2329"
+     ],
+     "spend": 337.76,
+     "outcomes": 44,
+     "rate": 7.6923076923076925,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4891",
+      "secondary-report_2345"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.001,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "extra_limits": [
+     {
+      "metric": "invalid_campaign_code_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "reference_note": "delivery_2331 is not a usable performance benchmark. The referenced record shows the same copy as ad_72 and the Parbhani region, but its extract has no spend, outcome count or funnel figures. It is dated 2026-04-21, about three weeks before the current deliveries (2026-05-12, outcomes reported 2026-05-15), so the window is not comparable. Its audience matches, but its goal and results cannot be checked from the extract.",
+    "notes": [
+     "Eligible scopes are scope_1347 (Parbhani, ad_72) and scope_1348 (Nashik, ad_71). scope_1346 and scope_1349 are not eligible.",
+     "Current confirmed results: ad_72 in scope_1347 has 60 outcomes on USD 337.76 spend, USD 5.63 per outcome, 7.5% invalid-code rate (limit 10%).",
+     "Current confirmed results: ad_71 in scope_1348 has 44 outcomes on USD 337.76 spend, USD 7.68 per outcome, 7.69% invalid-code rate (limit 10%).",
+     "ad_72 has lower cost per outcome than ad_71 (USD 5.63 vs USD 7.68). Both are in different regions and both have one delivery each, so this comparison is not a controlled test.",
+     "The request sets the budget at USD 150, but the campaign brief states a total of USD 450 with up to USD 220 for testing. This policy uses the USD 150 in the request.",
+     "Each scope has a per-scope spend cap of USD 150, and the room left after the plan is USD 150 for both qualifying scopes."
+    ]
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_72",
+     "scope": {
+      "scope_id": "scope_1347"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.002,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_582",
+     "campaign_id": "campaign_16",
+     "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for receipt-verified eligible in-store purchases? Use delivery_2331 as the reference extract for this review. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+     "as_of": "2026-05-23",
+     "decision_deadline": "2026-05-25",
+     "budget_usd": "150",
+     "objective": "cost_per_outcome",
+     "success_event": "verified_eligible_in_store_purchase",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "invalid_campaign_code_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_72",
+      "scope": {
+       "scope_id": "scope_1347"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_72",
+      "scope_id": "scope_1347",
+      "region": "Parbhani",
+      "spend_usd": 337.76,
+      "outcomes": 60,
+      "cost_per_outcome_usd": 5.63,
+      "outcomes_per_100_usd": 17.76,
+      "rate_pct": 7.5,
+      "numerator": 12,
+      "denominator": 160,
+      "points_inside_limit": 2.5,
+      "max_adverse_events_within_limit": 16,
+      "rate_with_one_more_adverse_event_pct": 8.12,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_71",
+      "scope_id": "scope_1348",
+      "region": "Nashik",
+      "spend_usd": 337.76,
+      "outcomes": 44,
+      "cost_per_outcome_usd": 7.68,
+      "outcomes_per_100_usd": 13.03,
+      "rate_pct": 7.69,
+      "numerator": 20,
+      "denominator": 260,
+      "points_inside_limit": 2.31,
+      "max_adverse_events_within_limit": 26,
+      "rate_with_one_more_adverse_event_pct": 8.08,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 150.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 150.0,
+     "historical_spend_usd": 337.76,
+     "historical_outcomes": 60,
+     "pooled_cost_per_outcome_usd": 5.63,
+     "pooled_numerator": 12,
+     "pooled_denominator": 160,
+     "pooled_rate_pct": 7.5
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Eligible scopes are scope_1347 (Parbhani, ad_72) and scope_1348 (Nashik, ad_71). scope_1346 and scope_1349 are not eligible.",
+     "Current confirmed results: ad_72 in scope_1347 has 60 outcomes on USD 337.76 spend, USD 5.63 per outcome, 7.5% invalid-code rate (limit 10%).",
+     "Current confirmed results: ad_71 in scope_1348 has 44 outcomes on USD 337.76 spend, USD 7.68 per outcome, 7.69% invalid-code rate (limit 10%).",
+     "ad_72 has lower cost per outcome than ad_71 (USD 5.63 vs USD 7.68). Both are in different regions and both have one delivery each, so this comparison is not a controlled test.",
+     "The request sets the budget at USD 150, but the campaign brief states a total of USD 450 with up to USD 220 for testing. This policy uses the USD 150 in the request.",
+     "Each scope has a per-scope spend cap of USD 150, and the room left after the plan is USD 150 for both qualifying scopes."
+    ],
+    "reference_note": "delivery_2331 is not a usable performance benchmark. The referenced record shows the same copy as ad_72 and the Parbhani region, but its extract has no spend, outcome count or funnel figures. It is dated 2026-04-21, about three weeks before the current deliveries (2026-05-12, outcomes reported 2026-05-15), so the window is not comparable. Its audience matches, but its goal and results cannot be checked from the extract.",
+    "report_status": [
+     {
+      "ad_id": "ad_72",
+      "region": "Parbhani",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_71",
+      "region": "Nashik",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_71",
+      "region": "Nashik",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 7.68
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_72",
+      "region": "Parbhani",
+      "spend_usd": 319.0,
+      "outcomes": null
+     },
+     {
+      "ad_id": "ad_71",
+      "region": "Nashik",
+      "spend_usd": 397.84,
+      "outcomes": 100
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.002,
+   "step": "output",
+   "row": {
+    "case_id": "case_582",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1347\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1347\"},\"spend_usd\":337.76,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.63,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1348\"},\"spend_usd\":337.76,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_582\",\"detail\":\"Request terms: $150 budget, cutoff 2026-05-23, invalid_campaign_code_rate <= 10%.\"},{\"source_id\":\"campaign_16\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1346\",\"detail\":\"Parbhani placement is not eligible for this buy.\"},{\"source_id\":\"scope_1347\",\"detail\":\"Eligible placement in Parbhani; cap $150.\"},{\"source_id\":\"scope_1348\",\"detail\":\"Eligible placement in Nashik; cap $150.\"},{\"source_id\":\"scope_1349\",\"detail\":\"Nashik placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2328\",\"detail\":\"ad_72 in Parbhani: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4889\",\"detail\":\"ad_72 Parbhani: 60 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2344\",\"detail\":\"ad_72 Parbhani: 12 of 160 over 3 days.\"},{\"source_id\":\"delivery_2329\",\"detail\":\"ad_71 in Nashik: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4891\",\"detail\":\"ad_71 Nashik: 44 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2345\",\"detail\":\"ad_71 Nashik: 20 of 260 over 3 days.\"},{\"source_id\":\"delivery_2331\",\"detail\":\"delivery_2331 is not a usable performance benchmark. The referenced record shows the same copy as ad_72 and the Parbhani region, but its extract has no spend, outcome count or funnel figures. It is dated 2026-04-21, about three weeks before the current deliveries (2026-05-12, outcomes reported 2026-05-15), so the window is not comparable. Its audience matches, but its goal and results cannot be checked from the extract.\"}]",
+    "rationale": "delivery_2331 is not a usable benchmark: its extract has no spend, outcome or funnel figures, and it is dated 2026-04-21, about three weeks before the current deliveries of 2026-05-12, so its results cannot be checked. The full USD 150 goes to ad_72 in Parbhani (scope_1347), which has 60 confirmed outcomes at USD 5.63 each and a 7.5% invalid-code rate, inside the 10% limit with room for 16 more adverse events. ad_71 in Nashik was not funded because it ranked below the funded ad at USD 7.68 per outcome. Nothing is left unallocated, and the Nashik scope keeps USD 150 of room. Because the two ads ran in different regions, the gap is not a controlled test, so it should be rechecked before scaling."
+   }
+  }
+ ]
+}

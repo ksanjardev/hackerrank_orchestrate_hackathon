@@ -1,0 +1,284 @@
+{
+ "case_id": "case_139",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_139",
+    "campaign_id": "campaign_09",
+    "question": "Can we commit the last $160 today? The client needs retained Fold8 switcher orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+    "as_of": "2026-03-24",
+    "decision_deadline": "2026-03-27",
+    "budget_usd": "160",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_fold8_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "tool:get_brief",
+   "file": "samsung.md"
+  },
+  {
+   "t": 0.005,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_386"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_41",
+     "scope_id": "scope_386",
+     "deliveries": [
+      "delivery_901"
+     ],
+     "spend": 72.82,
+     "outcomes": null,
+     "rate": 7.142857142857143,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1832",
+      "secondary-report_970"
+     ]
+    },
+    {
+     "ad_id": "ad_42",
+     "scope_id": "scope_386",
+     "deliveries": [
+      "delivery_902"
+     ],
+     "spend": 72.82,
+     "outcomes": 11,
+     "rate": 7.407407407407407,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1831",
+      "secondary-report_971"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.005,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.006,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": 9,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "eligible_fold8_return_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "The Google Pixel peer (ad_44) is not a fair benchmark. It promotes a different brand and product, its goal is messaging-feature demo completions and next-step starts rather than retained Fold8 switcher orders, and its audience is Android feature explorers, so it cannot support a cost-per-retained-order comparison.",
+    "notes": [
+     "The request asks to commit the last $160 today, and the scope cap for scope_386 is $160.",
+     "ad_42 has 11 confirmed outcomes, which meets the minimum of 9 for funding, at $6.62 cost per outcome (72.82 spend).",
+     "ad_42 has an ad-level spend ceiling of $80 (limit_85, effective 2026-03-23), so its room left is $80.",
+     "ad_42 return-rate gate: 2 adverse events out of 27 is 7.41%, within the 10% limit. One more adverse event would push it to 11.11%, above the limit, so the gate is tight.",
+     "ad_41 has pending primary status and an open qualification review (outcome count null), with 28 orders placed and 72.82 spent. It has 0 confirmed outcomes, so it cannot be funded as an unproven option until it reaches 9 confirmed outcomes.",
+     "ad_41 return-rate figure is 2 of 28 (7.14%), within the 10% limit, but this does not replace the outcome requirement.",
+     "The request's $160 is the amount to commit today. The campaign brief states a total budget of USD 620 with a USD 310 testing allowance, so the brief's totals are not used as the commitment here.",
+     "No outcome value or incentive cost was given, so no net contribution per outcome is set."
+    ]
+   }
+  },
+  {
+   "t": 0.006,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_42",
+     "scope": {
+      "scope_id": "scope_386"
+     },
+     "allocation_usd": 80
+    }
+   ],
+   "unallocated": 80,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_41",
+     "scope_id": "scope_386",
+     "reasons": [
+      "primary metric pending",
+      "fewer than 9 confirmed outcomes"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.007,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_139",
+     "campaign_id": "campaign_09",
+     "question": "Can we commit the last $160 today? The client needs retained Fold8 switcher orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+     "as_of": "2026-03-24",
+     "decision_deadline": "2026-03-27",
+     "budget_usd": "160",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_eligible_fold8_switcher_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "eligible_fold8_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_42",
+      "scope": {
+       "scope_id": "scope_386"
+      },
+      "allocation_usd": 80
+     }
+    ],
+    "unallocated_usd": 80,
+    "placements": [
+     {
+      "ad_id": "ad_41",
+      "scope_id": "scope_386",
+      "region": "California",
+      "spend_usd": 72.82,
+      "outcomes": null,
+      "rate_pct": 7.14,
+      "numerator": 2,
+      "denominator": 28,
+      "points_inside_limit": 2.86,
+      "max_adverse_events_within_limit": 2,
+      "rate_with_one_more_adverse_event_pct": 10.71,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 80.0
+     },
+     {
+      "ad_id": "ad_42",
+      "scope_id": "scope_386",
+      "region": "California",
+      "spend_usd": 72.82,
+      "outcomes": 11,
+      "cost_per_outcome_usd": 6.62,
+      "outcomes_per_100_usd": 15.11,
+      "rate_pct": 7.41,
+      "numerator": 2,
+      "denominator": 27,
+      "points_inside_limit": 2.59,
+      "max_adverse_events_within_limit": 2,
+      "rate_with_one_more_adverse_event_pct": 11.11,
+      "ad_spend_ceiling_usd": 80.0,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 80.0,
+     "historical_spend_usd": 72.82,
+     "historical_outcomes": 11,
+     "pooled_cost_per_outcome_usd": 6.62,
+     "pooled_numerator": 2,
+     "pooled_denominator": 27,
+     "pooled_rate_pct": 7.41
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_41",
+      "scope_id": "scope_386",
+      "reasons": [
+       "primary metric pending",
+       "fewer than 9 confirmed outcomes"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "The request asks to commit the last $160 today, and the scope cap for scope_386 is $160.",
+     "ad_42 has 11 confirmed outcomes, which meets the minimum of 9 for funding, at $6.62 cost per outcome (72.82 spend).",
+     "ad_42 has an ad-level spend ceiling of $80 (limit_85, effective 2026-03-23), so its room left is $80.",
+     "ad_42 return-rate gate: 2 adverse events out of 27 is 7.41%, within the 10% limit. One more adverse event would push it to 11.11%, above the limit, so the gate is tight.",
+     "ad_41 has pending primary status and an open qualification review (outcome count null), with 28 orders placed and 72.82 spent. It has 0 confirmed outcomes, so it cannot be funded as an unproven option until it reaches 9 confirmed outcomes.",
+     "ad_41 return-rate figure is 2 of 28 (7.14%), within the 10% limit, but this does not replace the outcome requirement.",
+     "The request's $160 is the amount to commit today. The campaign brief states a total budget of USD 620 with a USD 310 testing allowance, so the brief's totals are not used as the commitment here.",
+     "No outcome value or incentive cost was given, so no net contribution per outcome is set."
+    ],
+    "reference_note": "The Google Pixel peer (ad_44) is not a fair benchmark. It promotes a different brand and product, its goal is messaging-feature demo completions and next-step starts rather than retained Fold8 switcher orders, and its audience is Android feature explorers, so it cannot support a cost-per-retained-order comparison.",
+    "report_status": [
+     {
+      "ad_id": "ad_41",
+      "region": "California",
+      "outcome_count": "pending",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": [
+       {
+        "report_id": "outcome-report_1832",
+        "kind": "outcome",
+        "settles_on": "2026-03-28"
+       }
+      ]
+     },
+     {
+      "ad_id": "ad_42",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_41",
+      "region": "California",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": null
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.008,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.008,
+   "step": "output",
+   "row": {
+    "case_id": "case_139",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_386\"},\"allocation_usd\":80}]",
+    "unallocated_budget_usd": 80,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_386\"},\"spend_usd\":72.82,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_386\"},\"spend_usd\":72.82,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_139\",\"detail\":\"Request terms: $160 budget, cutoff 2026-03-24, eligible_fold8_return_rate <= 10%.\"},{\"source_id\":\"campaign_09\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_386\",\"detail\":\"Eligible placement in California; cap $160.\"},{\"source_id\":\"delivery_901\",\"detail\":\"ad_41 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1832\",\"detail\":\"ad_41 California: outcome not settled.\"},{\"source_id\":\"secondary-report_970\",\"detail\":\"ad_41 California: 2 of 28 over 7 days.\"},{\"source_id\":\"ad-limit_85\",\"detail\":\"ad_42: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_902\",\"detail\":\"ad_42 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1831\",\"detail\":\"ad_42 California: 11 qualifying outcomes.\"},{\"source_id\":\"secondary-report_971\",\"detail\":\"ad_42 California: 2 of 27 over 7 days.\"}]",
+    "rationale": "No, only $80 can be committed today, all to ad_42 in California. It has 11 confirmed outcomes at $6.62 each and a 7.41% return rate, inside the 10% limit, though one more adverse event would push it to 11.11%. The other $80 stays unallocated because signed limits and results at cutoff leave no other supported booking. ad_41 cannot be funded because its primary metric is pending and it has no confirmed outcomes. Its outcome report settles on 2026-03-28, after the 2026-03-27 decision deadline, so the plan would change only if that report later shows at least 9 confirmed outcomes within the return limit."
+   }
+  }
+ ]
+}

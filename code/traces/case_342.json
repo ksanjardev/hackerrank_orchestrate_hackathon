@@ -1,0 +1,356 @@
+{
+ "case_id": "case_342",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_342",
+    "campaign_id": "campaign_22",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled paid featured-drink orders? Explain which breakdown matters. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+    "as_of": "2026-07-25",
+    "decision_deadline": "2026-07-27",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "paid_pickup_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "chagee.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_859",
+    "scope_860",
+    "scope_861"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_101",
+     "scope_id": "scope_859",
+     "deliveries": [
+      "delivery_1631"
+     ],
+     "spend": 1006.48,
+     "outcomes": 56,
+     "rate": 5.5,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3431",
+      "secondary-report_1700"
+     ]
+    },
+    {
+     "ad_id": "ad_102",
+     "scope_id": "scope_859",
+     "deliveries": [
+      "delivery_1630"
+     ],
+     "spend": 1006.48,
+     "outcomes": 120,
+     "rate": 5.084745762711864,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3429",
+      "secondary-report_1699"
+     ]
+    },
+    {
+     "ad_id": "ad_101",
+     "scope_id": "scope_860",
+     "deliveries": [
+      "delivery_1633"
+     ],
+     "spend": 1006.48,
+     "outcomes": 152,
+     "rate": 5.579399141630901,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3435",
+      "secondary-report_1702"
+     ]
+    },
+    {
+     "ad_id": "ad_102",
+     "scope_id": "scope_860",
+     "deliveries": [
+      "delivery_1632"
+     ],
+     "spend": 1006.48,
+     "outcomes": 48,
+     "rate": 5.172413793103448,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3433",
+      "secondary-report_1701"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.005,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "paid_pickup_cancellation_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "reference_note": "The peer record (Gong cha Vietnam, ad_105) is not a fair benchmark. Its success event is a fulfilled mint drink pickup order, not a featured tiramisu drink order. It runs in Ho Chi Minh City and Hanoi, not Los Angeles or Orange County, and its dates (2026-07-15 and 2026-07-16) do not match the campaign window.",
+    "notes": [
+     "Scope_859 (LA, iOS) has a scope cap of $0 and room_left of $0, so ad_102 in scope_859 ($8.39 per fulfilled order over 120 orders) cannot be funded and ad_101 in scope_859 ($17.97 over 56 orders) cannot be funded.",
+     "Scope_861 (Orange County, Android) is marked ineligible, and there is no performance record for it, so it gets no spend.",
+     "Scope_860 (LA, web) has a $135 cap with $135 room left. Its ad_101 delivered $6.62 per fulfilled order (152 orders on $1,006.48 spend), the lowest cost among eligible placements with room.",
+     "ad_102 in scope_860 delivered $20.97 per fulfilled order (48 orders on $1,006.48 spend), about 3.2 times the cost of ad_101 in the same scope.",
+     "Cancellation rate (secondary metric, limit 8%): ad_101 in scope_860 is at 5.58% (65 of 1,165), inside the limit with room for 93 more adverse events. ad_102 in scope_860 is at 5.17%, also inside the limit.",
+     "Ad copy for ad_101 and ad_102 is identical (\"Which tiramisu tea are you picking up?...\"). The difference between them is the media file, so the performance gap cannot be attributed to copy.",
+     "The breakdown that matters is scope (placement) within the eligible LA web scope. The results are a single delivery per ad over one day (2026-07-08) with outcome snapshots reported 2026-07-11, so they are a short-window read."
+    ]
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_860"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.005,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_342",
+     "campaign_id": "campaign_22",
+     "question": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled paid featured-drink orders? Explain which breakdown matters. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+     "as_of": "2026-07-25",
+     "decision_deadline": "2026-07-27",
+     "budget_usd": "135",
+     "objective": "cost_per_outcome",
+     "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "paid_pickup_cancellation_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_101",
+      "scope": {
+       "scope_id": "scope_860"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_101",
+      "scope_id": "scope_859",
+      "region": "Los Angeles",
+      "spend_usd": 1006.48,
+      "outcomes": 56,
+      "cost_per_outcome_usd": 17.97,
+      "outcomes_per_100_usd": 5.56,
+      "rate_pct": 5.5,
+      "numerator": 66,
+      "denominator": 1200,
+      "points_inside_limit": 2.5,
+      "max_adverse_events_within_limit": 96,
+      "rate_with_one_more_adverse_event_pct": 5.58,
+      "scope_cap_usd": 0.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_102",
+      "scope_id": "scope_859",
+      "region": "Los Angeles",
+      "spend_usd": 1006.48,
+      "outcomes": 120,
+      "cost_per_outcome_usd": 8.39,
+      "outcomes_per_100_usd": 11.92,
+      "rate_pct": 5.08,
+      "numerator": 24,
+      "denominator": 472,
+      "points_inside_limit": 2.92,
+      "max_adverse_events_within_limit": 37,
+      "rate_with_one_more_adverse_event_pct": 5.3,
+      "scope_cap_usd": 0.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_101",
+      "scope_id": "scope_860",
+      "region": "Los Angeles",
+      "spend_usd": 1006.48,
+      "outcomes": 152,
+      "cost_per_outcome_usd": 6.62,
+      "outcomes_per_100_usd": 15.1,
+      "rate_pct": 5.58,
+      "numerator": 65,
+      "denominator": 1165,
+      "points_inside_limit": 2.42,
+      "max_adverse_events_within_limit": 93,
+      "rate_with_one_more_adverse_event_pct": 5.67,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_102",
+      "scope_id": "scope_860",
+      "region": "Los Angeles",
+      "spend_usd": 1006.48,
+      "outcomes": 48,
+      "cost_per_outcome_usd": 20.97,
+      "outcomes_per_100_usd": 4.77,
+      "rate_pct": 5.17,
+      "numerator": 24,
+      "denominator": 464,
+      "points_inside_limit": 2.83,
+      "max_adverse_events_within_limit": 37,
+      "rate_with_one_more_adverse_event_pct": 5.39,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 135.0,
+     "historical_spend_usd": 1006.48,
+     "historical_outcomes": 152,
+     "pooled_cost_per_outcome_usd": 6.62,
+     "pooled_numerator": 65,
+     "pooled_denominator": 1165,
+     "pooled_rate_pct": 5.58
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Scope_859 (LA, iOS) has a scope cap of $0 and room_left of $0, so ad_102 in scope_859 ($8.39 per fulfilled order over 120 orders) cannot be funded and ad_101 in scope_859 ($17.97 over 56 orders) cannot be funded.",
+     "Scope_861 (Orange County, Android) is marked ineligible, and there is no performance record for it, so it gets no spend.",
+     "Scope_860 (LA, web) has a $135 cap with $135 room left. Its ad_101 delivered $6.62 per fulfilled order (152 orders on $1,006.48 spend), the lowest cost among eligible placements with room.",
+     "ad_102 in scope_860 delivered $20.97 per fulfilled order (48 orders on $1,006.48 spend), about 3.2 times the cost of ad_101 in the same scope.",
+     "Cancellation rate (secondary metric, limit 8%): ad_101 in scope_860 is at 5.58% (65 of 1,165), inside the limit with room for 93 more adverse events. ad_102 in scope_860 is at 5.17%, also inside the limit.",
+     "Ad copy for ad_101 and ad_102 is identical (\"Which tiramisu tea are you picking up?...\"). The difference between them is the media file, so the performance gap cannot be attributed to copy.",
+     "The breakdown that matters is scope (placement) within the eligible LA web scope. The results are a single delivery per ad over one day (2026-07-08) with outcome snapshots reported 2026-07-11, so they are a short-window read."
+    ],
+    "reference_note": "The peer record (Gong cha Vietnam, ad_105) is not a fair benchmark. Its success event is a fulfilled mint drink pickup order, not a featured tiramisu drink order. It runs in Ho Chi Minh City and Hanoi, not Los Angeles or Orange County, and its dates (2026-07-15 and 2026-07-16) do not match the campaign window.",
+    "report_status": [
+     {
+      "ad_id": "ad_101",
+      "region": "Los Angeles",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_102",
+      "region": "Los Angeles",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_101",
+      "region": "Los Angeles",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_102",
+      "region": "Los Angeles",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_101",
+      "region": "Los Angeles",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 17.97
+     },
+     {
+      "ad_id": "ad_102",
+      "region": "Los Angeles",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 8.39
+     },
+     {
+      "ad_id": "ad_102",
+      "region": "Los Angeles",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 20.97
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_102",
+      "region": "Orange County",
+      "spend_usd": 2683.84,
+      "outcomes": 144
+     },
+     {
+      "ad_id": "ad_101",
+      "region": "Orange County",
+      "spend_usd": 1901.04,
+      "outcomes": 216
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.008,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.008,
+   "step": "output",
+   "row": {
+    "case_id": "case_342",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_860\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_859\"},\"spend_usd\":1006.48,\"qualifying_outcomes\":56,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":17.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_859\"},\"spend_usd\":1006.48,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.39,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.08,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_860\"},\"spend_usd\":1006.48,\"qualifying_outcomes\":152,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.58,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_860\"},\"spend_usd\":1006.48,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":20.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_342\",\"detail\":\"Request terms: $135 budget, cutoff 2026-07-25, paid_pickup_cancellation_rate <= 8%.\"},{\"source_id\":\"campaign_22\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_859\",\"detail\":\"Eligible placement in Los Angeles; cap $0.\"},{\"source_id\":\"scope_860\",\"detail\":\"Eligible placement in Los Angeles; cap $135.\"},{\"source_id\":\"scope_861\",\"detail\":\"Orange County placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1631\",\"detail\":\"ad_101 in Los Angeles: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3431\",\"detail\":\"ad_101 Los Angeles: 56 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1700\",\"detail\":\"ad_101 Los Angeles: 66 of 1200 over 3 days.\"},{\"source_id\":\"delivery_1630\",\"detail\":\"ad_102 in Los Angeles: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3429\",\"detail\":\"ad_102 Los Angeles: 120 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1699\",\"detail\":\"ad_102 Los Angeles: 24 of 472 over 3 days.\"},{\"source_id\":\"delivery_1633\",\"detail\":\"ad_101 in Los Angeles: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3435\",\"detail\":\"ad_101 Los Angeles: 152 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1702\",\"detail\":\"ad_101 Los Angeles: 65 of 1165 over 3 days.\"},{\"source_id\":\"delivery_1632\",\"detail\":\"ad_102 in Los Angeles: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3433\",\"detail\":\"ad_102 Los Angeles: 48 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1701\",\"detail\":\"ad_102 Los Angeles: 24 of 464 over 3 days.\"}]",
+    "rationale": "The $135 goes to ad_101 in scope_860 (LA web), the eligible placement with room left, at $6.62 per fulfilled featured tiramisu order across 152 orders, the lowest cost among eligible placements with room. Its cancellation rate is 5.58%, inside the 8% limit with room for 93 more adverse events. Nothing is left unallocated because this placement's cap absorbs the full budget. Placement is the breakdown that matters, since ad copy is identical and only the media file and scope differ. The read rests on one day of delivery, and the scope_859 placements, capped at $0, would need reopened room to change this plan."
+   }
+  }
+ ]
+}

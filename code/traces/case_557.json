@@ -1,0 +1,274 @@
+{
+ "case_id": "case_557",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_557",
+    "campaign_id": "campaign_11",
+    "question": "Which additional spend can we actually use for net contribution from retained eligible playsets before the next operating cutoff? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+    "as_of": "2026-12-17",
+    "decision_deadline": "2026-12-20",
+    "budget_usd": "125",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "outcome_value_usd": "26.0",
+    "incentive_cost_usd": "",
+    "secondary_metric": "late_gift_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "barnes-and-noble.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1017",
+    "scope_1018"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_50",
+     "scope_id": "scope_1017",
+     "deliveries": [
+      "delivery_1864"
+     ],
+     "spend": 1175.07,
+     "outcomes": 286,
+     "rate": 5.185185185185185,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3919",
+      "secondary-report_1933"
+     ]
+    },
+    {
+     "ad_id": "ad_51",
+     "scope_id": "scope_1018",
+     "deliveries": [
+      "delivery_1865"
+     ],
+     "spend": 1175.07,
+     "outcomes": 208,
+     "rate": 5.555555555555555,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3921",
+      "secondary-report_1934"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "contribution_by_ad": {
+     "ad_50": 26.0,
+     "ad_51": 26.0
+    },
+    "extra_limits": [
+     {
+      "metric": "late_gift_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "notes": [
+     "Qualifying unit is one paid, fulfilled Barnes & Noble order with an eligible playset kept through the return window, valued at 26.0 USD per unit. No incentive cost is given, so none is deducted.",
+     "The outcome snapshots (outcome-report_3919 and outcome-report_3921) have a null definition, so the evidence does not confirm that the 286 and 208 counts are retained orders after the return window. Treat the contribution as conditional on that confirmation.",
+     "scope_1017 / ad_50: limit ad-limit_429 (effective 2026-12-16) set capacity to 0 with no transfer allowed. The next release, ad-limit_430, takes effect 2026-12-21, after the 2026-12-20 decision deadline, so no additional spend is usable there before the cutoff.",
+     "scope_1018 / ad_51: ad-limit_431 (effective 2026-12-16) allows up to 62 USD of local backup capacity. This is the only additional spend the limits support before the deadline, and it is well below the 125 USD scope cap.",
+     "Current evidence shows ad_51 at 3.6 net value per USD, which is below the 5.33 of ad_50, but ad_50 cannot be funded before the cutoff. Late gift delivery rate has no reported value in the evidence and remains a pending gate under the 8% limit.",
+     "No peer records, completed tests or creative changes were requested, so no test or creative recommendation is included."
+    ],
+    "comparison_details": {}
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_51",
+     "scope": {
+      "scope_id": "scope_1018"
+     },
+     "allocation_usd": 62
+    }
+   ],
+   "unallocated": 63,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.002,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_557",
+     "campaign_id": "campaign_11",
+     "question": "Which additional spend can we actually use for net contribution from retained eligible playsets before the next operating cutoff? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+     "as_of": "2026-12-17",
+     "decision_deadline": "2026-12-20",
+     "budget_usd": "125",
+     "objective": "net_value",
+     "success_event": "retained_eligible_playset_order",
+     "outcome_value_usd": "26.0",
+     "incentive_cost_usd": "",
+     "secondary_metric": "late_gift_delivery_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_51",
+      "scope": {
+       "scope_id": "scope_1018"
+      },
+      "allocation_usd": 62
+     }
+    ],
+    "unallocated_usd": 63,
+    "placements": [
+     {
+      "ad_id": "ad_50",
+      "scope_id": "scope_1017",
+      "region": "Northeast",
+      "spend_usd": 1175.07,
+      "outcomes": 286,
+      "cost_per_outcome_usd": 4.11,
+      "outcomes_per_100_usd": 24.34,
+      "rate_pct": 5.19,
+      "numerator": 35,
+      "denominator": 675,
+      "points_inside_limit": 2.81,
+      "max_adverse_events_within_limit": 54,
+      "rate_with_one_more_adverse_event_pct": 5.33,
+      "net_value_usd": 6260.93,
+      "unit_value_usd": 26.0,
+      "gross_contribution_usd": 7436.0,
+      "net_value_per_usd": 5.33,
+      "net_value_with_one_outcome_reversed_usd": 6234.93,
+      "ad_spend_ceiling_usd": 0.0,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_51",
+      "scope_id": "scope_1018",
+      "region": "Midwest",
+      "spend_usd": 1175.07,
+      "outcomes": 208,
+      "cost_per_outcome_usd": 5.65,
+      "outcomes_per_100_usd": 17.7,
+      "rate_pct": 5.56,
+      "numerator": 31,
+      "denominator": 558,
+      "points_inside_limit": 2.44,
+      "max_adverse_events_within_limit": 44,
+      "rate_with_one_more_adverse_event_pct": 5.73,
+      "net_value_usd": 4232.93,
+      "unit_value_usd": 26.0,
+      "gross_contribution_usd": 5408.0,
+      "net_value_per_usd": 3.6,
+      "net_value_with_one_outcome_reversed_usd": 4206.93,
+      "ad_spend_ceiling_usd": 62.0,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 62.0,
+     "historical_spend_usd": 1175.07,
+     "historical_outcomes": 208,
+     "pooled_cost_per_outcome_usd": 5.65,
+     "pooled_numerator": 31,
+     "pooled_denominator": 558,
+     "pooled_rate_pct": 5.56
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Qualifying unit is one paid, fulfilled Barnes & Noble order with an eligible playset kept through the return window, valued at 26.0 USD per unit. No incentive cost is given, so none is deducted.",
+     "The outcome snapshots (outcome-report_3919 and outcome-report_3921) have a null definition, so the evidence does not confirm that the 286 and 208 counts are retained orders after the return window. Treat the contribution as conditional on that confirmation.",
+     "scope_1017 / ad_50: limit ad-limit_429 (effective 2026-12-16) set capacity to 0 with no transfer allowed. The next release, ad-limit_430, takes effect 2026-12-21, after the 2026-12-20 decision deadline, so no additional spend is usable there before the cutoff.",
+     "scope_1018 / ad_51: ad-limit_431 (effective 2026-12-16) allows up to 62 USD of local backup capacity. This is the only additional spend the limits support before the deadline, and it is well below the 125 USD scope cap.",
+     "Current evidence shows ad_51 at 3.6 net value per USD, which is below the 5.33 of ad_50, but ad_50 cannot be funded before the cutoff. Late gift delivery rate has no reported value in the evidence and remains a pending gate under the 8% limit.",
+     "No peer records, completed tests or creative changes were requested, so no test or creative recommendation is included."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_50",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_51",
+      "region": "Midwest",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_50",
+      "region": "Northeast",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 4.11
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": [
+    20.0,
+    21.0
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "rationale_check",
+   "attempt": 1,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.003,
+   "step": "output",
+   "row": {
+    "case_id": "case_557",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1018\"},\"allocation_usd\":62}]",
+    "unallocated_budget_usd": 63,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1017\"},\"spend_usd\":1175.07,\"qualifying_outcomes\":286,\"primary\":{\"name\":\"net_value\",\"value\":6260.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.19,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1018\"},\"spend_usd\":1175.07,\"qualifying_outcomes\":208,\"primary\":{\"name\":\"net_value\",\"value\":4232.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_557\",\"detail\":\"Request terms: $125 budget, cutoff 2026-12-17, late_gift_delivery_rate <= 8%.\"},{\"source_id\":\"campaign_11\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1017\",\"detail\":\"Eligible placement in Northeast; cap $125.\"},{\"source_id\":\"scope_1018\",\"detail\":\"Eligible placement in Midwest; cap $125.\"},{\"source_id\":\"ad-limit_429\",\"detail\":\"ad_50: Updated operations approval for playset SKU stock before the gift-delivery promise. Availability is local and cannot be transferred.\"},{\"source_id\":\"delivery_1864\",\"detail\":\"ad_50 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3919\",\"detail\":\"ad_50 Northeast: 286 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1933\",\"detail\":\"ad_50 Northeast: 35 of 675 over 3 days.\"},{\"source_id\":\"ad-limit_431\",\"detail\":\"ad_51: Approved local backup capacity.\"},{\"source_id\":\"delivery_1865\",\"detail\":\"ad_51 in Midwest: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3921\",\"detail\":\"ad_51 Midwest: 208 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1934\",\"detail\":\"ad_51 Midwest: 31 of 558 over 3 days.\"}]",
+    "rationale": "Fund ad_51 in the Midwest with the $62 of local backup capacity that ad-limit_431 allows. Its 5.56% late gift delivery rate sits inside the 8% limit with 2.44 points to spare, and it returns 3.6 net value per USD. The remaining $63 stays unallocated because signed limits and results at cutoff leave no other supported booking. ad_50 in the Northeast ranks higher at 5.33 net value per USD, but ad-limit_429 set its capacity to 0 with no transfer, and the next release, ad-limit_430, takes effect 2026-12-21, after the 2026-12-20 decision deadline. Only a change to that limit's timing would make more ad_50 spend usable before the cutoff."
+   }
+  }
+ ]
+}

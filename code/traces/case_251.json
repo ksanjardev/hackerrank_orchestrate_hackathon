@@ -1,0 +1,511 @@
+{
+ "case_id": "case_251",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_251",
+    "campaign_id": "campaign_27",
+    "question": "Review the A/B report for retained orders containing a featured Creme Bar. Can the team apply the proposed creative edit in Northeast before the next flight? Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+    "as_of": "2026-05-08",
+    "decision_deadline": "2026-05-12",
+    "budget_usd": "160",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "featured_bar_substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "hersheys.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_235",
+    "scope_236"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_127",
+     "scope_id": "scope_235",
+     "deliveries": [
+      "delivery_687"
+     ],
+     "spend": 596.4,
+     "outcomes": 98,
+     "rate": 8.791208791208792,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1430",
+      "secondary-report_784"
+     ]
+    },
+    {
+     "ad_id": "ad_183",
+     "scope_id": "scope_235",
+     "deliveries": [
+      "delivery_688"
+     ],
+     "spend": 596.4,
+     "outcomes": 161,
+     "rate": 8.771929824561404,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1432",
+      "secondary-report_785"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_251"
+   ]
+  },
+  {
+   "t": 0.309,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_183",
+   "result": {
+    "ad_id": "ad_183",
+    "brand": "Hershey’s",
+    "source": "campaign",
+    "copy": "Look for the Affogato Creme Bar in your retailer’s current stock.\nPick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.",
+    "cta": "Shop Now",
+    "media_path": "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A vertical subway-themed ad for the new HERSHEY'S Creme Bars shows people on a train eating and holding the bars, with dance moves and a closing title card announcing the product.",
+     "on_screen_text": [
+      "HERSHEY'S",
+      "NEW",
+      "HERSHEY'S",
+      "Creme Bars",
+      "Jersey Ave / Broadway Junction / Brooklyn platform sign (partially legible: \"Broadway Junction\" area sign with \"C\" and \"Jamaica\" type text, not fully readable)",
+      "HERSHEY'S Creme Bars wrapper text: \"Hershey's\" printed on bar wrappers, with a second variant wrapper in purple/white reading \"HERSHEY'S\" and a partially legible flavour word"
+     ],
+     "scenes": [
+      {
+       "segment": "0-15.015s, frame at 0.47s",
+       "shows": "Woman with blonde hair and clear-framed glasses, yellow cropped polo-style top with white collar, black shoulder bag, holding a bar in its gold/tan wrapper up near her face on a subway car with other passengers blurred behind her."
+      },
+      {
+       "segment": "0-15.015s, frame at 1.41s",
+       "shows": "Close-up of the same woman biting into a chocolate bar with its silver-foil wrapper partly peeled; the bar is brown with a creamy filling visible."
+      },
+      {
+       "segment": "0-15.015s, frame at 2.35s",
+       "shows": "Extreme close-up of the woman's face in glasses with a chocolate bar with a creamy filling near her mouth, filling drips from the bar."
+      },
+      {
+       "segment": "0-15.015s, frame at 3.28s",
+       "shows": "Woman in yellow top dancing on a subway car, one hand raised with a bar, gold hoop earrings, black skirt; passengers in background."
+      },
+      {
+       "segment": "0-15.015s, frame at 4.22s",
+       "shows": "Wide low-angle shot of the subway car with the woman in yellow standing at centre, a performer in red feathered outfit in foreground, passengers seated and standing."
+      },
+      {
+       "segment": "0-15.015s, frame at 5.16s",
+       "shows": "Woman with dark bangs and black leather jacket over white high-neck top and studded black belt, one arm raised on a pole, passengers in denim jacket behind her."
+      },
+      {
+       "segment": "0-15.015s, frame at 6.10s",
+       "shows": "Woman with long highlighted hair and a beaded choker sits on a blue subway seat, holding a bar, with a teal fringed bag beside her."
+      },
+      {
+       "segment": "0-15.015s, frame at 7.04s",
+       "shows": "Bald man with reddish beard and glasses in a dark jacket over a turtleneck, pointing up and holding a HERSHEY'S bar in its wrapper; a woman's hand and arm visible at left."
+      },
+      {
+       "segment": "0-15.015s, frame at 7.98s",
+       "shows": "Upside-down frame of a woman with dark hair and red lipstick in red-lit subway car, gripping a pole."
+      },
+      {
+       "segment": "0-15.015s, frame at 8.92s",
+       "shows": "Rotated frame of a woman with dark hair and red lipstick in a black top holding a pole on the subway."
+      },
+      {
+       "segment": "0-15.015s, frame at 9.85s",
+       "shows": "Woman with long dark wavy hair in black leather jacket over teal top, walking on a subway platform; platform signage visible at upper left."
+      },
+      {
+       "segment": "0-15.015s, frame at 10.79s",
+       "shows": "Same woman on platform in black leather jacket and teal top with long drop earrings, raising a bar by its wrapper; a train passes blurred behind her."
+      },
+      {
+       "segment": "0-15.015s, frame at 11.73s",
+       "shows": "Two hands holding HERSHEY'S bars, one brown-wrapped on left and one purple-and-white wrapper on right, over a blurred train background; large title card 'NEW HERSHEY'S Creme Bars' centred."
+      },
+      {
+       "segment": "0-15.015s, frame at 12.67s",
+       "shows": "Same two-hand bar presentation with title card 'NEW HERSHEY'S Creme Bars' over blurred train motion."
+      },
+      {
+       "segment": "0-15.015s, frame at 13.61s",
+       "shows": "Two hands holding the bars toward each other with the title card 'NEW HERSHEY'S Creme Bars' centred over the blurred train."
+      },
+      {
+       "segment": "0-15.015s, frame at 14.55s",
+       "shows": "Two hands holding bars apart with title card 'NEW HERSHEY'S Creme Bars' over a fading blurred train background."
+      }
+     ],
+     "details": [
+      "Product: new HERSHEY'S Creme Bars; two wrapper variants visible, a brown/gold HERSHEY'S wrapper and a purple-and-white HERSHEY'S wrapper with a flavour word that is not fully legible.",
+      "Bars are shown in full wrappers and as bitten or unwrapped pieces showing a creamy filling.",
+      "Setting is a subway car and a subway platform; no street address or offer is visible.",
+      "Product fills a small part of most frames, with the product prominent in the close-ups and the final title-card frames.",
+      "Final frames carry the 'NEW HERSHEY'S Creme Bars' title card centred over the product."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.576,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_127",
+   "result": {
+    "ad_id": "ad_127",
+    "brand": "Hershey’s",
+    "source": "campaign",
+    "copy": "Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.",
+    "cta": "Shop Now",
+    "media_path": "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A vertical subway-themed ad for the new HERSHEY'S Creme Bars shows people on a train eating and holding the bars, with dance moves and a closing title card announcing the product.",
+     "on_screen_text": [
+      "HERSHEY'S",
+      "NEW",
+      "HERSHEY'S",
+      "Creme Bars",
+      "Jersey Ave / Broadway Junction / Brooklyn platform sign (partially legible: \"Broadway Junction\" area sign with \"C\" and \"Jamaica\" type text, not fully readable)",
+      "HERSHEY'S Creme Bars wrapper text: \"Hershey's\" printed on bar wrappers, with a second variant wrapper in purple/white reading \"HERSHEY'S\" and a partially legible flavour word"
+     ],
+     "scenes": [
+      {
+       "segment": "0-15.015s, frame at 0.47s",
+       "shows": "Woman with blonde hair and clear-framed glasses, yellow cropped polo-style top with white collar, black shoulder bag, holding a bar in its gold/tan wrapper up near her face on a subway car with other passengers blurred behind her."
+      },
+      {
+       "segment": "0-15.015s, frame at 1.41s",
+       "shows": "Close-up of the same woman biting into a chocolate bar with its silver-foil wrapper partly peeled; the bar is brown with a creamy filling visible."
+      },
+      {
+       "segment": "0-15.015s, frame at 2.35s",
+       "shows": "Extreme close-up of the woman's face in glasses with a chocolate bar with a creamy filling near her mouth, filling drips from the bar."
+      },
+      {
+       "segment": "0-15.015s, frame at 3.28s",
+       "shows": "Woman in yellow top dancing on a subway car, one hand raised with a bar, gold hoop earrings, black skirt; passengers in background."
+      },
+      {
+       "segment": "0-15.015s, frame at 4.22s",
+       "shows": "Wide low-angle shot of the subway car with the woman in yellow standing at centre, a performer in red feathered outfit in foreground, passengers seated and standing."
+      },
+      {
+       "segment": "0-15.015s, frame at 5.16s",
+       "shows": "Woman with dark bangs and black leather jacket over white high-neck top and studded black belt, one arm raised on a pole, passengers in denim jacket behind her."
+      },
+      {
+       "segment": "0-15.015s, frame at 6.10s",
+       "shows": "Woman with long highlighted hair and a beaded choker sits on a blue subway seat, holding a bar, with a teal fringed bag beside her."
+      },
+      {
+       "segment": "0-15.015s, frame at 7.04s",
+       "shows": "Bald man with reddish beard and glasses in a dark jacket over a turtleneck, pointing up and holding a HERSHEY'S bar in its wrapper; a woman's hand and arm visible at left."
+      },
+      {
+       "segment": "0-15.015s, frame at 7.98s",
+       "shows": "Upside-down frame of a woman with dark hair and red lipstick in red-lit subway car, gripping a pole."
+      },
+      {
+       "segment": "0-15.015s, frame at 8.92s",
+       "shows": "Rotated frame of a woman with dark hair and red lipstick in a black top holding a pole on the subway."
+      },
+      {
+       "segment": "0-15.015s, frame at 9.85s",
+       "shows": "Woman with long dark wavy hair in black leather jacket over teal top, walking on a subway platform; platform signage visible at upper left."
+      },
+      {
+       "segment": "0-15.015s, frame at 10.79s",
+       "shows": "Same woman on platform in black leather jacket and teal top with long drop earrings, raising a bar by its wrapper; a train passes blurred behind her."
+      },
+      {
+       "segment": "0-15.015s, frame at 11.73s",
+       "shows": "Two hands holding HERSHEY'S bars, one brown-wrapped on left and one purple-and-white wrapper on right, over a blurred train background; large title card 'NEW HERSHEY'S Creme Bars' centred."
+      },
+      {
+       "segment": "0-15.015s, frame at 12.67s",
+       "shows": "Same two-hand bar presentation with title card 'NEW HERSHEY'S Creme Bars' over blurred train motion."
+      },
+      {
+       "segment": "0-15.015s, frame at 13.61s",
+       "shows": "Two hands holding the bars toward each other with the title card 'NEW HERSHEY'S Creme Bars' centred over the blurred train."
+      },
+      {
+       "segment": "0-15.015s, frame at 14.55s",
+       "shows": "Two hands holding bars apart with title card 'NEW HERSHEY'S Creme Bars' over a fading blurred train background."
+      }
+     ],
+     "details": [
+      "Product: new HERSHEY'S Creme Bars; two wrapper variants visible, a brown/gold HERSHEY'S wrapper and a purple-and-white HERSHEY'S wrapper with a flavour word that is not fully legible.",
+      "Bars are shown in full wrappers and as bitten or unwrapped pieces showing a creamy filling.",
+      "Setting is a subway car and a subway platform; no street address or offer is visible.",
+      "Product fills a small part of most frames, with the product prominent in the close-ups and the final title-card frames.",
+      "Final frames carry the 'NEW HERSHEY'S Creme Bars' title card centred over the product."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.577,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "featured_bar_substitution_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_183",
+      "element": "opening line of ad caption (Northeast flight)",
+      "proposed_change": "Apply the tested Arm B caption to the Northeast flight: open with \"Look for the Affogato Creme Bar in your retailer's current stock.\" and keep the existing body copy, \"Shop Now\" CTA and media asset unchanged.",
+      "reference": "\"Look for the Affogato Creme Bar in your retailer's current stock.\" (opening line of ad_183 caption; ad_127 caption opens with \"Pick up an Affogato HERSHEY'S Creme Bar on your next grocery order.\")",
+      "source_id": "ab-test_251"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_251": {
+      "varied": [
+       "Opening caption line \"Look for the Affogato Creme Bar in your retailer's current stock.\" added in Arm B (ad_183) only; Arm A (ad_127) caption opens with the original \"Pick up an Affogato...\" line"
+      ],
+      "held_fixed": [
+       "audience (Shoppers looking for Creme Bars at participating retailers)",
+       "platform and placement (Facebook feed)",
+       "region (Northeast)",
+       "delivery date (2026-04-22)",
+       "media asset (creme-bars-15s-1419606686685883.mp4)",
+       "offer",
+       "original body copy",
+       "CTA label (Shop Now)",
+       "total arm spend (596.4 USD each)"
+      ],
+      "takeaway": "Supports that the added opening line goes with a higher share of featured-Creme-Bar orders that are retained (36.59% vs 20.04% of featured-bar orders) and a lower cost per retained order (3.70 vs 6.09 USD), with substitution rates nearly equal (8.77% vs 8.79%). It cannot fully isolate the line from delivery-level differences: each arm ran as its own delivery record (delivery_688 vs delivery_687) on a single day, and the outcome snapshot definition is null, though the qualifying-share funnel reconciles to the reported counts (489 x 20.04% = 98; 440 x 36.59% = 161)."
+     }
+    },
+    "notes": [
+     "Treatment (ad_183) retained orders: 161 vs control (ad_127) 98; cost per retained featured-Creme-Bar order 3.70 USD vs 6.09 USD.",
+     "Qualifying share of featured-bar orders: 36.59% (ad_183) vs 20.04% (ad_127).",
+     "Substitution rate (featured_bar_substitution_rate): 8.77% (ad_183, 35/399) and 8.79% (ad_127, 40/455); both within the 10% limit, with about 1.2 points of headroom.",
+     "No written placement, clearance or location rule was found in the inspected creatives; the Northeast edit is not excluded. The subway visuals show no street address or offer.",
+     "Only scope_235 (Northeast, Facebook feed, iOS) is eligible; scope_236 (Midwest) is ineligible, so the edit applies to Northeast only.",
+     "Discrepancy to resolve before the flight: the completed arms each recorded 596.4 USD of spend, which exceeds the 160 USD scope cap and the 160 USD budget_usd in the request, and the campaign brief shows a 620 USD total budget with up to 310 USD for testing.",
+     "Decision deadline is 2026-05-12; as of 2026-05-08 the evidence is a single-day test with reported outcomes dated 2026-04-27."
+    ]
+   }
+  },
+  {
+   "t": 0.577,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_183",
+     "scope": {
+      "scope_id": "scope_235"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.577,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_251",
+     "campaign_id": "campaign_27",
+     "question": "Review the A/B report for retained orders containing a featured Creme Bar. Can the team apply the proposed creative edit in Northeast before the next flight? Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+     "as_of": "2026-05-08",
+     "decision_deadline": "2026-05-12",
+     "budget_usd": "160",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_order_with_featured_creme_bar",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "featured_bar_substitution_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_183",
+      "scope": {
+       "scope_id": "scope_235"
+      },
+      "allocation_usd": 160
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_127",
+      "scope_id": "scope_235",
+      "region": "Northeast",
+      "spend_usd": 596.4,
+      "outcomes": 98,
+      "cost_per_outcome_usd": 6.09,
+      "outcomes_per_100_usd": 16.43,
+      "rate_pct": 8.79,
+      "numerator": 40,
+      "denominator": 455,
+      "points_inside_limit": 1.21,
+      "max_adverse_events_within_limit": 45,
+      "rate_with_one_more_adverse_event_pct": 9.01,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_183",
+      "scope_id": "scope_235",
+      "region": "Northeast",
+      "spend_usd": 596.4,
+      "outcomes": 161,
+      "cost_per_outcome_usd": 3.7,
+      "outcomes_per_100_usd": 27.0,
+      "rate_pct": 8.77,
+      "numerator": 35,
+      "denominator": 399,
+      "points_inside_limit": 1.23,
+      "max_adverse_events_within_limit": 39,
+      "rate_with_one_more_adverse_event_pct": 9.02,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 160.0,
+     "historical_spend_usd": 596.4,
+     "historical_outcomes": 161,
+     "pooled_cost_per_outcome_usd": 3.7,
+     "pooled_numerator": 35,
+     "pooled_denominator": 399,
+     "pooled_rate_pct": 8.77
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_251",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "Opening caption line \"Look for the Affogato Creme Bar in your retailer's current stock.\" added in Arm B (ad_183) only; Arm A (ad_127) caption opens with the original \"Pick up an Affogato...\" line"
+      ],
+      "held_fixed": [
+       "audience (Shoppers looking for Creme Bars at participating retailers)",
+       "platform and placement (Facebook feed)",
+       "region (Northeast)",
+       "delivery date (2026-04-22)",
+       "media asset (creme-bars-15s-1419606686685883.mp4)",
+       "offer",
+       "original body copy",
+       "CTA label (Shop Now)",
+       "total arm spend (596.4 USD each)"
+      ],
+      "finding": "arm_01 (ad_127; delivery_687): 98 outcomes on $596.4 ($6.09 each); featured_bar_substitution_rate 40/455 = 8.79% (meets the 10% limit). arm_02 (ad_183; delivery_688): 161 outcomes on $596.4 ($3.70 each); featured_bar_substitution_rate 35/399 = 8.77% (meets the 10% limit). Supports that the added opening line goes with a higher share of featured-Creme-Bar orders that are retained (36.59% vs 20.04% of featured-bar orders) and a lower cost per retained order (3.70 vs 6.09 USD), with substitution rates nearly equal (8.77% vs 8.79%). It cannot fully isolate the line from delivery-level differences: each arm ran as its own delivery record (delivery_688 vs delivery_687) on a single day, and the outcome snapshot definition is null, though the qualifying-share funnel reconciles to the reported counts (489 x 20.04% = 98; 440 x 36.59% = 161)."
+     }
+    ],
+    "notes": [
+     "Treatment (ad_183) retained orders: 161 vs control (ad_127) 98; cost per retained featured-Creme-Bar order 3.70 USD vs 6.09 USD.",
+     "Qualifying share of featured-bar orders: 36.59% (ad_183) vs 20.04% (ad_127).",
+     "Substitution rate (featured_bar_substitution_rate): 8.77% (ad_183, 35/399) and 8.79% (ad_127, 40/455); both within the 10% limit, with about 1.2 points of headroom.",
+     "No written placement, clearance or location rule was found in the inspected creatives; the Northeast edit is not excluded. The subway visuals show no street address or offer.",
+     "Only scope_235 (Northeast, Facebook feed, iOS) is eligible; scope_236 (Midwest) is ineligible, so the edit applies to Northeast only.",
+     "Discrepancy to resolve before the flight: the completed arms each recorded 596.4 USD of spend, which exceeds the 160 USD scope cap and the 160 USD budget_usd in the request, and the campaign brief shows a 620 USD total budget with up to 310 USD for testing.",
+     "Decision deadline is 2026-05-12; as of 2026-05-08 the evidence is a single-day test with reported outcomes dated 2026-04-27."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_127",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_183",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_127",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 6.09
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_128",
+      "region": "Midwest",
+      "spend_usd": 506.94,
+      "outcomes": 196
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.578,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.578,
+   "step": "output",
+   "row": {
+    "case_id": "case_251",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_183\",\"scope\":{\"scope_id\":\"scope_235\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_235\"},\"spend_usd\":596.4,\"qualifying_outcomes\":98,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.09,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":8.79,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_183\",\"scope\":{\"scope_id\":\"scope_235\"},\"spend_usd\":596.4,\"qualifying_outcomes\":161,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.7,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":8.77,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_183\",\"element\":\"opening line of ad caption (Northeast flight)\",\"proposed_change\":\"Apply the tested Arm B caption to the Northeast flight: open with \\\"Look for the Affogato Creme Bar in your retailer's current stock.\\\" and keep the existing body copy, \\\"Shop Now\\\" CTA and media asset unchanged.\",\"reference\":\"\\\"Look for the Affogato Creme Bar in your retailer's current stock.\\\" (opening line of ad_183 caption; ad_127 caption opens with \\\"Pick up an Affogato HERSHEY'S Creme Bar on your next grocery order.\\\")\",\"source_id\":\"ab-test_251\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_251\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening caption line \\\"Look for the Affogato Creme Bar in your retailer's current stock.\\\" added in Arm B (ad_183) only; Arm A (ad_127) caption opens with the original \\\"Pick up an Affogato...\\\" line\"],\"held_fixed\":[\"audience (Shoppers looking for Creme Bars at participating retailers)\",\"platform and placement (Facebook feed)\",\"region (Northeast)\",\"delivery date (2026-04-22)\",\"media asset (creme-bars-15s-1419606686685883.mp4)\",\"offer\",\"original body copy\",\"CTA label (Shop Now)\",\"total arm spend (596.4 USD each)\"],\"finding\":\"arm_01 (ad_127; delivery_687): 98 outcomes on $596.4 ($6.09 each); featured_bar_substitution_rate 40/455 = 8.79% (meets the 10% limit). arm_02 (ad_183; delivery_688): 161 outcomes on $596.4 ($3.70 each); featured_bar_substitution_rate 35/399 = 8.77% (meets the 10% limit). Supports that the added opening line goes with a higher share of featured-Creme-Bar orders that are retained (36.59% vs 20.04% of featured-bar orders) and a lower cost per retained order (3.70 vs 6.09 USD), with substitution rates nearly equal (8.77% vs 8.79%). It cannot fully isolate the line from delivery-level differences: each arm ran as its own delivery record (delivery_688 vs delivery_687) on a single day, and the outcome snapshot definition is null, though the qualifying-share funnel reconciles to the reported counts (489 x 20.04% = 98; 440 x 36.59% = 161).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_251\",\"detail\":\"Request terms: $160 budget, cutoff 2026-05-08, featured_bar_substitution_rate <= 10%.\"},{\"source_id\":\"campaign_27\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_235\",\"detail\":\"Eligible placement in Northeast; cap $160.\"},{\"source_id\":\"scope_236\",\"detail\":\"Midwest placement is not eligible for this buy.\"},{\"source_id\":\"delivery_687\",\"detail\":\"ad_127 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1430\",\"detail\":\"ad_127 Northeast: 98 qualifying outcomes.\"},{\"source_id\":\"secondary-report_784\",\"detail\":\"ad_127 Northeast: 40 of 455 over 3 days.\"},{\"source_id\":\"delivery_688\",\"detail\":\"ad_183 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1432\",\"detail\":\"ad_183 Northeast: 161 qualifying outcomes.\"},{\"source_id\":\"secondary-report_785\",\"detail\":\"ad_183 Northeast: 35 of 399 over 3 days.\"},{\"source_id\":\"ab-test_251\",\"detail\":\"Completed comparison used to explain what changed between arms.\"},{\"source_id\":\"ad_183\",\"detail\":\"Creative inspected: A vertical subway-themed ad for the new HERSHEY'S Creme Bars shows people on a train eating and holding the bars, with dance moves and a closing title card announcing the product.\"},{\"source_id\":\"ad_127\",\"detail\":\"Creative inspected: A vertical subway-themed ad for the new HERSHEY'S Creme Bars shows people on a train eating and holding the bars, with dance moves and a closing title card announcing the product.\"}]",
+    "rationale": "Yes, the Northeast caption edit can run: ad_183 receives the full $160 allocation at 3.70 USD per retained featured-Creme-Bar order, versus 6.09 USD for ad_127, which went unfunded because its placement cap was used. Its featured_bar_substitution_rate of 8.77% sits 1.23 points inside the 10% limit and stays within it with one more adverse event, at 9.02%. The test cannot fully isolate the caption line because each arm ran as its own delivery on one day, and the 596.4 USD per-arm spend conflicts with the 160 USD cap, so resolve that before the 2026-05-12 deadline. The edit applies to Northeast only, since Midwest is ineligible."
+   }
+  }
+ ]
+}

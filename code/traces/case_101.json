@@ -1,0 +1,377 @@
+{
+ "case_id": "case_101",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_101",
+    "campaign_id": "campaign_22",
+    "question": "LA store ops has sent the final pickup availability note for CHAGEE. Which image can we put into the placement today, and what visual element should carry over to a refresh? Use the current cancellation review as well. A paid order counts once after a shop fulfills the featured tiramisu drink.",
+    "as_of": "2026-07-24",
+    "decision_deadline": "2026-07-26",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "paid_pickup_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_brief",
+   "file": "chagee.md"
+  },
+  {
+   "t": 0.004,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1113",
+    "scope_1114"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_101",
+     "scope_id": "scope_1113",
+     "deliveries": [
+      "delivery_2006"
+     ],
+     "spend": 709.17,
+     "outcomes": 161,
+     "rate": 5.172413793103448,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4215",
+      "secondary-report_2069"
+     ]
+    },
+    {
+     "ad_id": "ad_102",
+     "scope_id": "scope_1113",
+     "deliveries": [
+      "delivery_2005"
+     ],
+     "spend": 709.17,
+     "outcomes": 161,
+     "rate": 5.882352941176471,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4213",
+      "secondary-report_2068"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.016,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_101",
+   "result": {
+    "ad_id": "ad_101",
+    "brand": "CHAGEE",
+    "source": "campaign",
+    "copy": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+    "cta": null,
+    "media_path": "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A single static Chagee ad image comparing two tea'ramisu Matcha Latte variants, one without a cap and one with a silky cap, shown as labelled cups in a polaroid-style frame.",
+     "on_screen_text": [
+      "CHAGEE",
+      "tea'ramisu Matcha Latte",
+      "(earthy, creamy, smooth)",
+      "1",
+      "tiramisu base",
+      "Matcha tea base",
+      "2",
+      "Silky cap",
+      "tea'ramisu Matcha Latte with Cap",
+      "(layered, creamy, indulgent)"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Beige background with a brown polaroid-style photo panel. Inside the panel, two drink cups sit on a dark brown backdrop. Left: a clear plastic cup with a green matcha layer on top, a cream lower layer, and a green foam top, labelled 'CHAGEE', with the callout '1' and 'Matcha tea base'. Right: an opaque green-and-cream cup with a brown cocoa-style lid or cap, labelled 'CHAGEE', with the callout '2', 'tiramisu base' pointing to the cream layer, and 'Silky cap' pointing to the brown cap. Headline above reads 'tea'ramisu Matcha Latte' with the subline '(earthy, creamy, smooth)'; footer reads 'tea'ramisu Matcha Latte with Cap' with '(layered, creamy, indulgent)'. No people, no price, no offer, no address, no call to action visible."
+      }
+     ],
+     "details": [
+      "Two variants shown: tea'ramisu Matcha Latte (variant 1, clear cup, green foam top) and tea'ramisu Matcha Latte with Cap (variant 2, opaque cup, brown silky cap).",
+      "Colour cues: green matcha layers, cream/beige tiramisu-style layer, brown cap.",
+      "No location, address, offer, or price visible.",
+      "Drinks are not worn or held; they are shown as product cups. The cups fill the central photo panel, and the panel occupies most of the central portion of the square frame."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.025,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_102",
+   "result": {
+    "ad_id": "ad_102",
+    "brand": "CHAGEE",
+    "source": "campaign",
+    "copy": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+    "cta": null,
+    "media_path": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A static CHAGEE ad shows a tall clear cup of iced milk tea topped with a cocoa-dusted cream cap, annotated with handwritten callouts for a 'tea'ramisu Da Hong Pao Milk tea with Cap' product.",
+     "on_screen_text": [
+      "CHAGEE",
+      "layered, creamy, indulgent",
+      "silky cap & cocoa dusting",
+      "tiramisu base",
+      "Da Hong Pao tea",
+      "tea'ramisu Da Hong Pao",
+      "Milk tea with Cap"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Top: red CHAGEE logo. Centre: a Polaroid-style framed photo of a clear plastic cup of beige milk tea with ice cubes visible near the top, a dark brown cocoa-dusted cream cap on the lid, and the white 'CHAGEE' wordmark printed on the cup. The cup sits on a dark brown fabric backdrop. A second, smaller Polaroid-style frame overlaps at lower right, showing a close-up of smooth orange-amber liquid with swirl patterns, labelled Da Hong Pao tea. Handwritten annotations with arrows point to the cap, the cup base, and the tea frame. Beige textured background; large script product name at bottom."
+      }
+     ],
+     "details": [
+      "Product: tea'ramisu Da Hong Pao Milk tea with Cap, from CHAGEE",
+      "Cup is clear with a beige milk-tea body, ice visible, and a dark cocoa-dusted cream cap",
+      "Tiramisu base is labelled at the bottom of the cup",
+      "Da Hong Pao tea is shown as a smaller inset photo of amber-orange liquid",
+      "Product fills the central frame roughly half the image height; no location, address, or price is shown",
+      "No person is shown holding or drinking the product"
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.026,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_101",
+      "scope_id": "scope_1113",
+      "reason": "Placement sign-off of 2026-07-23 allows only a single served cocoa-topped Da Hong Pao cup. ad_101 shows a matcha hero and two served drinks, which the sign-off places outside the placement.",
+      "source_id": "ad-limit_653"
+     }
+    ],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "paid_pickup_cancellation_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_102",
+      "element": "Single served Da Hong Pao cup with a dark cocoa-dusted cream cap, plus the small amber Da Hong Pao tea inset",
+      "proposed_change": "Carry the single cocoa-dusted cream cap on one served Da Hong Pao cup, and keep the Da Hong Pao tea as a small inset, into the refresh. Do not add a second served drink or a matcha hero.",
+      "reference": "On-screen text 'silky cap & cocoa dusting' with the dark brown cocoa-dusted cream cap on the single clear cup, and the smaller 'Da Hong Pao tea' inset frame.",
+      "source_id": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg"
+     }
+    ],
+    "comparison_details": {},
+    "reference_note": "The Gong cha Vietnam peer (ad_105) is not a fair benchmark. It is a mint-drink campaign in Ho Chi Minh City and Hanoi, with a different product, market and audience, so it is not used for funding or for the CHAGEE result.",
+    "notes": [
+     "ad_101 is excluded from the placement because the 2026-07-23 sign-off (ad-limit_653) rules out matcha heroes and two served drinks. Its earlier 2026-07-20 limit is superseded.",
+     "ad_102 is the only creative that meets the 2026-07-23 placement rule. It shows one served Da Hong Pao cup with a cocoa-dusted cap and a small tea inset.",
+     "ad_102 has a paid pickup cancellation rate of 5.88% (21 of 357 featured orders), which is inside the 8% limit. One more adverse event would give 6.16%, still inside the limit.",
+     "Both ads report 161 confirmed outcomes at USD 4.40 cost per outcome in the performance record, on USD 709.17 spend each; code applies the USD 135 scope cap.",
+     "The outcome count is 161 out of 406 featured-drink orders for ad_101 and out of 357 for ad_102, so the qualifying-order rate is 39.66% and 45.1% respectively.",
+     "No completed A/B tests are in the evidence, so no test is set up for the refresh."
+    ]
+   }
+  },
+  {
+   "t": 0.027,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_102",
+     "scope": {
+      "scope_id": "scope_1113"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_101",
+     "scope_id": "scope_1113",
+     "reasons": [
+      "excluded: Placement sign-off of 2026-07-23 allows only a single served cocoa-topped Da Hong Pao cup. ad_101 shows a matcha hero and two served drinks, which the sign-off places outside the placement."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.027,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_101",
+     "campaign_id": "campaign_22",
+     "question": "LA store ops has sent the final pickup availability note for CHAGEE. Which image can we put into the placement today, and what visual element should carry over to a refresh? Use the current cancellation review as well. A paid order counts once after a shop fulfills the featured tiramisu drink.",
+     "as_of": "2026-07-24",
+     "decision_deadline": "2026-07-26",
+     "budget_usd": "135",
+     "objective": "cost_per_outcome",
+     "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "paid_pickup_cancellation_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_102",
+      "scope": {
+       "scope_id": "scope_1113"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_101",
+      "scope_id": "scope_1113",
+      "region": "Los Angeles",
+      "spend_usd": 709.17,
+      "outcomes": 161,
+      "cost_per_outcome_usd": 4.4,
+      "outcomes_per_100_usd": 22.7,
+      "rate_pct": 5.17,
+      "numerator": 21,
+      "denominator": 406,
+      "points_inside_limit": 2.83,
+      "max_adverse_events_within_limit": 32,
+      "rate_with_one_more_adverse_event_pct": 5.42,
+      "ad_spend_ceiling_usd": 135.0,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_102",
+      "scope_id": "scope_1113",
+      "region": "Los Angeles",
+      "spend_usd": 709.17,
+      "outcomes": 161,
+      "cost_per_outcome_usd": 4.4,
+      "outcomes_per_100_usd": 22.7,
+      "rate_pct": 5.88,
+      "numerator": 21,
+      "denominator": 357,
+      "points_inside_limit": 2.12,
+      "max_adverse_events_within_limit": 28,
+      "rate_with_one_more_adverse_event_pct": 6.16,
+      "ad_spend_ceiling_usd": 135.0,
+      "scope_cap_usd": 135.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 135.0,
+     "historical_spend_usd": 709.17,
+     "historical_outcomes": 161,
+     "pooled_cost_per_outcome_usd": 4.4,
+     "pooled_numerator": 21,
+     "pooled_denominator": 357,
+     "pooled_rate_pct": 5.88
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_101",
+      "scope_id": "scope_1113",
+      "reasons": [
+       "excluded: Placement sign-off of 2026-07-23 allows only a single served cocoa-topped Da Hong Pao cup. ad_101 shows a matcha hero and two served drinks, which the sign-off places outside the placement."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "ad_101 is excluded from the placement because the 2026-07-23 sign-off (ad-limit_653) rules out matcha heroes and two served drinks. Its earlier 2026-07-20 limit is superseded.",
+     "ad_102 is the only creative that meets the 2026-07-23 placement rule. It shows one served Da Hong Pao cup with a cocoa-dusted cap and a small tea inset.",
+     "ad_102 has a paid pickup cancellation rate of 5.88% (21 of 357 featured orders), which is inside the 8% limit. One more adverse event would give 6.16%, still inside the limit.",
+     "Both ads report 161 confirmed outcomes at USD 4.40 cost per outcome in the performance record, on USD 709.17 spend each; code applies the USD 135 scope cap.",
+     "The outcome count is 161 out of 406 featured-drink orders for ad_101 and out of 357 for ad_102, so the qualifying-order rate is 39.66% and 45.1% respectively.",
+     "No completed A/B tests are in the evidence, so no test is set up for the refresh."
+    ],
+    "reference_note": "The Gong cha Vietnam peer (ad_105) is not a fair benchmark. It is a mint-drink campaign in Ho Chi Minh City and Hanoi, with a different product, market and audience, so it is not used for funding or for the CHAGEE result.",
+    "report_status": [
+     {
+      "ad_id": "ad_101",
+      "region": "Los Angeles",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_102",
+      "region": "Los Angeles",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_101",
+      "region": "Los Angeles",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 4.4
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_106",
+      "region": "Orange County",
+      "spend_usd": 842.17,
+      "outcomes": 203
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.028,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.028,
+   "step": "output",
+   "row": {
+    "case_id": "case_101",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1113\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_1113\"},\"spend_usd\":709.17,\"qualifying_outcomes\":161,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1113\"},\"spend_usd\":709.17,\"qualifying_outcomes\":161,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_102\",\"element\":\"Single served Da Hong Pao cup with a dark cocoa-dusted cream cap, plus the small amber Da Hong Pao tea inset\",\"proposed_change\":\"Carry the single cocoa-dusted cream cap on one served Da Hong Pao cup, and keep the Da Hong Pao tea as a small inset, into the refresh. Do not add a second served drink or a matcha hero.\",\"reference\":\"On-screen text 'silky cap & cocoa dusting' with the dark brown cocoa-dusted cream cap on the single clear cup, and the smaller 'Da Hong Pao tea' inset frame.\",\"source_id\":\"ad_102\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_101\",\"detail\":\"Request terms: $135 budget, cutoff 2026-07-24, paid_pickup_cancellation_rate <= 8%.\"},{\"source_id\":\"campaign_22\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1113\",\"detail\":\"Eligible placement in Los Angeles; cap $135.\"},{\"source_id\":\"scope_1114\",\"detail\":\"Orange County placement is not eligible for this buy.\"},{\"source_id\":\"ad-limit_653\",\"detail\":\"ad_101: Cross-check this unit against the same placement sign-off. The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement.\"},{\"source_id\":\"delivery_2006\",\"detail\":\"ad_101 in Los Angeles: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4215\",\"detail\":\"ad_101 Los Angeles: 161 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2069\",\"detail\":\"ad_101 Los Angeles: 21 of 406 over 3 days.\"},{\"source_id\":\"ad-limit_650\",\"detail\":\"ad_102: The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement.\"},{\"source_id\":\"delivery_2005\",\"detail\":\"ad_102 in Los Angeles: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4213\",\"detail\":\"ad_102 Los Angeles: 161 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2068\",\"detail\":\"ad_102 Los Angeles: 21 of 357 over 3 days.\"},{\"source_id\":\"ad_101\",\"detail\":\"Creative inspected: A single static Chagee ad image comparing two tea'ramisu Matcha Latte variants, one without a cap and one with a silky cap, shown as labelled cups in a polaroid-style frame.\"},{\"source_id\":\"ad_102\",\"detail\":\"Creative inspected: A static CHAGEE ad shows a tall clear cup of iced milk tea topped with a cocoa-dusted cream cap, annotated with handwritten callouts for a 'tea'ramisu Da Hong Pao Milk tea with Cap' product.\"}]",
+    "rationale": "Fund ad_102 today with the full USD 135, as it is the only creative meeting the 2026-07-23 sign-off; ad_101 is excluded because its matcha hero and two served drinks fall outside it. Nothing is left unallocated, since the USD 135 scope cap is fully used. The element to carry over to a refresh is the single served Da Hong Pao cup with a cocoa-dusted cap. Ad_102's paid pickup cancellation rate is 5.88% (21 of 357), inside the 8% limit, and one more adverse event would still leave it at 6.16%. Both ads' results are confirmed, so no metric is pending before the 2026-07-26 deadline."
+   }
+  }
+ ]
+}

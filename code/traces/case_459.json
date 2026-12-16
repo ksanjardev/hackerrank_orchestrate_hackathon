@@ -1,0 +1,380 @@
+{
+ "case_id": "case_459",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_459",
+    "campaign_id": "campaign_05",
+    "question": "Can the Postman team run a meaningful opening-copy test by the February 25 readout after funding the supported US general guide? Use the latest eligible enrollment roster and approved slot quotes. Preserve the PDF, CTA and placement. Choose the larger sample if both fit. Count one successfully delivered intended guide per eligible downloader.",
+    "as_of": "2026-02-22",
+    "decision_deadline": "2026-02-25",
+    "budget_usd": "140",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_brief",
+   "file": "postman.md"
+  },
+  {
+   "t": 0.004,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1305",
+    "scope_1306",
+    "scope_1307"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_24",
+     "scope_id": "scope_1306",
+     "deliveries": [
+      "delivery_2271"
+     ],
+     "spend": 74.04,
+     "outcomes": 14,
+     "rate": 4.651162790697675,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4771",
+      "secondary-report_2296"
+     ]
+    },
+    {
+     "ad_id": "ad_25",
+     "scope_id": "scope_1306",
+     "deliveries": [
+      "delivery_2272"
+     ],
+     "spend": 74.04,
+     "outcomes": 10,
+     "rate": 6.382978723404255,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4773",
+      "secondary-report_2297"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.014,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_24",
+   "result": {
+    "ad_id": "ad_24",
+    "brand": "Postman",
+    "source": "campaign",
+    "copy": "Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.",
+    "cta": "Download",
+    "media_path": "media/postman/api-platform-guide-908447204974668.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A Postman ad promoting a platform engineering guide on taming API sprawl, shown as a static square image with a headline, subhead, call-to-action button, and a booklet mockup.",
+     "on_screen_text": [
+      "POSTMAN",
+      "A faster way to tame API sprawl.",
+      "Platform engineering tips for a growing API footprint.",
+      "Read the guide",
+      "POSTMAN",
+      "API Platform Engineering: From API Sprawl to Governed by Default"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Static ad on a white-to-peach gradient background. Top left: orange circular Postman logo with the POSTMAN wordmark. Left column: large bold black headline, a medium-weight subhead in three lines, and an orange rectangular button reading 'Read the guide'. Right side: a mockup of a white booklet cover with a small Postman logo, orange title text, and isometric illustrations including a bank building, a hexagon icon in a browser window, a dollar coin, a bar chart card, and a central orange Postman logo on a stand connected by lines."
+      }
+     ],
+     "details": [
+      "Brand: Postman, logo in orange with white rocket-style icon; no product variant or colour options shown.",
+      "Offer: no price or discount; call to action is 'Read the guide' (a content download, not a purchase).",
+      "Location or address: none shown.",
+      "Product usage: the booklet is displayed as a 3D-style cover mockup occupying roughly the right third of the frame, with the text block filling the left half.",
+      "Colour palette: predominantly white, peach/coral gradient, black headline, orange accents and button."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.015,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "failed_guide_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_24 current opening line",
+      "ad_24 new opening line"
+     ],
+     "base_ad_id": "ad_24",
+     "varied": [
+      "opening sentence of ad copy"
+     ],
+     "held_fixed": [
+      "general guide PDF",
+      "CTA Download",
+      "placement scope_1306 (US, Facebook feed, iOS, en-US)",
+      "audience platform engineering leads"
+     ],
+     "decision_rule": "Compare cost per unique confirmed intended guide download between arms; failed_guide_delivery_rate must be <= 8%. Read out only if the arm reaches 24 assigned users and the result is dated on or before 2026-02-25.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": 24,
+     "available_per_arm": 30,
+     "per_day_per_arm": 12,
+     "review_days": 2,
+     "start_date": "2026-02-22",
+     "result_needed_by": "2026-02-25"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_24",
+      "element": "opening sentence of ad copy",
+      "proposed_change": "Replace the opening line with: \"Managing API sprawl across platform teams? Download Postman's platform engineering guide for ways to improve API ownership and governance.\" Keep the rest of the copy, the PDF, the CTA and the placement unchanged.",
+      "reference": "Copy opening line: \"Teams building the same API twice?\"",
+      "source_id": "ad_24"
+     }
+    ],
+    "comparison_details": {},
+    "reference_note": "No peer or past-report benchmark was cited in the request. The only reference is the campaign brief, which is not a benchmark for this test.",
+    "notes": [
+     "Ad-limit_701 (effective 2026-02-21) supersedes ad-limit_700 (provisional, not deduplicated). The cap for ad_24 at scope_1306 is USD 110; ad_24 has USD 74.04 spent, so there is room for the plan.",
+     "Accelerated slot fails the sample minimum: 13 approved unique users per arm in total for the whole slot, but 16 per arm are needed.",
+     "Standard slot meets the sample minimum: 24 per arm needed, 30 available, 12 per arm per day. It costs USD 28 total for the slot, not per arm.",
+     "Standard slot timing: 24 users at 12 per day is 2 delivery days, plus 2 review days from a 2026-02-22 start gives a result date of 2026-02-26, one day after the 2026-02-25 readout. The test therefore cannot be read out by the deadline on either slot.",
+     "The two slots are mutually exclusive, so the question of which larger sample fits cannot be settled by picking both.",
+     "Current control ad_24 at scope_1306: 14 confirmed outcomes, USD 74.04 spend, cost per outcome USD 5.29, failed-delivery rate 4.65% (2 of 43), within the 8% limit. ad_25 is outside this question's scope and has no exclusion here.",
+     "Creative check: the image shows the button as 'Read the guide', while the ad copy CTA field says 'Download'. The request says to preserve the CTA, so this is recorded but not changed. The image shows no address or location, and no product variant or price."
+    ]
+   }
+  },
+  {
+   "t": 0.015,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_24",
+     "scope": {
+      "scope_id": "scope_1306"
+     },
+     "allocation_usd": 110
+    }
+   ],
+   "unallocated": 30,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.015,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_459",
+     "campaign_id": "campaign_05",
+     "question": "Can the Postman team run a meaningful opening-copy test by the February 25 readout after funding the supported US general guide? Use the latest eligible enrollment roster and approved slot quotes. Preserve the PDF, CTA and placement. Choose the larger sample if both fit. Count one successfully delivered intended guide per eligible downloader.",
+     "as_of": "2026-02-22",
+     "decision_deadline": "2026-02-25",
+     "budget_usd": "140",
+     "objective": "cost_per_outcome",
+     "success_event": "unique_confirmed_intended_guide_download",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "failed_guide_delivery_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_24",
+      "scope": {
+       "scope_id": "scope_1306"
+      },
+      "allocation_usd": 110
+     }
+    ],
+    "unallocated_usd": 30,
+    "placements": [
+     {
+      "ad_id": "ad_24",
+      "scope_id": "scope_1306",
+      "region": "United States",
+      "spend_usd": 74.04,
+      "outcomes": 14,
+      "cost_per_outcome_usd": 5.29,
+      "outcomes_per_100_usd": 18.91,
+      "rate_pct": 4.65,
+      "numerator": 2,
+      "denominator": 43,
+      "points_inside_limit": 3.35,
+      "max_adverse_events_within_limit": 3,
+      "rate_with_one_more_adverse_event_pct": 6.98,
+      "ad_spend_ceiling_usd": 110.0,
+      "scope_cap_usd": 110.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_25",
+      "scope_id": "scope_1306",
+      "region": "United States",
+      "spend_usd": 74.04,
+      "outcomes": 10,
+      "cost_per_outcome_usd": 7.4,
+      "outcomes_per_100_usd": 13.51,
+      "rate_pct": 6.38,
+      "numerator": 3,
+      "denominator": 47,
+      "points_inside_limit": 1.62,
+      "max_adverse_events_within_limit": 3,
+      "rate_with_one_more_adverse_event_pct": 8.51,
+      "scope_cap_usd": 110.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 110.0,
+     "historical_spend_usd": 74.04,
+     "historical_outcomes": 14,
+     "pooled_cost_per_outcome_usd": 5.29,
+     "pooled_numerator": 2,
+     "pooled_denominator": 43,
+     "pooled_rate_pct": 4.65
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_24 current opening line",
+       "ad_24 new opening line"
+      ],
+      "varied": [
+       "opening sentence of ad copy"
+      ],
+      "held_fixed": [
+       "general guide PDF",
+       "CTA Download",
+       "placement scope_1306 (US, Facebook feed, iOS, en-US)",
+       "audience platform engineering leads"
+      ],
+      "decision_rule": "Compare cost per unique confirmed intended guide download between arms; failed_guide_delivery_rate must be <= 8%. Read out only if the arm reaches 24 assigned users and the result is dated on or before 2026-02-25.",
+      "sample_per_arm": 24,
+      "result_date": "2026-02-26",
+      "fits_sample": true,
+      "fits_deadline": false
+     }
+    ],
+    "notes": [
+     "Ad-limit_701 (effective 2026-02-21) supersedes ad-limit_700 (provisional, not deduplicated). The cap for ad_24 at scope_1306 is USD 110; ad_24 has USD 74.04 spent, so there is room for the plan.",
+     "Accelerated slot fails the sample minimum: 13 approved unique users per arm in total for the whole slot, but 16 per arm are needed.",
+     "Standard slot meets the sample minimum: 24 per arm needed, 30 available, 12 per arm per day. It costs USD 28 total for the slot, not per arm.",
+     "Standard slot timing: 24 users at 12 per day is 2 delivery days, plus 2 review days from a 2026-02-22 start gives a result date of 2026-02-26, one day after the 2026-02-25 readout. The test therefore cannot be read out by the deadline on either slot.",
+     "The two slots are mutually exclusive, so the question of which larger sample fits cannot be settled by picking both.",
+     "Current control ad_24 at scope_1306: 14 confirmed outcomes, USD 74.04 spend, cost per outcome USD 5.29, failed-delivery rate 4.65% (2 of 43), within the 8% limit. ad_25 is outside this question's scope and has no exclusion here.",
+     "Creative check: the image shows the button as 'Read the guide', while the ad copy CTA field says 'Download'. The request says to preserve the CTA, so this is recorded but not changed. The image shows no address or location, and no product variant or price."
+    ],
+    "reference_note": "No peer or past-report benchmark was cited in the request. The only reference is the campaign brief, which is not a benchmark for this test.",
+    "report_status": [
+     {
+      "ad_id": "ad_24",
+      "region": "United States",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_25",
+      "region": "United States",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_25",
+      "region": "United States",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 7.4
+     }
+    ],
+    "why_unallocated": "every eligible placement is at its cap, so even passing ads have no room",
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_24",
+      "region": "United States",
+      "spend_usd": 69.93,
+      "outcomes": null
+     },
+     {
+      "ad_id": "ad_25",
+      "region": "Canada",
+      "spend_usd": 87.21,
+      "outcomes": 24
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.016,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": [
+    26.0
+   ]
+  },
+  {
+   "t": 0.017,
+   "step": "rationale_check",
+   "attempt": 1,
+   "ungrounded_numbers": [
+    26.0
+   ]
+  },
+  {
+   "t": 0.017,
+   "step": "output",
+   "row": {
+    "case_id": "case_459",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_1306\"},\"allocation_usd\":110}]",
+    "unallocated_budget_usd": 30,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_1306\"},\"spend_usd\":74.04,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":4.65,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_1306\"},\"spend_usd\":74.04,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_24\",\"element\":\"opening sentence of ad copy\",\"proposed_change\":\"Replace the opening line with: \\\"Managing API sprawl across platform teams? Download Postman's platform engineering guide for ways to improve API ownership and governance.\\\" Keep the rest of the copy, the PDF, the CTA and the placement unchanged.\",\"reference\":\"Copy opening line: \\\"Teams building the same API twice?\\\"\",\"source_id\":\"ad_24\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_24 current opening line\",\"ad_24 new opening line\"],\"varied\":[\"opening sentence of ad copy\"],\"held_fixed\":[\"general guide PDF\",\"CTA Download\",\"placement scope_1306 (US, Facebook feed, iOS, en-US)\",\"audience platform engineering leads\"],\"decision_rule\":\"Compare cost per unique confirmed intended guide download between arms; failed_guide_delivery_rate must be <= 8%. Read out only if the arm reaches 24 assigned users and the result is dated on or before 2026-02-25.\",\"sample_per_arm\":24,\"result_date\":\"2026-02-26\",\"fits_sample\":true,\"fits_deadline\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_459\",\"detail\":\"Request terms: $140 budget, cutoff 2026-02-22, failed_guide_delivery_rate <= 8%.\"},{\"source_id\":\"campaign_05\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1305\",\"detail\":\"United States placement is not eligible for this buy.\"},{\"source_id\":\"scope_1306\",\"detail\":\"Eligible placement in United States; cap $110.\"},{\"source_id\":\"scope_1307\",\"detail\":\"Canada placement is not eligible for this buy.\"},{\"source_id\":\"ad-limit_701\",\"detail\":\"ad_24: Both slots attach to this general PDF version and share the same US population rules. Start February 22 and allow two more days after delivery for confirmed download and failure reports. Standard costs $28 total, needs 24 assigned users per arm, has 30 available per arm in total, and delivers 12 per arm per day. Accelerated costs $22 total, needs 16 per arm, can deliver 16 per arm per day, and has 13 approved unique users per arm in total for the entire slot. The slots are mutually exclusive and the minimums apply to both arms. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero.\"},{\"source_id\":\"delivery_2271\",\"detail\":\"ad_24 in United States: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4771\",\"detail\":\"ad_24 United States: 14 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2296\",\"detail\":\"ad_24 United States: 2 of 43 over 3 days.\"},{\"source_id\":\"delivery_2272\",\"detail\":\"ad_25 in United States: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4773\",\"detail\":\"ad_25 United States: 10 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2297\",\"detail\":\"ad_25 United States: 3 of 47 over 3 days.\"},{\"source_id\":\"ad_24\",\"detail\":\"Creative inspected: A Postman ad promoting a platform engineering guide on taming API sprawl, shown as a static square image with a headline, subhead, call-to-action button, and a booklet mockup.\"}]",
+    "rationale": "Fund $110 to ad_24 in United States (cost_per_outcome 5.29, failed_guide_delivery_rate 4.65%). Leave $30 unallocated (caps or unsupported options). Revisit when pending reports settle or a new limit is signed."
+   }
+  }
+ ]
+}

@@ -1,0 +1,278 @@
+{
+ "case_id": "case_434",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_434",
+    "campaign_id": "campaign_14",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for eligible attributed first app opens? Explain which breakdown matters. Count one eligible first app open following a new install attributed to the ad.",
+    "as_of": "2026-09-18",
+    "decision_deadline": "2026-09-20",
+    "budget_usd": "140",
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "install_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "5"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "draftkings.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_915",
+    "scope_916",
+    "scope_917",
+    "scope_918"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_63",
+     "scope_id": "scope_916",
+     "deliveries": [
+      "delivery_1717"
+     ],
+     "spend": 1107.47,
+     "outcomes": 117,
+     "rate": 2.380952380952381,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3609",
+      "secondary-report_1786"
+     ]
+    },
+    {
+     "ad_id": "ad_64",
+     "scope_id": "scope_918",
+     "deliveries": [
+      "delivery_1719"
+     ],
+     "spend": 1107.47,
+     "outcomes": 195,
+     "rate": 2.6315789473684212,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3613",
+      "secondary-report_1788"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "install_eligibility_rejection_rate",
+      "operator": "<=",
+      "limit_pct": 5
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "No peer records or past reports were cited in the request. The benchmark is the two campaign ads in this evidence, each in one scope, so ad and scope effects cannot be separated.",
+    "notes": [
+     "Success event is the eligible attributed first app open after an eligible new install; the outcome_snapshots carry a null definition, so the outcome definition is not confirmed in the evidence.",
+     "ad_64 in scope_918 (designated area B, web): $5.68 cost per outcome, 17.61 outcomes per $100, 195 outcomes on $1107.47.",
+     "ad_63 in scope_916 (designated area A, web): $9.47 cost per outcome, 10.56 outcomes per $100, 117 outcomes on $1107.47.",
+     "Eligible install share of funnel: ad_64 39.47% (494 installs, outcome rate 2.63% on 13/494 rejection-rate basis) versus ad_63 21.43% (546 installs, rate 2.38% on 13/546 basis).",
+     "Install eligibility rejection rate is within the 5% limit for both: ad_63 2.38% (2.62 points inside, 27 more adverse events allowed) and ad_64 2.63% (2.37 points inside, 24 more allowed).",
+     "Both scopes have a $140 cap and the request budget is $140, so the scope caps do not bind on their own.",
+     "Scopes scope_915 and scope_917 are marked eligible 0 and have no performance records, so no spend is supported there from the evidence.",
+     "The primary breakdown that matters is scope (region and OS) because the efficiency gap is between scope_918 and scope_916, and the install eligibility share differs with it."
+    ]
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_64",
+     "scope": {
+      "scope_id": "scope_918"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.004,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_434",
+     "campaign_id": "campaign_14",
+     "question": "Where would the next spend be backed by the most efficient qualified delivery for eligible attributed first app opens? Explain which breakdown matters. Count one eligible first app open following a new install attributed to the ad.",
+     "as_of": "2026-09-18",
+     "decision_deadline": "2026-09-20",
+     "budget_usd": "140",
+     "objective": "cost_per_outcome",
+     "success_event": "eligible_attributed_first_app_open",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "install_eligibility_rejection_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "5"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_64",
+      "scope": {
+       "scope_id": "scope_918"
+      },
+      "allocation_usd": 140
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_63",
+      "scope_id": "scope_916",
+      "region": "designated area A",
+      "spend_usd": 1107.47,
+      "outcomes": 117,
+      "cost_per_outcome_usd": 9.47,
+      "outcomes_per_100_usd": 10.56,
+      "rate_pct": 2.38,
+      "numerator": 13,
+      "denominator": 546,
+      "points_inside_limit": 2.62,
+      "max_adverse_events_within_limit": 27,
+      "rate_with_one_more_adverse_event_pct": 2.56,
+      "scope_cap_usd": 140.0,
+      "room_left_after_plan_usd": 140.0
+     },
+     {
+      "ad_id": "ad_64",
+      "scope_id": "scope_918",
+      "region": "designated area B",
+      "spend_usd": 1107.47,
+      "outcomes": 195,
+      "cost_per_outcome_usd": 5.68,
+      "outcomes_per_100_usd": 17.61,
+      "rate_pct": 2.63,
+      "numerator": 13,
+      "denominator": 494,
+      "points_inside_limit": 2.37,
+      "max_adverse_events_within_limit": 24,
+      "rate_with_one_more_adverse_event_pct": 2.83,
+      "scope_cap_usd": 140.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 140.0,
+     "historical_spend_usd": 1107.47,
+     "historical_outcomes": 195,
+     "pooled_cost_per_outcome_usd": 5.68,
+     "pooled_numerator": 13,
+     "pooled_denominator": 494,
+     "pooled_rate_pct": 2.63
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Success event is the eligible attributed first app open after an eligible new install; the outcome_snapshots carry a null definition, so the outcome definition is not confirmed in the evidence.",
+     "ad_64 in scope_918 (designated area B, web): $5.68 cost per outcome, 17.61 outcomes per $100, 195 outcomes on $1107.47.",
+     "ad_63 in scope_916 (designated area A, web): $9.47 cost per outcome, 10.56 outcomes per $100, 117 outcomes on $1107.47.",
+     "Eligible install share of funnel: ad_64 39.47% (494 installs, outcome rate 2.63% on 13/494 rejection-rate basis) versus ad_63 21.43% (546 installs, rate 2.38% on 13/546 basis).",
+     "Install eligibility rejection rate is within the 5% limit for both: ad_63 2.38% (2.62 points inside, 27 more adverse events allowed) and ad_64 2.63% (2.37 points inside, 24 more allowed).",
+     "Both scopes have a $140 cap and the request budget is $140, so the scope caps do not bind on their own.",
+     "Scopes scope_915 and scope_917 are marked eligible 0 and have no performance records, so no spend is supported there from the evidence.",
+     "The primary breakdown that matters is scope (region and OS) because the efficiency gap is between scope_918 and scope_916, and the install eligibility share differs with it."
+    ],
+    "reference_note": "No peer records or past reports were cited in the request. The benchmark is the two campaign ads in this evidence, each in one scope, so ad and scope effects cannot be separated.",
+    "report_status": [
+     {
+      "ad_id": "ad_63",
+      "region": "designated area A",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_64",
+      "region": "designated area B",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_63",
+      "region": "designated area A",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 9.47
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_63",
+      "region": "designated area A",
+      "spend_usd": 1107.47,
+      "outcomes": 221
+     },
+     {
+      "ad_id": "ad_64",
+      "region": "designated area B",
+      "spend_usd": 1107.47,
+      "outcomes": 156
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.005,
+   "step": "output",
+   "row": {
+    "case_id": "case_434",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_918\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_916\"},\"spend_usd\":1107.47,\"qualifying_outcomes\":117,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_918\"},\"spend_usd\":1107.47,\"qualifying_outcomes\":195,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.63,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_434\",\"detail\":\"Request terms: $140 budget, cutoff 2026-09-18, install_eligibility_rejection_rate <= 5%.\"},{\"source_id\":\"campaign_14\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_915\",\"detail\":\"designated area A placement is not eligible for this buy.\"},{\"source_id\":\"scope_916\",\"detail\":\"Eligible placement in designated area A; cap $140.\"},{\"source_id\":\"scope_917\",\"detail\":\"designated area B placement is not eligible for this buy.\"},{\"source_id\":\"scope_918\",\"detail\":\"Eligible placement in designated area B; cap $140.\"},{\"source_id\":\"delivery_1717\",\"detail\":\"ad_63 in designated area A: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3609\",\"detail\":\"ad_63 designated area A: 117 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1786\",\"detail\":\"ad_63 designated area A: 13 of 546 over 3 days.\"},{\"source_id\":\"delivery_1719\",\"detail\":\"ad_64 in designated area B: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3613\",\"detail\":\"ad_64 designated area B: 195 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1788\",\"detail\":\"ad_64 designated area B: 13 of 494 over 3 days.\"}]",
+    "rationale": "The full $140 goes to ad_64 in scope_918 (designated area B), which produced the most efficient eligible first app opens at $5.68 per outcome and 17.61 per $100 on $1107.47 of past spend. Its install eligibility rejection rate is 2.63%, 2.37 points inside the 5% limit, with room for 24 more adverse events. Ad_63 in scope_916 was not funded because it ranked below the funded ads, at $9.47 per outcome. Scope is the breakdown that matters, since the efficiency gap sits between area B and area A. Nothing is left unallocated, and one more adverse event would lift the rate to 2.83%, still within the limit, so the plan would hold."
+   }
+  }
+ ]
+}

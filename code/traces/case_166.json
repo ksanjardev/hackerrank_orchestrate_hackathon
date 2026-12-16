@@ -1,0 +1,374 @@
+{
+ "case_id": "case_166",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_166",
+    "campaign_id": "campaign_24",
+    "question": "The account team credits a single creative edit for the improvement in verified first published working projects. What can we claim and where could we repeat it? Count one first published project per builder after its URL and prescribed workflow are verified.",
+    "as_of": "2026-02-07",
+    "decision_deadline": "2026-02-10",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "post_publish_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "lovable.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_223",
+    "scope_224"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_113",
+     "scope_id": "scope_223",
+     "deliveries": [
+      "delivery_669"
+     ],
+     "spend": 1050.3,
+     "outcomes": 99,
+     "rate": 8.8,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1394",
+      "secondary-report_764"
+     ]
+    },
+    {
+     "ad_id": "ad_179",
+     "scope_id": "scope_223",
+     "deliveries": [
+      "delivery_670"
+     ],
+     "spend": 1050.3,
+     "outcomes": 225,
+     "rate": 8.536585365853659,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1396",
+      "secondary-report_765"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_166"
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "post_publish_verification_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_113",
+      "ad_179"
+     ],
+     "base_ad_id": "ad_113",
+     "varied": [
+      "opening line added to the caption"
+     ],
+     "held_fixed": [
+      "audience",
+      "platform",
+      "placement",
+      "media asset",
+      "offer",
+      "original body copy",
+      "CTA label",
+      "total arm spend",
+      "delivery dates",
+      "region"
+     ],
+     "decision_rule": "Repeat the opening line only after a second confirmed run in scope_223 shows the same lower cost per verified first published project and the failure rate stays at or below 10%.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-02-10"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_179",
+      "element": "caption opening line",
+      "proposed_change": "Keep the added opening line and repeat it in scope_223 (Northeast, YouTube in-feed, iOS). Do not extend it to scope_224 until that scope is eligible and tested.",
+      "reference": "Run the required workflow before publishing your first project.",
+      "source_id": "outcome-report_1396"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_166": {
+      "varied": [
+       "opening line added to the caption: 'Run the required workflow before publishing your first project.' in arm B, none in arm A"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform (YouTube)",
+       "placement (in-feed)",
+       "region (Northeast)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label (none)",
+       "total arm spend (USD 1,050.30)",
+       "delivery date (2025-12-03)"
+      ],
+      "takeaway": "Supports that the added opening line was associated with more confirmed outcomes per dollar in one Northeast delivery (99 outcomes at USD 10.61 vs 225 at USD 4.67; failure rate 8.80% vs 8.54%). It cannot isolate the effect from random day-level variation, because each arm ran once on one day. Outcome definitions are null, so one-project-per-builder de-duplication is not verified. Results do not transfer to West Coast Android, which is not eligible."
+     }
+    },
+    "reference_note": "No peer or past-report benchmark was cited. The completed test is a fair comparison for the Northeast scope only, since both arms shared audience, platform, placement and date.",
+    "notes": [
+     "Only scope_223 (Northeast, YouTube in-feed, iOS) is eligible; scope_224 (West Coast, Android) has eligible = 0, so the credited edit cannot be repeated there under current eligibility.",
+     "ad_179 (with the added opening line) reached 225 confirmed outcomes at USD 4.67 each on USD 1,050.30 spend; ad_113 (control) reached 99 at USD 10.61 each on the same spend.",
+     "The secondary failure rate was 8.54% for ad_179 and 8.80% for ad_113, both within the 10% limit.",
+     "The outcome snapshots for both ads have no definition, and the starter_project_created funnel counts (2,340 and 2,187) are not verified projects, so the claim should be limited to confirmed outcomes from this one test.",
+     "The request budget is USD 145, which equals the scope_223 cap; the campaign's USD 600 total and USD 300 testing allowance are not used beyond this request.",
+     "Claim: the opening line was associated with a lower cost per confirmed outcome in one Northeast test. Repeat: a second confirmed Northeast delivery is needed before scaling."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_179",
+     "scope": {
+      "scope_id": "scope_223"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_166",
+     "campaign_id": "campaign_24",
+     "question": "The account team credits a single creative edit for the improvement in verified first published working projects. What can we claim and where could we repeat it? Count one first published project per builder after its URL and prescribed workflow are verified.",
+     "as_of": "2026-02-07",
+     "decision_deadline": "2026-02-10",
+     "budget_usd": "145",
+     "objective": "cost_per_outcome",
+     "success_event": "verified_first_published_working_project",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "post_publish_verification_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_179",
+      "scope": {
+       "scope_id": "scope_223"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_113",
+      "scope_id": "scope_223",
+      "region": "Northeast",
+      "spend_usd": 1050.3,
+      "outcomes": 99,
+      "cost_per_outcome_usd": 10.61,
+      "outcomes_per_100_usd": 9.43,
+      "rate_pct": 8.8,
+      "numerator": 99,
+      "denominator": 1125,
+      "points_inside_limit": 1.2,
+      "max_adverse_events_within_limit": 112,
+      "rate_with_one_more_adverse_event_pct": 8.89,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_179",
+      "scope_id": "scope_223",
+      "region": "Northeast",
+      "spend_usd": 1050.3,
+      "outcomes": 225,
+      "cost_per_outcome_usd": 4.67,
+      "outcomes_per_100_usd": 21.42,
+      "rate_pct": 8.54,
+      "numerator": 63,
+      "denominator": 738,
+      "points_inside_limit": 1.46,
+      "max_adverse_events_within_limit": 73,
+      "rate_with_one_more_adverse_event_pct": 8.67,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 145.0,
+     "historical_spend_usd": 1050.3,
+     "historical_outcomes": 225,
+     "pooled_cost_per_outcome_usd": 4.67,
+     "pooled_numerator": 63,
+     "pooled_denominator": 738,
+     "pooled_rate_pct": 8.54
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_166",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening line added to the caption: 'Run the required workflow before publishing your first project.' in arm B, none in arm A"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform (YouTube)",
+       "placement (in-feed)",
+       "region (Northeast)",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label (none)",
+       "total arm spend (USD 1,050.30)",
+       "delivery date (2025-12-03)"
+      ],
+      "finding": "arm_01 (ad_113; delivery_669): 99 outcomes on $1050.3 ($10.61 each); post_publish_verification_failure_rate 99/1125 = 8.80% (meets the 10% limit). arm_02 (ad_179; delivery_670): 225 outcomes on $1050.3 ($4.67 each); post_publish_verification_failure_rate 63/738 = 8.54% (meets the 10% limit). Supports that the added opening line was associated with more confirmed outcomes per dollar in one Northeast delivery (99 outcomes at USD 10.61 vs 225 at USD 4.67; failure rate 8.80% vs 8.54%). It cannot isolate the effect from random day-level variation, because each arm ran once on one day. Outcome definitions are null, so one-project-per-builder de-duplication is not verified. Results do not transfer to West Coast Android, which is not eligible."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_113",
+       "ad_179"
+      ],
+      "varied": [
+       "opening line added to the caption"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform",
+       "placement",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label",
+       "total arm spend",
+       "delivery dates",
+       "region"
+      ],
+      "decision_rule": "Repeat the opening line only after a second confirmed run in scope_223 shows the same lower cost per verified first published project and the failure rate stays at or below 10%."
+     }
+    ],
+    "notes": [
+     "Only scope_223 (Northeast, YouTube in-feed, iOS) is eligible; scope_224 (West Coast, Android) has eligible = 0, so the credited edit cannot be repeated there under current eligibility.",
+     "ad_179 (with the added opening line) reached 225 confirmed outcomes at USD 4.67 each on USD 1,050.30 spend; ad_113 (control) reached 99 at USD 10.61 each on the same spend.",
+     "The secondary failure rate was 8.54% for ad_179 and 8.80% for ad_113, both within the 10% limit.",
+     "The outcome snapshots for both ads have no definition, and the starter_project_created funnel counts (2,340 and 2,187) are not verified projects, so the claim should be limited to confirmed outcomes from this one test.",
+     "The request budget is USD 145, which equals the scope_223 cap; the campaign's USD 600 total and USD 300 testing allowance are not used beyond this request.",
+     "Claim: the opening line was associated with a lower cost per confirmed outcome in one Northeast test. Repeat: a second confirmed Northeast delivery is needed before scaling."
+    ],
+    "reference_note": "No peer or past-report benchmark was cited. The completed test is a fair comparison for the Northeast scope only, since both arms shared audience, platform, placement and date.",
+    "report_status": [
+     {
+      "ad_id": "ad_113",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_179",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_113",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 10.61
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_114",
+      "region": "West Coast",
+      "spend_usd": 892.71,
+      "outcomes": 270
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_166",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_179\",\"scope\":{\"scope_id\":\"scope_223\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_223\"},\"spend_usd\":1050.3,\"qualifying_outcomes\":99,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.61,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":8.8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_179\",\"scope\":{\"scope_id\":\"scope_223\"},\"spend_usd\":1050.3,\"qualifying_outcomes\":225,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":8.54,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_179\",\"element\":\"caption opening line\",\"proposed_change\":\"Keep the added opening line and repeat it in scope_223 (Northeast, YouTube in-feed, iOS). Do not extend it to scope_224 until that scope is eligible and tested.\",\"reference\":\"Run the required workflow before publishing your first project.\",\"source_id\":\"outcome-report_1396\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_166\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line added to the caption: 'Run the required workflow before publishing your first project.' in arm B, none in arm A\"],\"held_fixed\":[\"audience\",\"platform (YouTube)\",\"placement (in-feed)\",\"region (Northeast)\",\"media asset\",\"offer\",\"original body copy\",\"CTA label (none)\",\"total arm spend (USD 1,050.30)\",\"delivery date (2025-12-03)\"],\"finding\":\"arm_01 (ad_113; delivery_669): 99 outcomes on $1050.3 ($10.61 each); post_publish_verification_failure_rate 99/1125 = 8.80% (meets the 10% limit). arm_02 (ad_179; delivery_670): 225 outcomes on $1050.3 ($4.67 each); post_publish_verification_failure_rate 63/738 = 8.54% (meets the 10% limit). Supports that the added opening line was associated with more confirmed outcomes per dollar in one Northeast delivery (99 outcomes at USD 10.61 vs 225 at USD 4.67; failure rate 8.80% vs 8.54%). It cannot isolate the effect from random day-level variation, because each arm ran once on one day. Outcome definitions are null, so one-project-per-builder de-duplication is not verified. Results do not transfer to West Coast Android, which is not eligible.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_113\",\"ad_179\"],\"varied\":[\"opening line added to the caption\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\",\"delivery dates\",\"region\"],\"decision_rule\":\"Repeat the opening line only after a second confirmed run in scope_223 shows the same lower cost per verified first published project and the failure rate stays at or below 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_166\",\"detail\":\"Request terms: $145 budget, cutoff 2026-02-07, post_publish_verification_failure_rate <= 10%.\"},{\"source_id\":\"campaign_24\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_223\",\"detail\":\"Eligible placement in Northeast; cap $145.\"},{\"source_id\":\"scope_224\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_669\",\"detail\":\"ad_113 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1394\",\"detail\":\"ad_113 Northeast: 99 qualifying outcomes.\"},{\"source_id\":\"secondary-report_764\",\"detail\":\"ad_113 Northeast: 99 of 1125 over 3 days.\"},{\"source_id\":\"delivery_670\",\"detail\":\"ad_179 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1396\",\"detail\":\"ad_179 Northeast: 225 qualifying outcomes.\"},{\"source_id\":\"secondary-report_765\",\"detail\":\"ad_179 Northeast: 63 of 738 over 3 days.\"},{\"source_id\":\"ab-test_166\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "One Northeast test links the added opening line to a lower cost per confirmed outcome: ad_179 got 225 outcomes at $4.67 each, versus 99 at $10.61 for ad_113. Each arm ran once on one day and one-project-per-builder de-duplication is unverified, so treat this as a lead. Repeat only in the Northeast, since West Coast Android is ineligible. All $145 funds ad_179 at its scope cap, nothing is unallocated, and ad_113 is unfunded because its placement cap is used. Scale only after a second confirmed Northeast run shows the same lower cost and a failure rate at or below 10%, which both ads currently meet."
+   }
+  }
+ ]
+}

@@ -1,0 +1,660 @@
+{
+ "case_id": "case_536",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_536",
+    "campaign_id": "campaign_23",
+    "question": "Stripe needs one US Eastern Payment Link placement. Compare the video viewers received with the current account clearance, then separate the A/B result from the effect of any single element. Give a controlled follow-up for the approved version. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-10-23",
+    "decision_deadline": "2026-10-26",
+    "budget_usd": "140",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "live_mode_misrouting_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "2"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "stripe.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1333",
+    "scope_1334"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_204",
+     "scope_id": "scope_1333",
+     "deliveries": [
+      "delivery_2310"
+     ],
+     "spend": 362.2,
+     "outcomes": 34,
+     "rate": 0.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5245",
+      "secondary-report_2327"
+     ]
+    },
+    {
+     "ad_id": "ad_205",
+     "scope_id": "scope_1333",
+     "deliveries": [
+      "delivery_2309"
+     ],
+     "spend": 362.2,
+     "outcomes": 46,
+     "rate": 0.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_5244",
+      "secondary-report_2326"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_536"
+   ]
+  },
+  {
+   "t": 0.115,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_204",
+   "result": {
+    "ad_id": "ad_204",
+    "brand": "Stripe",
+    "source": "campaign",
+    "copy": "Use the assigned Stripe Payment Link to complete a test-mode checkout.",
+    "cta": "Learn More",
+    "media_path": "media/stripe/get-paid-without-code-956203527035969.mp4",
+    "served_windows_s": [
+     [
+      20.7,
+      21.915
+     ],
+     [
+      21.915,
+      23.397
+     ],
+     [
+      23.397,
+      24.5
+     ]
+    ],
+    "visual": {
+     "summary": "A static violet-blue title card reading \"Start selling in minutes with payment links\" is shown across the 20.7-24.5s segments, with the text fading out in the final frame.",
+     "on_screen_text": [
+      "Start selling",
+      "in minutes with",
+      "payment links"
+     ],
+     "scenes": [
+      {
+       "segment": "20.7-21.915s",
+       "shows": "Solid blue-violet background with centred white sans-serif text reading \"Start selling / in minutes with / payment links\". No people, products, or objects visible. Frames at 20.82s, 21.06s, 21.31s, 21.55s and 21.79s are identical."
+      },
+      {
+       "segment": "21.915-23.397s",
+       "shows": "Same solid blue-violet background and centred white three-line text \"Start selling / in minutes with / payment links\". No other elements. Frames at 22.06s, 22.36s, 22.66s, 22.95s and 23.25s are identical."
+      },
+      {
+       "segment": "23.397-24.5s",
+       "shows": "Same blue-violet background and centred white text through frames at 23.51s, 23.73s, 23.95s and 24.17s. In the frame at 24.39s the word \"Start\" and part of \"selling\" are fading, so the text is partially transparent."
+      }
+     ],
+     "details": [
+      "Plain solid violet-blue background with no imagery, product, or person shown.",
+      "Text is white, centred, and fills roughly the middle third of the vertical frame.",
+      "Offer is a generic message about payment links for selling; no price, product variant, location, or call-to-action button is visible.",
+      "Vertical 9:16-style frame."
+     ]
+    },
+    "segment_engagement": [
+     {
+      "segment": "20.7-21.915s",
+      "segment_report_id": "video-segment_585",
+      "delivery_id": "delivery_2310",
+      "playbacks_at_start": 5434,
+      "playbacks_at_end": 4292,
+      "cta_clicks": 15,
+      "cta_clicks_per_100_starts": 0.28
+     },
+     {
+      "segment": "21.915-23.397s",
+      "segment_report_id": "video-segment_586",
+      "delivery_id": "delivery_2310",
+      "playbacks_at_start": 4292,
+      "playbacks_at_end": 3369,
+      "cta_clicks": 26,
+      "cta_clicks_per_100_starts": 0.61
+     },
+     {
+      "segment": "23.397-24.5s",
+      "segment_report_id": "video-segment_587",
+      "delivery_id": "delivery_2310",
+      "playbacks_at_start": 3369,
+      "playbacks_at_end": 2988,
+      "cta_clicks": 20,
+      "cta_clicks_per_100_starts": 0.59
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.266,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_205",
+   "result": {
+    "ad_id": "ad_205",
+    "brand": "Stripe",
+    "source": "campaign",
+    "copy": "Use the assigned Stripe Payment Link to complete a test-mode checkout.",
+    "cta": "Sign Up",
+    "media_path": "media/stripe/share-a-payment-link-1683921193299585.mp4",
+    "served_windows_s": [
+     [
+      21.0,
+      22.547
+     ],
+     [
+      22.547,
+      24.433
+     ],
+     [
+      24.433,
+      25.8
+     ]
+    ],
+    "visual": {
+     "summary": "A vertical checkout-page video walks through Stripe-style payment method options (Card, AU BECS Direct Debit, WeChat, Alipay) with large black caption pills appearing over the form.",
+     "on_screen_text": [
+      "Pay with link",
+      "Or",
+      "Email",
+      "email@example.com",
+      "Payment method",
+      "Card",
+      "Card information",
+      "1234 1234 1234 1234",
+      "MM / YY",
+      "CVC",
+      "Cardholder name",
+      "Full name on card",
+      "Country or region",
+      "Australia",
+      "AU BECS Direct Debit",
+      "BSB number",
+      "018-800",
+      "Account number",
+      "000123456",
+      "Name on account",
+      "WeChat",
+      "Name",
+      "You will be shown a QR code to scan using WeChat",
+      "Alipay",
+      "Pay",
+      "By clicking Pay, you agree to this Direct Debit Request and the Direct Debit Request service agreement",
+      "Generate QR code",
+      "Continue with Alipay",
+      "After submitting, you will be redirected to securely complete your payment",
+      "Save my information for faster checkout",
+      "Powered by stripe",
+      "Terms",
+      "Privacy",
+      "CAN PAY",
+      "WHATEVER",
+      "METHOD",
+      "THEY",
+      "PREFER",
+      "CARDS,",
+      "WALLETS,",
+      "EVEN",
+      "LOCAL",
+      "PAYMENT",
+      "METHODS."
+     ],
+     "scenes": [
+      {
+       "segment": "21-22.547s",
+       "shows": "Checkout form on white background. Green 'Pay with link' button at top, then email field, then Payment method list with Card expanded (card number, MM/YY, CVC, cardholder name, country set to Australia) and collapsed options AU BECS Direct Debit, WeChat, Alipay. Caption pills rotate through 'CAN PAY' and 'WHATEVER'. The form gradually scrolls upward across frames; a red dotted autofill icon appears in the email field.",
+       "on_screen_text": [
+        "Pay with link",
+        "Or",
+        "Email",
+        "Payment method",
+        "Card",
+        "Country or region",
+        "Australia",
+        "AU BECS Direct Debit",
+        "WeChat",
+        "Alipay",
+        "CAN PAY",
+        "WHATEVER"
+       ]
+      },
+      {
+       "segment": "22.547-24.433s",
+       "shows": "Checkout form with a cursor hand moving across the payment options. The selected method changes from Card to AU BECS Direct Debit (BSB and account number fields, Pay button), then to WeChat (Name field, QR code note, 'Generate QR code' button), then to Alipay ('Continue with Alipay' button). Caption pills read 'METHOD', 'THEY', 'PREFER', 'CARDS,', 'WALLETS,', 'EVEN'.",
+       "on_screen_text": [
+        "AU BECS Direct Debit",
+        "BSB number",
+        "018-800",
+        "Account number",
+        "000123456",
+        "Pay",
+        "WeChat",
+        "You will be shown a QR code to scan using WeChat",
+        "Generate QR code",
+        "Alipay",
+        "Continue with Alipay",
+        "After submitting, you will be redirected to securely complete your payment",
+        "METHOD",
+        "THEY",
+        "PREFER",
+        "CARDS,",
+        "WALLETS,",
+        "EVEN"
+       ]
+      },
+      {
+       "segment": "24.433-25.8s",
+       "shows": "Checkout form with Alipay selected (filled radio) and the 'Continue with Alipay' blue button, cursor resting on the button. Caption pills read 'LOCAL', 'PAYMENT', 'PAYMENT', 'METHODS.', 'METHODS.' Frames are nearly identical, with the layout unchanged.",
+       "on_screen_text": [
+        "Pay with link",
+        "Email",
+        "Payment method",
+        "Card",
+        "AU BECS Direct Debit",
+        "WeChat",
+        "Alipay",
+        "After submitting, you will be redirected to securely complete your payment",
+        "Continue with Alipay",
+        "Powered by stripe",
+        "Terms",
+        "Privacy",
+        "LOCAL",
+        "PAYMENT",
+        "METHODS."
+       ]
+      }
+     ],
+     "details": [
+      "Vertical phone-format video with a white page background and a single centred checkout form occupying most of the frame.",
+      "Card option shows Visa, Mastercard, American Express and UnionPay logos; the card form includes a red autofill icon.",
+      "Country set to Australia; AU BECS Direct Debit shows BSB and account number fields.",
+      "WeChat option shows a green WeChat icon and a QR code notice; Alipay option shows a blue Alipay icon and a redirect notice.",
+      "Primary button colour changes with method: blue 'Pay' for Direct Debit, blue 'Generate QR code' for WeChat, blue 'Continue with Alipay' for Alipay. A green 'Pay with link' button sits at the top in some frames.",
+      "A black caption pill with white uppercase text sits centre-frame and covers part of the form; a cursor hand appears over the options in the middle segment.",
+      "The form fills most of the vertical frame width; no people or products are shown."
+     ]
+    },
+    "segment_engagement": [
+     {
+      "segment": "21-22.547s",
+      "segment_report_id": "video-segment_588",
+      "delivery_id": "delivery_2309",
+      "playbacks_at_start": 6520,
+      "playbacks_at_end": 5150,
+      "cta_clicks": 15,
+      "cta_clicks_per_100_starts": 0.23
+     },
+     {
+      "segment": "22.547-24.433s",
+      "segment_report_id": "video-segment_589",
+      "delivery_id": "delivery_2309",
+      "playbacks_at_start": 5150,
+      "playbacks_at_end": 4042,
+      "cta_clicks": 26,
+      "cta_clicks_per_100_starts": 0.5
+     },
+     {
+      "segment": "24.433-25.8s",
+      "segment_report_id": "video-segment_590",
+      "delivery_id": "delivery_2309",
+      "playbacks_at_start": 4042,
+      "playbacks_at_end": 3586,
+      "cta_clicks": 21,
+      "cta_clicks_per_100_starts": 0.52
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.267,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_205",
+      "scope_id": "scope_1333",
+      "reason": "Signed 2026-10-22 trafficking handoff requires the purple Payment Links title card in this reminder placement, and a checkout capture cannot fill the slot. ad_205 is a checkout-page video with no title card, so it fails the current rule.",
+      "source_id": "ad-limit_849"
+     }
+    ],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "live_mode_misrouting_rate",
+      "operator": "<=",
+      "limit_pct": 2
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_204 current headline: \"Start selling in minutes with payment links\"",
+      "ad_204 variant headline: \"Try a test checkout in minutes with payment links\""
+     ],
+     "base_ad_id": "ad_204",
+     "varied": [
+      "on-screen headline text in the title card"
+     ],
+     "held_fixed": [
+      "title card design and violet-blue background",
+      "audience",
+      "placement scope_1333",
+      "offer",
+      "assigned test-mode Payment Link destination",
+      "CTA \"Learn More\"",
+      "caption",
+      "delivery dates"
+     ],
+     "decision_rule": "Keep the variant only if it has a lower cost per completed assigned test-mode checkout than the base on settled test-mode events, and live_mode_misrouting_rate stays at or below 2%. Otherwise keep the base.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-10-26"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_204",
+      "element": "on-screen headline in the title card",
+      "proposed_change": "Replace the headline with \"Try a test checkout in minutes with payment links\" and keep the purple title card readable. Change nothing else.",
+      "reference": "Centred white text \"Start selling / in minutes with / payment links\" on the blue-violet card, 20.7-21.915s",
+      "source_id": "video-segment_585"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_536": {
+      "varied": [
+       "presentation: title card (ad_204) vs checkout-page video with payment-method options (ad_205)",
+       "CTA: \"Learn More\" (ad_204) vs \"Sign Up\" (ad_205)"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates (2026-10-09)",
+       "qualifying cohort",
+       "offer",
+       "destination"
+      ],
+      "takeaway": "ad_205 had lower cost per confirmed outcome ($7.87, 46 outcomes) than ad_204 ($10.65, 34 outcomes), but the arms differ in both presentation and CTA, so the result cannot be attributed to the visual format alone. Its ad_205 result is no longer fundable in this placement because it fails the current title-card rule."
+     }
+    },
+    "reference_note": "No peer record or past report was used as a benchmark. The Square peers have different goals and outcomes (verified first merchant payment or invoice paid, with different windows), so they are not fair benchmarks for this test-mode checkout goal.",
+    "notes": [
+     "Only ad_204 remains fundable in scope_1333 under the 2026-10-22 limit, which applies the title-card rule to the footage that played. ad_204 is a static violet-blue title card reading \"Start selling / in minutes with / payment links\" across 20.7-24.5s.",
+     "ad_204 has 34 final confirmed outcomes at $10.65 per outcome on $362.2 spend (delivery_2310, reported 2026-10-23).",
+     "ad_205 had 46 final confirmed outcomes at $7.87 per outcome on $362.2 spend (delivery_2309), but it is excluded for this placement.",
+     "The completed A/B test changed presentation and CTA together, so it cannot isolate either element.",
+     "The secondary metric is live_mode_misrouting_rate, which has a 2% limit. Its current value is pending and is handled by code.",
+     "The follow-up test changes only the headline text and keeps the title-card cue, CTA, audience, placement, offer and destination fixed."
+    ]
+   }
+  },
+  {
+   "t": 0.268,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_204",
+     "scope": {
+      "scope_id": "scope_1333"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_205",
+     "scope_id": "scope_1333",
+     "reasons": [
+      "excluded: Signed 2026-10-22 trafficking handoff requires the purple Payment Links title card in this reminder placement, and a checkout capture cannot fill the slot. ad_205 is a checkout-page video with no title card, so it fails the current rule."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.268,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_536",
+     "campaign_id": "campaign_23",
+     "question": "Stripe needs one US Eastern Payment Link placement. Compare the video viewers received with the current account clearance, then separate the A/B result from the effect of any single element. Give a controlled follow-up for the approved version. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+     "as_of": "2026-10-23",
+     "decision_deadline": "2026-10-26",
+     "budget_usd": "140",
+     "objective": "cost_per_outcome",
+     "success_event": "first_completed_assigned_test_mode_checkout",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "live_mode_misrouting_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "2"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_204",
+      "scope": {
+       "scope_id": "scope_1333"
+      },
+      "allocation_usd": 140
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_204",
+      "scope_id": "scope_1333",
+      "region": "US Eastern",
+      "spend_usd": 362.2,
+      "outcomes": 34,
+      "cost_per_outcome_usd": 10.65,
+      "outcomes_per_100_usd": 9.39,
+      "rate_pct": 0.0,
+      "numerator": 0,
+      "denominator": 275,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 5,
+      "rate_with_one_more_adverse_event_pct": 0.36,
+      "ad_spend_ceiling_usd": 140.0,
+      "scope_cap_usd": 140.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_205",
+      "scope_id": "scope_1333",
+      "region": "US Eastern",
+      "spend_usd": 362.2,
+      "outcomes": 46,
+      "cost_per_outcome_usd": 7.87,
+      "outcomes_per_100_usd": 12.7,
+      "rate_pct": 0.0,
+      "numerator": 0,
+      "denominator": 220,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 4,
+      "rate_with_one_more_adverse_event_pct": 0.45,
+      "ad_spend_ceiling_usd": 140.0,
+      "scope_cap_usd": 140.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 140.0,
+     "historical_spend_usd": 362.2,
+     "historical_outcomes": 34,
+     "pooled_cost_per_outcome_usd": 10.65,
+     "pooled_numerator": 0,
+     "pooled_denominator": 275,
+     "pooled_rate_pct": 0.0
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_205",
+      "scope_id": "scope_1333",
+      "reasons": [
+       "excluded: Signed 2026-10-22 trafficking handoff requires the purple Payment Links title card in this reminder placement, and a checkout capture cannot fill the slot. ad_205 is a checkout-page video with no title card, so it fails the current rule."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_536",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "presentation: title card (ad_204) vs checkout-page video with payment-method options (ad_205)",
+       "CTA: \"Learn More\" (ad_204) vs \"Sign Up\" (ad_205)"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates (2026-10-09)",
+       "qualifying cohort",
+       "offer",
+       "destination"
+      ],
+      "finding": "arm_01 (ad_204; delivery_2310): 34 outcomes on $362.2 ($10.65 each); live_mode_misrouting_rate 0/275 = 0.00% (meets the 2% limit). arm_02 (ad_205; delivery_2309): 46 outcomes on $362.2 ($7.87 each); live_mode_misrouting_rate 0/220 = 0.00% (meets the 2% limit). ad_205 had lower cost per confirmed outcome ($7.87, 46 outcomes) than ad_204 ($10.65, 34 outcomes), but the arms differ in both presentation and CTA, so the result cannot be attributed to the visual format alone. Its ad_205 result is no longer fundable in this placement because it fails the current title-card rule."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_204 current headline: \"Start selling in minutes with payment links\"",
+       "ad_204 variant headline: \"Try a test checkout in minutes with payment links\""
+      ],
+      "varied": [
+       "on-screen headline text in the title card"
+      ],
+      "held_fixed": [
+       "title card design and violet-blue background",
+       "audience",
+       "placement scope_1333",
+       "offer",
+       "assigned test-mode Payment Link destination",
+       "CTA \"Learn More\"",
+       "caption",
+       "delivery dates"
+      ],
+      "decision_rule": "Keep the variant only if it has a lower cost per completed assigned test-mode checkout than the base on settled test-mode events, and live_mode_misrouting_rate stays at or below 2%. Otherwise keep the base."
+     }
+    ],
+    "notes": [
+     "Only ad_204 remains fundable in scope_1333 under the 2026-10-22 limit, which applies the title-card rule to the footage that played. ad_204 is a static violet-blue title card reading \"Start selling / in minutes with / payment links\" across 20.7-24.5s.",
+     "ad_204 has 34 final confirmed outcomes at $10.65 per outcome on $362.2 spend (delivery_2310, reported 2026-10-23).",
+     "ad_205 had 46 final confirmed outcomes at $7.87 per outcome on $362.2 spend (delivery_2309), but it is excluded for this placement.",
+     "The completed A/B test changed presentation and CTA together, so it cannot isolate either element.",
+     "The secondary metric is live_mode_misrouting_rate, which has a 2% limit. Its current value is pending and is handled by code.",
+     "The follow-up test changes only the headline text and keeps the title-card cue, CTA, audience, placement, offer and destination fixed."
+    ],
+    "reference_note": "No peer record or past report was used as a benchmark. The Square peers have different goals and outcomes (verified first merchant payment or invoice paid, with different windows), so they are not fair benchmarks for this test-mode checkout goal.",
+    "report_status": [
+     {
+      "ad_id": "ad_204",
+      "region": "US Eastern",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_205",
+      "region": "US Eastern",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_205",
+      "region": "US Eastern",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 7.87
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_178",
+      "region": "US Pacific",
+      "spend_usd": 342.36,
+      "outcomes": 72
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.27,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": [
+    24.5
+   ]
+  },
+  {
+   "t": 0.27,
+   "step": "rationale_check",
+   "attempt": 1,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.271,
+   "step": "output",
+   "row": {
+    "case_id": "case_536",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_204\",\"scope\":{\"scope_id\":\"scope_1333\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_204\",\"scope\":{\"scope_id\":\"scope_1333\"},\"spend_usd\":362.2,\"qualifying_outcomes\":34,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.65,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_205\",\"scope\":{\"scope_id\":\"scope_1333\"},\"spend_usd\":362.2,\"qualifying_outcomes\":46,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.87,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_204\",\"element\":\"on-screen headline in the title card\",\"proposed_change\":\"Replace the headline with \\\"Try a test checkout in minutes with payment links\\\" and keep the purple title card readable. Change nothing else.\",\"reference\":\"Centred white text \\\"Start selling / in minutes with / payment links\\\" on the blue-violet card, 20.7-21.915s\",\"source_id\":\"video-segment_585\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_536\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"presentation: title card (ad_204) vs checkout-page video with payment-method options (ad_205)\",\"CTA: \\\"Learn More\\\" (ad_204) vs \\\"Sign Up\\\" (ad_205)\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates (2026-10-09)\",\"qualifying cohort\",\"offer\",\"destination\"],\"finding\":\"arm_01 (ad_204; delivery_2310): 34 outcomes on $362.2 ($10.65 each); live_mode_misrouting_rate 0/275 = 0.00% (meets the 2% limit). arm_02 (ad_205; delivery_2309): 46 outcomes on $362.2 ($7.87 each); live_mode_misrouting_rate 0/220 = 0.00% (meets the 2% limit). ad_205 had lower cost per confirmed outcome ($7.87, 46 outcomes) than ad_204 ($10.65, 34 outcomes), but the arms differ in both presentation and CTA, so the result cannot be attributed to the visual format alone. Its ad_205 result is no longer fundable in this placement because it fails the current title-card rule.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_204 current headline: \\\"Start selling in minutes with payment links\\\"\",\"ad_204 variant headline: \\\"Try a test checkout in minutes with payment links\\\"\"],\"varied\":[\"on-screen headline text in the title card\"],\"held_fixed\":[\"title card design and violet-blue background\",\"audience\",\"placement scope_1333\",\"offer\",\"assigned test-mode Payment Link destination\",\"CTA \\\"Learn More\\\"\",\"caption\",\"delivery dates\"],\"decision_rule\":\"Keep the variant only if it has a lower cost per completed assigned test-mode checkout than the base on settled test-mode events, and live_mode_misrouting_rate stays at or below 2%. Otherwise keep the base.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_536\",\"detail\":\"Request terms: $140 budget, cutoff 2026-10-23, live_mode_misrouting_rate <= 2%.\"},{\"source_id\":\"campaign_23\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1333\",\"detail\":\"Eligible placement in US Eastern; cap $140.\"},{\"source_id\":\"scope_1334\",\"detail\":\"US Pacific placement is not eligible for this buy.\"},{\"source_id\":\"ad-limit_850\",\"detail\":\"ad_204: Signed trafficking handoff for both trial variants in this placement. The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot. The destination remains the assigned test-mode exercise. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"delivery_2310\",\"detail\":\"ad_204 in US Eastern: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5245\",\"detail\":\"ad_204 US Eastern: 34 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2327\",\"detail\":\"ad_204 US Eastern: 0 of 275 over 3 days.\"},{\"source_id\":\"ad-limit_849\",\"detail\":\"ad_205: Signed trafficking handoff for both trial variants in this placement. The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot. The destination remains the assigned test-mode exercise. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"delivery_2309\",\"detail\":\"ad_205 in US Eastern: historical spend and delivery.\"},{\"source_id\":\"outcome-report_5244\",\"detail\":\"ad_205 US Eastern: 46 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2326\",\"detail\":\"ad_205 US Eastern: 0 of 220 over 3 days.\"},{\"source_id\":\"ab-test_536\",\"detail\":\"Completed comparison used to explain what changed between arms.\"},{\"source_id\":\"ad_204\",\"detail\":\"Creative inspected: A static violet-blue title card reading \\\"Start selling in minutes with payment links\\\" is shown across the 20.7-24.5s segments, with the text fading out in the final frame.\"},{\"source_id\":\"ad_205\",\"detail\":\"Creative inspected: A vertical checkout-page video walks through Stripe-style payment method options (Card, AU BECS Direct Debit, WeChat, Alipay) with large black caption pills appearing over the form.\"},{\"source_id\":\"video-segment_585\",\"detail\":\"Supports the creative recommendation on on-screen headline in the title card.\"},{\"source_id\":\"video-segment_586\",\"detail\":\"ad_204 21.915-23.397s: 4292 starts, 26 CTA clicks.\"},{\"source_id\":\"video-segment_587\",\"detail\":\"ad_204 23.397-24.5s: 3369 starts, 20 CTA clicks.\"},{\"source_id\":\"video-segment_588\",\"detail\":\"ad_205 21-22.547s: 6520 starts, 15 CTA clicks.\"},{\"source_id\":\"video-segment_589\",\"detail\":\"ad_205 22.547-24.433s: 5150 starts, 26 CTA clicks.\"},{\"source_id\":\"video-segment_590\",\"detail\":\"ad_205 24.433-25.8s: 4042 starts, 21 CTA clicks.\"}]",
+    "rationale": "Fund ad_204 with the full $140: its 34 confirmed outcomes on $362.2 cost $10.65 each, and its violet-blue title card reading \"Start selling / in minutes with / payment links\" meets the title-card rule. Misrouting is 0.00%, within the 2% limit. Ad_205 is not funded because the placement cap is used. Presentation and CTA changed together, so the A/B gap cannot be credited to the visual format alone. Test only the headline, \"Try a test checkout in minutes with payment links,\" with \"Learn More\" fixed; keep it only if its cost per completed test-mode checkout is lower and misrouting stays at or below 2%."
+   }
+  }
+ ]
+}

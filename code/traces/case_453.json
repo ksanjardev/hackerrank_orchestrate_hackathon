@@ -1,0 +1,270 @@
+{
+ "case_id": "case_453",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_453",
+    "campaign_id": "campaign_21",
+    "question": "Which creative earns the next $130 when the client is optimizing for fulfilled first app orders and caps the seven-day uninstall rate at 10%? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+    "as_of": "2026-10-18",
+    "decision_deadline": "2026-10-22",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_brief",
+   "file": "puma.md"
+  },
+  {
+   "t": 0.002,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_558",
+    "scope_559"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_97",
+     "scope_id": "scope_558",
+     "deliveries": [
+      "delivery_1163"
+     ],
+     "spend": 652.8,
+     "outcomes": 168,
+     "rate": 11.0,
+     "meets_limit": false,
+     "sources": [
+      "outcome-report_2431",
+      "secondary-report_1232"
+     ]
+    },
+    {
+     "ad_id": "ad_98",
+     "scope_id": "scope_558",
+     "deliveries": [
+      "delivery_1164"
+     ],
+     "spend": 652.8,
+     "outcomes": 128,
+     "rate": 8.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2433",
+      "secondary-report_1233"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.002,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.003,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "seven_day_uninstall_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "notes": [
+     "Objective is cost per fulfilled first app order from a new install, with no outcome value or incentive cost given, so no contribution is set.",
+     "scope_558 (Colorado, iOS) is the only eligible scope with performance data. scope_559 (Texas, Android) is marked eligible=0 and has no spend data.",
+     "ad_98 in scope_558: 128 confirmed outcomes on $652.8 spend, $5.10 per outcome, 7-day uninstall rate 8.0% (46/575), within the 10% limit with 2.0 points of headroom.",
+     "ad_97 in scope_558: 168 confirmed outcomes on $652.8 spend, $3.89 per outcome, but 7-day uninstall rate 11.0% (66/600), which fails the 10% limit. It cannot receive the $130 under the stated objective.",
+     "Only ad_98 qualifies, so the $130 should go to ad_98 in scope_558. The $1.21 per-outcome gap between the two ads does not change this, because ad_97 fails the uninstall cap.",
+     "No completed A/B test, peer record or creative change was requested, so no test or creative recommendation is included. The campaign-level $370 testing allowance is not used here."
+    ]
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_98",
+     "scope": {
+      "scope_id": "scope_558"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_97",
+     "scope_id": "scope_558",
+     "reasons": [
+      "secondary limit failed",
+      "extra limit on seven_day_uninstall_rate not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_453",
+     "campaign_id": "campaign_21",
+     "question": "Which creative earns the next $130 when the client is optimizing for fulfilled first app orders and caps the seven-day uninstall rate at 10%? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+     "as_of": "2026-10-18",
+     "decision_deadline": "2026-10-22",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "fulfilled_first_app_order_from_new_install",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "seven_day_uninstall_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_98",
+      "scope": {
+       "scope_id": "scope_558"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_97",
+      "scope_id": "scope_558",
+      "region": "Colorado",
+      "spend_usd": 652.8,
+      "outcomes": 168,
+      "cost_per_outcome_usd": 3.89,
+      "outcomes_per_100_usd": 25.74,
+      "rate_pct": 11.0,
+      "numerator": 66,
+      "denominator": 600,
+      "points_inside_limit": -1.0,
+      "max_adverse_events_within_limit": 60,
+      "rate_with_one_more_adverse_event_pct": 11.17
+     },
+     {
+      "ad_id": "ad_98",
+      "scope_id": "scope_558",
+      "region": "Colorado",
+      "spend_usd": 652.8,
+      "outcomes": 128,
+      "cost_per_outcome_usd": 5.1,
+      "outcomes_per_100_usd": 19.61,
+      "rate_pct": 8.0,
+      "numerator": 46,
+      "denominator": 575,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 57,
+      "rate_with_one_more_adverse_event_pct": 8.17
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 130.0,
+     "historical_spend_usd": 652.8,
+     "historical_outcomes": 128,
+     "pooled_cost_per_outcome_usd": 5.1,
+     "pooled_numerator": 46,
+     "pooled_denominator": 575,
+     "pooled_rate_pct": 8.0
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_97",
+      "scope_id": "scope_558",
+      "reasons": [
+       "secondary limit failed",
+       "extra limit on seven_day_uninstall_rate not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Objective is cost per fulfilled first app order from a new install, with no outcome value or incentive cost given, so no contribution is set.",
+     "scope_558 (Colorado, iOS) is the only eligible scope with performance data. scope_559 (Texas, Android) is marked eligible=0 and has no spend data.",
+     "ad_98 in scope_558: 128 confirmed outcomes on $652.8 spend, $5.10 per outcome, 7-day uninstall rate 8.0% (46/575), within the 10% limit with 2.0 points of headroom.",
+     "ad_97 in scope_558: 168 confirmed outcomes on $652.8 spend, $3.89 per outcome, but 7-day uninstall rate 11.0% (66/600), which fails the 10% limit. It cannot receive the $130 under the stated objective.",
+     "Only ad_98 qualifies, so the $130 should go to ad_98 in scope_558. The $1.21 per-outcome gap between the two ads does not change this, because ad_97 fails the uninstall cap.",
+     "No completed A/B test, peer record or creative change was requested, so no test or creative recommendation is included. The campaign-level $370 testing allowance is not used here."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_97",
+      "region": "Colorado",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_98",
+      "region": "Colorado",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_97",
+      "region": "Colorado",
+      "reason": "fails the limit",
+      "cost_per_outcome_usd": 3.89
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_97",
+      "region": "Texas",
+      "spend_usd": 816.0,
+      "outcomes": 216
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.004,
+   "step": "output",
+   "row": {
+    "case_id": "case_453",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_558\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_558\"},\"spend_usd\":652.8,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.89,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_558\"},\"spend_usd\":652.8,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_453\",\"detail\":\"Request terms: $130 budget, cutoff 2026-10-18, seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"campaign_21\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_558\",\"detail\":\"Eligible placement in Colorado; cap none.\"},{\"source_id\":\"scope_559\",\"detail\":\"Texas placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1163\",\"detail\":\"ad_97 in Colorado: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2431\",\"detail\":\"ad_97 Colorado: 168 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1232\",\"detail\":\"ad_97 Colorado: 66 of 600 over 7 days.\"},{\"source_id\":\"delivery_1164\",\"detail\":\"ad_98 in Colorado: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2433\",\"detail\":\"ad_98 Colorado: 128 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1233\",\"detail\":\"ad_98 Colorado: 46 of 575 over 7 days.\"}]",
+    "rationale": "Ad_98 in Colorado (scope_558) earns the full $130 because it is the only eligible creative under the 10% seven-day uninstall cap. It sits at 8.0%, with 2.0 points of headroom, and produced 128 confirmed fulfilled first app orders at $5.10 each. Ad_97 had a lower cost per outcome at $3.89, but its 11.0% uninstall rate fails the cap, so it cannot be funded. No money is left unallocated. The plan would change only if ad_97's uninstall rate fell to 10% or below in a new result. Ad_98 would stay within the limit even with one more adverse event, at 8.17%."
+   }
+  }
+ ]
+}

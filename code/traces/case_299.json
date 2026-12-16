@@ -1,0 +1,273 @@
+{
+ "case_id": "case_299",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_299",
+    "campaign_id": "campaign_29",
+    "question": "Which creative earns the next $125 when the client is optimizing for first submitted reviews of passing agent changes and caps the first exercise test failure rate at 12%? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+    "as_of": "2026-10-10",
+    "decision_deadline": "2026-10-13",
+    "budget_usd": "125",
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_exercise_test_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "cursor.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_478",
+    "scope_479"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_135",
+     "scope_id": "scope_478",
+     "deliveries": [
+      "delivery_1042"
+     ],
+     "spend": 688.24,
+     "outcomes": 154,
+     "rate": 12.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2155",
+      "secondary-report_1111"
+     ]
+    },
+    {
+     "ad_id": "ad_136",
+     "scope_id": "scope_478",
+     "deliveries": [
+      "delivery_1043"
+     ],
+     "spend": 688.24,
+     "outcomes": 119,
+     "rate": 10.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2157",
+      "secondary-report_1112"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_135",
+      "scope_id": "scope_479",
+      "reason": "scope_479 is not eligible (eligible=0) and has no max_spend_usd, so no funding can be placed there",
+      "source_id": "scope_479"
+     },
+     {
+      "ad_id": "ad_136",
+      "scope_id": "scope_479",
+      "reason": "scope_479 is not eligible (eligible=0) and has no max_spend_usd, so no funding can be placed there",
+      "source_id": "scope_479"
+     }
+    ],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "first_exercise_test_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12
+     }
+    ],
+    "notes": [
+     "Objective is cost per first submitted review of a passing agent change; the client wants the next $125 placed.",
+     "scope_478 (Northeast, LinkedIn) is the only eligible scope, with a max_spend of $125, which matches the $125 budget.",
+     "ad_135 in scope_478: 154 confirmed outcomes on $688.24 spend, cost per outcome $4.47, first-exercise failure rate 12.0% (54/450). It sits exactly at the 12% limit, so it has 0 points of headroom and one more adverse event would breach the limit (12.22%).",
+     "ad_136 in scope_478: 119 confirmed outcomes on $688.24 spend, cost per outcome $5.78, failure rate 10.0% (49/490). It is 2 points inside the 12% limit.",
+     "On cost per outcome, ad_135 is cheaper ($4.47 vs $5.78 per outcome), but it has no failure-rate headroom while ad_136 does.",
+     "The outcome snapshot definition is null for both ads, so confirm that the reported counts match the 'submitted review of a passing change' definition before scaling.",
+     "No completed tests, peer benchmarks, or extra shared caps were provided."
+    ]
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_135",
+     "scope": {
+      "scope_id": "scope_478"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.002,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_299",
+     "campaign_id": "campaign_29",
+     "question": "Which creative earns the next $125 when the client is optimizing for first submitted reviews of passing agent changes and caps the first exercise test failure rate at 12%? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+     "as_of": "2026-10-10",
+     "decision_deadline": "2026-10-13",
+     "budget_usd": "125",
+     "objective": "cost_per_outcome",
+     "success_event": "first_submitted_review_of_passing_agent_change",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "first_exercise_test_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_135",
+      "scope": {
+       "scope_id": "scope_478"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_135",
+      "scope_id": "scope_478",
+      "region": "Northeast",
+      "spend_usd": 688.24,
+      "outcomes": 154,
+      "cost_per_outcome_usd": 4.47,
+      "outcomes_per_100_usd": 22.38,
+      "rate_pct": 12.0,
+      "numerator": 54,
+      "denominator": 450,
+      "points_inside_limit": 0.0,
+      "max_adverse_events_within_limit": 54,
+      "rate_with_one_more_adverse_event_pct": 12.22,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_136",
+      "scope_id": "scope_478",
+      "region": "Northeast",
+      "spend_usd": 688.24,
+      "outcomes": 119,
+      "cost_per_outcome_usd": 5.78,
+      "outcomes_per_100_usd": 17.29,
+      "rate_pct": 10.0,
+      "numerator": 49,
+      "denominator": 490,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 58,
+      "rate_with_one_more_adverse_event_pct": 10.2,
+      "scope_cap_usd": 125.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 125.0,
+     "historical_spend_usd": 688.24,
+     "historical_outcomes": 154,
+     "pooled_cost_per_outcome_usd": 4.47,
+     "pooled_numerator": 54,
+     "pooled_denominator": 450,
+     "pooled_rate_pct": 12.0
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Objective is cost per first submitted review of a passing agent change; the client wants the next $125 placed.",
+     "scope_478 (Northeast, LinkedIn) is the only eligible scope, with a max_spend of $125, which matches the $125 budget.",
+     "ad_135 in scope_478: 154 confirmed outcomes on $688.24 spend, cost per outcome $4.47, first-exercise failure rate 12.0% (54/450). It sits exactly at the 12% limit, so it has 0 points of headroom and one more adverse event would breach the limit (12.22%).",
+     "ad_136 in scope_478: 119 confirmed outcomes on $688.24 spend, cost per outcome $5.78, failure rate 10.0% (49/490). It is 2 points inside the 12% limit.",
+     "On cost per outcome, ad_135 is cheaper ($4.47 vs $5.78 per outcome), but it has no failure-rate headroom while ad_136 does.",
+     "The outcome snapshot definition is null for both ads, so confirm that the reported counts match the 'submitted review of a passing change' definition before scaling.",
+     "No completed tests, peer benchmarks, or extra shared caps were provided."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_135",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_136",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_136",
+      "region": "Northeast",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 5.78
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_135",
+      "region": "West Coast",
+      "spend_usd": 860.3,
+      "outcomes": 196
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.003,
+   "step": "output",
+   "row": {
+    "case_id": "case_299",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_478\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_478\"},\"spend_usd\":688.24,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":12,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_478\"},\"spend_usd\":688.24,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_299\",\"detail\":\"Request terms: $125 budget, cutoff 2026-10-10, first_exercise_test_failure_rate <= 12%.\"},{\"source_id\":\"campaign_29\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_478\",\"detail\":\"Eligible placement in Northeast; cap $125.\"},{\"source_id\":\"scope_479\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1042\",\"detail\":\"ad_135 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2155\",\"detail\":\"ad_135 Northeast: 154 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1111\",\"detail\":\"ad_135 Northeast: 54 of 450 over 3 days.\"},{\"source_id\":\"delivery_1043\",\"detail\":\"ad_136 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2157\",\"detail\":\"ad_136 Northeast: 119 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1112\",\"detail\":\"ad_136 Northeast: 49 of 490 over 3 days.\"}]",
+    "rationale": "The next $125 goes to ad_135 in scope_478 (Northeast), the only eligible scope, leaving nothing unallocated. Ad_135 has the lower cost per first submitted review of a passing change at $4.47, against $5.78 for ad_136, and its first-exercise failure rate is 12.0%, exactly at the 12% limit. Ad_136 was not funded because its placement cap is zero or already used by the funded ads, even though its 10.0% failure rate leaves 2 points of headroom. Ad_135 has no headroom, so one more adverse event would push it to 12.22% and breach the limit."
+   }
+  }
+ ]
+}

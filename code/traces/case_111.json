@@ -1,0 +1,274 @@
+{
+ "case_id": "case_111",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_111",
+    "campaign_id": "campaign_30",
+    "question": "Which creative earns the next $130 when the client is optimizing for first verified assigned workflows after install and caps the workflow verification failure rate at 12%? Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+    "as_of": "2026-11-15",
+    "decision_deadline": "2026-11-18",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "workflow_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+   }
+  },
+  {
+   "t": 0.006,
+   "step": "tool:get_brief",
+   "file": "github.md"
+  },
+  {
+   "t": 0.007,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_370",
+    "scope_371"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_139",
+     "scope_id": "scope_370",
+     "deliveries": [
+      "delivery_877"
+     ],
+     "spend": 440.05,
+     "outcomes": 105,
+     "rate": 13.0,
+     "meets_limit": false,
+     "sources": [
+      "outcome-report_1774",
+      "secondary-report_946"
+     ]
+    },
+    {
+     "ad_id": "ad_140",
+     "scope_id": "scope_370",
+     "deliveries": [
+      "delivery_878"
+     ],
+     "spend": 440.05,
+     "outcomes": 80,
+     "rate": 10.0,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1776",
+      "secondary-report_947"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.008,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.01,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {},
+    "options": [],
+    "extra_limits": [],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "No peer or past-report benchmark was cited in the request.",
+    "notes": [
+     "Primary metric is cost per first verified assigned workflow after an attributed new install. ad_139 has the lower cost per outcome at $4.19 (105 outcomes on $440.05) versus $5.50 for ad_140 (80 outcomes on $440.05).",
+     "The 12% workflow verification failure limit applies. ad_139 measures 13.0% (39 of 300), which is outside the limit. ad_140 measures 10.0% (42 of 420), which is inside it with 2.0 points of room.",
+     "The $130 budget applies to scope_370 (Northeast, YouTube in-feed, iOS), which is the only eligible scope with a $130 cap. scope_371 (West Coast) is marked ineligible.",
+     "Outcome counts come from the snapshots reported on 2026-10-06. The decision deadline is 2026-11-18, after the reporting cutoff of 2026-11-15, so the final verified count should be checked against the workflow verification close.",
+     "No creative inspection was needed because the request contains no placement, location, or visual rule. No test was requested and no completed A/B tests are in the evidence."
+    ]
+   }
+  },
+  {
+   "t": 0.01,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_140",
+     "scope": {
+      "scope_id": "scope_370"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_139",
+     "scope_id": "scope_370",
+     "reasons": [
+      "secondary limit failed"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.01,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_111",
+     "campaign_id": "campaign_30",
+     "question": "Which creative earns the next $130 when the client is optimizing for first verified assigned workflows after install and caps the workflow verification failure rate at 12%? Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+     "as_of": "2026-11-15",
+     "decision_deadline": "2026-11-18",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "first_verified_assigned_workflow_after_install",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "workflow_verification_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "12"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_140",
+      "scope": {
+       "scope_id": "scope_370"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_139",
+      "scope_id": "scope_370",
+      "region": "Northeast",
+      "spend_usd": 440.05,
+      "outcomes": 105,
+      "cost_per_outcome_usd": 4.19,
+      "outcomes_per_100_usd": 23.86,
+      "rate_pct": 13.0,
+      "numerator": 39,
+      "denominator": 300,
+      "points_inside_limit": -1.0,
+      "max_adverse_events_within_limit": 36,
+      "rate_with_one_more_adverse_event_pct": 13.33,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_140",
+      "scope_id": "scope_370",
+      "region": "Northeast",
+      "spend_usd": 440.05,
+      "outcomes": 80,
+      "cost_per_outcome_usd": 5.5,
+      "outcomes_per_100_usd": 18.18,
+      "rate_pct": 10.0,
+      "numerator": 42,
+      "denominator": 420,
+      "points_inside_limit": 2.0,
+      "max_adverse_events_within_limit": 50,
+      "rate_with_one_more_adverse_event_pct": 10.24,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 130.0,
+     "historical_spend_usd": 440.05,
+     "historical_outcomes": 80,
+     "pooled_cost_per_outcome_usd": 5.5,
+     "pooled_numerator": 42,
+     "pooled_denominator": 420,
+     "pooled_rate_pct": 10.0
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_139",
+      "scope_id": "scope_370",
+      "reasons": [
+       "secondary limit failed"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Primary metric is cost per first verified assigned workflow after an attributed new install. ad_139 has the lower cost per outcome at $4.19 (105 outcomes on $440.05) versus $5.50 for ad_140 (80 outcomes on $440.05).",
+     "The 12% workflow verification failure limit applies. ad_139 measures 13.0% (39 of 300), which is outside the limit. ad_140 measures 10.0% (42 of 420), which is inside it with 2.0 points of room.",
+     "The $130 budget applies to scope_370 (Northeast, YouTube in-feed, iOS), which is the only eligible scope with a $130 cap. scope_371 (West Coast) is marked ineligible.",
+     "Outcome counts come from the snapshots reported on 2026-10-06. The decision deadline is 2026-11-18, after the reporting cutoff of 2026-11-15, so the final verified count should be checked against the workflow verification close.",
+     "No creative inspection was needed because the request contains no placement, location, or visual rule. No test was requested and no completed A/B tests are in the evidence."
+    ],
+    "reference_note": "No peer or past-report benchmark was cited in the request.",
+    "report_status": [
+     {
+      "ad_id": "ad_139",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_140",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_139",
+      "region": "Northeast",
+      "reason": "fails the limit",
+      "cost_per_outcome_usd": 4.19
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_139",
+      "region": "West Coast",
+      "spend_usd": 550.05,
+      "outcomes": 135
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.011,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.012,
+   "step": "output",
+   "row": {
+    "case_id": "case_111",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_370\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_370\"},\"spend_usd\":440.05,\"qualifying_outcomes\":105,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":13,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_370\"},\"spend_usd\":440.05,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_111\",\"detail\":\"Request terms: $130 budget, cutoff 2026-11-15, workflow_verification_failure_rate <= 12%.\"},{\"source_id\":\"campaign_30\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_370\",\"detail\":\"Eligible placement in Northeast; cap $130.\"},{\"source_id\":\"scope_371\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_877\",\"detail\":\"ad_139 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1774\",\"detail\":\"ad_139 Northeast: 105 qualifying outcomes.\"},{\"source_id\":\"secondary-report_946\",\"detail\":\"ad_139 Northeast: 39 of 300 over 3 days.\"},{\"source_id\":\"delivery_878\",\"detail\":\"ad_140 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1776\",\"detail\":\"ad_140 Northeast: 80 qualifying outcomes.\"},{\"source_id\":\"secondary-report_947\",\"detail\":\"ad_140 Northeast: 42 of 420 over 3 days.\"}]",
+    "rationale": "ad_140 earns the full $130 in scope_370 (Northeast) because it is the only ad inside the 12% workflow verification failure limit, measuring 10.0% (42 of 420) with 2.0 points of room. ad_139 has the lower cost per first verified workflow at $4.19 versus $5.50, but it measures 13.0% (39 of 300), so it cannot be funded. Nothing is left unallocated, and ad_140 stays inside the limit even with one more adverse event (10.24%). The plan would change only if ad_139's verified failure rate fell to 12% or below."
+   }
+  }
+ ]
+}

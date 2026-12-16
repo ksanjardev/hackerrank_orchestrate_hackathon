@@ -1,0 +1,252 @@
+{
+ "case_id": "case_418",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_418",
+    "campaign_id": "campaign_16",
+    "question": "Can we commit the last $150 today? The client needs receipt-verified eligible in-store purchases and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+    "as_of": "2026-05-19",
+    "decision_deadline": "2026-05-21",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "amul.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_542",
+    "scope_543"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_72",
+     "scope_id": "scope_542",
+     "deliveries": [
+      "delivery_1139"
+     ],
+     "spend": 71.84,
+     "outcomes": 19,
+     "rate": 7.563025210084033,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2377",
+      "secondary-report_1208"
+     ]
+    },
+    {
+     "ad_id": "ad_71",
+     "scope_id": "scope_543",
+     "deliveries": [
+      "delivery_1140"
+     ],
+     "spend": 71.84,
+     "outcomes": 10,
+     "rate": 7.964601769911504,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2375",
+      "secondary-report_1209"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "min_outcomes": 8,
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "invalid_campaign_code_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "notes": [
+     "Request is to commit the last $150 on 2026-05-19, before the 2026-05-21 decision deadline; the brief's total budget is USD 450 with up to USD 220 for testing.",
+     "Minimum of 8 confirmed outcomes is required before funding an unproven option; ad_72 (scope_542) has 19 confirmed outcomes and ad_71 (scope_543) has 10, both confirmed on final reconciliation.",
+     "ad_72 in Parbhani: 19 outcomes on $71.84 spend, $3.78 cost per outcome, invalid_campaign_code_rate 7.56% (limit 10%), scope cap $150.",
+     "ad_71 in Nashik: 10 outcomes on $71.84 spend, $7.18 cost per outcome, invalid_campaign_code_rate 7.96% (limit 10%). Its current ad-level ceiling is $75 (ad-limit_109, effective 2026-05-18), which applies only to ad_71 on scope_543.",
+     "The outcome value and incentive cost are not provided, so no contribution margin is set and the objective is treated as cost per verified outcome only.",
+     "No completed A/B tests and no creative exclusions or placement rules were in the evidence, so no test or creative recommendation is made."
+    ]
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_72",
+     "scope": {
+      "scope_id": "scope_542"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.002,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_418",
+     "campaign_id": "campaign_16",
+     "question": "Can we commit the last $150 today? The client needs receipt-verified eligible in-store purchases and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+     "as_of": "2026-05-19",
+     "decision_deadline": "2026-05-21",
+     "budget_usd": "150",
+     "objective": "cost_per_outcome",
+     "success_event": "verified_eligible_in_store_purchase",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "invalid_campaign_code_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_72",
+      "scope": {
+       "scope_id": "scope_542"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_72",
+      "scope_id": "scope_542",
+      "region": "Parbhani",
+      "spend_usd": 71.84,
+      "outcomes": 19,
+      "cost_per_outcome_usd": 3.78,
+      "outcomes_per_100_usd": 26.45,
+      "rate_pct": 7.56,
+      "numerator": 9,
+      "denominator": 119,
+      "points_inside_limit": 2.44,
+      "max_adverse_events_within_limit": 11,
+      "rate_with_one_more_adverse_event_pct": 8.4,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_71",
+      "scope_id": "scope_543",
+      "region": "Nashik",
+      "spend_usd": 71.84,
+      "outcomes": 10,
+      "cost_per_outcome_usd": 7.18,
+      "outcomes_per_100_usd": 13.92,
+      "rate_pct": 7.96,
+      "numerator": 9,
+      "denominator": 113,
+      "points_inside_limit": 2.04,
+      "max_adverse_events_within_limit": 11,
+      "rate_with_one_more_adverse_event_pct": 8.85,
+      "ad_spend_ceiling_usd": 75.0,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 75.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 150.0,
+     "historical_spend_usd": 71.84,
+     "historical_outcomes": 19,
+     "pooled_cost_per_outcome_usd": 3.78,
+     "pooled_numerator": 9,
+     "pooled_denominator": 119,
+     "pooled_rate_pct": 7.56
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Request is to commit the last $150 on 2026-05-19, before the 2026-05-21 decision deadline; the brief's total budget is USD 450 with up to USD 220 for testing.",
+     "Minimum of 8 confirmed outcomes is required before funding an unproven option; ad_72 (scope_542) has 19 confirmed outcomes and ad_71 (scope_543) has 10, both confirmed on final reconciliation.",
+     "ad_72 in Parbhani: 19 outcomes on $71.84 spend, $3.78 cost per outcome, invalid_campaign_code_rate 7.56% (limit 10%), scope cap $150.",
+     "ad_71 in Nashik: 10 outcomes on $71.84 spend, $7.18 cost per outcome, invalid_campaign_code_rate 7.96% (limit 10%). Its current ad-level ceiling is $75 (ad-limit_109, effective 2026-05-18), which applies only to ad_71 on scope_543.",
+     "The outcome value and incentive cost are not provided, so no contribution margin is set and the objective is treated as cost per verified outcome only.",
+     "No completed A/B tests and no creative exclusions or placement rules were in the evidence, so no test or creative recommendation is made."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_72",
+      "region": "Parbhani",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_71",
+      "region": "Nashik",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_71",
+      "region": "Nashik",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 7.18
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.003,
+   "step": "output",
+   "row": {
+    "case_id": "case_418",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_542\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_542\"},\"spend_usd\":71.84,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_543\"},\"spend_usd\":71.84,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.96,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_418\",\"detail\":\"Request terms: $150 budget, cutoff 2026-05-19, invalid_campaign_code_rate <= 10%.\"},{\"source_id\":\"campaign_16\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_542\",\"detail\":\"Eligible placement in Parbhani; cap $150.\"},{\"source_id\":\"scope_543\",\"detail\":\"Eligible placement in Nashik; cap $150.\"},{\"source_id\":\"delivery_1139\",\"detail\":\"ad_72 in Parbhani: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2377\",\"detail\":\"ad_72 Parbhani: 19 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1208\",\"detail\":\"ad_72 Parbhani: 9 of 119 over 3 days.\"},{\"source_id\":\"ad-limit_109\",\"detail\":\"ad_71: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1140\",\"detail\":\"ad_71 in Nashik: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2375\",\"detail\":\"ad_71 Nashik: 10 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1209\",\"detail\":\"ad_71 Nashik: 9 of 113 over 3 days.\"}]",
+    "rationale": "Yes, the last $150 can be committed today to ad_72 in Parbhani (scope_542), which has 19 confirmed verified outcomes at $3.78 each. Its invalid_campaign_code_rate is 7.56%, 2.44 points inside the 10% limit, and it would still pass with one more adverse event (8.4%). Nothing is left unallocated. ad_71 in Nashik receives nothing because it passes the limit but ranks below the funded ads or is blocked by another signed limit. No test is funded, and ad_72 already clears the 8-outcome minimum for a proven option."
+   }
+  }
+ ]
+}

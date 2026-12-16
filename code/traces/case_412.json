@@ -1,0 +1,359 @@
+{
+ "case_id": "case_412",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_412",
+    "campaign_id": "campaign_03",
+    "question": "Seattle needs one version of the Starbucks pickup ad for the next booking. Review the two delivery blocks behind the reported caption lift. Can we credit the new opening and promote it, or does the next test need a different assignment? Count the first paid app order from an attributed new install only when a participating store fulfills it.",
+    "as_of": "2026-06-05",
+    "decision_deadline": "2026-06-07",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "tool:get_brief",
+   "file": "starbucks.md"
+  },
+  {
+   "t": 0.005,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_135",
+    "scope_136"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_13",
+     "scope_id": "scope_135",
+     "deliveries": [
+      "delivery_535"
+     ],
+     "spend": 880.16,
+     "outcomes": 104,
+     "rate": 8.73015873015873,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1126",
+      "secondary-report_625"
+     ]
+    },
+    {
+     "ad_id": "ad_146",
+     "scope_id": "scope_135",
+     "deliveries": [
+      "delivery_536",
+      "delivery_537"
+     ],
+     "spend": 880.16,
+     "outcomes": 192,
+     "rate": 8.88888888888889,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1128",
+      "secondary-report_626",
+      "outcome-report_1130",
+      "secondary-report_627"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.005,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_412"
+   ]
+  },
+  {
+   "t": 0.006,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": null,
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "seven_day_uninstall_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_13",
+      "ad_146"
+     ],
+     "base_ad_id": "ad_146",
+     "varied": [
+      "first caption sentence: 'Choose a pickup time in the Starbucks app before you leave.'"
+     ],
+     "held_fixed": [
+      "audience",
+      "placement (scope_135 Seattle, Facebook feed, iOS, en-US)",
+      "offer and CTA (Install Now)",
+      "media (scheduled-pickup-1094349916323568.mp4)",
+      "original body copy",
+      "delivery dates",
+      "attribution and fulfillment windows"
+     ],
+     "decision_rule": "Rerun the caption comparison as one randomized split with mutually exclusive subjects in a single delivery block per arm, roster reconciled post-flight. Credit the caption only if it wins on cost per first fulfilled attributed app order in that block, with both arms settled on the 24h install and 48h order windows, and uninstall rate stays at or below 10%.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-06-07"
+    },
+    "creative_recommendations": [],
+    "comparison_details": {
+     "ab-test_412": {
+      "varied": [
+       "ad_146 adds the caption line 'Choose a pickup time in the Starbucks app before you leave.' before the original first sentence",
+       "the treatment arm is split across two delivery blocks (delivery_536 and delivery_537) while the control is one block (delivery_535)"
+      ],
+      "held_fixed": [
+       "audience",
+       "offer and CTA",
+       "media and original body copy",
+       "market (Seattle)",
+       "channel (Facebook feed)",
+       "delivery dates",
+       "mutually exclusive assignment roster",
+       "matched audit window"
+      ],
+      "takeaway": "Pooled, ad_146 shows 192 outcomes on 880.16 USD (4.58 USD per outcome) against 104 outcomes for ad_13 (8.46 USD). The lift is concentrated in delivery_537: 144 outcomes on 352.08 USD (2.44 USD per outcome) with a 24.32% qualifying share, while delivery_536 gives 48 outcomes on 528.08 USD (11.00 USD per outcome) with a 5.69% qualifying share. Without delivery_537 the caption does not beat the control. The test supports a caption effect only as a pooled, block-dependent result. It cannot isolate the caption from the block-level difference in install-to-order conversion, so the caption cannot be credited as a settled new opening."
+     }
+    },
+    "reference_note": "The Dunkin' peer records are not a fair benchmark for this caption test. They are a different brand, offer and creative (breakfast bundle, not the Starbucks pickup message). Their Seattle blocks (delivery_2218 at 6.94 USD per order and delivery_2348 at 6.95 USD per order) use the same outcome label but differ in outcome windows and reporting definitions, so they do not set a target here.",
+    "notes": [
+     "Seattle scope_135 has a cap of 130 USD and the request budget is 130 USD. Boston scope_136 is not eligible (eligible 0), so it receives no funding.",
+     "ad_146 has 4.58 USD per confirmed outcome and 8.89% uninstall rate, inside the 10% limit. ad_13 has 8.46 USD per outcome and 8.73% uninstall rate.",
+     "The caption lift is not settled: delivery_537 (24.32% qualifying share, 144 outcomes) carries most of the result, while delivery_536 alone (11.00 USD per outcome) does not beat the control at 8.46 USD.",
+     "The outcome snapshot definitions are null in the evidence, so the exact fulfillment rule behind the counts cannot be verified from the record. Confirm they match first fulfilled attributed app orders at participating stores before the decision.",
+     "No contribution per outcome is given, so the fill allocation has no value weighting. The choice of ad_146 over ad_13 rests on the observed cost per outcome, which must be confirmed before the 2026-06-07 deadline."
+    ]
+   }
+  },
+  {
+   "t": 0.006,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_146",
+     "scope": {
+      "scope_id": "scope_135"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.006,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_412",
+     "campaign_id": "campaign_03",
+     "question": "Seattle needs one version of the Starbucks pickup ad for the next booking. Review the two delivery blocks behind the reported caption lift. Can we credit the new opening and promote it, or does the next test need a different assignment? Count the first paid app order from an attributed new install only when a participating store fulfills it.",
+     "as_of": "2026-06-05",
+     "decision_deadline": "2026-06-07",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "first_fulfilled_attributed_app_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "seven_day_uninstall_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_146",
+      "scope": {
+       "scope_id": "scope_135"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_13",
+      "scope_id": "scope_135",
+      "region": "Seattle",
+      "spend_usd": 880.16,
+      "outcomes": 104,
+      "cost_per_outcome_usd": 8.46,
+      "outcomes_per_100_usd": 11.82,
+      "rate_pct": 8.73,
+      "numerator": 88,
+      "denominator": 1008,
+      "points_inside_limit": 1.27,
+      "max_adverse_events_within_limit": 100,
+      "rate_with_one_more_adverse_event_pct": 8.83,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_146",
+      "scope_id": "scope_135",
+      "region": "Seattle",
+      "spend_usd": 880.16,
+      "outcomes": 192,
+      "cost_per_outcome_usd": 4.58,
+      "outcomes_per_100_usd": 21.81,
+      "rate_pct": 8.89,
+      "numerator": 64,
+      "denominator": 720,
+      "points_inside_limit": 1.11,
+      "max_adverse_events_within_limit": 72,
+      "rate_with_one_more_adverse_event_pct": 9.03,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 130.0,
+     "historical_spend_usd": 880.16,
+     "historical_outcomes": 192,
+     "pooled_cost_per_outcome_usd": 4.58,
+     "pooled_numerator": 64,
+     "pooled_denominator": 720,
+     "pooled_rate_pct": 8.89
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_412",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "ad_146 adds the caption line 'Choose a pickup time in the Starbucks app before you leave.' before the original first sentence",
+       "the treatment arm is split across two delivery blocks (delivery_536 and delivery_537) while the control is one block (delivery_535)"
+      ],
+      "held_fixed": [
+       "audience",
+       "offer and CTA",
+       "media and original body copy",
+       "market (Seattle)",
+       "channel (Facebook feed)",
+       "delivery dates",
+       "mutually exclusive assignment roster",
+       "matched audit window"
+      ],
+      "finding": "arm_01 (ad_13; delivery_535): 104 outcomes on $880.16 ($8.46 each); seven_day_uninstall_rate 88/1008 = 8.73% (meets the 10% limit). arm_02 (ad_146; delivery_536, delivery_537): 192 outcomes on $880.16 ($4.58 each); seven_day_uninstall_rate 64/720 = 8.89% (meets the 10% limit). Pooled, ad_146 shows 192 outcomes on 880.16 USD (4.58 USD per outcome) against 104 outcomes for ad_13 (8.46 USD). The lift is concentrated in delivery_537: 144 outcomes on 352.08 USD (2.44 USD per outcome) with a 24.32% qualifying share, while delivery_536 gives 48 outcomes on 528.08 USD (11.00 USD per outcome) with a 5.69% qualifying share. Without delivery_537 the caption does not beat the control. The test supports a caption effect only as a pooled, block-dependent result. It cannot isolate the caption from the block-level difference in install-to-order conversion, so the caption cannot be credited as a settled new opening."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_13",
+       "ad_146"
+      ],
+      "varied": [
+       "first caption sentence: 'Choose a pickup time in the Starbucks app before you leave.'"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement (scope_135 Seattle, Facebook feed, iOS, en-US)",
+       "offer and CTA (Install Now)",
+       "media (scheduled-pickup-1094349916323568.mp4)",
+       "original body copy",
+       "delivery dates",
+       "attribution and fulfillment windows"
+      ],
+      "decision_rule": "Rerun the caption comparison as one randomized split with mutually exclusive subjects in a single delivery block per arm, roster reconciled post-flight. Credit the caption only if it wins on cost per first fulfilled attributed app order in that block, with both arms settled on the 24h install and 48h order windows, and uninstall rate stays at or below 10%."
+     }
+    ],
+    "notes": [
+     "Seattle scope_135 has a cap of 130 USD and the request budget is 130 USD. Boston scope_136 is not eligible (eligible 0), so it receives no funding.",
+     "ad_146 has 4.58 USD per confirmed outcome and 8.89% uninstall rate, inside the 10% limit. ad_13 has 8.46 USD per outcome and 8.73% uninstall rate.",
+     "The caption lift is not settled: delivery_537 (24.32% qualifying share, 144 outcomes) carries most of the result, while delivery_536 alone (11.00 USD per outcome) does not beat the control at 8.46 USD.",
+     "The outcome snapshot definitions are null in the evidence, so the exact fulfillment rule behind the counts cannot be verified from the record. Confirm they match first fulfilled attributed app orders at participating stores before the decision.",
+     "No contribution per outcome is given, so the fill allocation has no value weighting. The choice of ad_146 over ad_13 rests on the observed cost per outcome, which must be confirmed before the 2026-06-07 deadline."
+    ],
+    "reference_note": "The Dunkin' peer records are not a fair benchmark for this caption test. They are a different brand, offer and creative (breakfast bundle, not the Starbucks pickup message). Their Seattle blocks (delivery_2218 at 6.94 USD per order and delivery_2348 at 6.95 USD per order) use the same outcome label but differ in outcome windows and reporting definitions, so they do not set a target here.",
+    "report_status": [
+     {
+      "ad_id": "ad_13",
+      "region": "Seattle",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_146",
+      "region": "Seattle",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_13",
+      "region": "Seattle",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 8.46
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_12",
+      "region": "Boston",
+      "spend_usd": 792.56,
+      "outcomes": 232
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.007,
+   "step": "output",
+   "row": {
+    "case_id": "case_412",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_146\",\"scope\":{\"scope_id\":\"scope_135\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_135\"},\"spend_usd\":880.16,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_146\",\"scope\":{\"scope_id\":\"scope_135\"},\"spend_usd\":880.16,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_412\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_146 adds the caption line 'Choose a pickup time in the Starbucks app before you leave.' before the original first sentence\",\"the treatment arm is split across two delivery blocks (delivery_536 and delivery_537) while the control is one block (delivery_535)\"],\"held_fixed\":[\"audience\",\"offer and CTA\",\"media and original body copy\",\"market (Seattle)\",\"channel (Facebook feed)\",\"delivery dates\",\"mutually exclusive assignment roster\",\"matched audit window\"],\"finding\":\"arm_01 (ad_13; delivery_535): 104 outcomes on $880.16 ($8.46 each); seven_day_uninstall_rate 88/1008 = 8.73% (meets the 10% limit). arm_02 (ad_146; delivery_536, delivery_537): 192 outcomes on $880.16 ($4.58 each); seven_day_uninstall_rate 64/720 = 8.89% (meets the 10% limit). Pooled, ad_146 shows 192 outcomes on 880.16 USD (4.58 USD per outcome) against 104 outcomes for ad_13 (8.46 USD). The lift is concentrated in delivery_537: 144 outcomes on 352.08 USD (2.44 USD per outcome) with a 24.32% qualifying share, while delivery_536 gives 48 outcomes on 528.08 USD (11.00 USD per outcome) with a 5.69% qualifying share. Without delivery_537 the caption does not beat the control. The test supports a caption effect only as a pooled, block-dependent result. It cannot isolate the caption from the block-level difference in install-to-order conversion, so the caption cannot be credited as a settled new opening.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_13\",\"ad_146\"],\"varied\":[\"first caption sentence: 'Choose a pickup time in the Starbucks app before you leave.'\"],\"held_fixed\":[\"audience\",\"placement (scope_135 Seattle, Facebook feed, iOS, en-US)\",\"offer and CTA (Install Now)\",\"media (scheduled-pickup-1094349916323568.mp4)\",\"original body copy\",\"delivery dates\",\"attribution and fulfillment windows\"],\"decision_rule\":\"Rerun the caption comparison as one randomized split with mutually exclusive subjects in a single delivery block per arm, roster reconciled post-flight. Credit the caption only if it wins on cost per first fulfilled attributed app order in that block, with both arms settled on the 24h install and 48h order windows, and uninstall rate stays at or below 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_412\",\"detail\":\"Request terms: $130 budget, cutoff 2026-06-05, seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"campaign_03\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_135\",\"detail\":\"Eligible placement in Seattle; cap $130.\"},{\"source_id\":\"scope_136\",\"detail\":\"Boston placement is not eligible for this buy.\"},{\"source_id\":\"delivery_535\",\"detail\":\"ad_13 in Seattle: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1126\",\"detail\":\"ad_13 Seattle: 104 qualifying outcomes.\"},{\"source_id\":\"secondary-report_625\",\"detail\":\"ad_13 Seattle: 88 of 1008 over 7 days.\"},{\"source_id\":\"delivery_536\",\"detail\":\"ad_146 in Seattle: historical spend and delivery.\"},{\"source_id\":\"delivery_537\",\"detail\":\"ad_146 in Seattle: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1128\",\"detail\":\"ad_146 Seattle: 48 qualifying outcomes.\"},{\"source_id\":\"secondary-report_626\",\"detail\":\"ad_146 Seattle: 32 of 400 over 7 days.\"},{\"source_id\":\"outcome-report_1130\",\"detail\":\"ad_146 Seattle: 144 qualifying outcomes.\"},{\"source_id\":\"secondary-report_627\",\"detail\":\"ad_146 Seattle: 32 of 320 over 7 days.\"},{\"source_id\":\"ab-test_412\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "Fund ad_146 with the full 130 USD Seattle cap: it delivered 192 outcomes at 4.58 USD each versus 8.46 USD for ad_13, and its 8.89% uninstall rate stays within the 10% limit. Do not credit the caption as a settled opening, because the lift comes mostly from delivery_537 (2.44 USD per outcome) while delivery_536 alone (11.00 USD) does not beat the control. The next test needs one delivery block per arm with randomized, mutually exclusive subjects. ad_13 is not funded because the Seattle cap is used by ad_146, and nothing is left unallocated."
+   }
+  }
+ ]
+}

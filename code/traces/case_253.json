@@ -1,0 +1,254 @@
+{
+ "case_id": "case_253",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_253",
+    "campaign_id": "campaign_15",
+    "question": "Can we commit the last $145 today? The client needs fulfilled featured multipack orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count each paid order for the featured multipack once it is fulfilled.",
+    "as_of": "2026-12-16",
+    "decision_deadline": "2026-12-19",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "stock_related_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_brief",
+   "file": "red-bull.md"
+  },
+  {
+   "t": 0.004,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_453"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_67",
+     "scope_id": "scope_453",
+     "deliveries": [
+      "delivery_1003"
+     ],
+     "spend": 104.45,
+     "outcomes": 22,
+     "rate": 6.25,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2066",
+      "secondary-report_1072"
+     ]
+    },
+    {
+     "ad_id": "ad_68",
+     "scope_id": "scope_453",
+     "deliveries": [
+      "delivery_1004"
+     ],
+     "spend": 104.45,
+     "outcomes": 13,
+     "rate": 5.405405405405405,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_2064",
+      "secondary-report_1073"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.006,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": 11,
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "stock_related_cancellation_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "notes": [
+     "Success event is a paid, fulfilled featured multipack order counted once; the reconciled count for ad_67 is 22 (outcome-report_2066, 2026-12-16), and the count for ad_68 is 13 (outcome-report_2064, 2026-12-10, no definition given).",
+     "ad_67 (scope_453): $104.45 spend, 22 outcomes, $4.75 cost per outcome, stock-related cancellation rate 6.25% (6/96), 1.75 points inside the 8% limit.",
+     "ad_68 (scope_453): $104.45 spend, 13 outcomes, $8.03 cost per outcome, stock-related cancellation rate 5.41% (4/74), 2.59 points inside the 8% limit.",
+     "ad_68 has a current ad-scope ceiling of $72 (ad-limit_96, effective 2026-12-15), separate from the $145 scope cap, so only $72 of the remaining budget can go to ad_68.",
+     "Both ads clear the 11-outcome minimum. Neither ad has a written placement or clearance rule in the request, so no exclusions were applied.",
+     "No contribution value or incentive cost was provided, so the decision uses cost per outcome only.",
+     "No test was requested and no completed A/B tests are in the evidence."
+    ]
+   }
+  },
+  {
+   "t": 0.006,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_67",
+     "scope": {
+      "scope_id": "scope_453"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.006,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_253",
+     "campaign_id": "campaign_15",
+     "question": "Can we commit the last $145 today? The client needs fulfilled featured multipack orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count each paid order for the featured multipack once it is fulfilled.",
+     "as_of": "2026-12-16",
+     "decision_deadline": "2026-12-19",
+     "budget_usd": "145",
+     "objective": "cost_per_outcome",
+     "success_event": "fulfilled_featured_multipack_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "stock_related_cancellation_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_67",
+      "scope": {
+       "scope_id": "scope_453"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_67",
+      "scope_id": "scope_453",
+      "region": "Greater London",
+      "spend_usd": 104.45,
+      "outcomes": 22,
+      "cost_per_outcome_usd": 4.75,
+      "outcomes_per_100_usd": 21.06,
+      "rate_pct": 6.25,
+      "numerator": 6,
+      "denominator": 96,
+      "points_inside_limit": 1.75,
+      "max_adverse_events_within_limit": 7,
+      "rate_with_one_more_adverse_event_pct": 7.29,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_68",
+      "scope_id": "scope_453",
+      "region": "Greater London",
+      "spend_usd": 104.45,
+      "outcomes": 13,
+      "cost_per_outcome_usd": 8.03,
+      "outcomes_per_100_usd": 12.45,
+      "rate_pct": 5.41,
+      "numerator": 4,
+      "denominator": 74,
+      "points_inside_limit": 2.59,
+      "max_adverse_events_within_limit": 5,
+      "rate_with_one_more_adverse_event_pct": 6.76,
+      "ad_spend_ceiling_usd": 72.0,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 145.0,
+     "historical_spend_usd": 104.45,
+     "historical_outcomes": 22,
+     "pooled_cost_per_outcome_usd": 4.75,
+     "pooled_numerator": 6,
+     "pooled_denominator": 96,
+     "pooled_rate_pct": 6.25
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Success event is a paid, fulfilled featured multipack order counted once; the reconciled count for ad_67 is 22 (outcome-report_2066, 2026-12-16), and the count for ad_68 is 13 (outcome-report_2064, 2026-12-10, no definition given).",
+     "ad_67 (scope_453): $104.45 spend, 22 outcomes, $4.75 cost per outcome, stock-related cancellation rate 6.25% (6/96), 1.75 points inside the 8% limit.",
+     "ad_68 (scope_453): $104.45 spend, 13 outcomes, $8.03 cost per outcome, stock-related cancellation rate 5.41% (4/74), 2.59 points inside the 8% limit.",
+     "ad_68 has a current ad-scope ceiling of $72 (ad-limit_96, effective 2026-12-15), separate from the $145 scope cap, so only $72 of the remaining budget can go to ad_68.",
+     "Both ads clear the 11-outcome minimum. Neither ad has a written placement or clearance rule in the request, so no exclusions were applied.",
+     "No contribution value or incentive cost was provided, so the decision uses cost per outcome only.",
+     "No test was requested and no completed A/B tests are in the evidence."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_67",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_68",
+      "region": "Greater London",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_68",
+      "region": "Greater London",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 8.03
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.007,
+   "step": "output",
+   "row": {
+    "case_id": "case_253",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_453\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_453\"},\"spend_usd\":104.45,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_453\"},\"spend_usd\":104.45,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.03,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_253\",\"detail\":\"Request terms: $145 budget, cutoff 2026-12-16, stock_related_cancellation_rate <= 8%.\"},{\"source_id\":\"campaign_15\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_453\",\"detail\":\"Eligible placement in Greater London; cap $145.\"},{\"source_id\":\"delivery_1003\",\"detail\":\"ad_67 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2066\",\"detail\":\"ad_67 Greater London: 22 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1072\",\"detail\":\"ad_67 Greater London: 6 of 96 over 3 days.\"},{\"source_id\":\"ad-limit_96\",\"detail\":\"ad_68: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1004\",\"detail\":\"ad_68 in Greater London: historical spend and delivery.\"},{\"source_id\":\"outcome-report_2064\",\"detail\":\"ad_68 Greater London: 13 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1073\",\"detail\":\"ad_68 Greater London: 4 of 74 over 3 days.\"}]",
+    "rationale": "Yes, commit the last $145 today, all to ad_67 in Greater London (scope_453), so nothing is left unallocated. Ad_67 produced 22 confirmed fulfilled featured multipack orders at $4.75 each, the lowest cost per outcome here, and its stock-related cancellation rate of 6.25% sits 1.75 points inside the 8% limit, with one more adverse event still within it at 7.29%. Ad_68 is not funded because its placement cap is zero or already used by the funded ads; its cost is $8.03 per outcome. Both ads' outcome counts and cancellation figures are confirmed, so nothing needs to wait for the 2026-12-19 booking deadline."
+   }
+  }
+ ]
+}

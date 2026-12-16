@@ -1,0 +1,385 @@
+{
+ "case_id": "case_75",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_75",
+    "campaign_id": "campaign_12",
+    "question": "The Northeast Ramp account has room for another demo push. Which paid unit would you put into the reserved placement once you reconcile the signed placement note with the actual art and button? Say what visual cue must survive a refresh. Credit one attended Token Spend Management demo per qualifying company.",
+    "as_of": "2026-01-15",
+    "decision_deadline": "2026-01-19",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "qualified_demo_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "20"
+   }
+  },
+  {
+   "t": 0.02,
+   "step": "tool:get_brief",
+   "file": "ramp.md"
+  },
+  {
+   "t": 0.02,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1102",
+    "scope_1103"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_54",
+     "scope_id": "scope_1102",
+     "deliveries": [
+      "delivery_1989"
+     ],
+     "spend": 503.2,
+     "outcomes": 40,
+     "rate": 17.741935483870968,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4180",
+      "secondary-report_2053"
+     ]
+    },
+    {
+     "ad_id": "ad_55",
+     "scope_id": "scope_1102",
+     "deliveries": [
+      "delivery_1990"
+     ],
+     "spend": 503.2,
+     "outcomes": 40,
+     "rate": 16.9811320754717,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4182",
+      "secondary-report_2054"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.02,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.035,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_54",
+   "result": {
+    "ad_id": "ad_54",
+    "brand": "Ramp",
+    "source": "campaign",
+    "copy": "Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.",
+    "cta": "Learn More",
+    "media_path": "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A single static ad for Ramp shows a dashboard-style card reporting $884K in weekly AI spend, with Claude Opus 4.6 as the highest-spend item, over a blurred green-grey background.",
+     "on_screen_text": [
+      "ramp",
+      "AI costs.",
+      "Clearer ownership.",
+      "See spend by team, project or key where available.",
+      "$884K spent this week",
+      "Claude Opus 4.6",
+      "$598,400",
+      "Opus 4.6",
+      "Highest spend",
+      "984M",
+      "Total tokens consumed"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Blurred green-grey background. Top-left Ramp wordmark with a small swoosh icon. Large headline 'AI costs. Clearer ownership.' with a smaller subheadline beneath. A large white dashboard card in the centre reads '$884K spent this week' with a horizontal bar labelled 'Claude Opus 4.6' at left and '$598,400' at right; the bar is filled in blue gradient to roughly three-quarters of its length. A smaller white callout card overlaps the upper-right corner of the main card, showing a circular 'A\\' icon, 'Opus 4.6' and 'Highest spend'. A third small white card overlaps the lower edge of the main card, showing '984M' and 'Total tokens consumed'."
+      }
+     ],
+     "details": [
+      "Brand: Ramp, shown by the wordmark in the top-left corner.",
+      "Product shown is an AI spend-tracking dashboard, not a physical product.",
+      "Headline message focuses on AI cost visibility and ownership by team, project or key.",
+      "Highlighted model is Claude Opus 4.6, with $598,400 of $884K weekly spend and 984M total tokens consumed.",
+      "Colour palette: muted green-grey blurred background, white UI cards, blue gradient progress bar.",
+      "Dashboard cards occupy the central and lower-middle area of the frame; headline fills the upper third.",
+      "No offer, price, address, call to action or URL is visible."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.051,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_55",
+   "result": {
+    "ad_id": "ad_55",
+    "brand": "Ramp",
+    "source": "campaign",
+    "copy": "Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management. Explore it in a demo.",
+    "cta": "Request a demo",
+    "media_path": "media/ramp/ai-spend-visibility-29895819873336825.jpg",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A Ramp ad with a blurred green-grey background promotes AI spend tracking, showing an 'AI token spend' dashboard with overlaid metric cards.",
+     "on_screen_text": [
+      "ramp",
+      "AI spend changed.",
+      "Know why.",
+      "Trace changes by provider and model.",
+      "Cursor",
+      "$1,090",
+      "Insights",
+      "AI token spend",
+      "Overview",
+      "Briefing",
+      "API keys",
+      "People",
+      "Total spend",
+      "$106K →",
+      "↑ 22%",
+      "Price per million tokens",
+      "$9.51 →",
+      "↑ 11%",
+      "2.46B",
+      "Output tokens"
+     ],
+     "scenes": [
+      {
+       "segment": "still",
+       "shows": "Static graphic on a soft, blurred sage-green background. Top left has the ramp logo. Large white headline 'AI spend changed. Know why.' with a lighter grey subheadline below. Lower half holds a white dashboard panel titled 'Insights' / 'AI token spend' with tabs Overview, Briefing, API keys, People (Overview underlined). Two metric tiles inside: Total spend $106K with a green up-arrow badge, and Price per million tokens $9.51 with a green badge. A floating card above the panel reads 'Cursor $1,090' with a blue progress bar. A second floating card to the right reads '2.46B Output tokens'. No people, products, or physical objects shown."
+      }
+     ],
+     "details": [
+      "Brand: Ramp, shown in white wordmark at top left.",
+      "Offer: none stated; messaging is about tracing AI spend changes by provider and model.",
+      "Dashboard UI occupies roughly the lower-middle half of the frame; headline occupies the upper third.",
+      "Colour palette: blurred sage/olive green background, white and grey text, green change badges, blue progress bar on the Cursor card.",
+      "Badge percentages are partially legible (approximately 22% and 11%) and are reported as seen, not interpreted."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.053,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [
+     {
+      "ad_id": "ad_54",
+      "scope_id": "scope_1102",
+      "reason": "Reserved awareness placement requires artwork showing a team, project or key-level ownership breakdown. The art shows only a model-level bar (Claude Opus 4.6, $598,400 of $884K), with a caption 'See spend by team, project or key where available' but no team, project or key breakdown.",
+      "source_id": "ad-limit_638"
+     },
+     {
+      "ad_id": "ad_55",
+      "scope_id": "scope_1102",
+      "reason": "Reserved awareness placement requires the low-commitment Learn More action, but ad_55 uses 'Request a demo'. Its art also shows provider and model tracing ('Trace changes by provider and model'), not a team, project or key ownership breakdown.",
+      "source_id": "ad-limit_641"
+     }
+    ],
+    "selection_mode": "fill",
+    "notes": [
+     "Latest effective rule at the 2026-01-15 cutoff is the 2026-01-14 awareness-placement sign-off (ad-limit_638 for ad_54, ad-limit_641 for ad_55); the 2026-01-11 connected-provider demo-slot limits (ad-limit_637, ad-limit_640) are superseded for this placement.",
+     "Both ads in scope_1102 fail the current placement rule, so no paid unit qualifies for the reserved placement and nothing should be funded from the USD 130 budget until the art is fixed.",
+     "ad_54 has the closer fit: its copy and Learn More CTA comply, but its art shows a model-level breakdown rather than a team, project or key ownership breakdown.",
+     "ad_55 fails on CTA ('Request a demo' instead of Learn More) and on artwork content.",
+     "Historical performance for scope_1102 (ad_54: 40 outcomes on USD 503.2, USD 12.58 per outcome; ad_55: 40 outcomes on USD 503.2, USD 12.58 per outcome) is from 2025-07-17 and does not override the placement rule.",
+     "scope_1103 (West Coast) is not eligible (eligible=0) and is not part of this decision."
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_54",
+      "element": "visual",
+      "proposed_change": "Revise the dashboard card so it shows a team, project or key-level ownership breakdown of the AI spend (e.g., spend by team or key), not only the Claude Opus 4.6 model bar. Keep the Learn More CTA unchanged.",
+      "reference": "Dashboard card reads '$884K spent this week' with a 'Claude Opus 4.6' bar at '$598,400' and 'Highest spend' callout; caption reads 'See spend by team, project or key where available.'",
+      "source_id": "ad-limit_638"
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.053,
+   "step": "solve",
+   "allocations": [],
+   "unallocated": 130,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_54",
+     "scope_id": "scope_1102",
+     "reasons": [
+      "excluded: Reserved awareness placement requires artwork showing a team, project or key-level ownership breakdown. The art shows only a model-level bar (Claude Opus 4.6, $598,400 of $884K), with a caption 'See spend by team, project or key where available' but no team, project or key breakdown."
+     ]
+    },
+    {
+     "ad_id": "ad_55",
+     "scope_id": "scope_1102",
+     "reasons": [
+      "excluded: Reserved awareness placement requires the low-commitment Learn More action, but ad_55 uses 'Request a demo'. Its art also shows provider and model tracing ('Trace changes by provider and model'), not a team, project or key ownership breakdown."
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.053,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_75",
+     "campaign_id": "campaign_12",
+     "question": "The Northeast Ramp account has room for another demo push. Which paid unit would you put into the reserved placement once you reconcile the signed placement note with the actual art and button? Say what visual cue must survive a refresh. Credit one attended Token Spend Management demo per qualifying company.",
+     "as_of": "2026-01-15",
+     "decision_deadline": "2026-01-19",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "attended_qualified_token_spend_demo",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "qualified_demo_no_show_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "20"
+    },
+    "allocations": [],
+    "unallocated_usd": 130,
+    "placements": [
+     {
+      "ad_id": "ad_54",
+      "scope_id": "scope_1102",
+      "region": "Northeast",
+      "spend_usd": 503.2,
+      "outcomes": 40,
+      "cost_per_outcome_usd": 12.58,
+      "outcomes_per_100_usd": 7.95,
+      "rate_pct": 17.74,
+      "numerator": 22,
+      "denominator": 124,
+      "points_inside_limit": 2.26,
+      "max_adverse_events_within_limit": 24,
+      "rate_with_one_more_adverse_event_pct": 18.55,
+      "ad_spend_ceiling_usd": 130.0,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 130.0
+     },
+     {
+      "ad_id": "ad_55",
+      "scope_id": "scope_1102",
+      "region": "Northeast",
+      "spend_usd": 503.2,
+      "outcomes": 40,
+      "cost_per_outcome_usd": 12.58,
+      "outcomes_per_100_usd": 7.95,
+      "rate_pct": 16.98,
+      "numerator": 27,
+      "denominator": 159,
+      "points_inside_limit": 3.02,
+      "max_adverse_events_within_limit": 31,
+      "rate_with_one_more_adverse_event_pct": 17.61,
+      "ad_spend_ceiling_usd": 130.0,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 130.0
+     }
+    ],
+    "funded_totals": null,
+    "not_fundable": [
+     {
+      "ad_id": "ad_54",
+      "scope_id": "scope_1102",
+      "reasons": [
+       "excluded: Reserved awareness placement requires artwork showing a team, project or key-level ownership breakdown. The art shows only a model-level bar (Claude Opus 4.6, $598,400 of $884K), with a caption 'See spend by team, project or key where available' but no team, project or key breakdown."
+      ]
+     },
+     {
+      "ad_id": "ad_55",
+      "scope_id": "scope_1102",
+      "reasons": [
+       "excluded: Reserved awareness placement requires the low-commitment Learn More action, but ad_55 uses 'Request a demo'. Its art also shows provider and model tracing ('Trace changes by provider and model'), not a team, project or key ownership breakdown."
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Latest effective rule at the 2026-01-15 cutoff is the 2026-01-14 awareness-placement sign-off (ad-limit_638 for ad_54, ad-limit_641 for ad_55); the 2026-01-11 connected-provider demo-slot limits (ad-limit_637, ad-limit_640) are superseded for this placement.",
+     "Both ads in scope_1102 fail the current placement rule, so no paid unit qualifies for the reserved placement and nothing should be funded from the USD 130 budget until the art is fixed.",
+     "ad_54 has the closer fit: its copy and Learn More CTA comply, but its art shows a model-level breakdown rather than a team, project or key ownership breakdown.",
+     "ad_55 fails on CTA ('Request a demo' instead of Learn More) and on artwork content.",
+     "Historical performance for scope_1102 (ad_54: 40 outcomes on USD 503.2, USD 12.58 per outcome; ad_55: 40 outcomes on USD 503.2, USD 12.58 per outcome) is from 2025-07-17 and does not override the placement rule.",
+     "scope_1103 (West Coast) is not eligible (eligible=0) and is not part of this decision."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_54",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_55",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_54",
+      "region": "Northeast",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 12.58
+     },
+     {
+      "ad_id": "ad_55",
+      "region": "Northeast",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 12.58
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_161",
+      "region": "West Coast",
+      "spend_usd": 543.25,
+      "outcomes": 70
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.054,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.054,
+   "step": "output",
+   "row": {
+    "case_id": "case_75",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 130,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_1102\"},\"spend_usd\":503.2,\"qualifying_outcomes\":40,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.74,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_1102\"},\"spend_usd\":503.2,\"qualifying_outcomes\":40,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":16.98,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_54\",\"element\":\"visual\",\"proposed_change\":\"Revise the dashboard card so it shows a team, project or key-level ownership breakdown of the AI spend (e.g., spend by team or key), not only the Claude Opus 4.6 model bar. Keep the Learn More CTA unchanged.\",\"reference\":\"Dashboard card reads '$884K spent this week' with a 'Claude Opus 4.6' bar at '$598,400' and 'Highest spend' callout; caption reads 'See spend by team, project or key where available.'\",\"source_id\":\"ad-limit_638\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_75\",\"detail\":\"Request terms: $130 budget, cutoff 2026-01-15, qualified_demo_no_show_rate <= 20%.\"},{\"source_id\":\"campaign_12\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1102\",\"detail\":\"Eligible placement in Northeast; cap $130.\"},{\"source_id\":\"scope_1103\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"ad-limit_638\",\"detail\":\"ad_54: This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action.\"},{\"source_id\":\"delivery_1989\",\"detail\":\"ad_54 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4180\",\"detail\":\"ad_54 Northeast: 40 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2053\",\"detail\":\"ad_54 Northeast: 22 of 124 over 3 days.\"},{\"source_id\":\"ad-limit_641\",\"detail\":\"ad_55: Cross-check this unit against the same placement sign-off. This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action.\"},{\"source_id\":\"delivery_1990\",\"detail\":\"ad_55 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4182\",\"detail\":\"ad_55 Northeast: 40 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2054\",\"detail\":\"ad_55 Northeast: 27 of 159 over 3 days.\"},{\"source_id\":\"ad_54\",\"detail\":\"Creative inspected: A single static ad for Ramp shows a dashboard-style card reporting $884K in weekly AI spend, with Claude Opus 4.6 as the highest-spend item, over a blurred green-grey background.\"},{\"source_id\":\"ad_55\",\"detail\":\"Creative inspected: A Ramp ad with a blurred green-grey background promotes AI spend tracking, showing an 'AI token spend' dashboard with overlaid metric cards.\"}]",
+    "rationale": "Nothing is funded from the USD 130 because neither Northeast ad meets the reserved placement rule, so the full amount stays unallocated. ad_54 is the closer fit, with a 17.74% no-show rate 2.26 points inside the 20% limit, once its art shows a team, project or key ownership breakdown instead of the model-level bar. That ownership breakdown must survive any refresh. ad_55 stays excluded for its Request a demo action and its provider and model tracing art. Both results are confirmed, so the 2026-01-19 deadline is not waiting on any report."
+   }
+  }
+ ]
+}

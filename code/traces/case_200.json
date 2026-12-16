@@ -1,0 +1,439 @@
+{
+ "case_id": "case_200",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_200",
+    "campaign_id": "campaign_18",
+    "question": "Review the A/B report for fulfilled first grocery orders. Can the team apply the proposed creative edit in Atlanta before the next flight? Count one paid and fulfilled first grocery order per eligible customer.",
+    "as_of": "2026-07-04",
+    "decision_deadline": "2026-07-08",
+    "budget_usd": "160",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "amazon.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_200",
+    "scope_201"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_170",
+     "scope_id": "scope_200",
+     "deliveries": [
+      "delivery_635"
+     ],
+     "spend": 790.32,
+     "outcomes": 132,
+     "rate": null,
+     "meets_limit": null,
+     "sources": [
+      "outcome-report_1326",
+      "secondary-report_728"
+     ]
+    },
+    {
+     "ad_id": "ad_81",
+     "scope_id": "scope_200",
+     "deliveries": [
+      "delivery_634"
+     ],
+     "spend": 790.32,
+     "outcomes": 78,
+     "rate": 8.849557522123893,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1324",
+      "secondary-report_727"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": [
+    "ab-test_200"
+   ]
+  },
+  {
+   "t": 8.145,
+   "step": "self_check",
+   "missing": [
+    "test"
+   ],
+   "added": {
+    "test": {
+     "arms": [
+      "ad_81",
+      "ad_170"
+     ],
+     "base_ad_id": "ad_81",
+     "varied": [
+      "opening line \"Check grocery delivery for your ZIP code before building a basket.\""
+     ],
+     "held_fixed": [
+      "audience (New Amazon Grocery customers checking ZIP-code delivery)",
+      "platform and placement (Instagram feed)",
+      "geography (Atlanta)",
+      "delivery date 2026-06-19",
+      "media asset",
+      "offer",
+      "original body copy",
+      "CTA label \"Shop Now\"",
+      "total arm spend"
+     ],
+     "decision_rule": "Adopt the opening line in Atlanta only if the arm with the line has lower cost per confirmed fulfilled first grocery order at equal spend and its substitution rate is at or below 10%; the test cannot isolate the line because delivery runs differ and the outcome definition is unverified, so confirm the count before the 2026-07-08 deadline.",
+     "arm_media_usd": 790.32,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": "2026-06-19",
+     "result_needed_by": "2026-07-08"
+    }
+   }
+  },
+  {
+   "t": 8.145,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "substitution_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_81",
+      "element": "ad copy opening line",
+      "proposed_change": "Add the opening line \"Check grocery delivery for your ZIP code before building a basket.\" before the existing copy, keeping the CTA \"Shop Now\" and the media asset unchanged.",
+      "reference": "Current ad_81 copy opens with \"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\"",
+      "source_id": "ab-test_200"
+     }
+    ],
+    "comparison_details": {
+     "ab-test_200": {
+      "varied": [
+       "Opening line \"Check grocery delivery for your ZIP code before building a basket.\" present in ad_170 and absent in ad_81",
+       "Delivery run differs: delivery_635 (ad_170) vs delivery_634 (ad_81), same date 2026-06-19"
+      ],
+      "held_fixed": [
+       "audience (New Amazon Grocery customers checking ZIP-code delivery)",
+       "platform and placement (Instagram feed)",
+       "geography (Atlanta)",
+       "delivery date 2026-06-19",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label \"Shop Now\"",
+       "total arm spend (790.32)"
+      ],
+      "takeaway": "Supports that the added opening line goes with more confirmed outcomes: ad_170 had 132 outcomes at $5.99 per outcome versus 78 outcomes at $10.13 for ad_81 at equal spend. It cannot fully isolate the line because the two arms ran as separate deliveries, the arm labels in the report are inconsistent (arm_01 is described as control but also as containing the change), the outcome snapshot definition is null so 'fulfilled, one per customer' is not verified, and ad_170 has no reported substitution rate."
+     }
+    },
+    "reference_note": "",
+    "notes": [
+     "ad_170 (with the check-delivery opening line) has 132 confirmed outcomes at $5.99 per outcome on $790.32 spend; ad_81 has 78 confirmed outcomes at $10.13 per outcome on the same spend.",
+     "Funnel qualifying share: ad_170 18.08% (132 of 730 cart starts); ad_81 10.57% (78 of 738 cart starts).",
+     "ad_81 substitution rate is 8.85% (60 of 678), inside the 10% limit with 1.15 points of headroom; ad_170 has no substitution rate reported, so its eligibility under the limit is pending.",
+     "Scope scope_200 (Atlanta) is capped at $160 and has $160 room left after the plan; scope_201 (Chicago) is not eligible.",
+     "The outcome snapshots were reported 2026-06-27 with a null definition; confirm the one-paid-and-fulfilled-per-customer count before the decision deadline of 2026-07-08.",
+     "The request gives no minimum outcome count and no outcome value, so no minimum or contribution is set."
+    ],
+    "test": {
+     "arms": [
+      "ad_81",
+      "ad_170"
+     ],
+     "base_ad_id": "ad_81",
+     "varied": [
+      "opening line \"Check grocery delivery for your ZIP code before building a basket.\""
+     ],
+     "held_fixed": [
+      "audience (New Amazon Grocery customers checking ZIP-code delivery)",
+      "platform and placement (Instagram feed)",
+      "geography (Atlanta)",
+      "delivery date 2026-06-19",
+      "media asset",
+      "offer",
+      "original body copy",
+      "CTA label \"Shop Now\"",
+      "total arm spend"
+     ],
+     "decision_rule": "Adopt the opening line in Atlanta only if the arm with the line has lower cost per confirmed fulfilled first grocery order at equal spend and its substitution rate is at or below 10%; the test cannot isolate the line because delivery runs differ and the outcome definition is unverified, so confirm the count before the 2026-07-08 deadline.",
+     "arm_media_usd": 790.32,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": "2026-06-19",
+     "result_needed_by": "2026-07-08"
+    }
+   }
+  },
+  {
+   "t": 8.145,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_81",
+     "scope": {
+      "scope_id": "scope_200"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_170",
+     "scope_id": "scope_200",
+     "reasons": [
+      "secondary pending",
+      "extra limit on substitution_rate not met"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 8.145,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_200",
+     "campaign_id": "campaign_18",
+     "question": "Review the A/B report for fulfilled first grocery orders. Can the team apply the proposed creative edit in Atlanta before the next flight? Count one paid and fulfilled first grocery order per eligible customer.",
+     "as_of": "2026-07-04",
+     "decision_deadline": "2026-07-08",
+     "budget_usd": "160",
+     "objective": "cost_per_outcome",
+     "success_event": "fulfilled_eligible_first_grocery_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "substitution_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_81",
+      "scope": {
+       "scope_id": "scope_200"
+      },
+      "allocation_usd": 160
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_170",
+      "scope_id": "scope_200",
+      "region": "Atlanta",
+      "spend_usd": 790.32,
+      "outcomes": 132,
+      "cost_per_outcome_usd": 5.99,
+      "outcomes_per_100_usd": 16.7,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_81",
+      "scope_id": "scope_200",
+      "region": "Atlanta",
+      "spend_usd": 790.32,
+      "outcomes": 78,
+      "cost_per_outcome_usd": 10.13,
+      "outcomes_per_100_usd": 9.87,
+      "rate_pct": 8.85,
+      "numerator": 60,
+      "denominator": 678,
+      "points_inside_limit": 1.15,
+      "max_adverse_events_within_limit": 67,
+      "rate_with_one_more_adverse_event_pct": 9.0,
+      "scope_cap_usd": 160.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 160.0,
+     "historical_spend_usd": 790.32,
+     "historical_outcomes": 78,
+     "pooled_cost_per_outcome_usd": 10.13,
+     "pooled_numerator": 60,
+     "pooled_denominator": 678,
+     "pooled_rate_pct": 8.85
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_170",
+      "scope_id": "scope_200",
+      "reasons": [
+       "secondary pending",
+       "extra limit on substitution_rate not met"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_200",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "Opening line \"Check grocery delivery for your ZIP code before building a basket.\" present in ad_170 and absent in ad_81",
+       "Delivery run differs: delivery_635 (ad_170) vs delivery_634 (ad_81), same date 2026-06-19"
+      ],
+      "held_fixed": [
+       "audience (New Amazon Grocery customers checking ZIP-code delivery)",
+       "platform and placement (Instagram feed)",
+       "geography (Atlanta)",
+       "delivery date 2026-06-19",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label \"Shop Now\"",
+       "total arm spend (790.32)"
+      ],
+      "finding": "arm_01 (ad_81; delivery_634): 78 outcomes on $790.32 ($10.13 each); substitution_rate 60/678 = 8.85% (meets the 10% limit). arm_02 (ad_170; delivery_635): 132 outcomes on $790.32 ($5.99 each); substitution_rate pending. Supports that the added opening line goes with more confirmed outcomes: ad_170 had 132 outcomes at $5.99 per outcome versus 78 outcomes at $10.13 for ad_81 at equal spend. It cannot fully isolate the line because the two arms ran as separate deliveries, the arm labels in the report are inconsistent (arm_01 is described as control but also as containing the change), the outcome snapshot definition is null so 'fulfilled, one per customer' is not verified, and ad_170 has no reported substitution rate."
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_81",
+       "ad_170"
+      ],
+      "varied": [
+       "opening line \"Check grocery delivery for your ZIP code before building a basket.\""
+      ],
+      "held_fixed": [
+       "audience (New Amazon Grocery customers checking ZIP-code delivery)",
+       "platform and placement (Instagram feed)",
+       "geography (Atlanta)",
+       "delivery date 2026-06-19",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label \"Shop Now\"",
+       "total arm spend"
+      ],
+      "decision_rule": "Adopt the opening line in Atlanta only if the arm with the line has lower cost per confirmed fulfilled first grocery order at equal spend and its substitution rate is at or below 10%; the test cannot isolate the line because delivery runs differ and the outcome definition is unverified, so confirm the count before the 2026-07-08 deadline.",
+      "estimated_cost_usd": 1580.64,
+      "available_for_test_usd": 0,
+      "fits_budget": false
+     }
+    ],
+    "notes": [
+     "ad_170 (with the check-delivery opening line) has 132 confirmed outcomes at $5.99 per outcome on $790.32 spend; ad_81 has 78 confirmed outcomes at $10.13 per outcome on the same spend.",
+     "Funnel qualifying share: ad_170 18.08% (132 of 730 cart starts); ad_81 10.57% (78 of 738 cart starts).",
+     "ad_81 substitution rate is 8.85% (60 of 678), inside the 10% limit with 1.15 points of headroom; ad_170 has no substitution rate reported, so its eligibility under the limit is pending.",
+     "Scope scope_200 (Atlanta) is capped at $160 and has $160 room left after the plan; scope_201 (Chicago) is not eligible.",
+     "The outcome snapshots were reported 2026-06-27 with a null definition; confirm the one-paid-and-fulfilled-per-customer count before the decision deadline of 2026-07-08.",
+     "The request gives no minimum outcome count and no outcome value, so no minimum or contribution is set."
+    ],
+    "reference_note": "",
+    "report_status": [
+     {
+      "ad_id": "ad_170",
+      "region": "Atlanta",
+      "outcome_count": "confirmed",
+      "secondary_metric": "pending",
+      "unsettled_reports": [
+       {
+        "report_id": "secondary-report_728",
+        "kind": "secondary",
+        "settles_on": "2026-07-09"
+       }
+      ]
+     },
+     {
+      "ad_id": "ad_81",
+      "region": "Atlanta",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_170",
+      "region": "Atlanta",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": 5.99
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_82",
+      "region": "Chicago",
+      "spend_usd": 671.82,
+      "outcomes": 162
+     }
+    ],
+    "test_room": [
+     {
+      "cost_usd": 1580.64,
+      "available_usd": 0.0,
+      "arms": 2,
+      "cost_per_arm_usd": 790.32,
+      "available_per_arm_usd": 0.0,
+      "spare_usd": 0.0,
+      "shortfall_usd": 1580.64,
+      "shortfall_per_arm_usd": 790.32
+     }
+    ]
+   }
+  },
+  {
+   "t": 14.706,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 14.706,
+   "step": "output",
+   "row": {
+    "case_id": "case_200",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_200\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_170\",\"scope\":{\"scope_id\":\"scope_200\"},\"spend_usd\":790.32,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.99,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_200\"},\"spend_usd\":790.32,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.13,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":8.85,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_81\",\"element\":\"ad copy opening line\",\"proposed_change\":\"Add the opening line \\\"Check grocery delivery for your ZIP code before building a basket.\\\" before the existing copy, keeping the CTA \\\"Shop Now\\\" and the media asset unchanged.\",\"reference\":\"Current ad_81 copy opens with \\\"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\\\"\",\"source_id\":\"ab-test_200\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_200\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening line \\\"Check grocery delivery for your ZIP code before building a basket.\\\" present in ad_170 and absent in ad_81\",\"Delivery run differs: delivery_635 (ad_170) vs delivery_634 (ad_81), same date 2026-06-19\"],\"held_fixed\":[\"audience (New Amazon Grocery customers checking ZIP-code delivery)\",\"platform and placement (Instagram feed)\",\"geography (Atlanta)\",\"delivery date 2026-06-19\",\"media asset\",\"offer\",\"original body copy\",\"CTA label \\\"Shop Now\\\"\",\"total arm spend (790.32)\"],\"finding\":\"arm_01 (ad_81; delivery_634): 78 outcomes on $790.32 ($10.13 each); substitution_rate 60/678 = 8.85% (meets the 10% limit). arm_02 (ad_170; delivery_635): 132 outcomes on $790.32 ($5.99 each); substitution_rate pending. Supports that the added opening line goes with more confirmed outcomes: ad_170 had 132 outcomes at $5.99 per outcome versus 78 outcomes at $10.13 for ad_81 at equal spend. It cannot fully isolate the line because the two arms ran as separate deliveries, the arm labels in the report are inconsistent (arm_01 is described as control but also as containing the change), the outcome snapshot definition is null so 'fulfilled, one per customer' is not verified, and ad_170 has no reported substitution rate.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_81\",\"ad_170\"],\"varied\":[\"opening line \\\"Check grocery delivery for your ZIP code before building a basket.\\\"\"],\"held_fixed\":[\"audience (New Amazon Grocery customers checking ZIP-code delivery)\",\"platform and placement (Instagram feed)\",\"geography (Atlanta)\",\"delivery date 2026-06-19\",\"media asset\",\"offer\",\"original body copy\",\"CTA label \\\"Shop Now\\\"\",\"total arm spend\"],\"decision_rule\":\"Adopt the opening line in Atlanta only if the arm with the line has lower cost per confirmed fulfilled first grocery order at equal spend and its substitution rate is at or below 10%; the test cannot isolate the line because delivery runs differ and the outcome definition is unverified, so confirm the count before the 2026-07-08 deadline.\",\"estimated_cost_usd\":1580.64,\"available_for_test_usd\":0,\"fits_budget\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_200\",\"detail\":\"Request terms: $160 budget, cutoff 2026-07-04, substitution_rate <= 10%.\"},{\"source_id\":\"campaign_18\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_200\",\"detail\":\"Eligible placement in Atlanta; cap $160.\"},{\"source_id\":\"scope_201\",\"detail\":\"Chicago placement is not eligible for this buy.\"},{\"source_id\":\"delivery_635\",\"detail\":\"ad_170 in Atlanta: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1326\",\"detail\":\"ad_170 Atlanta: 132 qualifying outcomes.\"},{\"source_id\":\"secondary-report_728\",\"detail\":\"ad_170 Atlanta: secondary count pending until 2026-07-09.\"},{\"source_id\":\"delivery_634\",\"detail\":\"ad_81 in Atlanta: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1324\",\"detail\":\"ad_81 Atlanta: 78 qualifying outcomes.\"},{\"source_id\":\"secondary-report_727\",\"detail\":\"ad_81 Atlanta: 60 of 678 over 3 days.\"},{\"source_id\":\"ab-test_200\",\"detail\":\"Completed comparison used to explain what changed between arms.\"}]",
+    "rationale": "The team cannot apply the proposed edit in Atlanta before the 2026-07-08 deadline. ad_170, the version with the check-delivery opening line, is not funded because its substitution rate is still pending and settles on 2026-07-09, after the deadline. The full $160 Atlanta cap goes to ad_81, the only eligible option, with 8.85% substitution (1.15 points inside the 10% limit) and 78 confirmed outcomes at $10.13 each. Nothing is left unallocated. A test of the line would cost $1,580.64 with $0 available, a shortfall of $790.32 per arm, and the delivery runs differ, so it cannot isolate the line. The edit could be reconsidered once ad_170's substitution rate settles at or below 10% and a properly funded test is possible."
+   }
+  }
+ ]
+}

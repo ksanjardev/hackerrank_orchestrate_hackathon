@@ -1,0 +1,331 @@
+{
+ "case_id": "case_55",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_55",
+    "campaign_id": "campaign_10",
+    "question": "The client asks whether to revise the next creative after a disappointing launch for unique confirmed AI factory guide downloads. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+    "as_of": "2026-08-19",
+    "decision_deadline": "2026-08-22",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.009,
+   "step": "tool:get_brief",
+   "file": "nvidia.md"
+  },
+  {
+   "t": 0.009,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_338",
+    "scope_339"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_46",
+     "scope_id": "scope_338",
+     "deliveries": [
+      "delivery_828"
+     ],
+     "spend": 266.9,
+     "outcomes": 0,
+     "rate": 5.517241379310345,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1661",
+      "secondary-report_897"
+     ]
+    },
+    {
+     "ad_id": "ad_47",
+     "scope_id": "scope_338",
+     "deliveries": [
+      "delivery_829"
+     ],
+     "spend": 316.95,
+     "outcomes": 60,
+     "rate": 5.3097345132743365,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1659",
+      "secondary-report_898"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.009,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.011,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "failed_guide_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_46",
+      "ad_46_cta_download"
+     ],
+     "base_ad_id": "ad_46",
+     "varied": [
+      "call to action: 'Learn more' changed to 'Download'"
+     ],
+     "held_fixed": [
+      "ad copy",
+      "media",
+      "audience",
+      "scope_338 placement",
+      "objective",
+      "success event"
+     ],
+     "decision_rule": "After the test cohort settles, keep the arm with the lower cost per unique confirmed AI factory guide download, provided failed_guide_delivery_rate is <= 8%. Count only the first confirmed guide delivery after an eligible attributed click, using the final reconciled outcome report.",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-08-22"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_46",
+      "element": "call_to_action",
+      "proposed_change": "Change the CTA from 'Learn more' to 'Download', keeping the copy unchanged, so the ad matches the download success event.",
+      "reference": "CTA 'Learn more'; copy 'Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you'll need to make.'",
+      "source_id": "delivery_828"
+     }
+    ],
+    "comparison_details": {},
+    "notes": [
+     "ad_46 has a settled final count of 0 unique qualifying outcomes (outcome-report_1661, reported 2026-08-19) from 725 guide_form_submitted events on 40 failed deliveries, a 5.52% failure rate, which is inside the 8% limit. The earlier 2026-08-16 snapshot (outcome-report_1660) was still open and is superseded.",
+     "Because ad_46's settled cohort count is zero, the account rule allows a follow-up creative test for ad_46. The test isolates the CTA, changing 'Learn more' to 'Download' with copy, media and audience held fixed.",
+     "ad_46 spent 266.90 USD with 0 outcomes. Its failed delivery rate of 5.52% passes the 8% limit, so the failure is in conversion, not delivery.",
+     "ad_47 has 60 confirmed outcomes on 316.95 USD spend, a cost per outcome of 5.28 USD, and a failed delivery rate of 5.31%, which is inside the limit.",
+     "ad_47 in scope_338 is capped at 60 USD by limit ad-limit_72 (effective 2026-08-18), inside the scope cap of 120 USD. The limit applies only to ad_47 in scope_338.",
+     "scope_339 (West Coast, Android) is marked ineligible and has no spend cap, so it cannot be funded.",
+     "No contribution value or incentive cost was provided, so the decision rests on cost per confirmed download alone."
+    ]
+   }
+  },
+  {
+   "t": 0.011,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_47",
+     "scope": {
+      "scope_id": "scope_338"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated": 60,
+   "mode": "fill",
+   "not_fundable": [
+    {
+     "ad_id": "ad_46",
+     "scope_id": "scope_338",
+     "reasons": [
+      "primary metric unavailable"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.011,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_55",
+     "campaign_id": "campaign_10",
+     "question": "The client asks whether to revise the next creative after a disappointing launch for unique confirmed AI factory guide downloads. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+     "as_of": "2026-08-19",
+     "decision_deadline": "2026-08-22",
+     "budget_usd": "120",
+     "objective": "cost_per_outcome",
+     "success_event": "unique_confirmed_ai_factory_guide_download",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "failed_guide_delivery_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_47",
+      "scope": {
+       "scope_id": "scope_338"
+      },
+      "allocation_usd": 60
+     }
+    ],
+    "unallocated_usd": 60,
+    "placements": [
+     {
+      "ad_id": "ad_46",
+      "scope_id": "scope_338",
+      "region": "Northeast",
+      "spend_usd": 266.9,
+      "outcomes": 0,
+      "rate_pct": 5.52,
+      "numerator": 40,
+      "denominator": 725,
+      "points_inside_limit": 2.48,
+      "max_adverse_events_within_limit": 58,
+      "rate_with_one_more_adverse_event_pct": 5.66,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 60.0
+     },
+     {
+      "ad_id": "ad_47",
+      "scope_id": "scope_338",
+      "region": "Northeast",
+      "spend_usd": 316.95,
+      "outcomes": 60,
+      "cost_per_outcome_usd": 5.28,
+      "outcomes_per_100_usd": 18.93,
+      "rate_pct": 5.31,
+      "numerator": 30,
+      "denominator": 565,
+      "points_inside_limit": 2.69,
+      "max_adverse_events_within_limit": 45,
+      "rate_with_one_more_adverse_event_pct": 5.49,
+      "ad_spend_ceiling_usd": 60.0,
+      "scope_cap_usd": 120.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 60.0,
+     "historical_spend_usd": 316.95,
+     "historical_outcomes": 60,
+     "pooled_cost_per_outcome_usd": 5.28,
+     "pooled_numerator": 30,
+     "pooled_denominator": 565,
+     "pooled_rate_pct": 5.31
+    },
+    "not_fundable": [
+     {
+      "ad_id": "ad_46",
+      "scope_id": "scope_338",
+      "reasons": [
+       "primary metric unavailable"
+      ]
+     }
+    ],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_46",
+       "ad_46_cta_download"
+      ],
+      "varied": [
+       "call to action: 'Learn more' changed to 'Download'"
+      ],
+      "held_fixed": [
+       "ad copy",
+       "media",
+       "audience",
+       "scope_338 placement",
+       "objective",
+       "success event"
+      ],
+      "decision_rule": "After the test cohort settles, keep the arm with the lower cost per unique confirmed AI factory guide download, provided failed_guide_delivery_rate is <= 8%. Count only the first confirmed guide delivery after an eligible attributed click, using the final reconciled outcome report."
+     }
+    ],
+    "notes": [
+     "ad_46 has a settled final count of 0 unique qualifying outcomes (outcome-report_1661, reported 2026-08-19) from 725 guide_form_submitted events on 40 failed deliveries, a 5.52% failure rate, which is inside the 8% limit. The earlier 2026-08-16 snapshot (outcome-report_1660) was still open and is superseded.",
+     "Because ad_46's settled cohort count is zero, the account rule allows a follow-up creative test for ad_46. The test isolates the CTA, changing 'Learn more' to 'Download' with copy, media and audience held fixed.",
+     "ad_46 spent 266.90 USD with 0 outcomes. Its failed delivery rate of 5.52% passes the 8% limit, so the failure is in conversion, not delivery.",
+     "ad_47 has 60 confirmed outcomes on 316.95 USD spend, a cost per outcome of 5.28 USD, and a failed delivery rate of 5.31%, which is inside the limit.",
+     "ad_47 in scope_338 is capped at 60 USD by limit ad-limit_72 (effective 2026-08-18), inside the scope cap of 120 USD. The limit applies only to ad_47 in scope_338.",
+     "scope_339 (West Coast, Android) is marked ineligible and has no spend cap, so it cannot be funded.",
+     "No contribution value or incentive cost was provided, so the decision rests on cost per confirmed download alone."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_46",
+      "region": "Northeast",
+      "outcome_count": "unavailable",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_47",
+      "region": "Northeast",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_46",
+      "region": "Northeast",
+      "reason": "a result is not settled or not available",
+      "cost_per_outcome_usd": null
+     }
+    ],
+    "why_unallocated": "signed limits and results at cutoff leave no other supported booking",
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_46",
+      "region": "West Coast",
+      "spend_usd": 133.45,
+      "outcomes": 10
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.012,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.012,
+   "step": "output",
+   "row": {
+    "case_id": "case_55",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_338\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": 60,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_338\"},\"spend_usd\":266.9,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_338\"},\"spend_usd\":316.95,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.31,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_46\",\"element\":\"call_to_action\",\"proposed_change\":\"Change the CTA from 'Learn more' to 'Download', keeping the copy unchanged, so the ad matches the download success event.\",\"reference\":\"CTA 'Learn more'; copy 'Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you'll need to make.'\",\"source_id\":\"delivery_828\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_46\",\"ad_46_cta_download\"],\"varied\":[\"call to action: 'Learn more' changed to 'Download'\"],\"held_fixed\":[\"ad copy\",\"media\",\"audience\",\"scope_338 placement\",\"objective\",\"success event\"],\"decision_rule\":\"After the test cohort settles, keep the arm with the lower cost per unique confirmed AI factory guide download, provided failed_guide_delivery_rate is <= 8%. Count only the first confirmed guide delivery after an eligible attributed click, using the final reconciled outcome report.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_55\",\"detail\":\"Request terms: $120 budget, cutoff 2026-08-19, failed_guide_delivery_rate <= 8%.\"},{\"source_id\":\"campaign_10\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_338\",\"detail\":\"Eligible placement in Northeast; cap $120.\"},{\"source_id\":\"scope_339\",\"detail\":\"West Coast placement is not eligible for this buy.\"},{\"source_id\":\"delivery_828\",\"detail\":\"ad_46 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1661\",\"detail\":\"ad_46 Northeast: 0 qualifying outcomes.\"},{\"source_id\":\"secondary-report_897\",\"detail\":\"ad_46 Northeast: 40 of 725 over 3 days.\"},{\"source_id\":\"ad-limit_72\",\"detail\":\"ad_47: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_829\",\"detail\":\"ad_47 in Northeast: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1659\",\"detail\":\"ad_47 Northeast: 60 qualifying outcomes.\"},{\"source_id\":\"secondary-report_898\",\"detail\":\"ad_47 Northeast: 30 of 565 over 3 days.\"}]",
+    "rationale": "Commit $60 now to ad_47 in scope_338, the only supported booking. It has 60 confirmed downloads at $5.28 each and a 5.31% failed delivery rate, 2.69 points inside the 8% limit, and ad-limit_72 caps it at $60. The other $60 stays unallocated because signed limits and results at cutoff leave no other supported booking. Do not start the ad_46 CTA test yet: its outcome count is unavailable in report status with no settles_on date supplied, so it cannot be confirmed by the 2026-08-22 deadline, and the account rule requires a settled zero count. Revisit the test once that count is confirmed."
+   }
+  }
+ ]
+}

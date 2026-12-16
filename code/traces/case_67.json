@@ -1,0 +1,277 @@
+{
+ "case_id": "case_67",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_67",
+    "campaign_id": "campaign_26",
+    "question": "The client asks why featured Coastal Collection orders placed and the final result disagree. Where should the next $155 go? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+    "as_of": "2026-06-19",
+    "decision_deadline": "2026-06-22",
+    "budget_usd": "155",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "outcome_value_usd": "42.0",
+    "incentive_cost_usd": "",
+    "secondary_metric": "coastal_collection_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "bose.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_349",
+    "scope_350"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_123",
+     "scope_id": "scope_349",
+     "deliveries": [
+      "delivery_843"
+     ],
+     "spend": 958.08,
+     "outcomes": 80,
+     "rate": 5.737704918032787,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1696",
+      "secondary-report_912"
+     ]
+    },
+    {
+     "ad_id": "ad_124",
+     "scope_id": "scope_349",
+     "deliveries": [
+      "delivery_844"
+     ],
+     "spend": 958.08,
+     "outcomes": 112,
+     "rate": 6.315789473684211,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_1695",
+      "secondary-report_913"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.005,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "min_outcomes": null,
+    "selection_mode": "fill",
+    "blocks": [],
+    "contribution_by_ad": {
+     "ad_123": 42,
+     "ad_124": 42
+    },
+    "options": [],
+    "extra_limits": [
+     {
+      "metric": "coastal_collection_return_rate",
+      "operator": "<=",
+      "limit_pct": 8
+     }
+    ],
+    "test": null,
+    "creative_recommendations": [],
+    "comparison_details": {},
+    "reference_note": "No peer or past-report benchmark was cited in this request.",
+    "notes": [
+     "The order-to-result gap comes from the outcome snapshots. ad_123 had 160 outcomes in the 2026-06-08 snapshot (outcome-report_1693), which was replaced by an 80-outcome signed review on 2026-06-10 (outcome-report_1696). That review excludes returned, unfulfilled and different-SKU orders, so ad_123's 80 is the retained count.",
+     "ad_123 placed 488 coastal_order_placed orders, of which 80 qualify (16.39%). Its net value is 2,401.92 USD after 958.08 USD spend, at 11.98 USD cost per outcome and a 5.74% return rate, which is inside the 8% limit.",
+     "ad_124 placed 190 coastal_order_placed orders, of which 112 qualify (58.95%). Its only snapshot (outcome-report_1695, 2026-06-08) has no definition and no signed review, so it is not confirmed as retained after returns. Its net value is 3,745.92 USD at 8.55 USD cost per outcome, with a 6.32% return rate inside the 8% limit.",
+     "Each qualifying retained order contributes 42 USD. The reported net values already subtract spend. Both ads sit in scope_349 (New York, Instagram feed), whose cap is 155 USD and which has room for the full budget.",
+     "The 155 USD allocation should be set by the deterministic code from this policy. Funding ad_124 depends on its 112 outcomes being retained after returns, which the evidence does not confirm. ad_123 has the verified retained count, so it is the safer option if the client needs confirmed results."
+    ]
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_349"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.005,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_67",
+     "campaign_id": "campaign_26",
+     "question": "The client asks why featured Coastal Collection orders placed and the final result disagree. Where should the next $155 go? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+     "as_of": "2026-06-19",
+     "decision_deadline": "2026-06-22",
+     "budget_usd": "155",
+     "objective": "net_value",
+     "success_event": "retained_eligible_coastal_collection_order",
+     "outcome_value_usd": "42.0",
+     "incentive_cost_usd": "",
+     "secondary_metric": "coastal_collection_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "8"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_124",
+      "scope": {
+       "scope_id": "scope_349"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_123",
+      "scope_id": "scope_349",
+      "region": "New York",
+      "spend_usd": 958.08,
+      "outcomes": 80,
+      "cost_per_outcome_usd": 11.98,
+      "outcomes_per_100_usd": 8.35,
+      "rate_pct": 5.74,
+      "numerator": 28,
+      "denominator": 488,
+      "points_inside_limit": 2.26,
+      "max_adverse_events_within_limit": 39,
+      "rate_with_one_more_adverse_event_pct": 5.94,
+      "net_value_usd": 2401.92,
+      "unit_value_usd": 42.0,
+      "gross_contribution_usd": 3360.0,
+      "net_value_per_usd": 2.51,
+      "net_value_with_one_outcome_reversed_usd": 2359.92,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_124",
+      "scope_id": "scope_349",
+      "region": "New York",
+      "spend_usd": 958.08,
+      "outcomes": 112,
+      "cost_per_outcome_usd": 8.55,
+      "outcomes_per_100_usd": 11.69,
+      "rate_pct": 6.32,
+      "numerator": 12,
+      "denominator": 190,
+      "points_inside_limit": 1.68,
+      "max_adverse_events_within_limit": 15,
+      "rate_with_one_more_adverse_event_pct": 6.84,
+      "net_value_usd": 3745.92,
+      "unit_value_usd": 42.0,
+      "gross_contribution_usd": 4704.0,
+      "net_value_per_usd": 3.91,
+      "net_value_with_one_outcome_reversed_usd": 3703.92,
+      "scope_cap_usd": 155.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 155.0,
+     "historical_spend_usd": 958.08,
+     "historical_outcomes": 112,
+     "pooled_cost_per_outcome_usd": 8.55,
+     "pooled_numerator": 12,
+     "pooled_denominator": 190,
+     "pooled_rate_pct": 6.32
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "The order-to-result gap comes from the outcome snapshots. ad_123 had 160 outcomes in the 2026-06-08 snapshot (outcome-report_1693), which was replaced by an 80-outcome signed review on 2026-06-10 (outcome-report_1696). That review excludes returned, unfulfilled and different-SKU orders, so ad_123's 80 is the retained count.",
+     "ad_123 placed 488 coastal_order_placed orders, of which 80 qualify (16.39%). Its net value is 2,401.92 USD after 958.08 USD spend, at 11.98 USD cost per outcome and a 5.74% return rate, which is inside the 8% limit.",
+     "ad_124 placed 190 coastal_order_placed orders, of which 112 qualify (58.95%). Its only snapshot (outcome-report_1695, 2026-06-08) has no definition and no signed review, so it is not confirmed as retained after returns. Its net value is 3,745.92 USD at 8.55 USD cost per outcome, with a 6.32% return rate inside the 8% limit.",
+     "Each qualifying retained order contributes 42 USD. The reported net values already subtract spend. Both ads sit in scope_349 (New York, Instagram feed), whose cap is 155 USD and which has room for the full budget.",
+     "The 155 USD allocation should be set by the deterministic code from this policy. Funding ad_124 depends on its 112 outcomes being retained after returns, which the evidence does not confirm. ad_123 has the verified retained count, so it is the safer option if the client needs confirmed results."
+    ],
+    "reference_note": "No peer or past-report benchmark was cited in this request.",
+    "report_status": [
+     {
+      "ad_id": "ad_123",
+      "region": "New York",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_124",
+      "region": "New York",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_123",
+      "region": "New York",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 11.98
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_123",
+      "region": "Osaka",
+      "spend_usd": 958.08,
+      "outcomes": 200
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.007,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.007,
+   "step": "output",
+   "row": {
+    "case_id": "case_67",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_349\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_349\"},\"spend_usd\":958.08,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"net_value\",\"value\":2401.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.74,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_349\"},\"spend_usd\":958.08,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"net_value\",\"value\":3745.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6.32,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_67\",\"detail\":\"Request terms: $155 budget, cutoff 2026-06-19, coastal_collection_return_rate <= 8%.\"},{\"source_id\":\"campaign_26\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_349\",\"detail\":\"Eligible placement in New York; cap $155.\"},{\"source_id\":\"scope_350\",\"detail\":\"Osaka placement is not eligible for this buy.\"},{\"source_id\":\"delivery_843\",\"detail\":\"ad_123 in New York: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1696\",\"detail\":\"ad_123 New York: 80 qualifying outcomes.\"},{\"source_id\":\"secondary-report_912\",\"detail\":\"ad_123 New York: 28 of 488 over 7 days.\"},{\"source_id\":\"delivery_844\",\"detail\":\"ad_124 in New York: historical spend and delivery.\"},{\"source_id\":\"outcome-report_1695\",\"detail\":\"ad_124 New York: 112 qualifying outcomes.\"},{\"source_id\":\"secondary-report_913\",\"detail\":\"ad_124 New York: 12 of 190 over 7 days.\"}]",
+    "rationale": "Fund ad_124 with the full $155 in scope_349: it returns 3.91 net per dollar against 2.51 for ad_123, costs $8.55 per outcome against $11.98, and its 6.32% return rate sits inside the 8% limit. Nothing is left unallocated because the scope cap is fully used. ad_123 is not funded because its placement cap is already used by the funded ad. The gap comes from ad_123's earlier 160-outcome snapshot, replaced on 2026-06-10 by a signed review of 80 retained orders that excludes returns, unfulfilled and different-SKU orders. The plan would change only if the return rate passed 8%, which takes more than 15 adverse events."
+   }
+  }
+ ]
+}

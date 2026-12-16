@@ -1,0 +1,328 @@
+{
+ "case_id": "case_467",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_467",
+    "campaign_id": "campaign_03",
+    "question": "Which additional spend can we actually use for first fulfilled orders before the next operating cutoff? Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+    "as_of": "2026-06-03",
+    "decision_deadline": "2026-06-05",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_brief",
+   "file": "starbucks.md"
+  },
+  {
+   "t": 0.003,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_945",
+    "scope_946"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_13",
+     "scope_id": "scope_945",
+     "deliveries": [
+      "delivery_1762"
+     ],
+     "spend": 1320.44,
+     "outcomes": 209,
+     "rate": 7.407407407407407,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3703",
+      "secondary-report_1831"
+     ]
+    },
+    {
+     "ad_id": "ad_12",
+     "scope_id": "scope_946",
+     "deliveries": [
+      "delivery_1763"
+     ],
+     "spend": 1320.44,
+     "outcomes": 143,
+     "rate": 6.451612903225806,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_3705",
+      "secondary-report_1832"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.003,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.197,
+   "step": "tool:inspect_creative",
+   "ad_id": "ad_13",
+   "result": {
+    "ad_id": "ad_13",
+    "brand": "Starbucks",
+    "source": "campaign",
+    "copy": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+    "cta": "Install Now",
+    "media_path": "media/starbucks/scheduled-pickup-1094349916323568.mp4",
+    "served_windows_s": [],
+    "visual": {
+     "summary": "A vertical Starbucks Rewards video (0-10s) moves from a woman holding a green iced drink, to a hand using a phone to order ahead, to a pickup-time selector, and ends on a 'Download the app and join' end card over a close-up of coffee.",
+     "on_screen_text": [
+      "STARBUCKS® REWARDS",
+      "[FUNKY MUSIC]",
+      "Coffee break?",
+      "Coffee break? We've got you.",
+      "Order ahead in the app",
+      "Pick the time that works for you",
+      "Pickup time",
+      "3-6 mins or schedule",
+      "ASAP in 3-6 mins",
+      "11:10-11:15",
+      "11:15-11:20",
+      "Download the app and join",
+      "At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details."
+     ],
+     "scenes": [
+      {
+       "segment": "0.31s-1.56s",
+       "shows": "A smiling woman with reddish hair in a dark green knit sweater holds out a clear cup of green iced drink with a Starbucks siren logo toward the camera; she fills most of the frame. Overlay text reads 'Coffee break?' then 'Coffee break? We've got you.'"
+      },
+      {
+       "segment": "2.19s-3.44s",
+       "shows": "Close view of a person in a denim jacket holding a gold smartphone in one hand (green-painted nails, rings) with keys hanging from the other hand; outdoor park background with trees and blue sky. Overlay text reads 'Order ahead in the app'."
+      },
+      {
+       "segment": "4.06s",
+       "shows": "Macro shot of swirling iced coffee with dark streaks and bubbles; no text beyond the brand header."
+      },
+      {
+       "segment": "4.69s-7.19s",
+       "shows": "Same coffee macro background with an app UI card: 'Pickup time' selector showing '3-6 mins or schedule'. At 5.31s the 'ASAP in 3-6 mins' option appears; at 5.94s-6.56s a dropdown lists 'ASAP in 3-6 mins', '11:10-11:15', '11:15-11:20'; 11:10-11:15 is highlighted by 7.19s."
+      },
+      {
+       "segment": "7.81s-9.69s",
+       "shows": "Coffee macro background with end-card text 'Download the app and join' and small legal line at bottom; no product or person shown."
+      }
+     ],
+     "details": [
+      "Product shown: a green iced drink in a clear cup with Starbucks siren logo, held by a woman in a dark green knit sweater (0-2s).",
+      "Phone shown is gold/rose-colored; person has green painted nails and rings, wearing a denim jacket with keys (2-3s).",
+      "Offer/CTA: order ahead via app, choose pickup time (ASAP in 3-6 mins or scheduled slots like 11:10-11:15), and download/join Starbucks Rewards.",
+      "Legal line: 'At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details.' appears on end card.",
+      "No store address or location name is visible.",
+      "Product fills most of frame in the opening shot; app UI card occupies center-lower frame in the pickup segment; end card is text-led over coffee background."
+     ]
+    },
+    "segment_engagement": []
+   }
+  },
+  {
+   "t": 0.198,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "exclude": [],
+    "shared_caps": [],
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "seven_day_uninstall_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "notes": [
+     "Objective is cost per first fulfilled attributed app order; outcome_value_usd and incentive_cost_usd are blank, so no signed contribution is set.",
+     "Scope scope_945 (Seattle, ad_13) cap is USD 130 under ad-limit_361, effective 2026-06-02. ad-limit_360 is superseded, and ad-limit_362 (USD 130) takes effect 2026-06-06, after the 2026-06-05 decision deadline, so it is not applied.",
+     "Scope scope_946 (Boston, ad_12) is capped at USD 65 by ad-limit_363, effective 2026-06-02, against a scope cap of USD 130. The remaining USD 65 cannot be funded on ad_12 under this limit.",
+     "ad_13 Seattle: USD 1,320.44 spend, 209 confirmed outcomes, USD 6.32 per outcome, 7.41% seven-day uninstall rate (within the 10% limit).",
+     "ad_12 Boston: USD 1,320.44 spend, 143 confirmed outcomes, USD 9.23 per outcome, 6.45% seven-day uninstall rate (within the 10% limit).",
+     "ad_13 creative inspected: the 0-10s video shows a product, a pickup selector and a 'Download the app and join' end card. It shows no store address or location name, and the legal line 'At participating stores' is present. No placement rule is breached, so nothing is excluded.",
+     "Peer Dunkin' records are not a fair benchmark: different brand and offer, mixed windows (2026-05-13 to 05-26 and 05-20 to 05-26), Providence and Seattle audiences, and no matching Seattle or Boston iPhone cohort with a settled window.",
+     "No completed A/B tests are in the evidence, so no test is proposed and no creative change is requested."
+    ]
+   }
+  },
+  {
+   "t": 0.198,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_13",
+     "scope": {
+      "scope_id": "scope_945"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.198,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_467",
+     "campaign_id": "campaign_03",
+     "question": "Which additional spend can we actually use for first fulfilled orders before the next operating cutoff? Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+     "as_of": "2026-06-03",
+     "decision_deadline": "2026-06-05",
+     "budget_usd": "130",
+     "objective": "cost_per_outcome",
+     "success_event": "first_fulfilled_attributed_app_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "seven_day_uninstall_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_13",
+      "scope": {
+       "scope_id": "scope_945"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_13",
+      "scope_id": "scope_945",
+      "region": "Seattle",
+      "spend_usd": 1320.44,
+      "outcomes": 209,
+      "cost_per_outcome_usd": 6.32,
+      "outcomes_per_100_usd": 15.83,
+      "rate_pct": 7.41,
+      "numerator": 54,
+      "denominator": 729,
+      "points_inside_limit": 2.59,
+      "max_adverse_events_within_limit": 72,
+      "rate_with_one_more_adverse_event_pct": 7.54,
+      "ad_spend_ceiling_usd": 130.0,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_12",
+      "scope_id": "scope_946",
+      "region": "Boston",
+      "spend_usd": 1320.44,
+      "outcomes": 143,
+      "cost_per_outcome_usd": 9.23,
+      "outcomes_per_100_usd": 10.83,
+      "rate_pct": 6.45,
+      "numerator": 22,
+      "denominator": 341,
+      "points_inside_limit": 3.55,
+      "max_adverse_events_within_limit": 34,
+      "rate_with_one_more_adverse_event_pct": 6.74,
+      "ad_spend_ceiling_usd": 65.0,
+      "scope_cap_usd": 130.0,
+      "room_left_after_plan_usd": 65.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 130.0,
+     "historical_spend_usd": 1320.44,
+     "historical_outcomes": 209,
+     "pooled_cost_per_outcome_usd": 6.32,
+     "pooled_numerator": 54,
+     "pooled_denominator": 729,
+     "pooled_rate_pct": 7.41
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Objective is cost per first fulfilled attributed app order; outcome_value_usd and incentive_cost_usd are blank, so no signed contribution is set.",
+     "Scope scope_945 (Seattle, ad_13) cap is USD 130 under ad-limit_361, effective 2026-06-02. ad-limit_360 is superseded, and ad-limit_362 (USD 130) takes effect 2026-06-06, after the 2026-06-05 decision deadline, so it is not applied.",
+     "Scope scope_946 (Boston, ad_12) is capped at USD 65 by ad-limit_363, effective 2026-06-02, against a scope cap of USD 130. The remaining USD 65 cannot be funded on ad_12 under this limit.",
+     "ad_13 Seattle: USD 1,320.44 spend, 209 confirmed outcomes, USD 6.32 per outcome, 7.41% seven-day uninstall rate (within the 10% limit).",
+     "ad_12 Boston: USD 1,320.44 spend, 143 confirmed outcomes, USD 9.23 per outcome, 6.45% seven-day uninstall rate (within the 10% limit).",
+     "ad_13 creative inspected: the 0-10s video shows a product, a pickup selector and a 'Download the app and join' end card. It shows no store address or location name, and the legal line 'At participating stores' is present. No placement rule is breached, so nothing is excluded.",
+     "Peer Dunkin' records are not a fair benchmark: different brand and offer, mixed windows (2026-05-13 to 05-26 and 05-20 to 05-26), Providence and Seattle audiences, and no matching Seattle or Boston iPhone cohort with a settled window.",
+     "No completed A/B tests are in the evidence, so no test is proposed and no creative change is requested."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_13",
+      "region": "Seattle",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_12",
+      "region": "Boston",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_12",
+      "region": "Boston",
+      "reason": "passes, but ranked below the funded ads or blocked by another signed limit",
+      "cost_per_outcome_usd": 9.23
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.199,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": [
+    100.0
+   ]
+  },
+  {
+   "t": 0.199,
+   "step": "rationale_check",
+   "attempt": 1,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.199,
+   "step": "output",
+   "row": {
+    "case_id": "case_467",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_945\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_945\"},\"spend_usd\":1320.44,\"qualifying_outcomes\":209,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_946\"},\"spend_usd\":1320.44,\"qualifying_outcomes\":143,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_467\",\"detail\":\"Request terms: $130 budget, cutoff 2026-06-03, seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"campaign_03\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_945\",\"detail\":\"Eligible placement in Seattle; cap $130.\"},{\"source_id\":\"scope_946\",\"detail\":\"Eligible placement in Boston; cap $130.\"},{\"source_id\":\"ad-limit_361\",\"detail\":\"ad_13: Updated operations approval for participating store pickup slots. Availability is local and cannot be transferred.\"},{\"source_id\":\"delivery_1762\",\"detail\":\"ad_13 in Seattle: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3703\",\"detail\":\"ad_13 Seattle: 209 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1831\",\"detail\":\"ad_13 Seattle: 54 of 729 over 7 days.\"},{\"source_id\":\"ad-limit_363\",\"detail\":\"ad_12: Approved local backup capacity.\"},{\"source_id\":\"delivery_1763\",\"detail\":\"ad_12 in Boston: historical spend and delivery.\"},{\"source_id\":\"outcome-report_3705\",\"detail\":\"ad_12 Boston: 143 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1832\",\"detail\":\"ad_12 Boston: 22 of 341 over 7 days.\"},{\"source_id\":\"ad_13\",\"detail\":\"Creative inspected: A vertical Starbucks Rewards video (0-10s) moves from a woman holding a green iced drink, to a hand using a phone to order ahead, to a pickup-time selector, and ends on a 'Download the app and join' end card over a close-up of coffee.\"}]",
+    "rationale": "All $130 goes to ad_13 in Seattle, which is the only funded placement, because it has the lowest cost per first fulfilled order at $6.32 and a 7.41% seven-day uninstall rate, 2.59 points inside the 10% limit. Its scope cap and spend ceiling are both $130, so nothing is left unallocated. Ad_12 in Boston is not funded because it is ranked below the funded ad at $9.23 per outcome or blocked by another signed limit. One more adverse event would lift ad_13 only to 7.54%, still within the limit, so the plan holds. Both outcome and uninstall figures are confirmed, and the cap change effective 2026-06-06 falls after the 2026-06-05 deadline, so it is not applied."
+   }
+  }
+ ]
+}

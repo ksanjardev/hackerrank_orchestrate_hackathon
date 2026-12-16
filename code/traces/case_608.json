@@ -1,0 +1,359 @@
+{
+ "case_id": "case_608",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_608",
+    "campaign_id": "campaign_06",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for households with four active lines and completed ports? Explain which breakdown matters. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+    "as_of": "2026-03-14",
+    "decision_deadline": "2026-03-18",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "number_transfer_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_brief",
+   "file": "att.md"
+  },
+  {
+   "t": 0.001,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1055",
+    "scope_1056",
+    "scope_1057"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_28",
+     "scope_id": "scope_1055",
+     "deliveries": [
+      "delivery_1920"
+     ],
+     "spend": 771.0,
+     "outcomes": 132,
+     "rate": 5.714285714285714,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4037",
+      "secondary-report_1989"
+     ]
+    },
+    {
+     "ad_id": "ad_29",
+     "scope_id": "scope_1055",
+     "deliveries": [
+      "delivery_1921"
+     ],
+     "spend": 771.0,
+     "outcomes": 84,
+     "rate": 7.246376811594203,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4039",
+      "secondary-report_1990"
+     ]
+    },
+    {
+     "ad_id": "ad_28",
+     "scope_id": "scope_1056",
+     "deliveries": [
+      "delivery_1922"
+     ],
+     "spend": 771.0,
+     "outcomes": 78,
+     "rate": 6.666666666666667,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4041",
+      "secondary-report_1991"
+     ]
+    },
+    {
+     "ad_id": "ad_29",
+     "scope_id": "scope_1056",
+     "deliveries": [
+      "delivery_1923"
+     ],
+     "spend": 771.0,
+     "outcomes": 156,
+     "rate": 7.471264367816092,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4043",
+      "secondary-report_1992"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.001,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.002,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "number_transfer_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "notes": [
+     "Budget for this decision is USD 145, and scope_1056 (Dallas–Fort Worth, Facebook feed, web, en-US) is the only scope with spend room (max_spend_usd 145).",
+     "scope_1055 has max_spend_usd 0.0, so ad_28 and ad_29 there cannot be funded regardless of their efficiency.",
+     "scope_1057 (Houston, Android) is marked eligible 0 and has no performance rows, so it gets no spend.",
+     "On scope_1056, ad_29 has 156 confirmed outcomes at USD 4.94 per outcome (20.23 outcomes per USD 100), versus 78 outcomes at USD 9.88 for ad_28.",
+     "ad_29 on scope_1056 has a transfer failure rate of 7.47% (52 of 696), inside the 10% limit with 2.53 points of headroom. ad_28 on scope_1056 is at 6.67%, also inside the limit.",
+     "The outcome snapshots were reported on 2025-10-18 for a delivery dated 2025-10-10, so the seven-day activation window has closed for these cohorts.",
+     "The outcome value and incentive cost are not stated, so no contribution figures are set and the ranking uses cost per outcome only.",
+     "No completed A/B tests, peer records or referenced records are in the evidence, so no test or comparison is proposed.",
+     "No creative placement rule, address or location requirement, or edit request is stated in the request, so no creative inspection or exclusion is applied."
+    ]
+   }
+  },
+  {
+   "t": 0.002,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_29",
+     "scope": {
+      "scope_id": "scope_1056"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.002,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_608",
+     "campaign_id": "campaign_06",
+     "question": "Where would the next spend be backed by the most efficient qualified delivery for households with four active lines and completed ports? Explain which breakdown matters. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+     "as_of": "2026-03-14",
+     "decision_deadline": "2026-03-18",
+     "budget_usd": "145",
+     "objective": "cost_per_outcome",
+     "success_event": "four_distinct_lines_active_and_ports_complete",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "number_transfer_failure_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_29",
+      "scope": {
+       "scope_id": "scope_1056"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_28",
+      "scope_id": "scope_1055",
+      "region": "Dallas–Fort Worth",
+      "spend_usd": 771.0,
+      "outcomes": 132,
+      "cost_per_outcome_usd": 5.84,
+      "outcomes_per_100_usd": 17.12,
+      "rate_pct": 5.71,
+      "numerator": 12,
+      "denominator": 210,
+      "points_inside_limit": 4.29,
+      "max_adverse_events_within_limit": 21,
+      "rate_with_one_more_adverse_event_pct": 6.19,
+      "scope_cap_usd": 0.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_29",
+      "scope_id": "scope_1055",
+      "region": "Dallas–Fort Worth",
+      "spend_usd": 771.0,
+      "outcomes": 84,
+      "cost_per_outcome_usd": 9.18,
+      "outcomes_per_100_usd": 10.89,
+      "rate_pct": 7.25,
+      "numerator": 30,
+      "denominator": 414,
+      "points_inside_limit": 2.75,
+      "max_adverse_events_within_limit": 41,
+      "rate_with_one_more_adverse_event_pct": 7.49,
+      "scope_cap_usd": 0.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_28",
+      "scope_id": "scope_1056",
+      "region": "Dallas–Fort Worth",
+      "spend_usd": 771.0,
+      "outcomes": 78,
+      "cost_per_outcome_usd": 9.88,
+      "outcomes_per_100_usd": 10.12,
+      "rate_pct": 6.67,
+      "numerator": 12,
+      "denominator": 180,
+      "points_inside_limit": 3.33,
+      "max_adverse_events_within_limit": 18,
+      "rate_with_one_more_adverse_event_pct": 7.22,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_29",
+      "scope_id": "scope_1056",
+      "region": "Dallas–Fort Worth",
+      "spend_usd": 771.0,
+      "outcomes": 156,
+      "cost_per_outcome_usd": 4.94,
+      "outcomes_per_100_usd": 20.23,
+      "rate_pct": 7.47,
+      "numerator": 52,
+      "denominator": 696,
+      "points_inside_limit": 2.53,
+      "max_adverse_events_within_limit": 69,
+      "rate_with_one_more_adverse_event_pct": 7.61,
+      "scope_cap_usd": 145.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 145.0,
+     "historical_spend_usd": 771.0,
+     "historical_outcomes": 156,
+     "pooled_cost_per_outcome_usd": 4.94,
+     "pooled_numerator": 52,
+     "pooled_denominator": 696,
+     "pooled_rate_pct": 7.47
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [],
+    "notes": [
+     "Budget for this decision is USD 145, and scope_1056 (Dallas–Fort Worth, Facebook feed, web, en-US) is the only scope with spend room (max_spend_usd 145).",
+     "scope_1055 has max_spend_usd 0.0, so ad_28 and ad_29 there cannot be funded regardless of their efficiency.",
+     "scope_1057 (Houston, Android) is marked eligible 0 and has no performance rows, so it gets no spend.",
+     "On scope_1056, ad_29 has 156 confirmed outcomes at USD 4.94 per outcome (20.23 outcomes per USD 100), versus 78 outcomes at USD 9.88 for ad_28.",
+     "ad_29 on scope_1056 has a transfer failure rate of 7.47% (52 of 696), inside the 10% limit with 2.53 points of headroom. ad_28 on scope_1056 is at 6.67%, also inside the limit.",
+     "The outcome snapshots were reported on 2025-10-18 for a delivery dated 2025-10-10, so the seven-day activation window has closed for these cohorts.",
+     "The outcome value and incentive cost are not stated, so no contribution figures are set and the ranking uses cost per outcome only.",
+     "No completed A/B tests, peer records or referenced records are in the evidence, so no test or comparison is proposed.",
+     "No creative placement rule, address or location requirement, or edit request is stated in the request, so no creative inspection or exclusion is applied."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_28",
+      "region": "Dallas–Fort Worth",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_29",
+      "region": "Dallas–Fort Worth",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_28",
+      "region": "Dallas–Fort Worth",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_29",
+      "region": "Dallas–Fort Worth",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_28",
+      "region": "Dallas–Fort Worth",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 5.84
+     },
+     {
+      "ad_id": "ad_29",
+      "region": "Dallas–Fort Worth",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 9.18
+     },
+     {
+      "ad_id": "ad_28",
+      "region": "Dallas–Fort Worth",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 9.88
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_28",
+      "region": "Houston",
+      "spend_usd": 2056.02,
+      "outcomes": 150
+     },
+     {
+      "ad_id": "ad_29",
+      "region": "Houston",
+      "spend_usd": 1456.32,
+      "outcomes": 204
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.003,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.003,
+   "step": "output",
+   "row": {
+    "case_id": "case_608",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1056\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_1055\"},\"spend_usd\":771,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.84,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":5.71,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1055\"},\"spend_usd\":771,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_1056\"},\"spend_usd\":771,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1056\"},\"spend_usd\":771,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.94,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_608\",\"detail\":\"Request terms: $145 budget, cutoff 2026-03-14, number_transfer_failure_rate <= 10%.\"},{\"source_id\":\"campaign_06\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1055\",\"detail\":\"Eligible placement in Dallas–Fort Worth; cap $0.\"},{\"source_id\":\"scope_1056\",\"detail\":\"Eligible placement in Dallas–Fort Worth; cap $145.\"},{\"source_id\":\"scope_1057\",\"detail\":\"Houston placement is not eligible for this buy.\"},{\"source_id\":\"delivery_1920\",\"detail\":\"ad_28 in Dallas–Fort Worth: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4037\",\"detail\":\"ad_28 Dallas–Fort Worth: 132 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1989\",\"detail\":\"ad_28 Dallas–Fort Worth: 12 of 210 over 3 days.\"},{\"source_id\":\"delivery_1921\",\"detail\":\"ad_29 in Dallas–Fort Worth: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4039\",\"detail\":\"ad_29 Dallas–Fort Worth: 84 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1990\",\"detail\":\"ad_29 Dallas–Fort Worth: 30 of 414 over 3 days.\"},{\"source_id\":\"delivery_1922\",\"detail\":\"ad_28 in Dallas–Fort Worth: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4041\",\"detail\":\"ad_28 Dallas–Fort Worth: 78 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1991\",\"detail\":\"ad_28 Dallas–Fort Worth: 12 of 180 over 3 days.\"},{\"source_id\":\"delivery_1923\",\"detail\":\"ad_29 in Dallas–Fort Worth: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4043\",\"detail\":\"ad_29 Dallas–Fort Worth: 156 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1992\",\"detail\":\"ad_29 Dallas–Fort Worth: 52 of 696 over 3 days.\"}]",
+    "rationale": "Fund ad_29 on scope_1056 (Dallas–Fort Worth, Facebook feed, web, en-US) with the full USD 145. Its 156 confirmed four-line, ports-complete outcomes cost USD 4.94 each, the lowest cost of any eligible placement. Its transfer failure rate is 7.47%, 2.53 points inside the 10% limit, and one more adverse event would still keep it under the limit at 7.61%. ad_28 on scope_1056 costs USD 9.88 per outcome and is not funded because the placement cap is already used by the funded ads. Scope_1055 has no spend room, so nothing is left unallocated. The scope_1056 breakdown is the one that matters, since it is the only placement with room."
+   }
+  }
+ ]
+}

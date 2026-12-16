@@ -1,0 +1,313 @@
+{
+ "case_id": "case_359",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "request",
+   "request": {
+    "case_id": "case_359",
+    "campaign_id": "campaign_25",
+    "question": "Can we use Anker soundcore to set an engagement target for the next creative test? Which client spend still makes sense for retained Soundgear Clips orders? Use delivery_2203 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+    "as_of": "2026-07-18",
+    "decision_deadline": "2026-07-21",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_soundgear_clips_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+   }
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_brief",
+   "file": "jbl.md"
+  },
+  {
+   "t": 0.004,
+   "step": "tool:query_performance",
+   "scopes": [
+    "scope_1255",
+    "scope_1256"
+   ],
+   "candidates": [
+    {
+     "ad_id": "ad_117",
+     "scope_id": "scope_1255",
+     "deliveries": [
+      "delivery_2200"
+     ],
+     "spend": 779.13,
+     "outcomes": 165,
+     "rate": 8.333333333333334,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4622",
+      "secondary-report_2233"
+     ]
+    },
+    {
+     "ad_id": "ad_118",
+     "scope_id": "scope_1255",
+     "deliveries": [
+      "delivery_2201"
+     ],
+     "spend": 779.13,
+     "outcomes": 121,
+     "rate": 7.142857142857143,
+     "meets_limit": true,
+     "sources": [
+      "outcome-report_4624",
+      "secondary-report_2234"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 0.004,
+   "step": "tool:get_ab_tests",
+   "comparisons": []
+  },
+  {
+   "t": 0.005,
+   "step": "interpret",
+   "mode": "llm",
+   "policy": {
+    "selection_mode": "fill",
+    "extra_limits": [
+     {
+      "metric": "eligible_soundgear_clips_return_rate",
+      "operator": "<=",
+      "limit_pct": 10
+     }
+    ],
+    "test": {
+     "arms": [
+      "ad_117 current opening copy",
+      "ad_117 with fit-focused opening line"
+     ],
+     "base_ad_id": "ad_117",
+     "varied": [
+      "opening line of ad copy"
+     ],
+     "held_fixed": [
+      "audience",
+      "placement",
+      "region",
+      "creative media",
+      "call to action"
+     ],
+     "decision_rule": "Lower cost per retained eligible Soundgear Clips order, with eligible_soundgear_clips_return_rate <= 10%",
+     "arm_media_usd": null,
+     "setup_fee_usd": null,
+     "sample_per_arm": null,
+     "available_per_arm": null,
+     "per_day_per_arm": null,
+     "review_days": null,
+     "start_date": null,
+     "result_needed_by": "2026-07-21"
+    },
+    "creative_recommendations": [
+     {
+      "ad_id": "ad_117",
+      "element": "opening copy line",
+      "proposed_change": "Replace \"Curious what open-ear clips look like on?\" with \"Open-ear clip-on earbuds, shown in real use: see how JBL Soundgear Clips fit.\"",
+      "reference": "Peer copy from delivery_2203: \"The world's clearest open-ear clip-on earbuds for calls\"; our current line: \"Curious what open-ear clips look like on?\"",
+      "source_id": "delivery_2203"
+     }
+    ],
+    "notes": [
+     "delivery_2203 is an Anker soundcore AeroClip extract, not a Soundgear Clips result. Its outcome is engagement_interaction (3036 counted interactions, window 2026-06-24 to 2026-07-07), not a retained Soundgear order.",
+     "delivery_2203 is not a fair benchmark for an engagement target: different brand and product, and a different goal (engagement versus retained order). No engagement target is set from it.",
+     "Soundgear Clips funded rows: ad_117 in scope_1255 spent 779.13 for 165 confirmed outcomes ($4.72 each); ad_118 spent 779.13 for 121 outcomes ($6.44 each).",
+     "Return-rate limit is 10%. ad_117 has rate 8.33% (33/396) and ad_118 has 7.14% (30/420), both inside the limit.",
+     "scope_1255 cap is $150, so the $150 budget is the binding limit for this scope. scope_1256 is not eligible (eligible=0).",
+     "No contribution value or incentive cost was given, so net return per order and a value-based spend level cannot be calculated. Spend allocation is left to the deterministic allocator under the cost-per-outcome objective.",
+     "No completed A/B tests exist in the evidence. The proposed test has no sample, price, or setup figures in the request, so those fields are left null."
+    ]
+   }
+  },
+  {
+   "t": 0.005,
+   "step": "solve",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_117",
+     "scope": {
+      "scope_id": "scope_1255"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "mode": "fill",
+   "not_fundable": []
+  },
+  {
+   "t": 0.005,
+   "step": "facts",
+   "facts": {
+    "request": {
+     "case_id": "case_359",
+     "campaign_id": "campaign_25",
+     "question": "Can we use Anker soundcore to set an engagement target for the next creative test? Which client spend still makes sense for retained Soundgear Clips orders? Use delivery_2203 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+     "as_of": "2026-07-18",
+     "decision_deadline": "2026-07-21",
+     "budget_usd": "150",
+     "objective": "cost_per_outcome",
+     "success_event": "retained_eligible_soundgear_clips_order",
+     "outcome_value_usd": "",
+     "incentive_cost_usd": "",
+     "secondary_metric": "eligible_soundgear_clips_return_rate",
+     "secondary_operator": "<=",
+     "secondary_limit_pct": "10"
+    },
+    "allocations": [
+     {
+      "ad_variant_id": "ad_117",
+      "scope": {
+       "scope_id": "scope_1255"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated_usd": 0,
+    "placements": [
+     {
+      "ad_id": "ad_117",
+      "scope_id": "scope_1255",
+      "region": "California",
+      "spend_usd": 779.13,
+      "outcomes": 165,
+      "cost_per_outcome_usd": 4.72,
+      "outcomes_per_100_usd": 21.18,
+      "rate_pct": 8.33,
+      "numerator": 33,
+      "denominator": 396,
+      "points_inside_limit": 1.67,
+      "max_adverse_events_within_limit": 39,
+      "rate_with_one_more_adverse_event_pct": 8.59,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 0.0
+     },
+     {
+      "ad_id": "ad_118",
+      "scope_id": "scope_1255",
+      "region": "California",
+      "spend_usd": 779.13,
+      "outcomes": 121,
+      "cost_per_outcome_usd": 6.44,
+      "outcomes_per_100_usd": 15.53,
+      "rate_pct": 7.14,
+      "numerator": 30,
+      "denominator": 420,
+      "points_inside_limit": 2.86,
+      "max_adverse_events_within_limit": 42,
+      "rate_with_one_more_adverse_event_pct": 7.38,
+      "scope_cap_usd": 150.0,
+      "room_left_after_plan_usd": 0.0
+     }
+    ],
+    "funded_totals": {
+     "allocated_usd": 150.0,
+     "historical_spend_usd": 779.13,
+     "historical_outcomes": 165,
+     "pooled_cost_per_outcome_usd": 4.72,
+     "pooled_numerator": 33,
+     "pooled_denominator": 396,
+     "pooled_rate_pct": 8.33
+    },
+    "not_fundable": [],
+    "blocks": null,
+    "option_sets": null,
+    "comparisons": [
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_117 current opening copy",
+       "ad_117 with fit-focused opening line"
+      ],
+      "varied": [
+       "opening line of ad copy"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "region",
+       "creative media",
+       "call to action"
+      ],
+      "decision_rule": "Lower cost per retained eligible Soundgear Clips order, with eligible_soundgear_clips_return_rate <= 10%"
+     }
+    ],
+    "notes": [
+     "delivery_2203 is an Anker soundcore AeroClip extract, not a Soundgear Clips result. Its outcome is engagement_interaction (3036 counted interactions, window 2026-06-24 to 2026-07-07), not a retained Soundgear order.",
+     "delivery_2203 is not a fair benchmark for an engagement target: different brand and product, and a different goal (engagement versus retained order). No engagement target is set from it.",
+     "Soundgear Clips funded rows: ad_117 in scope_1255 spent 779.13 for 165 confirmed outcomes ($4.72 each); ad_118 spent 779.13 for 121 outcomes ($6.44 each).",
+     "Return-rate limit is 10%. ad_117 has rate 8.33% (33/396) and ad_118 has 7.14% (30/420), both inside the limit.",
+     "scope_1255 cap is $150, so the $150 budget is the binding limit for this scope. scope_1256 is not eligible (eligible=0).",
+     "No contribution value or incentive cost was given, so net return per order and a value-based spend level cannot be calculated. Spend allocation is left to the deterministic allocator under the cost-per-outcome objective.",
+     "No completed A/B tests exist in the evidence. The proposed test has no sample, price, or setup figures in the request, so those fields are left null."
+    ],
+    "reference_note": null,
+    "report_status": [
+     {
+      "ad_id": "ad_117",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     },
+     {
+      "ad_id": "ad_118",
+      "region": "California",
+      "outcome_count": "confirmed",
+      "secondary_metric": "confirmed",
+      "unsettled_reports": []
+     }
+    ],
+    "why_not_funded": [
+     {
+      "ad_id": "ad_118",
+      "region": "California",
+      "reason": "passes, but its placement cap is zero or already used by the funded ads",
+      "cost_per_outcome_usd": 6.44
+     }
+    ],
+    "why_unallocated": null,
+    "closed_placement_history": [
+     {
+      "ad_id": "ad_118",
+      "region": "Florida",
+      "spend_usd": 917.62,
+      "outcomes": 275
+     }
+    ],
+    "test_room": []
+   }
+  },
+  {
+   "t": 0.006,
+   "step": "rationale_check",
+   "attempt": 0,
+   "ungrounded_numbers": []
+  },
+  {
+   "t": 0.006,
+   "step": "output",
+   "row": {
+    "case_id": "case_359",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1255\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1255\"},\"spend_usd\":779.13,\"qualifying_outcomes\":165,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1255\"},\"spend_usd\":779.13,\"qualifying_outcomes\":121,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_117\",\"element\":\"opening copy line\",\"proposed_change\":\"Replace \\\"Curious what open-ear clips look like on?\\\" with \\\"Open-ear clip-on earbuds, shown in real use: see how JBL Soundgear Clips fit.\\\"\",\"reference\":\"Peer copy from delivery_2203: \\\"The world's clearest open-ear clip-on earbuds for calls\\\"; our current line: \\\"Curious what open-ear clips look like on?\\\"\",\"source_id\":\"delivery_2203\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_117 current opening copy\",\"ad_117 with fit-focused opening line\"],\"varied\":[\"opening line of ad copy\"],\"held_fixed\":[\"audience\",\"placement\",\"region\",\"creative media\",\"call to action\"],\"decision_rule\":\"Lower cost per retained eligible Soundgear Clips order, with eligible_soundgear_clips_return_rate <= 10%\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_359\",\"detail\":\"Request terms: $150 budget, cutoff 2026-07-18, eligible_soundgear_clips_return_rate <= 10%.\"},{\"source_id\":\"campaign_25\",\"detail\":\"Campaign brief: goal, audience and qualifying outcome.\"},{\"source_id\":\"scope_1255\",\"detail\":\"Eligible placement in California; cap $150.\"},{\"source_id\":\"scope_1256\",\"detail\":\"Florida placement is not eligible for this buy.\"},{\"source_id\":\"delivery_2200\",\"detail\":\"ad_117 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4622\",\"detail\":\"ad_117 California: 165 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2233\",\"detail\":\"ad_117 California: 33 of 396 over 7 days.\"},{\"source_id\":\"delivery_2201\",\"detail\":\"ad_118 in California: historical spend and delivery.\"},{\"source_id\":\"outcome-report_4624\",\"detail\":\"ad_118 California: 121 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2234\",\"detail\":\"ad_118 California: 30 of 420 over 7 days.\"},{\"source_id\":\"delivery_2203\",\"detail\":\"Supports the creative recommendation on opening copy line.\"}]",
+    "rationale": "Anker soundcore cannot set the engagement target because delivery_2203 is a different brand, product and goal (3036 engagement interactions, not retained orders), so it is not a fair benchmark. Fund ad_117 in scope_1255 with the full $150 allocation: it produced 165 confirmed retained-eligible outcomes at $4.72 each, with a return rate of 8.33% (33/396) inside the 10% limit and 1.67 points of headroom. ad_118 is not funded because its placement cap is already used by the funded ad, even though it cost $6.44 per outcome, and no money is left unallocated. The proposed test compares a fit-focused opening line against the current ad_117 copy on lower cost per retained order with return rate at or below 10%; no peer creative idea is drawn from delivery_2203 because it does not compare."
+   }
+  }
+ ]
+}
